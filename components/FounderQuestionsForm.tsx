@@ -1,0 +1,323 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import { CheckCircle2, Download, Send } from 'lucide-react';
+import {
+  FOUNDER_QUESTIONS_COPY,
+  QUESTION_COUNT,
+  SHORT_LABELS,
+  type FqLocale,
+  type LookingFor,
+} from '@/lib/founder-questions';
+
+/**
+ * The founder questions as a form (see lib/founder-questions.ts for why it
+ * exists and the tone rules).
+ *
+ * Posts to /api/contact like InvestForm, so it gets the same honeypot, timing
+ * check, rate limit and bot-address filter, and lands in the D5 app. The kind
+ * tells the route which D5 source to file it under and that this long,
+ * free-form text should skip the keyword and link heuristics (a founder
+ * writing "we work from home" or pasting three links must not be silently
+ * dropped after half an hour of writing).
+ *
+ * Two things make it usable as a self-help tool rather than only a lead form:
+ * the draft is kept in localStorage as they type, and they can download their
+ * answers without sending anything.
+ */
+
+const EMPTY_CONTACT = {
+  name: '',
+  email: '',
+  company: '',
+  link: '',
+  lookingFor: '' as LookingFor | '',
+  website: '', // Honeypot, never saved
+};
+
+type Contact = typeof EMPTY_CONTACT;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
+  const c = FOUNDER_QUESTIONS_COPY[locale];
+  const storageKey = `founder-questions:${locale}`;
+
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [contact, setContact] = useState<Contact>(EMPTY_CONTACT);
+  // False until the saved draft has been read, so the first save cannot
+  // overwrite it with the empty initial state.
+  const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [formStartTime] = useState(() => Date.now());
+
+  // Numbering runs across the groups, 1 to 23.
+  const numbered = useMemo(() => {
+    let n = 0;
+    return c.groups.map((g) => ({ ...g, questions: g.questions.map((q) => ({ ...q, n: ++n })) }));
+  }, [c.groups]);
+
+  // Restore after mount rather than in the initial state, so the server
+  // render and the first client render match.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      if (raw) {
+        const draft = JSON.parse(raw);
+        if (draft?.answers && typeof draft.answers === 'object') setAnswers(draft.answers);
+        if (draft?.contact && typeof draft.contact === 'object') {
+          setContact({ ...EMPTY_CONTACT, ...draft.contact, website: '' });
+        }
+      }
+    } catch {
+      // Private browsing or a damaged draft: start empty.
+    }
+    setReady(true);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!ready || sent) return;
+    try {
+      const { website: _honeypot, ...rest } = contact;
+      window.localStorage.setItem(storageKey, JSON.stringify({ answers, contact: rest }));
+    } catch {
+      // Storage full or blocked: the form still works, it just will not remember.
+    }
+  }, [answers, contact, ready, sent, storageKey]);
+
+  const answeredCount = numbered.reduce(
+    (n, g) => n + g.questions.filter((q) => (answers[q.id] || '').trim()).length,
+    0
+  );
+
+  /** What the founder keeps: every question in their language, with their answer. */
+  const downloadText = () => {
+    const lines = [`${c.titleBefore}${c.titleMint}`, 'engjellrraklli.com', new Date().toISOString().slice(0, 10)];
+    for (const g of numbered) {
+      lines.push('', '', g.title.toUpperCase());
+      for (const q of g.questions) {
+        lines.push('', `${q.n}. ${q.q}`, (answers[q.id] || '').trim() || '-');
+      }
+    }
+    return lines.join('\n') + '\n';
+  };
+
+  /**
+   * What reaches the D5 app. Short English labels instead of the full
+   * questions, and only the answered ones, because the app caps a message at
+   * 5,000 characters and the questions alone would take 2,000 of them.
+   */
+  const messageText = () => {
+    const looking = c.lookingForOptions.find((o) => o.value === contact.lookingFor);
+    const lines = [
+      `Topic: Founder questions (${locale === 'sq' ? 'Albanian' : 'English'})`,
+      `Looking for: ${looking ? FOUNDER_QUESTIONS_COPY.en.lookingForOptions.find((o) => o.value === looking.value)?.label : 'not said'}`,
+      `Company: ${contact.company.trim()}`,
+      `Link: ${contact.link.trim() || 'not given'}`,
+      `Answered: ${answeredCount} of ${QUESTION_COUNT}`,
+    ];
+    for (const g of numbered) {
+      for (const q of g.questions) {
+        const a = (answers[q.id] || '').trim();
+        if (a) lines.push('', `${q.n}. ${SHORT_LABELS[q.id] ?? q.q}: ${a}`);
+      }
+    }
+    return lines.join('\n');
+  };
+
+  const download = () => {
+    const blob = new Blob([downloadText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = c.fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    const toInvest = contact.lookingFor === 'investment' || contact.lookingFor === 'both';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: contact.name,
+          email: contact.email,
+          message: messageText(),
+          website: contact.website,
+          formStartTime,
+          kind: toInvest ? 'founder-questions-invest' : 'founder-questions',
+          company: contact.company,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok) {
+        setSent(true);
+        try {
+          window.localStorage.removeItem(storageKey);
+        } catch {
+          // Nothing to clean up.
+        }
+      } else {
+        setError(data.error || c.errorGeneric);
+      }
+    } catch {
+      setError(c.errorGeneric);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const setAnswer = (id: string, value: string) => setAnswers((prev) => ({ ...prev, [id]: value }));
+  const setField = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+    setContact((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
+  if (sent) {
+    return (
+      <div className="panel-inset flex flex-col items-center gap-4 p-8 text-center md:p-10">
+        <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
+        <h3 className="text-[36px] leading-none tracking-[0.03em]">{c.sentTitle}</h3>
+        <p className="max-w-md text-sm leading-relaxed text-[var(--text)]">{c.sentBody}</p>
+        <button type="button" onClick={download} className="btn btn-secondary mt-2">
+          <Download className="h-4 w-4" aria-hidden="true" />
+          {c.download}
+        </button>
+      </div>
+    );
+  }
+
+  const field = 'w-full field p-3 text-sm font-montserrat disabled:opacity-50';
+
+  return (
+    <form className="panel-inset space-y-14 p-7 md:p-10" onSubmit={handleSubmit}>
+      {numbered.map((g) => (
+        <fieldset key={g.title} className="space-y-8">
+          {/* A legend does not pick up the site's h1–h3 type, so it names Bebas itself. */}
+          <legend className="mb-8 font-bebas text-[clamp(30px,2.8vw,40px)] leading-[1.02] tracking-[0.03em] text-[var(--ink)]">
+            {g.title}
+          </legend>
+          {g.questions.map((q) => (
+            <div key={q.id} className="flex gap-5">
+              <span
+                className="w-10 shrink-0 font-bebas text-[34px] leading-none text-[var(--accent-text)]"
+                aria-hidden="true"
+              >
+                {pad(q.n)}
+              </span>
+              <div className="min-w-0 flex-1">
+                <label htmlFor={`fq-${q.id}`} className="block text-base leading-relaxed text-[var(--ink)]">
+                  {q.q}
+                </label>
+                {q.kind === 'text' ? (
+                  <textarea
+                    id={`fq-${q.id}`}
+                    rows={3}
+                    maxLength={2000}
+                    value={answers[q.id] || ''}
+                    onChange={(e) => setAnswer(q.id, e.target.value)}
+                    disabled={loading}
+                    className={`${field} mt-3 resize-y`}
+                  />
+                ) : (
+                  <select
+                    id={`fq-${q.id}`}
+                    value={answers[q.id] || ''}
+                    onChange={(e) => setAnswer(q.id, e.target.value)}
+                    disabled={loading}
+                    className={`${field} mt-3`}
+                  >
+                    <option value="">{c.select}</option>
+                    {q.options.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      ))}
+
+      <fieldset className="space-y-6 border-t border-[var(--line)] pt-12">
+        <legend className="sr-only">{c.aboutTitle}</legend>
+        <div>
+          <p className="font-bebas text-[clamp(30px,2.8vw,40px)] leading-[1.02] tracking-[0.03em] text-[var(--ink)]" aria-hidden="true">
+            {c.aboutTitle}
+          </p>
+          <p className="mt-2 text-sm text-[var(--text)]">{c.aboutNote}</p>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor="fq-name" className="form-label">{c.name}</label>
+            <input id="fq-name" name="name" type="text" autoComplete="name" value={contact.name}
+              onChange={setField} required disabled={loading} className={field} />
+          </div>
+          <div>
+            <label htmlFor="fq-email" className="form-label">{c.email}</label>
+            <input id="fq-email" name="email" type="email" autoComplete="email" value={contact.email}
+              onChange={setField} required disabled={loading} className={field} />
+          </div>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor="fq-company" className="form-label">{c.company}</label>
+            <input id="fq-company" name="company" type="text" autoComplete="organization" value={contact.company}
+              onChange={setField} required disabled={loading} className={field} />
+          </div>
+          <div>
+            <label htmlFor="fq-link" className="form-label">
+              {c.website} <span className="text-[var(--text-meta)]">{c.optional}</span>
+            </label>
+            <input id="fq-link" name="link" type="text" inputMode="url" placeholder="https://" value={contact.link}
+              onChange={setField} disabled={loading} className={field} />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="fq-looking" className="form-label">{c.lookingFor}</label>
+          <select id="fq-looking" name="lookingFor" value={contact.lookingFor} onChange={setField}
+            required disabled={loading} className={field}>
+            <option value="" disabled>{c.select}</option>
+            {c.lookingForOptions.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </div>
+
+        {/* Honeypot: hidden from people, filled in by naive bots. */}
+        <input type="text" name="website" value={contact.website} onChange={setField}
+          tabIndex={-1} autoComplete="off" aria-hidden="true"
+          style={{ position: 'absolute', left: '-9999px' }} />
+
+        {error && <p role="alert" className="text-sm text-[var(--secondary-orange)]">{error}</p>}
+
+        <p className="meta" aria-live="polite">{c.answered(answeredCount, QUESTION_COUNT)}</p>
+
+        <div className="flex flex-wrap gap-3">
+          <button type="submit" disabled={loading} className="btn btn-primary">
+            <Send className="h-4 w-4" aria-hidden="true" />
+            {loading ? c.sending : c.send}
+          </button>
+          <button type="button" onClick={download} disabled={loading} className="btn btn-secondary">
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {c.download}
+          </button>
+        </div>
+      </fieldset>
+    </form>
+  );
+}

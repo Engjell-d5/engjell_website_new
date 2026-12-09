@@ -55,6 +55,7 @@ export async function GET() {
     line('Speaking', '/speaking', 'book him for a conference talk, panel, workshop or podcast: running AI agents inside a real service business, bootstrapped growth, and the Albanian and Balkan tech ecosystem.'),
     `- [An engineering team through division5](https://division5.co/en/staff-augmentation): vetted AI-native engineers from Albania, Kosovo and the Balkans, one engineer or a whole team.`,
     line('Will AI 10x your business? (free guide)', '/ai-guide', 'ten pages, any business: five steps to put AI in, in the order that works, and the three things that make it hard. Also in Albanian.'),
+    line('23 questions for founders', '/founder-questions', 'the questions he asks every founder who wants his help as a consultant or investor, as a form: answer them for yourself, download the answers, and send them if you want his read. Also in Albanian.'),
     line('Productize and Scale playbook', '/playbook', 'free working playbook for service founders: eight steps to productize a service and find where it is stuck.'),
     line('Podcast: Scaling the Unscalable', '/podcast', 'long conversations with founders about burnout, co-founders, bootstrapping and building a company.'),
     line('About', '/about', 'his story, from founding division5 in May 2015 at 23 to today.'),

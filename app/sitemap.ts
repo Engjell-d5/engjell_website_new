@@ -58,6 +58,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/founder-questions`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
+    },
+    {
       url: `${baseUrl}/work`,
       changeFrequency: 'monthly',
       priority: 0.8,
@@ -79,6 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
       alternates: { languages: { en: `${baseUrl}/ai-guide`, sq: `${baseUrl}/sq/udhezuesi-ai` } },
+    },
+    {
+      url: `${baseUrl}/sq/pyetje-per-themeluesit`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
     },
     ...SQ_ESSAYS.map((e) => ({
       url: `${baseUrl}/sq/shkrime/${e.slug}`,

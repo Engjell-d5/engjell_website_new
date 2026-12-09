@@ -56,6 +56,22 @@ export async function forwardContactToD5(payload: D5ContactPayload): Promise<voi
 }
 
 /**
+ * The D5 endpoint rejects a message over 5,000 characters (MaxLength on the
+ * DTO), and a rejected forward means the enquiry never reaches the app. The
+ * founder questions can run past that, so the forwarded copy is cut at a line
+ * break with a note; the full text stays in this site's contact_messages row.
+ */
+export const D5_MESSAGE_MAX = 5000;
+
+export function clipForD5(message: string): string {
+  if (message.length <= D5_MESSAGE_MAX) return message;
+  const note = '\n\n[Cut to fit the app. The full text is in the engjellrraklli.com database, contact_messages.]';
+  const room = D5_MESSAGE_MAX - note.length;
+  const lineBreak = message.lastIndexOf('\n', room);
+  return message.slice(0, lineBreak > room * 0.8 ? lineBreak : room) + note;
+}
+
+/**
  * The site's forms collect one name field; D5 stores two. First word
  * becomes the first name, the rest the last name, and a single-word name
  * gets '-' as the last name because D5 requires one. Imperfect by nature:

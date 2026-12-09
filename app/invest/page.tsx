@@ -327,6 +327,14 @@ export default function InvestPage() {
               I read these myself. If it is a fit you will hear from me within a week, and if it is not I
               will tell you rather than leave you wondering.
             </p>
+            <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-[var(--text)]">
+              Want to go deeper first? The{' '}
+              <Link href="/founder-questions" className="text-link">
+                23 founder questions
+              </Link>{' '}
+              are the ones I ask every founder before we work together. Answer them for yourself, and send
+              them if you want my read.
+            </p>
           </div>
           <div className="min-w-0 flex-[1_1_560px]">
             <InvestForm />

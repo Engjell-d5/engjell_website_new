@@ -19,6 +19,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
       { href: '/ai-sprint', label: 'AI Integration Sprint' },
       { href: '/speaking', label: 'Speaking' },
       { href: '/invest', label: 'Angel investing' },
+      { href: '/founder-questions', label: 'Founder questions' },
       { href: '/contact', label: 'Contact' },
     ],
   },

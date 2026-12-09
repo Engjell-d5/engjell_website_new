@@ -49,7 +49,13 @@ export function checkSpam(
   request: NextRequest,
   body: any,
   formStartTime?: number,
-  kind: FormKind = 'contact'
+  kind: FormKind = 'contact',
+  // The founder questions (2026-12-09) are half an hour of free writing.
+  // "Work from home", "urgent" or three pasted links are normal in that
+  // text, and a silent drop would throw the whole thing away, so that form
+  // skips step 3. Honeypot, timing, name, rate limit and the route's
+  // bot-address check still apply.
+  checks: { contentChecks?: boolean } = {}
 ): SpamVerdict {
   // 1. Honeypot field (must be empty), strongest bot signal, check first so
   //    bots never consume a rate-limit slot that belongs to a real visitor.
@@ -67,7 +73,9 @@ export function checkSpam(
 
   // 3. Spam keywords / link stuffing in free-text fields
   // 'story' is the podcast guest form's one open answer (rebuilt 2026-11-10).
-  const textFields = ['message', 'content', 'story', 'about', 'vision', 'biggestChallenge', 'whyPodcast'];
+  const textFields = checks.contentChecks === false
+    ? []
+    : ['message', 'content', 'story', 'about', 'vision', 'biggestChallenge', 'whyPodcast'];
   for (const field of textFields) {
     const value = body[field];
     if (typeof value === 'string' && value) {

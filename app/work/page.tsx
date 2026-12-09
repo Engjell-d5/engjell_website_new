@@ -123,9 +123,19 @@ export default function WorkPage() {
           <h2 className="max-w-[16em] text-balance text-[clamp(38px,3.8vw,58px)] leading-[0.96]">
             Not sure which? Write to me and I will tell you straight.
           </h2>
-          <Link href="/contact" className="btn btn-dark">
-            Get in touch
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="btn btn-dark">
+              Get in touch
+            </Link>
+            {/* btn-secondary inherits light ink, unreadable on mint, so this
+                outline is spelled out in the band's own dark. */}
+            <Link
+              href="/founder-questions"
+              className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]"
+            >
+              Or answer the founder questions
+            </Link>
+          </div>
         </div>
       </section>
     </main>

@@ -278,6 +278,13 @@ export default function AiSprintPage() {
               What you sell, roughly how many people you are, and where the hours go. A paragraph is enough.
               I will reply with whether I think a sprint is the right thing, and say so plainly when it is not.
             </p>
+            <p className="mt-4 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">
+              Rather think it through properly? Answer the{' '}
+              <Link href="/founder-questions" className="text-link">
+                23 founder questions
+              </Link>{' '}
+              instead. They are useful on their own, and they tell me more than a paragraph can.
+            </p>
           </div>
           <div className="min-w-0 flex-[1_1_520px]">
             <ContactForm defaultTopic="AI integration sprint" />

@@ -2,14 +2,23 @@ import { NextRequest, NextResponse } from 'next/server';
 import { addContactMessage, getContactMessages, markContactMessageAsRead, deleteContactMessage, ContactMessage } from '@/lib/data';
 import { checkSpam } from '@/lib/spam-protection';
 import { canonicalizeEmail, looksLikeBotAddress } from '@/lib/email-normalize';
-import { forwardContactToD5, splitName } from '@/lib/d5-forward';
+import { clipForD5, forwardContactToD5, splitName } from '@/lib/d5-forward';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { name, email, message, website, formStartTime, kind, company } = body;
 
-    const verdict = checkSpam(request, body, formStartTime, 'contact');
+    // The founder questions (components/FounderQuestionsForm.tsx) send one of
+    // two kinds: '-invest' when they asked for investment, so D5 files them
+    // with the pitches, otherwise with ordinary enquiries. D5 allowlists its
+    // sources, so these reuse the two that exist rather than adding a third.
+    const isFounderQuestions = kind === 'founder-questions' || kind === 'founder-questions-invest';
+    const toInvest = kind === 'invest' || kind === 'founder-questions-invest';
+
+    const verdict = checkSpam(request, body, formStartTime, 'contact', {
+      contentChecks: !isFounderQuestions,
+    });
     if (verdict.action === 'drop') {
       console.warn('Spam detected in contact form:', verdict.reason);
       // Answer success so bots learn nothing about the filter.
@@ -70,8 +79,8 @@ export async function POST(request: NextRequest) {
       ...splitName(name),
       email: canonicalizeEmail(email),
       ...(typeof company === 'string' && company.trim() ? { company: company.trim() } : {}),
-      message: message.trim(),
-      source: kind === 'invest' ? 'engjellrraklli.com invest' : 'engjellrraklli.com contact',
+      message: clipForD5(message.trim()),
+      source: toInvest ? 'engjellrraklli.com invest' : 'engjellrraklli.com contact',
     });
 
     return NextResponse.json({
