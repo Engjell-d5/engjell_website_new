@@ -24,7 +24,8 @@ export const dynamic = 'force-dynamic';
  * they sell and change how their teams work. Guests are founders and CTOs;
  * episodes are in English. The earlier episodes stay in the list below and
  * the page says what they were about, so nobody mistakes them for the new
- * focus. After launch, "New season from January 2027" can go.
+ * focus. After launch, the two "January 2027" lines (under the title and in
+ * the closing banner) can go.
  *
  * Subscribing points at YouTube only, because that is the one place the show
  * is published today. Add Spotify or Apple links here when they exist.
