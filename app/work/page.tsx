@@ -58,7 +58,7 @@ const OFFERS = [
     image: '/photos/kosict-smile.jpg',
     for: 'For founders in Albania and Kosovo',
     title: 'Angel investing',
-    body: 'I back B2B productized services, services turned into software and high-ticket B2B products, built here and already selling in Europe or the US. Customers, distribution and automation come with the cheque.',
+    body: 'I back B2B productized services, services turned into software and high-ticket B2B products, built here for markets abroad. division5 picks three in 2027, early-stage founders included. Office space, sales help and mentoring come with the cheque.',
     facts: ['No fund, no committee', `First batch closes ${FIRST_BATCH_DEADLINE}`, 'An answer within a week'],
     go: 'Apply for the first batch',
   },

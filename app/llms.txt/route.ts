@@ -60,7 +60,7 @@ export async function GET() {
     line('Podcast: Scaling the Unscalable', '/podcast', 'long conversations with founders about burnout, co-founders, bootstrapping and building a company.'),
     line('About', '/about', 'his story, from founding division5 in May 2015 at 23 to today.'),
     line('Contact', '/contact', 'for a talk, the sprint, a team, or anything else.'),
-    line('Angel investing', '/invest', 'B2B productized services and services-as-software built in Albania or Kosovo and already selling in Europe or the US.'),
+    line('Angel investing', '/invest', 'B2B productized services and services-as-software built in Albania or Kosovo for international markets; division5 selects three companies in 2027, early-stage founders welcome, with office space, marketing and sales support, mentoring and financing.'),
     '',
     '## Stages',
     ...SPEAKING_CREDITS.map((c) => `- ${c.event}, ${c.location}, ${c.date ? new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : c.year}: ${c.format.toLowerCase()}${c.topic ? `, "${c.topic}"` : ''}${c.url ? ` (${c.url})` : ''}`),

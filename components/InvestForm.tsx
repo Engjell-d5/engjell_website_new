@@ -22,9 +22,9 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 const GEOGRAPHIES = ['Albania', 'Kosovo', 'Both', 'Elsewhere'] as const;
 
 /**
- * The hardest filter on the page, so it is asked here rather than discovered on
- * a call. "Only local customers so far" is a legitimate answer that saves both
- * sides a conversation.
+ * Where the customers are is the strongest signal on the page, so it is asked
+ * here rather than discovered on a call. "No paying customers yet" is a valid
+ * answer: the call is open to early-stage founders.
  */
 const CUSTOMERS = [
   'Europe',
