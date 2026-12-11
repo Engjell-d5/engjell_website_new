@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Check } from 'lucide-react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PodcastApplicationButton from '@/components/PodcastApplicationButton';
 import MintBanner from '@/components/site/MintBanner';
@@ -15,12 +16,57 @@ const YOUTUBE_CHANNEL = 'https://www.youtube.com/@engjellrraklli';
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
 export const dynamic = 'force-dynamic';
 
+/*
+ * Relaunch copy, written 2026-12-11 for the new season in January 2027.
+ * The show moved from founders and the human side of building a company
+ * (burnout, co-founders, bootstrapping) to one subject: how European service
+ * companies (agencies, consultancies, dev shops) use AI to productize what
+ * they sell and change how their teams work. Guests are founders and CTOs;
+ * episodes are in English. The earlier episodes stay in the list below and
+ * the page says what they were about, so nobody mistakes them for the new
+ * focus. After launch, "New season from January 2027" can go.
+ *
+ * Subscribing points at YouTube only, because that is the one place the show
+ * is published today. Add Spotify or Apple links here when they exist.
+ */
 export const metadata: Metadata = createMetadata({
   title: 'Scaling the Unscalable: the Podcast',
   description:
-    "Engjell Rraklli's podcast: long conversations with founders about burnout, co-founders, bootstrapping and the parts of building a company that never make the pitch deck.",
+    'How European agencies, consultancies and dev shops use AI to productize what they sell and change how their teams work. A podcast hosted by Engjell Rraklli.',
   path: '/podcast',
 });
+
+const TAGLINE = 'Services were never meant to scale. AI is changing that.';
+
+const FOR = [
+  'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',
+  'CTOs and technical leads changing how their teams build and deliver with AI',
+  'Operators whose delivery still depends on a handful of senior people',
+  'Anyone selling expertise by the hour who suspects that model is running out of road',
+];
+
+const TAKEAWAYS = [
+  {
+    title: 'What to productize first',
+    body: 'How a real company chose the first part of its work to turn into a fixed-scope, fixed-price product, and what it deliberately left alone.',
+  },
+  {
+    title: 'Where AI actually does the work',
+    body: 'Which parts of delivery run on AI today, which tools and workflows, and where a person still has to decide.',
+  },
+  {
+    title: 'How the team changed',
+    body: 'Roles, hiring and how people spend their day once the work itself changed. The part most AI talk skips.',
+  },
+  {
+    title: 'How the selling changed',
+    body: 'Moving from hours and day rates to packages, outcomes or software, and how clients reacted.',
+  },
+  {
+    title: 'What went wrong',
+    body: 'The mistakes, trade-offs and things they would do differently, not only the wins.',
+  },
+];
 
 interface YouTubeVideo {
   id: string;
@@ -126,21 +172,92 @@ export default async function Podcast() {
 
       <MintBanner text="Scaling the Unscalable" as="h1" id="podcast-title">
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-          <p className="m-0 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            Long conversations with founders about the parts of building a company that never make the
-            pitch deck: burnout, co-founders, bootstrapping, and the loneliness nobody mentions.
-            {allVideos.length > 0 && ` ${allVideos.length} episodes so far.`}
-          </p>
+          <div className="min-w-0 max-w-[46em]">
+            <p className="m-0 font-bebas text-[clamp(30px,2.8vw,42px)] leading-[1.02] tracking-[0.02em] text-[var(--ink)]">
+              {TAGLINE}
+            </p>
+            <p className="mt-3 text-[17px] leading-relaxed text-[var(--text)]">
+              How European agencies, consultancies and dev shops use AI to productize what they sell and
+              change how their teams work. Founder and CTO guests, in English.{' '}
+              <strong className="text-[var(--ink)]">New season from January 2027.</strong>
+            </p>
+          </div>
           <div className="flex flex-wrap gap-3">
-            <a href="https://www.youtube.com/@engjellrraklli" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Watch on YouTube
+            <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Subscribe on YouTube
             </a>
             <a href="#guest" className="btn btn-secondary">
-              Be a guest
+              Apply as a guest
             </a>
           </div>
         </div>
       </MintBanner>
+
+      {/* About and who it is for */}
+      <section className="sec-light" aria-labelledby="about-title">
+        <div className="wrap pad-y flex flex-wrap gap-x-20 gap-y-12">
+          <div className="min-w-0 flex-[1_1_520px]">
+            <SectionLabel>About the show</SectionLabel>
+            <h2 id="about-title" className="h-section mt-3.5">
+              Selling time was the model. It is changing.
+            </h2>
+            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-[var(--text)]">
+              <p>
+                Agencies, consultancies and dev shops have always sold time. More clients meant more people,
+                and the margins stayed where they were. AI is the first thing in a long while to change that,
+                and most of the companies working it out are doing it quietly, without a playbook.
+              </p>
+              <p>
+                Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder
+                or CTO of a European service company and go through what they actually changed: what they
+                turned into a product, what they handed to AI, how their team works now, and what it cost to
+                get there.
+              </p>
+              <p>
+                I run division5, a service company in Tirana where more than 85% of the processes now run on
+                AI agents and workflows, with a person deciding what matters. These are the conversations I
+                want to have anyway. Episodes are in English and run long enough to get to the real answer.
+              </p>
+            </div>
+          </div>
+          <div className="min-w-0 flex-[1_1_380px]">
+            <SectionLabel as="h2" id="for-title">
+              Who it is for
+            </SectionLabel>
+            <ul className="mt-5 border-b border-[var(--line)]">
+              {FOR.map((item) => (
+                <li key={item} className="flex gap-4 border-t border-[var(--line)] py-5">
+                  <Check size={20} className="mt-0.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
+                  <span className="text-base leading-relaxed text-[var(--ink)]">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* What listeners get */}
+      <section className="sec-dark" aria-labelledby="get-title">
+        <div className="wrap pad-y">
+          <SectionLabel>What you will get</SectionLabel>
+          <h2 id="get-title" className="h-section mt-3.5">
+            What you take from each episode
+          </h2>
+          <div className="mt-10 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+            {TAKEAWAYS.map((t, i) => (
+              <div key={t.title} className="flex gap-5 border-t border-[var(--line)] py-7">
+                <span className="font-bebas text-[40px] leading-none text-[var(--accent-text)]" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-[28px] leading-[1.02] tracking-[0.03em]">{t.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{t.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {allVideos.length === 0 ? (
         <section className="sec-deep">
@@ -149,8 +266,17 @@ export default async function Podcast() {
           </div>
         </section>
       ) : (
-        <section className="sec-deep" aria-label="Latest episodes">
-          <div className="wrap flex flex-wrap gap-10 pb-[clamp(64px,7vw,104px)] pt-4">
+        <section className="sec-deep" aria-labelledby="episodes-title">
+          <div className="wrap pt-[clamp(64px,7vw,104px)]">
+            <SectionLabel as="h2" id="episodes-title">
+              Episodes
+            </SectionLabel>
+            <p className="mt-4 max-w-[46em] text-[15px] leading-relaxed text-[var(--text)]">
+              Episodes before 2027 are from the show&apos;s earlier focus: founders and the human side of
+              building a company. They are all still here.
+            </p>
+          </div>
+          <div className="wrap flex flex-wrap gap-10 pb-[clamp(64px,7vw,104px)] pt-8">
             {featuredVideo && (
               <div className="min-w-0 flex-[1_1_560px]">
                 <FeaturedEpisode ep={featuredVideo} priority />
@@ -182,41 +308,51 @@ export default async function Podcast() {
         </section>
       )}
 
-      <section className="sec-light" aria-label="Why the show exists">
-        <div className="wrap pad-y">
-          <SectionLabel>Why I host it</SectionLabel>
-          <p className="mt-5 max-w-[22em] text-balance font-bebas text-[clamp(44px,5vw,78px)] leading-[0.96] tracking-[0.015em] text-[var(--ink)]">
-            A business can be more human, give real value, and still scale without losing its soul.
-          </p>
-          <p className="mt-6 max-w-[40em] text-[17px] leading-relaxed text-[var(--text)]">
-            Love the problem first, and the profit comes next. Every guest has built something real, and
-            every conversation goes where the interesting part is, including the parts that went badly.
-          </p>
-        </div>
-      </section>
-
-      <section id="guest" className="sec-dark" aria-labelledby="guest-title">
+      <section id="guest" className="sec-deep scroll-mt-20" aria-labelledby="guest-title">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-[clamp(64px,7vw,104px)]">
           <div className="min-w-0 flex-[1_1_520px]">
             <SectionLabel>Be a guest</SectionLabel>
             <h2 id="guest-title" className="h-section mt-3.5">
-              Does your company still need you?
+              Changed how your company works?
             </h2>
             <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--text)]">
-              Season 2 is for founders of service and tech businesses, roughly 10 to 100 people. Come on
-              for a <strong className="text-[var(--ink)]">Conversation</strong> about how your company
-              learned to run without you, or a <strong className="text-[var(--ink)]">Teardown</strong>,
-              where we find your bottleneck together on camera.
+              The new season is for founders and CTOs of European service companies (agencies,
+              consultancies, dev shops) who have used AI to productize what they sell or to change how their
+              team works. Come on for a <strong className="text-[var(--ink)]">Conversation</strong> about what
+              you changed and how, or a <strong className="text-[var(--ink)]">Teardown</strong>, where you
+              bring the part you are stuck on and we work through it on camera.
             </p>
             <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--text)]">
-              You get the full episode, short clips for your own channels, and a link to your company in
-              the episode description. It takes two minutes to apply, and I reply to every application
-              within a week.
+              You get the full episode, short clips for your own channels, and a link to your company in the
+              episode description. It takes two minutes to apply, and I reply to every application within a
+              week.
             </p>
           </div>
           <div className="w-full max-w-[340px]">
             <PodcastApplicationButton />
           </div>
+        </div>
+      </section>
+
+      {/* Subscribe: the last thing on the page for everyone who is not a guest. */}
+      <section className="sec-mint">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(48px,5vw,72px)]">
+          <div className="min-w-0 flex-[1_1_480px]">
+            <h2 className="text-balance text-[clamp(36px,3.6vw,56px)] leading-[0.96]">
+              New episodes from January 2027.
+            </h2>
+            <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
+              Subscribe on YouTube and the first one finds you.
+            </p>
+          </div>
+          <a
+            href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-dark"
+          >
+            Subscribe on YouTube
+          </a>
         </div>
       </section>
     </main>

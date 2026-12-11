@@ -11,17 +11,21 @@ import { Mic, Send } from 'lucide-react';
  * received zero applications. This asks for what a host actually needs to
  * decide: who you are, where to look, which of the two Season 2 formats
  * fits, and one question that is the show's idea in miniature. A Teardown
- * applicant is also exactly who the Constraint Sprint is for.
+ * applicant is also exactly who the AI Integration Sprint is for.
+ *
+ * 2026-12-11: formats and questions reworded for the January 2027 relaunch
+ * (European service companies using AI to productize and change how teams
+ * work). The keys stay, because /api/podcast/apply maps them.
  */
 
 export const GUEST_FORMATS = {
   conversation: {
     label: 'Conversation',
-    hint: 'My company runs without me, and I can explain how it got there.',
+    hint: 'We have productized part of what we sell, or changed how the team works, with AI. I can explain how.',
   },
   teardown: {
     label: 'Teardown',
-    hint: "I'm still the bottleneck. Diagnose it with me on camera.",
+    hint: "We're in the middle of it. Work through the hard part with me on camera.",
   },
 } as const;
 
@@ -71,8 +75,8 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
 
   const story =
     formData.format === 'teardown'
-      ? 'What is the one part of your company that still only works because you are there?'
-      : 'What is the one part of your company that stopped needing you, and how did it get there?';
+      ? 'What are you trying to productize or change with AI, and where are you stuck?'
+      : 'What did you turn into a product, or change in how your team works, and what made it work?';
 
   return (
     <div>

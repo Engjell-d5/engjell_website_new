@@ -57,7 +57,7 @@ export async function GET() {
     line('Will AI 10x your business? (free guide)', '/ai-guide', 'ten pages, any business: five steps to put AI in, in the order that works, and the three things that make it hard. Also in Albanian.'),
     line('23 questions for founders', '/founder-questions', 'the questions he asks every founder who wants his help as a consultant or investor, as a form: answer them for yourself, download the answers, and send them if you want his read. Also in Albanian.'),
     line('Productize and Scale playbook', '/playbook', 'free working playbook for service founders: eight steps to productize a service and find where it is stuck.'),
-    line('Podcast: Scaling the Unscalable', '/podcast', 'long conversations with founders about burnout, co-founders, bootstrapping and building a company.'),
+    line('Podcast: Scaling the Unscalable', '/podcast', 'how European service companies (agencies, consultancies, dev shops) use AI to productize what they sell and change how their teams work; founder and CTO guests, in English, new season from January 2027.'),
     line('About', '/about', 'his story, from founding division5 in May 2015 at 23 to today.'),
     line('Contact', '/contact', 'for a talk, the sprint, a team, or anything else.'),
     line('Angel investing', '/invest', 'B2B productized services and services-as-software built in Albania or Kosovo for international markets; division5 selects three companies in 2027, early-stage founders welcome, with office space, marketing and sales support, mentoring and financing.'),
