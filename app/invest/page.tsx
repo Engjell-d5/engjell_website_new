@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Check, X } from 'lucide-react';
 import InvestForm from '@/components/InvestForm';
+import InvestApplyBar from '@/components/InvestApplyBar';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PageHero from '@/components/site/PageHero';
 import SectionLabel from '@/components/site/SectionLabel';
@@ -162,9 +163,14 @@ export default function InvestPage() {
           </>
         }
         actions={
-          <a href="#apply" className="btn btn-primary">
-            Apply
-          </a>
+          <>
+            <a href="#apply" className="btn btn-primary">
+              Apply for the first batch
+            </a>
+            <a href="#what" className="btn btn-secondary">
+              What I invest in
+            </a>
+          </>
         }
         image={{ src: '/photos/kosict-listening.jpg', alt: 'Engjell Rraklli listening during a conversation at KosICT in Prishtina', landscape: true }}
       />
@@ -238,6 +244,15 @@ export default function InvestPage() {
               </li>
             ))}
           </ul>
+          {/* The point where a fitting founder decides; the way in should be right there. */}
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-[var(--line)] pt-8">
+            <a href="#apply" className="btn btn-primary">
+              That is my business. Apply
+            </a>
+            <p className="text-[15px] text-[var(--text)]">
+              Nine questions, most of them one line. First batch closes {FIRST_BATCH_DEADLINE}.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -349,6 +364,7 @@ export default function InvestPage() {
           </div>
         </div>
       </section>
+      <InvestApplyBar />
     </main>
   );
 }

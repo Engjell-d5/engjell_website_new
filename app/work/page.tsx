@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/StructuredData';
 import PageHero from '@/components/site/PageHero';
 import SectionLabel from '@/components/site/SectionLabel';
 import { createMetadata } from '@/lib/metadata';
+import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 
 /**
  * The hub behind "Work with me" in the header. The offers used to be
@@ -58,8 +59,8 @@ const OFFERS = [
     for: 'For founders in Albania and Kosovo',
     title: 'Angel investing',
     body: 'I back B2B productized services, services turned into software and high-ticket B2B products, built here and already selling in Europe or the US. Customers, distribution and automation come with the cheque.',
-    facts: ['No fund, no committee', 'Directly or through my ventures', 'An answer within a week'],
-    go: 'What I invest in',
+    facts: ['No fund, no committee', `First batch closes ${FIRST_BATCH_DEADLINE}`, 'An answer within a week'],
+    go: 'Apply for the first batch',
   },
 ];
 
