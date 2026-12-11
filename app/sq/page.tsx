@@ -236,6 +236,12 @@ export default function AboutSq() {
             >
               Fjalime (në anglisht)
             </Link>
+            <Link
+              href="/sq/investim"
+              className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]"
+            >
+              Investim për sipërmarrje
+            </Link>
           </div>
         </div>
       </section>

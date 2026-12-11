@@ -100,7 +100,7 @@ export default function FounderQuestionsPage({ locale }: { locale: FqLocale }) {
                 {c.sprintLink}
               </Link>
               {c.relatedMiddle}
-              <Link href="/invest" className="text-link" hrefLang="en">
+              <Link href={locale === 'sq' ? '/sq/investim' : '/invest'} className="text-link" hrefLang={locale}>
                 {c.investLink}
               </Link>
               {c.relatedAfter}

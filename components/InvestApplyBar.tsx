@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
-import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
+import { deadlineFor, type InvestLocale } from '@/lib/invest';
 
 /**
  * Sticky apply bar for /invest.
@@ -16,7 +16,13 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
  * disappears for good once the apply section is reached, so it never sits on
  * top of the form or the footer.
  */
-export default function InvestApplyBar() {
+const COPY = {
+  en: { lead: 'Angel investment, first batch. ', close: 'Applications close ', apply: 'Apply' },
+  sq: { lead: 'Investim angel, raundi i parë. ', close: 'Aplikimet mbyllen më ', apply: 'Apliko' },
+} as const;
+
+export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocale }) {
+  const t = COPY[locale];
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -44,11 +50,12 @@ export default function InvestApplyBar() {
     >
       <div className="wrap flex items-center justify-between gap-4 py-3">
         <p className="text-sm text-[var(--text)]">
-          <span className="hidden sm:inline">Angel investment, first batch. </span>
-          Applications close <strong className="text-[var(--ink)]">{FIRST_BATCH_DEADLINE}</strong>
+          <span className="hidden sm:inline">{t.lead}</span>
+          {t.close}
+          <strong className="text-[var(--ink)]">{deadlineFor(locale)}</strong>
         </p>
         <a href="#apply" className="btn btn-primary shrink-0" tabIndex={visible ? 0 : -1}>
-          Apply
+          {t.apply}
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>

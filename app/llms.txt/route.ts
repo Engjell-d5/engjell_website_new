@@ -81,6 +81,7 @@ export async function GET() {
     '',
     line('Rreth meje', '/sq', 'historia, ekspertiza dhe biografitë në shqip.'),
     line('A do ta bëjë AI biznesin tuaj x10? (udhëzues falas)', '/sq/udhezuesi-ai', 'pesë hapa për ta futur AI-në në çdo biznes, në rendin që funksionon.'),
+    line('Investim angel', '/sq/investim', 'thirrja e division5 për tri sipërmarrje B2B nga Shqipëria dhe Kosova në 2027, me investim, zyrë, mentorim dhe ndihmë në marketing e shitje; edhe për themelues në fazë të hershme.'),
     ...SQ_ESSAYS.map((e) => line(e.title, `/sq/shkrime/${e.slug}`, e.description)),
     '',
     '## Journal',

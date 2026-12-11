@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/invest`,
       changeFrequency: 'monthly',
       priority: 0.9,
+      alternates: { languages: { en: `${baseUrl}/invest`, sq: `${baseUrl}/sq/investim` } },
     },
     {
       url: `${baseUrl}/founder-questions`,
@@ -85,6 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
       alternates: { languages: { en: `${baseUrl}/ai-guide`, sq: `${baseUrl}/sq/udhezuesi-ai` } },
+    },
+    {
+      url: `${baseUrl}/sq/investim`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: { languages: { en: `${baseUrl}/invest`, sq: `${baseUrl}/sq/investim` } },
     },
     {
       url: `${baseUrl}/sq/pyetje-per-themeluesit`,

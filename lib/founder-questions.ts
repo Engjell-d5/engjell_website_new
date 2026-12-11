@@ -323,7 +323,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     relatedMiddle: ' dhe ',
     investLink: 'investimi angel',
     relatedAfter: '.',
-    englishNote: 'Këto dy faqe janë në anglisht.',
+    englishNote: 'Faqja e sprintit është në anglisht.',
     metaTitle: '23 pyetje për themeluesit',
     metaDescription:
       'Pyetjet që Engjëll Rraklli i bën çdo themeluesi që kërkon ndihmën e tij si konsulent ose investitor. Përgjigjuni për veten, dhe dërgojini nëse doni mendimin e tij.',

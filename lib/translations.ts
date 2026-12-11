@@ -18,6 +18,8 @@ const PAIRS: { en: string; sq: string }[] = [
   // Literal for the same reason: lib/founder-questions.ts carries both
   // languages' copy.
   { en: '/founder-questions', sq: '/sq/pyetje-per-themeluesit' },
+  // Literal too: lib/invest.ts is small, but lib/invest-copy.tsx is not.
+  { en: '/invest', sq: '/sq/investim' },
   ...SQ_ESSAY_SLUGS.map((e) => ({ en: `/journal/${e.enSlug}`, sq: `/sq/shkrime/${e.slug}` })),
 ];
 
