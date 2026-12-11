@@ -1,21 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MapPin, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { ONE_LINE } from '@/lib/bio';
 import { START_HERE_SLUG } from '@/lib/site';
-import { stagesForHome } from '@/lib/speaking';
-import { VENTURES } from '@/lib/ventures';
 import { readingTimeMinutes } from '@/lib/reading-time';
 import { formatDateShort } from '@/lib/format';
 import SectionLabel from '@/components/site/SectionLabel';
-import PhotoTiles, { type Tile } from '@/components/site/PhotoTiles';
-import MintBanner from '@/components/site/MintBanner';
-import JournalList from '@/components/site/JournalList';
-import { FeaturedEpisode, EpisodeRow } from '@/components/site/Episodes';
+import { FeaturedEpisode } from '@/components/site/Episodes';
 import PlaybookCta from '@/components/PlaybookCta';
+
+/*
+ * Homepage, cut down on 2026-12-11 from eleven sections to five because it
+ * read as a sitemap: results, talks, the three-part idea, photo tiles, the
+ * journal, the podcast, the offers, why Albania and the playbook, roughly
+ * eighteen phone screens with no single path through it.
+ *
+ * What stays is the path a visitor actually takes: who he is (hero), proof
+ * (receipts), what you can buy (offers), something to read or watch (one
+ * strip for journal and podcast), and the free playbook.
+ *
+ * What went, and where it still lives:
+ *  - "On stage" credits: /speaking lists all of them.
+ *  - "Why I build in Albania" and the ventures list: /about and /ventures.
+ *  - "One idea" (People, Systems, Method) and the Builds/Talks/Speaks photo
+ *    tiles: they restated the hero and the offers. Restore from git history
+ *    (commit before this one) if the three-part idea needs its own section.
+ */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
 export const dynamic = 'force-dynamic';
@@ -41,34 +54,6 @@ const RECEIPTS = [
   { n: '7', note: 'Entrepreneurs who worked with me and went on to build their own companies.' },
 ];
 
-
-// The one idea, in its three parts. Everything else he does is one of these
-// or the place they are told (podcast, talks, journal), so the homepage says
-// it once, plainly, before the activities. Proof for each traces to
-// lib/expertise.ts and the receipts above.
-const PARTS = [
-  {
-    n: '01',
-    title: 'People',
-    body: 'Work that depends on you moves to a team you trust. division5 vets AI-native engineers across the Balkans and places them with companies in Europe and beyond.',
-    href: '/ventures',
-    go: 'division5',
-  },
-  {
-    n: '02',
-    title: 'Systems',
-    body: 'Agents do the assembly work and a person approves what leaves the building. At division5 more than 85% of processes now run that way. divisionAI builds the same for other companies.',
-    href: '/speaking',
-    go: 'What it cost',
-  },
-  {
-    n: '03',
-    title: 'Method',
-    body: 'Find the one constraint holding growth back and write down how the work gets done. The playbook is free; the AI Integration Sprint does it with your leadership team.',
-    href: '/playbook',
-    go: 'The playbook',
-  },
-];
 
 const OFFERS = [
   {
@@ -113,59 +98,21 @@ export default async function Home() {
   const published = blogs
     .filter((b) => b.published)
     .sort((a, z) => (z.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
-  // The pinned reference piece gets the "Start here" slot; the list shows
-  // what came after it, so the two never repeat each other.
+  // The pinned reference piece leads the list; the rest is what came after
+  // it, so the two never repeat each other.
   const startHere = START_HERE_SLUG ? published.find((b) => b.slug === START_HERE_SLUG) : undefined;
-  const latest = published.filter((b) => b.slug !== START_HERE_SLUG).slice(0, 4);
+  const latest = published.filter((b) => b.slug !== START_HERE_SLUG).slice(0, startHere ? 3 : 4);
 
   const featured = videos.find((v) => v.featured) || videos[0];
 
-  // Three tiles, three different places: a working table at the Skills Expo,
-  // the podcast studio, and the ADC stage. The studio appears once here and
-  // once in the hero, never twice in the same row.
-  const tiles: Tile[] = [
-    {
-      href: '/ventures',
-      image: '/photos/kosict-conversation.jpg',
-      label: 'division5 · divisionAI',
-      keepCase: true,
-      title: 'Builds',
-      body: 'Service businesses that scale, and the teams and systems that run them.',
-    },
-    {
-      href: '/podcast',
-      image: '/photos/studio-ringlight.jpg',
-      label: 'Scaling the Unscalable',
-      title: 'Talks',
-      body: 'Long conversations with founders about what really happens inside a company.',
-    },
-    {
-      href: '/speaking',
-      image: '/photos/stage-adc-crowd.jpg',
-      label: 'Speaking',
-      title: 'Speaks',
-      body: 'Post-mortems, not predictions. What putting AI agents into a real business cost.',
-    },
-  ];
-  const moreEpisodes = videos.filter((v) => v.id !== featured?.id).slice(0, 3);
-  // Next or latest talk plus the rest, chosen per request from lib/speaking.ts.
-  const stages = stagesForHome(new Date().toISOString().slice(0, 10));
-  const stageDate = (c: { date?: string; year: number }) =>
-    c.date
-      ? new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
-      : String(c.year);
-  // The list mixes years, so a dated credit there needs its year too.
-  const listDate = (c: { date?: string; year: number }) =>
-    c.date
-      ? new Date(c.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : String(c.year);
-
   return (
     <main id="main-content">
-      {/* Hero */}
+      {/* Hero. flex-wrap (not wrap-reverse) so on phones the headline and
+          buttons come first and the photo follows; on wide screens the row
+          is unchanged, text left and photo right. */}
       <section className="sec-dark">
         <div className="wrap pb-[clamp(56px,6vw,96px)] pt-[clamp(40px,6vw,96px)]">
-          <div className="flex flex-wrap-reverse items-center gap-[clamp(36px,5.5vw,88px)]">
+          <div className="flex flex-wrap items-center gap-[clamp(36px,5.5vw,88px)]">
             <div className="min-w-0 flex-[1_1_560px] animate-slide-up">
               <span className="chip">Tirana, Albania</span>
               <h1 className="mt-6 text-balance text-[clamp(46px,5.3vw,80px)] leading-[0.94] tracking-[0.012em]">
@@ -193,7 +140,9 @@ export default async function Home() {
             </div>
             <figure className="m-0 w-full max-w-[430px] flex-[1_1_300px]">
               <div className="brackets">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[var(--deep)]">
+                {/* Landscape crop on phones so the photo does not cost a whole
+                    screen; the portrait crop returns from the sm breakpoint. */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--deep)] sm:aspect-[4/5]">
                   <Image
                     src="/IMG_0466.JPG"
                     alt="Engjell Rraklli in the Scaling the Unscalable studio in Tirana"
@@ -222,17 +171,7 @@ export default async function Home() {
             {RECEIPTS.map((r) => (
               <div key={r.note}>
                 <p className="font-bebas text-[clamp(52px,4.8vw,72px)] leading-none tracking-[0.02em] text-white">
-                  {r.n.includes('→') ? (
-                    <>
-                      {r.n.split('→')[0]}
-                      <span className="align-[0.18em] font-montserrat text-[0.6em] font-semibold text-[var(--primary-mint)]">
-                        →
-                      </span>
-                      {r.n.split('→')[1]}
-                    </>
-                  ) : (
-                    r.n
-                  )}
+                  {r.n}
                 </p>
                 <p className="mt-2.5 max-w-[20em] text-sm leading-relaxed text-[var(--text)]">{r.note}</p>
               </div>
@@ -240,226 +179,6 @@ export default async function Home() {
           </div>
         </div>
       </section>
-
-      {/* On stage: the next (or latest) talk featured, the rest listed.
-          Data and ordering live in lib/speaking.ts (stagesForHome). */}
-      {stages && (
-        <section className="sec-light" aria-labelledby="stage-title">
-          <div className="wrap pad-y">
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-              <div>
-                <SectionLabel>On stage</SectionLabel>
-                <h2 id="stage-title" className="h-section mt-3.5">
-                  {stages.kind === 'next' ? 'Where to hear me next' : 'Where I have spoken'}
-                </h2>
-              </div>
-              <Link href="/speaking" className="link-rule">
-                Topics and booking
-              </Link>
-            </div>
-
-            <div className="mt-10 grid items-stretch gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-              <a
-                href={stages.featured.url ?? '/speaking'}
-                {...(stages.featured.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="card reveal"
-              >
-                <p className="label">
-                  {stages.kind === 'next' ? 'Next' : 'Latest'} · {stages.featured.format}
-                </p>
-                <p className="font-bebas text-[clamp(64px,6.5vw,104px)] uppercase leading-[0.85] tracking-[0.01em] text-[var(--ink)]">
-                  {stageDate(stages.featured)}
-                </p>
-                <h3 className="text-[clamp(30px,2.6vw,40px)] leading-[1.02] tracking-[0.03em]">
-                  {stages.featured.event}
-                </h3>
-                {stages.featured.topic && (
-                  <p className="text-[17px] leading-relaxed text-[var(--ink)]">“{stages.featured.topic}”</p>
-                )}
-                <div className="space-y-1.5 border-t border-[var(--line-soft)] pt-4 text-[15px] text-[var(--text)]">
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                    {stages.featured.location}
-                    {/* Time and room help only before the event. */}
-                    {stages.kind === 'next' && stages.featured.session ? ` · ${stages.featured.session}` : ''}
-                  </p>
-                  {stages.featured.with && (
-                    <p className="flex items-center gap-2">
-                      <Users className="h-4 w-4 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                      With {stages.featured.with}
-                    </p>
-                  )}
-                </div>
-                <span className="mt-auto text-sm font-bold text-[var(--accent-text)]">
-                  {stages.featured.url ? 'Event page ↗' : 'More on speaking →'}
-                </span>
-              </a>
-
-              <figure className="reveal m-0">
-                <div className="brackets">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--deep)]">
-                    <Image
-                      src={stages.featured.photo?.src ?? '/photos/stage-adc-wide.jpg'}
-                      alt={
-                        stages.featured.photo?.alt ??
-                        'Engjell Rraklli speaking on stage at the Albanian Developers Conference in Pristina'
-                      }
-                      fill
-                      quality={85}
-                      sizes="(min-width: 1024px) 620px, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-                <figcaption className="meta mt-4">
-                  {stages.featured.photo
-                    ? `${stages.featured.event}, ${stages.featured.location.split(',')[0]}, ${stages.featured.year}`
-                    : 'Albanian Developers Conference, Pristina, 2023'}
-                </figcaption>
-              </figure>
-            </div>
-
-            {stages.rest.length > 0 && (
-              <ul className="reveal-stagger mt-12 border-b border-[var(--line)]">
-                {stages.rest.map((c) => (
-                  <li key={`${c.event}-${c.year}`} className="grid gap-x-6 gap-y-1 border-t border-[var(--line)] py-5 sm:grid-cols-[110px_minmax(0,1fr)_auto] sm:items-baseline">
-                    <span className="meta">{listDate(c)}</span>
-                    <span>
-                      {c.url ? (
-                        <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-[var(--ink)] hover:text-[var(--accent-text)]">
-                          {c.event}
-                        </a>
-                      ) : (
-                        <span className="text-lg font-bold text-[var(--ink)]">{c.event}</span>
-                      )}
-                      {c.topic && (
-                        <span className="block text-[15px] text-[var(--text)] sm:ml-2 sm:inline">
-                          <span className="hidden sm:inline">· </span>
-                          {c.topic}
-                        </span>
-                      )}
-                    </span>
-                    <span className="meta">
-                      {c.format}, {c.location}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* The one idea, in three parts */}
-      <section className="sec-dark" aria-labelledby="parts-title">
-        <div className="wrap pad-y">
-          <SectionLabel>One idea</SectionLabel>
-          <h2 id="parts-title" className="h-section mt-3.5 max-w-[18em] text-balance">
-            How a company stops depending on its founder
-          </h2>
-          {/* parts-line: a mint line draws across the three parts as they
-              come into view (globals.css), the idea of a company that runs
-              as one connected system. */}
-          <ol className="parts-line reveal mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
-            {PARTS.map((p) => (
-              <li key={p.title} className="border-t border-[var(--line)] pt-6">
-                <p className="meta">{p.n}</p>
-                <h3 className="mt-2 text-[36px] leading-none tracking-[0.03em]">{p.title}</h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-[var(--text)]">{p.body}</p>
-                <Link href={p.href} className="link-rule mt-5">
-                  {p.go}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <PhotoTiles tiles={tiles} />
-
-      {/* Reading happens on the light surface */}
-      <section className="sec-light">
-        <div className="wrap pad-y">
-          {startHere && (
-            <div className="reveal-stagger flex flex-wrap items-end gap-x-[72px] gap-y-8">
-              <div className="min-w-0 flex-[1_1_560px]">
-                <SectionLabel className="!text-[var(--accent-text)]">Start here</SectionLabel>
-                <p className="mt-4 text-balance font-bebas text-[clamp(44px,4.8vw,72px)] leading-[0.96] tracking-[0.015em] text-[var(--ink)]">
-                  “Services don’t scale.” That rule was never about services. It was about founders.
-                </p>
-              </div>
-              <div className="min-w-0 flex-[1_1_320px] pb-1.5">
-                <p className="text-base leading-relaxed text-[var(--text)]">
-                  The essay behind everything else on this site. Eleven years of running division5, which
-                  constraints were real, which ones I invented, and what changed when AI removed the last
-                  one that was true.
-                </p>
-                <p className="meta mt-4">
-                  {startHere.publishedAt && formatDateShort(startHere.publishedAt)}
-                  {startHere.content ? ` · ${readingTimeMinutes(startHere.content)} min read` : ''}
-                </p>
-                <Link href={`/journal/${startHere.slug}`} className="link-rule mt-3.5">
-                  Read the essay
-                </Link>
-              </div>
-            </div>
-          )}
-
-          <div id="writing" className={startHere ? 'mt-[clamp(72px,8vw,112px)]' : ''}>
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-              <div>
-                <SectionLabel>Journal</SectionLabel>
-                <h2 className="h-section mt-3.5">Notes from inside a service business</h2>
-              </div>
-              <Link href="/journal" className="link-rule">
-                All {published.length || ''} essays
-              </Link>
-            </div>
-            <div className="reveal mt-9">
-              {latest.length > 0 ? (
-                <JournalList items={latest} showImages={false} />
-              ) : (
-                <p className="border-t border-[var(--line)] pt-6 text-[var(--text)]">New essays are on the way.</p>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The podcast, opened by the one loud moment on the page */}
-      <MintBanner text="Scaling the Unscalable" id="podcast-title">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-          <p className="m-0 max-w-[46em] text-base leading-relaxed text-[var(--text)]">
-            The podcast. Long conversations with founders about the parts of building a company that
-            never make the pitch deck: burnout, co-founders, bootstrapping, and the loneliness nobody
-            mentions.
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/podcast" className="link-rule">
-              All episodes
-            </Link>
-            <Link href="/podcast#guest" className="link-rule">
-              Be a guest
-            </Link>
-          </div>
-        </div>
-      </MintBanner>
-      {featured && (
-        <section className="sec-deep" aria-label="Latest episodes">
-          <div className="wrap flex flex-wrap gap-10 pb-[clamp(64px,7vw,104px)] pt-2">
-            <div className="min-w-0 flex-[1_1_560px]">
-              <FeaturedEpisode ep={featured} />
-            </div>
-            {moreEpisodes.length > 0 && (
-              <div className="flex min-w-0 flex-[1_1_340px] flex-col">
-                {moreEpisodes.map((ep) => (
-                  <EpisodeRow key={ep.id} ep={ep} />
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
 
       {/* Work with me */}
       <section id="work" className="sec-dark" aria-labelledby="work-title">
@@ -482,45 +201,64 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Why Albania */}
-      <section id="albania" className="sec-deep" aria-labelledby="albania-title">
-        <div className="wrap pad-y">
-          <SectionLabel>Why I build in Albania</SectionLabel>
-          <div className="mt-4 flex flex-wrap gap-x-20 gap-y-10">
-            <div className="reveal min-w-0 flex-[1_1_560px]">
-              <h2 id="albania-title" className="text-balance text-[clamp(44px,4.6vw,70px)] leading-[0.96]">
-                Albania exports its best people. Everything I build is a bet that it{' '}
-                <span className="text-[var(--primary-mint)]">does not have to.</span>
-              </h2>
-              <p className="mt-6 max-w-[36em] text-base leading-relaxed text-[var(--text)]">
-                A young engineer here should not have to choose between the career they want and the
-                country they are from. Real projects, senior people to learn from, and clients across
-                Europe, without boarding a plane. That is what the companies are for.
-              </p>
-              <Link href="/about" className="link-rule mt-6">
-                Read my story
-              </Link>
+      {/* Read or watch: the journal and the podcast in one strip, replacing
+          two full sections and the mint banner. Dark surface because the
+          episode components are styled for it. */}
+      {(published.length > 0 || featured) && (
+        <section id="writing" className="sec-deep" aria-labelledby="read-title">
+          <div className="wrap pad-y">
+            <SectionLabel>Journal and podcast</SectionLabel>
+            <h2 id="read-title" className="h-section mt-3.5">
+              Notes from inside a service business
+            </h2>
+            <div className="mt-10 grid gap-x-16 gap-y-14 lg:grid-cols-2">
+              {published.length > 0 && (
+                <div className="min-w-0">
+                  <p className="label">Journal</p>
+                  <ul className="reveal mt-4 border-b border-[var(--line)]">
+                    {[...(startHere ? [startHere] : []), ...latest].map((b) => (
+                      <li key={b.id}>
+                        <Link href={`/journal/${b.slug}`} className="group block border-t border-[var(--line)] py-5">
+                          <p className="meta">
+                            {b === startHere ? (
+                              <span className="font-semibold text-[var(--accent-text)]">Start here</span>
+                            ) : (
+                              b.publishedAt && formatDateShort(b.publishedAt)
+                            )}
+                            {b.content ? ` · ${readingTimeMinutes(b.content)} min read` : ''}
+                          </p>
+                          <h3 className="mt-1.5 text-[clamp(26px,2.2vw,32px)] leading-[1.04] tracking-[0.03em] transition-colors group-hover:text-[var(--accent-text)]">
+                            {b.title}
+                          </h3>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/journal" className="link-rule mt-6">
+                    All {published.length} essays
+                  </Link>
+                </div>
+              )}
+              {featured && (
+                <div className="min-w-0">
+                  <p className="label">Podcast · Scaling the Unscalable</p>
+                  <div className="reveal mt-4">
+                    <FeaturedEpisode ep={featured} />
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                    <Link href="/podcast" className="link-rule">
+                      All episodes
+                    </Link>
+                    <Link href="/podcast#guest" className="link-rule">
+                      Be a guest
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
-            <ul className="reveal-stagger min-w-0 flex-[1_1_380px] self-end border-b border-[var(--line)]">
-              {VENTURES.map((v) => (
-                <li key={v.name}>
-                  <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block border-t border-[var(--line)] py-6">
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="text-xl font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary-mint)]">
-                        {v.name}
-                      </span>
-                      <span className="meta">
-                        {v.role} since {v.since} ↗
-                      </span>
-                    </span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-[var(--text)]">{v.description}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <PlaybookCta variant="section" />
     </main>
