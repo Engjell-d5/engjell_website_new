@@ -7,6 +7,7 @@ import PageHero from '@/components/site/PageHero';
 import SectionLabel from '@/components/site/SectionLabel';
 import { createMetadata } from '@/lib/metadata';
 import { VENTURES } from '@/lib/ventures';
+import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 import type { Metadata } from 'next';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -154,6 +155,9 @@ export default function InvestPage() {
                 division5 and divisionAI
               </Link>
               , and which of those it is depends on what the business actually needs.
+            </p>
+            <p className="mt-4">
+              Applications for the <strong className="text-[var(--ink)]">first batch close on {FIRST_BATCH_DEADLINE}</strong>.
             </p>
           </>
         }
@@ -324,6 +328,10 @@ export default function InvestPage() {
               Nine questions, most of them one line
             </h2>
             <p className="mt-5 max-w-[34em] text-[17px] leading-relaxed text-[var(--text)]">
+              <strong className="text-[var(--ink)]">The first batch closes on {FIRST_BATCH_DEADLINE}.</strong>{' '}
+              Applications that arrive after that are still read, and go into the next batch.
+            </p>
+            <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-[var(--text)]">
               I read these myself. If it is a fit you will hear from me within a week, and if it is not I
               will tell you rather than leave you wondering.
             </p>

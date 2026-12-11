@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
+import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 
 /**
  * Application form for /invest.
@@ -145,6 +146,10 @@ export default function InvestForm() {
 
   return (
     <div className="panel-inset flex flex-col p-7 md:p-10">
+      <p className="mb-6 border-l-2 border-[var(--primary-mint)] pl-3 text-sm text-[var(--text)]">
+        First batch closes <strong className="text-[var(--ink)]">{FIRST_BATCH_DEADLINE}</strong>. Later
+        applications go into the next batch.
+      </p>
 
       <form className="space-y-6" onSubmit={handleSubmit}>
         <div className="grid gap-6 sm:grid-cols-2">
