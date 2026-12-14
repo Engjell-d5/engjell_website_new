@@ -29,6 +29,9 @@ export const dynamic = 'force-dynamic';
  *
  * Subscribing points at YouTube only, because that is the one place the show
  * is published today. Add Spotify or Apple links here when they exist.
+ *
+ * 2026-12-14: lightly reworded in his plain LinkedIn voice. TAGLINE is the
+ * show's own line and stays.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Scaling the Unscalable: the Podcast',
@@ -43,21 +46,21 @@ const FOR = [
   'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',
   'CTOs and technical leads changing how their teams build and deliver with AI',
   'Operators whose delivery still depends on a handful of senior people',
-  'Anyone selling expertise by the hour who suspects that model is running out of road',
+  'Anyone selling their expertise by the hour who thinks that model won’t last much longer',
 ];
 
 const TAKEAWAYS = [
   {
     title: 'What to productize first',
-    body: 'How a real company chose the first part of its work to turn into a fixed-scope, fixed-price product, and what it deliberately left alone.',
+    body: 'How one company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
   },
   {
-    title: 'Where AI actually does the work',
+    title: 'Where AI does the work',
     body: 'Which parts of delivery run on AI today, which tools and workflows, and where a person still has to decide.',
   },
   {
     title: 'How the team changed',
-    body: 'Roles, hiring and how people spend their day once the work itself changed. The part most AI talk skips.',
+    body: 'Roles, hiring, and how people spend their day once the work changes. Most AI talks skip this part.',
   },
   {
     title: 'How the selling changed',
@@ -65,7 +68,7 @@ const TAKEAWAYS = [
   },
   {
     title: 'What went wrong',
-    body: 'The mistakes, trade-offs and things they would do differently, not only the wins.',
+    body: 'The mistakes, the trade-offs and what they’d do differently, not just the wins.',
   },
 ];
 
@@ -200,30 +203,30 @@ export default async function Podcast() {
           <div className="min-w-0 flex-[1_1_520px]">
             <SectionLabel>About the show</SectionLabel>
             <h2 id="about-title" className="h-section mt-3.5">
-              Selling time was the model. It is changing.
+              Service companies sell time. That’s starting to change.
             </h2>
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-[var(--text)]">
               <p>
                 Agencies, consultancies and dev shops have always sold time. More clients meant more people,
                 and the margins stayed where they were. AI is the first thing in a long while to change that,
-                and most of the companies working it out are doing it quietly, without a playbook.
+                and most of the companies figuring it out are doing it quietly, on their own.
               </p>
               <p>
                 Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder
-                or CTO of a European service company and go through what they actually changed: what they
-                turned into a product, what they handed to AI, how their team works now, and what it cost to
-                get there.
+                or CTO of a European service company and we go through what they changed: what they turned
+                into a product, what they handed to AI, how their team works now, and what it cost to get
+                there.
               </p>
               <p>
-                I run division5, a service company in Tirana where more than 85% of the processes now run on
-                AI agents and workflows, with a person deciding what matters. These are the conversations I
-                want to have anyway. Episodes are in English and run long enough to get to the real answer.
+                I run division5, a service company in Tirana. More than 85% of our processes now run on AI
+                agents and workflows, and a person still makes the calls that matter. I’d be having these
+                conversations anyway. Episodes are in English, and long enough to get into the details.
               </p>
             </div>
           </div>
           <div className="min-w-0 flex-[1_1_380px]">
             <SectionLabel as="h2" id="for-title">
-              Who it is for
+              Who it’s for
             </SectionLabel>
             <ul className="mt-5 border-b border-[var(--line)]">
               {FOR.map((item) => (
@@ -240,7 +243,7 @@ export default async function Podcast() {
       {/* What listeners get */}
       <section className="sec-dark" aria-labelledby="get-title">
         <div className="wrap pad-y">
-          <SectionLabel>What you will get</SectionLabel>
+          <SectionLabel>What you’ll get</SectionLabel>
           <h2 id="get-title" className="h-section mt-3.5">
             What you take from each episode
           </h2>
@@ -273,8 +276,8 @@ export default async function Podcast() {
               Episodes
             </SectionLabel>
             <p className="mt-4 max-w-[46em] text-[15px] leading-relaxed text-[var(--text)]">
-              Episodes before 2027 are from the show&apos;s earlier focus: founders and the human side of
-              building a company. They are all still here.
+              Episodes before 2027 are from the show’s earlier focus: founders and the human side of
+              building a company. They’re all still here.
             </p>
           </div>
           <div className="wrap flex flex-wrap gap-10 pb-[clamp(64px,7vw,104px)] pt-8">
@@ -321,7 +324,7 @@ export default async function Podcast() {
               consultancies, dev shops) who have used AI to productize what they sell or to change how their
               team works. Come on for a <strong className="text-[var(--ink)]">Conversation</strong> about what
               you changed and how, or a <strong className="text-[var(--ink)]">Teardown</strong>, where you
-              bring the part you are stuck on and we work through it on camera.
+              bring the part you’re stuck on and we work through it on camera.
             </p>
             <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--text)]">
               You get the full episode, short clips for your own channels, and a link to your company in the
@@ -343,7 +346,7 @@ export default async function Podcast() {
               New episodes from January 2027.
             </h2>
             <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
-              Subscribe on YouTube and the first one finds you.
+              Subscribe on YouTube and you’ll see the first one as soon as it’s out.
             </p>
           </div>
           <a

@@ -30,35 +30,37 @@ export const TALKS: Talk[] = [
     // The deck's closing slide, asked as a question on purpose: no 10x figure
     // has been confirmed, so this must not become a "we 10x'd" claim.
     title: 'Will AI 10x your business?',
+    // Abstracts and takeaways rewritten 2026-12-14 in his LinkedIn voice. The
+    // titles are unchanged: they may also be on Sessionize and in programmes.
     abstract:
-      'How division5 went from people running every process to more than 85% automated in a year, and the five steps any business can follow: list the processes, put the data in one place, build software on it, then add agents and automated workflows.',
+      'How division5 went from people running every process to more than 85% automated in a year. Plus the five steps any business can follow: list your processes, put the data in one place, build software on it, then add agents and automated workflows.',
     audience: 'Business owners and managers, technical or not',
     takeaways: [
-      'The four steps behind every process change, and why AI cut each cycle from months to weeks',
+      'The four steps behind every process change, and how AI cut each cycle from months to weeks',
       'The order that works: data in one place first, agents last',
-      'Why it is hard: doing it well at low cost, trusting an agent to act as you, and finding the balance between too much AI and too little',
+      'Why it’s hard: keeping costs down, trusting an agent to act for you, and knowing when you have too much AI, or too little',
     ],
   },
   {
     title: "Services don't scale, and other things I believed for ten years",
     abstract:
-      'The rule that services cannot scale was never about services. It was about founders. Eleven years of running a tech company, and which constraints turned out to be self-inflicted.',
+      'For years I believed services can’t scale. The real problem was me, the founder. Eleven years of running a tech company, and which limits turned out to be ones I set myself.',
     audience: 'Founders, particularly bootstrapped and service-based',
     takeaways: [
-      'Why founder dependency is a stage rather than a property of the model',
-      'How to make expertise structural so people leaving is a setback, not a hole',
-      'The growth ceiling word of mouth builds, and the three ways out of it',
+      'Why depending on the founder is a stage you can grow out of',
+      'How to write down what your best people know, so losing one doesn’t stop the company',
+      'Why word of mouth only takes you so far, and three ways past it',
     ],
   },
   {
     title: 'Building a tech company outside Silicon Valley',
     abstract:
-      'What it takes to build durable technology businesses from Albania, without venture capital, where cash flow is the measure rather than a funding announcement.',
+      'What it takes to build a lasting tech business from Albania without venture capital, where cash flow matters more than funding announcements.',
     audience: 'Founders and ecosystem builders in emerging tech markets',
     takeaways: [
-      'Why the no-capital constraint produces better unit economics',
-      'Hiring and keeping senior engineers outside the established hubs',
-      'What regional ecosystems need more of, and what they have too much of',
+      'Why having no outside money forces better unit economics',
+      'Hiring and keeping senior engineers outside the big tech hubs',
+      'What ecosystems like ours need more of, and what they already have too much of',
     ],
   },
 ];
@@ -286,19 +288,19 @@ export const HOSTED_EPISODES = 14;
 export const FORMATS = [
   {
     name: 'Conference talk',
-    detail: '20 to 40 minutes, built around one argument and the numbers behind it.',
+    detail: '20 to 40 minutes, one main idea and the numbers behind it.',
   },
   {
     name: 'Panel',
-    detail: 'Comfortable disagreeing in public, which is the only reason a panel is worth watching.',
+    detail: 'I’ll say what I think, even when the rest of the panel doesn’t agree.',
   },
   {
     name: 'Workshop',
-    detail: 'Half day, hands on, mapping a real pipeline and deciding what an agent should and should not own.',
+    detail: 'Half a day, hands on. We map one of your processes and decide what an agent should handle and what it shouldn’t.',
   },
   {
     name: 'Podcast',
-    detail: 'Remote or in person. I host a show myself, so I know what makes an episode worth editing.',
+    detail: 'Remote or in person. I host my own show, so I know what a host needs from a guest.',
   },
 ];
 
@@ -308,8 +310,8 @@ export const FORMATS = [
  * version is a small piece of friction that costs bookings.
  */
 export const DECLINES = [
-  'Predictions. If I have not run it, I have nothing useful to say about it',
-  'Tool roundups and vendor comparisons. I am not a good judge and I have a conflict',
-  'Panels where everyone agrees. There is no reason for an audience to watch that',
-  'Anything requiring me to pretend a project went smoothly',
+  'Predictions. If I haven’t done it myself, I have nothing useful to say about it',
+  'Tool roundups and vendor comparisons. I’m not a good judge, and I have a conflict of interest',
+  'Panels where everyone agrees. Nobody wants to watch that',
+  'Anything where I’d have to pretend a project went smoothly',
 ];

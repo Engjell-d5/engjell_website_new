@@ -74,7 +74,7 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
         <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
         <h3 className="text-[36px] leading-none tracking-[0.03em]">Message sent</h3>
         <p className="max-w-xs text-sm text-[var(--text)]">
-          Thank you for reaching out. I read every message and usually reply within two business days.
+          Thanks for writing. I read every message myself and usually reply within two business days.
         </p>
         <button
           type="button"

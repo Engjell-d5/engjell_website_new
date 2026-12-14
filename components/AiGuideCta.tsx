@@ -17,8 +17,8 @@ export default function AiGuideCta() {
         Will AI 10x your business?
       </h2>
       <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-[var(--text)]">
-        Five steps to put AI into any business, in the order that works, and the three things that make
-        it hard. Each step ends in something you write down for your own company.
+        Five steps to bring AI into any business, in the order that works, and the three things that
+        make it hard. Each step ends with something you write down about your own company.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <a href={AI_GUIDE_PDFS.en} download className="btn btn-primary">
@@ -26,7 +26,7 @@ export default function AiGuideCta() {
           Download the PDF
         </a>
         <Link href={AI_GUIDE_PATHS.en} className="btn btn-secondary">
-          What is inside
+          What’s inside
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>

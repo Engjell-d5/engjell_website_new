@@ -34,7 +34,7 @@ export const PLAYBOOK_PDF = '/downloads/scaling-a-service-business-with-ai.pdf';
 
 const TITLE = 'Productize and Scale';
 const BLURB =
-  'Eight steps to turn work you reinvent for every client into something that runs without you. Every step ends in something you have to write down, because a question answered in your head is one you flatter yourself through.';
+  'Eight steps to turn the work you redo for every client into something that runs without you. Each step ends with something you write down, because it’s easy to fool yourself when the answers only live in your head.';
 
 function PlaybookForm({ dark = false }: { dark?: boolean }) {
   const [email, setEmail] = useState('');
@@ -75,7 +75,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
   if (state === 'done') {
     return (
       <div>
-        <p className="text-[var(--text)]">Here it is. It is also on the way to your inbox.</p>
+        <p className="text-[var(--text)]">Here it is. A copy is also on its way to your inbox.</p>
         <a href={PLAYBOOK_PDF} download className={`btn mt-4 ${dark ? 'btn-primary' : 'btn-dark'}`}>
           <Download size={18} aria-hidden="true" />
           Download the PDF
@@ -85,11 +85,11 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
             true. Deliberately quiet, and after the download rather than
             instead of it. */}
         <p className="mt-6 max-w-[52ch] border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-[var(--muted)]">
-          If you would rather work through it with your team than alone,{' '}
+          Want to go through it with your team instead of alone?{' '}
           <a href="/ai-sprint" className="text-link">
-            the AI Integration Sprint
+            The AI Integration Sprint
           </a>{' '}
-          starts with productizing what you sell, then puts AI in the right order, remotely over two weeks.
+          does that in two weeks, remotely. It starts with what you sell, then puts AI in the right order.
         </p>
       </div>
     );
@@ -136,7 +136,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
         </p>
       )}
       <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
-        You get the playbook and the occasional essay. Nothing else, and you can unsubscribe anytime.
+        You’ll get the playbook and the occasional essay. Nothing else, and you can unsubscribe anytime.
       </p>
     </form>
   );
@@ -197,9 +197,9 @@ export default function PlaybookCta({ variant = 'inline' }: { variant?: 'inline'
             Do the work this essay describes
           </h2>
           <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-[var(--text)]">
-            {TITLE} turns the argument into eight steps, each ending in something you have to write
-            down. You finish with your own document, and a first ninety days that does not start with
-            buying software.
+            {TITLE} turns these ideas into eight steps, each ending with something you write down. You
+            finish with your own document and a plan for the next 90 days that doesn’t start with buying
+            software.
           </p>
           <div className="mt-6">
             <PlaybookForm dark />

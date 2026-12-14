@@ -61,13 +61,13 @@ export default function Contact() {
         size="md"
         title={
           <>
-            Tell me what you are <span className="text-[var(--primary-mint)]">working on.</span>
+            Tell me what you’re <span className="text-[var(--primary-mint)]">working on.</span>
           </>
         }
         lede={
           <p>
             I read every message myself and usually reply within two business days, in English or
-            Albanian. If it is one of these, the page will answer most of your questions first.
+            Albanian. If it’s about one of these, the page probably answers most of your questions already.
           </p>
         }
         aside={

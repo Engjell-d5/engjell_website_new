@@ -54,44 +54,44 @@ const AGENDA = [
     when: 'Session one',
     what: 'List the processes and where the hours go',
     detail:
-      'Every recurring process across sales, marketing, operations, HR and finance, who does it today and what it costs in hours. We pick the few where AI pays back first. For a service business this session also covers what you actually sell and which parts repeat, so the AI goes onto work that repeats rather than work reinvented for every client.',
+      'We list every recurring process in sales, marketing, operations, HR and finance: who does it today and how many hours it takes. Then we pick the few where AI pays off first. For a service business we also look at what you sell and which parts of it repeat, because that’s where AI helps most.',
     homework: 'Each owner lists the data their processes depend on, and where it lives today.',
   },
   {
     when: 'Session two',
     what: 'Map the data',
     detail:
-      'Where each kind of record really lives, and where there are two answers. This decides what has to be fixed before any AI goes in, and whether the system your team works in can carry it.',
+      'Where each kind of record lives, and where two places give you two different answers. This tells us what needs fixing before any AI goes in, and whether the system your team uses today can handle it.',
     homework: 'List the decisions in those processes that follow a fixed rule every time, with no exceptions.',
   },
   {
     when: 'Session three',
     what: 'Design the agents',
     detail:
-      'For each chosen process, which steps an agent reads, drafts and proposes, and who approves its work. The rule is the one we run on ourselves: AI proposes, a person decides.',
+      'For each process we picked, we decide which steps an agent takes on (reading, drafting, proposing) and who approves its work. Same rule we use at division5: AI proposes, a person decides.',
     homework: 'Name the person who will approve each agent, and check they have the time.',
   },
   {
     when: 'Session four',
     what: 'Decide the order',
     detail:
-      'What becomes an automated workflow, what stays with an agent and a person, and the ninety days that get the first process running. With owners, and small enough to actually happen.',
+      'What becomes a fully automated workflow, what stays with an agent and a person, and a 90-day plan to get the first process running. Every step has an owner, and the plan is small enough that it actually gets done.',
     homework: null,
   },
 ];
 
 const DELIVERABLES = [
-  'A map of your processes, with the ones where AI pays back first marked',
+  'A map of your processes, with the ones where AI pays off first marked',
   'A data map: where each record lives, and what to fix before anything else',
   'The first agents: what each one proposes, and who approves it',
-  'A ninety day plan with owners and an order, including what it takes to keep it running',
+  'A 90-day plan with owners and an order, including what it takes to keep it running',
 ];
 
 const NOT_FOR = [
-  'Anyone who wants a tool recommendation. I will not tell you which AI product to buy',
-  'Companies that want a demo for the board rather than a change in how the work gets done',
-  'Teams whose leadership will not clear four two-hour blocks',
-  'Anyone who wants AI making decisions with no person checking them',
+  'Anyone looking for a tool recommendation. I won’t tell you which AI product to buy',
+  'Companies that want a demo for the board but no change in how the work gets done',
+  'Teams whose leaders can’t free up four two-hour slots',
+  'Anyone who wants AI making decisions with nobody checking them',
 ];
 
 export default function AiSprintPage() {
@@ -114,10 +114,10 @@ export default function AiSprintPage() {
         }
         lede={
           <p>
-            Four sessions over two weeks with you and the people who run your business, to decide where AI
-            belongs in it and in what order. Run remotely, wherever you are. You leave with a written plan:
-            your processes, where the data lives, the first agents and who approves them, and what to
-            automate last.
+            Four sessions over two weeks with you and the people who run your business. We work out where
+            AI fits and in what order. It’s all remote, so it works wherever you are. At the end you get a
+            written plan: your processes, where your data lives, the first agents and who approves them,
+            and what to automate last.
           </p>
         }
         actions={
@@ -157,23 +157,26 @@ export default function AiSprintPage() {
             />
           </div>
           <div className="min-w-0 max-w-[40em] flex-[1_1_440px] text-[17px] leading-relaxed text-[var(--text)]">
+            {/* "It took months" is his own account (LinkedIn, Nov 2026): he
+                replaced the ERP with a custom system and it took months to
+                become efficient. */}
             <p>
-              At division5 we went from people running every process to more than 85% of them automated,
-              and improving a process went from months to weeks. It did not start with AI. It started with
-              listing the work, putting the data in one place and building one system, and only then adding
-              agents and workflows.
+              At division5, people used to run every process. Today more than 85% of our processes are
+              automated, and improving one takes weeks instead of months. But we didn’t start with AI. First we
+              listed the work, put our data in one place and built one system. Only then did we add agents
+              and workflows, and it still took us months to get it right.
             </p>
             <p className="mt-4">
               The{' '}
               <Link href="/ai-guide" className="text-link">
                 free guide
               </Link>{' '}
-              sets out that order. This sprint is for the companies that want to go through it with
-              someone who has already done it, for their own business.
+              lays out that order. The sprint is for companies that want to go through it with someone
+              who’s already done it.
             </p>
             <p className="mt-4">
-              It is a new offer, so there are no client stories here yet. The proof is division5 itself,
-              and the promise below: if the first session is not useful, we stop and you pay nothing.
+              It’s a new offer, so I don’t have client stories to show you yet. What I can show you is
+              division5, and this promise: if the first session isn’t useful, we stop and you pay nothing.
             </p>
           </div>
         </div>
@@ -183,11 +186,11 @@ export default function AiSprintPage() {
         <div className="wrap pad-y">
           <SectionLabel>How the two weeks run</SectionLabel>
           <h2 id="agenda" className="h-section mt-3.5">
-            Four sessions, with real work in between
+            Four sessions, with homework in between
           </h2>
           <p className="mt-5 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            Four sessions of about two hours, twice a week. The gaps are where your team checks the real
-            processes and the real data, rather than describing them from memory.
+            Each session is about two hours, twice a week. In between, your team goes and checks the
+            processes and the data, so we’re not working from memory.
           </p>
           <ol className="mt-12 grid gap-x-12 md:grid-cols-2">
             {AGENDA.map((slot, i) => (
@@ -210,9 +213,9 @@ export default function AiSprintPage() {
 
       <section className="sec-dark" aria-labelledby="leave-with">
         <div className="wrap pad-y">
-          <SectionLabel>What you leave with</SectionLabel>
+          <SectionLabel>What you get</SectionLabel>
           <h2 id="leave-with" className="h-section mt-3.5">
-            A plan you can build, in order
+            A plan you can build, step by step
           </h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {DELIVERABLES.map((d) => (
@@ -231,9 +234,9 @@ export default function AiSprintPage() {
             {PRICE}
           </p>
           <p className="max-w-[38em] flex-[1_1_420px] text-[17px] font-medium leading-relaxed text-[var(--rich-black)]">
-            Fixed, for all four sessions and the written plan afterwards. Run over video, so your timezone
-            matters more than your address. If you decide after the first session that this is not going
-            to be useful, we stop and you pay nothing. The plan is yours to build with whoever you choose, including{' '}
+            Fixed, for all four sessions and the written plan afterwards. It’s all on video, so you can be
+            anywhere. If after the first session you don’t think it’s going to be useful, we stop and you
+            pay nothing. The plan is yours to build with whoever you like, including{' '}
             <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               divisionAI
             </a>
@@ -246,7 +249,7 @@ export default function AiSprintPage() {
         <div className="wrap pad-y">
           <SectionLabel>Who this is not for</SectionLabel>
           <h2 id="not-for" className="h-section mt-3.5">
-            Four cases where I would tell you not to book
+            When I’d tell you not to book
           </h2>
           <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
             {NOT_FOR.map((n) => (
@@ -257,8 +260,8 @@ export default function AiSprintPage() {
             ))}
           </ul>
           <p className="mt-10 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            Run a service business? The sprint starts with productizing what you sell, because AI on top
-            of work that is reinvented for every client only makes the mess run faster. The free{' '}
+            Run a service business? Then the sprint starts with productizing what you sell. If every
+            project is built from scratch, AI won’t help you much. The free{' '}
             <Link href="/playbook" className="text-link">
               Productize and Scale playbook
             </Link>{' '}
@@ -276,14 +279,14 @@ export default function AiSprintPage() {
             </h2>
             <p className="mt-5 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">
               What you sell, roughly how many people you are, and where the hours go. A paragraph is enough.
-              I will reply with whether I think a sprint is the right thing, and say so plainly when it is not.
+              I’ll tell you whether I think a sprint makes sense for you. Sometimes it won’t, and I’ll say so.
             </p>
             <p className="mt-4 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">
-              Rather think it through properly? Answer the{' '}
+              Want to think it through first? Answer the{' '}
               <Link href="/founder-questions" className="text-link">
                 23 founder questions
               </Link>{' '}
-              instead. They are useful on their own, and they tell me more than a paragraph can.
+              instead. They’re useful on their own, and they tell me a lot more than a paragraph.
             </p>
           </div>
           <div className="min-w-0 flex-[1_1_520px]">

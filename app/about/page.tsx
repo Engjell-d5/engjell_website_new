@@ -27,42 +27,45 @@ export const metadata: Metadata = createMetadata({
   languages: { en: '/about', sq: '/sq' },
 });
 
-// The story in chapters. Every fact here is from the pillar essay or the
-// speaking page, in his words where possible.
+// The story in chapters. Every fact here is from the pillar essay, the
+// speaking page or his own LinkedIn posts. Rewritten 2026-12-14 to sound like
+// his posts: plain, first person, no one-liners.
 const CHAPTERS = [
   {
+    // division5 starting as a game studio is from his LinkedIn post about
+    // building games since he was 15.
     when: 'May 2015',
     title: 'No money, no network, no plan B',
-    body: 'I founded division5 at 23, with no connections, no money, no references and no experience. My plan lasted until the money ran out, which did not take long. The only way to keep the company alive was to sell software development services, so that is what we sold.',
+    body: 'I founded division5 at 23 as a game development company. I had no connections, no money, no references and no experience. The plan lasted until the money ran out, which didn’t take long. The only way to keep the company alive was to sell software development services, so that’s what we did.',
   },
   {
     // Eight years, confirmed by him 2026-11-12 (was "five", while the essay
     // said ten).
     when: 'The first eight years',
     title: 'Trying to escape',
-    body: 'Once we were solvent I kept trying to pivot into a product. Every attempt pulled attention away from the business that was paying salaries, and none of the products got far enough to matter. I call it cheating on your business, because looking back, that is what it was.',
+    body: 'Once we could pay salaries, I kept trying to pivot into a product. Every attempt took my attention away from the business that was paying those salaries, and none of the products got far enough to matter. I call it cheating on your business, and looking back, that’s exactly what I was doing.',
   },
   {
     when: 'Six years in',
-    title: 'The bottleneck had my name on it',
-    body: 'Clients were attached to me rather than to the company. Every proposal and every difficult call queued behind me, and I read that as being essential. It was the opposite. Founder dependency is not a property of services. It is a stage, and you build your way out of it with systems.',
+    title: 'I was the bottleneck',
+    body: 'Clients were attached to me, not to the company. Every proposal and every difficult call waited for me, and I took that as a sign I was essential. It was the opposite. I now believe every service business goes through this stage, and the way out is to build systems.',
   },
   {
     when: '2022',
     title: 'Writing it all down',
-    body: 'We captured how the work actually gets done and built it into how new people learn, so someone leaving became a setback instead of a hole.',
+    body: 'We wrote down how the work gets done and used it to train new people. After that, losing someone slowed us down, but it didn’t stop us.',
   },
   {
     // divisionAI since 2025 (confirmed 2026-11-12); the dates after it are
-    // from his BNA 2026 deck.
+    // from his BNA 2026 deck. Replacing the ERP is from his LinkedIn post.
     when: '2025',
-    title: 'Putting AI underneath it',
-    body: 'I started divisionAI to put software underneath that operation, with AI inside it rather than bolted on the side. In November 2025 division5 moved onto one system, and the first AI agents followed in April 2026.',
+    title: 'Software first, then AI',
+    body: 'I started divisionAI to build software around the way we work, with AI built in from the start. In November 2025 division5 dropped its ERP and moved onto one system of our own, and the first AI agents followed in April 2026.',
   },
   {
     when: 'Today',
-    title: 'What it became',
-    body: 'division5 is a marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. Agents now do most of the assembly work, and a person still makes every call that leaves the building.',
+    title: 'Where we are now',
+    body: 'division5 is a marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. AI agents do most of the legwork, and a person still signs off on everything we send out.',
   },
 ];
 
@@ -76,14 +79,14 @@ export default function About() {
         label="About"
         title={
           <>
-            I wanted to build games. <span className="text-[var(--primary-mint)]">The market had other plans.</span>
+            I started out building games. <span className="text-[var(--primary-mint)]">Then the money ran out.</span>
           </>
         }
         lede={
           <p>
-            I am an Albanian tech entrepreneur in Tirana. I founded division5 in 2015 and divisionAI in
-            2025, and for most of that time I was the reason my own company could not grow. This is how
-            that happened, and what I did about it.
+            I’m a tech entrepreneur in Tirana. I founded division5 in 2015 and divisionAI in 2025. For most
+            of that time I was the reason my own company couldn’t grow. This is how that happened, and what
+            I did about it.
           </p>
         }
         image={{ src: '/photos/studio-smile.jpg', alt: 'Engjell Rraklli smiling in the podcast studio' }}
@@ -113,7 +116,7 @@ export default function About() {
         <div className="wrap pad-y" style={{ paddingTop: 0 }}>
           <SectionLabel>What I know</SectionLabel>
           <h2 id="expertise" className="h-section mt-3.5">
-            What eleven years taught me first-hand
+            What I’ve learned by doing it
           </h2>
           <div className="reveal-stagger mt-10 grid gap-x-12 sm:grid-cols-2">
             {EXPERTISE.map((e) => (
@@ -181,13 +184,13 @@ export default function About() {
             <div className="min-w-0 flex-[1_1_560px]">
               <h2 id="albania" className="text-balance text-[clamp(44px,4.6vw,70px)] leading-[0.96]">
                 Albania exports its best people. Everything I build is a bet that it{' '}
-                <span className="text-[var(--primary-mint)]">does not have to.</span>
+                <span className="text-[var(--primary-mint)]">doesn’t have to.</span>
               </h2>
               <p className="mt-6 max-w-[36em] text-base leading-relaxed text-[var(--text)]">
-                A young engineer here should not have to choose between the career they want and the
-                country they are from. Build companies here that meet a world standard, and they no
-                longer have to. That means real projects, senior people to learn from, and the structure
-                to grow into senior work without boarding a plane.
+                A young engineer here shouldn’t have to choose between the career they want and the country
+                they’re from. If we build companies here that can compete with anyone, they won’t have to.
+                That means serious projects, senior people to learn from, and room to grow into senior work
+                without getting on a plane.
               </p>
             </div>
             <ul className="reveal-stagger min-w-0 flex-[1_1_380px] self-end border-b border-[var(--line)]">
@@ -213,7 +216,7 @@ export default function About() {
 
       <section className="sec-dark" aria-labelledby="values">
         <div className="wrap pad-y">
-          <SectionLabel>What I hold to</SectionLabel>
+          <SectionLabel>What I believe</SectionLabel>
           <h2 id="values" className="h-section mt-3.5">
             Four things I learned the slow way
           </h2>
@@ -235,8 +238,8 @@ export default function About() {
               If this sounds like your company, start with the playbook.
             </h2>
             <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
-              It is the same diagnostics I run with leadership teams, written so you can do them on
-              your own.
+              It’s the same set of questions I go through with leadership teams, written so you can work
+              through them on your own.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

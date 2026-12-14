@@ -17,7 +17,7 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 export const metadata: Metadata = createMetadata({
   title: 'Work with Engjell Rraklli',
   description:
-    'Work with Engjell Rraklli: AI integration consultancy for businesses, including service businesses, an engineering team through division5, talks for event organisers, or angel investment.',
+    'Work with Engjell Rraklli: an AI integration sprint for your business, an engineering team through division5, a talk at your event, or angel investment.',
   path: '/work',
 });
 
@@ -29,7 +29,7 @@ const OFFERS = [
     image: '/photos/studio-ringlight.jpg',
     for: 'For any business adding AI',
     title: 'The AI Integration Sprint',
-    body: 'Four remote sessions over two weeks with you and your leadership team, to decide where AI belongs in your business and in what order: your processes, your data, the first agents and who approves them. Service businesses start by productizing what they sell. You leave with a written plan.',
+    body: 'Four remote sessions over two weeks with you and your leadership team. We go through your processes and your data, decide where AI fits and what comes first, and design the first agents, including who approves their work. Service businesses start by productizing what they sell. You get a written plan at the end.',
     facts: ['€7,500 fixed', 'Four sessions, two weeks, remote', 'Stop after session one and pay nothing'],
     go: 'How the sprint works',
   },
@@ -40,8 +40,8 @@ const OFFERS = [
     image: '/photos/studio-profile.jpg',
     for: 'For CTOs and engineering leads',
     title: 'An engineering team',
-    body: 'My company division5 builds software engineering teams from vetted AI-native engineers in Albania, Kosovo and the wider Balkans, for companies in Europe and beyond. One engineer or a whole team, working in your tools and on your hours.',
-    facts: ['Relevant profiles usually within 24 hours', 'An introduction video for every candidate', 'Central European Time, full overlap with EU teams'],
+    body: 'My company division5 builds software teams from vetted, AI-native engineers in Albania, Kosovo and the rest of the Balkans, for companies in Europe and beyond. One engineer or a whole team. They work in your tools and on your hours.',
+    facts: ['Relevant profiles, usually within 24 hours', 'An introduction video for every candidate', 'Central European Time, full overlap with EU teams'],
     go: 'Hire through division5',
   },
   {
@@ -49,7 +49,7 @@ const OFFERS = [
     image: '/photos/stage-adc-wide.jpg',
     for: 'For organisers and podcast hosts',
     title: 'Speaking',
-    body: 'Talks about what actually happened when we put AI agents into a real business: what they took over, what we refused to let them touch, and what it cost. Post-mortems, not predictions.',
+    body: 'I talk about what happened when we put AI agents into division5: what they took over, what we wouldn’t let them touch, and what it cost us.',
     facts: ['Conference talks and panels', 'Half-day workshops', 'Podcast guest spots'],
     go: 'Topics and bios',
   },
@@ -58,7 +58,9 @@ const OFFERS = [
     image: '/photos/kosict-smile.jpg',
     for: 'For founders in Albania and Kosovo',
     title: 'Angel investing',
-    body: 'I back B2B productized services, services turned into software and high-ticket B2B products, built here for markets abroad. division5 picks three in 2027, early-stage founders included. Office space, sales help and mentoring come with the cheque.',
+    // "You invest in people" is his own line, from his LinkedIn post on the
+    // 2027 batch.
+    body: 'I believe you don’t invest in ideas, you invest in people. In 2027 division5 will back three founders from Albania and Kosovo building B2B productized services, services turned into software or high-ticket B2B products to sell abroad. Early-stage founders can apply too. Office space, sales help and mentoring come with the money.',
     facts: ['No fund, no committee', `First batch closes ${FIRST_BATCH_DEADLINE}`, 'An answer within a week'],
     go: 'Apply for the first batch',
   },
@@ -79,8 +81,8 @@ export default function WorkPage() {
         }
         lede={
           <p>
-            Everything here comes out of running my own companies, so each offer is narrow on purpose.
-            If none of them fits what you need, tell me anyway.
+            Everything here comes from running my own companies, so each offer is narrow on purpose.
+            If none of them fits, write to me anyway.
           </p>
         }
         actions={
@@ -122,7 +124,7 @@ export default function WorkPage() {
       <section className="sec-mint">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(48px,5vw,80px)]">
           <h2 className="max-w-[16em] text-balance text-[clamp(38px,3.8vw,58px)] leading-[0.96]">
-            Not sure which? Write to me and I will tell you straight.
+            Not sure which one fits? Write to me and I’ll point you to the right one.
           </h2>
           <div className="flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-dark">

@@ -44,14 +44,17 @@ export const metadata: Metadata = createMetadata({
 // His own numbers, given 2026-11-16 to replace 5 → 2, 350+ and the episode
 // count, which he said were not right. An inflated one is checkable in a click
 // and costs more than it earns, so change these only on his word.
+// Notes rewritten 2026-12-14 in his own voice (plain, first person, no
+// one-liners). "My first business" for 23 contradicted starting at 21, so the
+// 23 note names division5 instead.
 const RECEIPTS = [
-  { n: '21', note: 'The age I started in entrepreneurship.' },
-  { n: '23', note: 'The age I founded my first business, division5, in 2015.' },
-  { n: '2', note: 'Businesses running today: division5 and divisionAI.' },
-  { n: '9', note: 'Other businesses I started that failed. Each one taught me something.' },
+  { n: '21', note: 'The age I became an entrepreneur.' },
+  { n: '23', note: 'The age I founded division5, in 2015.' },
+  { n: '2', note: 'Companies I run today: division5 and divisionAI.' },
+  { n: '9', note: 'Other businesses I started. None of them made it.' },
   // "Thousands", in his words; the display font uppercases "1,000s" to "1,000S".
-  { n: '1,000+', note: 'Opportunities created for young Albanians.' },
-  { n: '7', note: 'Entrepreneurs who worked with me and went on to build their own companies.' },
+  { n: '1,000+', note: 'Opportunities we’ve created for young Albanians.' },
+  { n: '7', note: 'People who worked with me and then started their own companies.' },
 ];
 
 
@@ -61,8 +64,8 @@ const OFFERS = [
     href: '/ai-sprint',
     for: 'For any business adding AI',
     title: 'The AI Integration Sprint',
-    body: 'Four remote sessions over two weeks with you and your leadership team, to decide where AI belongs in your business and in what order. Service businesses start by productizing what they sell. You leave with a written plan.',
-    fact: '€7,500 fixed. If the first session is not useful, we stop and you pay nothing.',
+    body: 'Four remote sessions over two weeks with you and your leadership team. We figure out where AI fits in your business and what to do first. If you run a service business, we start by productizing what you sell. You get a written plan at the end.',
+    fact: '€7,500 fixed. If the first session isn’t useful, we stop and you pay nothing.',
     go: 'How the sprint works',
   },
   {
@@ -72,15 +75,15 @@ const OFFERS = [
     href: 'https://division5.co/en/staff-augmentation',
     for: 'For CTOs and engineering leads',
     title: 'An engineering team',
-    body: 'My company division5 builds teams from vetted AI-native engineers in Albania, Kosovo and the Balkans, working in your tools and on Central European Time.',
-    fact: 'Relevant profiles usually within 24 hours, each with an introduction video.',
+    body: 'My company division5 builds teams of vetted, AI-native engineers from Albania, Kosovo and the rest of the Balkans. They work in your tools and on Central European Time.',
+    fact: 'You’ll usually see relevant profiles within 24 hours, each with an introduction video.',
     go: 'Hire through division5',
   },
   {
     href: '/speaking',
     for: 'For organisers and podcast hosts',
     title: 'Speaking',
-    body: 'Talks about what actually happened when we put AI agents into a real business, including the parts that went badly. Post-mortems, not predictions.',
+    body: 'I talk about what happened when we put AI agents into division5, including what went wrong.',
     fact: 'Conference talks, panels, half-day workshops and podcast guest spots.',
     go: 'Topics and bios',
   },
@@ -123,10 +126,10 @@ export default async function Home() {
                 <span className="text-[var(--primary-mint)]">for the rest of the world.</span>
               </h1>
               <p className="lede mt-7 max-w-[33em]">
-                I founded division5 in Tirana in 2015, at 23, with no money and no network. Today it places
-                engineers from across the Balkans with companies in Europe, and more than 85% of its
-                processes run on AI agents and workflows, with a person deciding what matters. Now I help
-                other businesses put AI in the same way.
+                I started division5 in Tirana in 2015. I was 23, with no money and no network. Today it
+                places engineers from across the Balkans with companies in Europe, and we’ve automated more
+                than 85% of our processes with AI agents and workflows. People still make the calls that
+                matter. Now I help other businesses do the same.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link href="/ai-guide" className="btn btn-primary">
@@ -165,7 +168,7 @@ export default async function Home() {
       <section className="sec-deep" aria-labelledby="receipts">
         <div className="wrap py-11">
           <SectionLabel as="h2" id="receipts">
-            Receipts, not predictions
+            The numbers so far
           </SectionLabel>
           <div className="reveal-stagger mt-6 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-3">
             {RECEIPTS.map((r) => (

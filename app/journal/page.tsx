@@ -127,8 +127,8 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
             Notes from inside a <span className="text-[var(--primary-mint)]">service business</span>
           </h1>
           <p className="lede mt-6 max-w-[38em]">
-            Essays on building and scaling a service business, written from inside one. What worked,
-            what did not, and what it cost.
+            Essays on building and scaling a service business, written while running one. What worked,
+            what didn’t, and what it cost.
             {blogs.length > 0 && ` ${blogs.length} so far.`}
           </p>
           {categories.length > 1 && (

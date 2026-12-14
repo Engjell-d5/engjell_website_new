@@ -23,12 +23,13 @@ export const metadata: Metadata = createMetadata({
 });
 
 // What each company is for, in a line, beyond the one-line description the
-// Organization schema carries.
+// Organization schema carries. Rewritten 2026-12-14 in his plain LinkedIn
+// voice, in the same words as the About chapters.
 const DETAIL: Record<string, string> = {
   division5:
-    'Started in May 2015 with no money and no network, selling software development services because that is what kept the company alive. Today it places vetted AI-native engineers from across the Balkans with companies in Europe and beyond, selected for skill and fit.',
+    'I started division5 in May 2015 with no money and no network. To keep it alive, we sold software development services. Today it places vetted AI-native engineers from across the Balkans with companies in Europe and beyond, picked for their skills and for how well they fit.',
   divisionAI:
-    'The software underneath the operation, with AI inside it rather than bolted on the side. Agents carry the assembly work, and a person still approves every decision that leaves the building. It is how more than 85% of the processes at division5 now run.',
+    'We build software around the way a company works, with AI built in from the start. AI agents do most of the legwork, and a person still signs off on every decision that goes out. It’s how more than 85% of the processes at division5 now run.',
 };
 
 export default function Ventures() {
@@ -59,8 +60,8 @@ export default function Ventures() {
         }
         lede={
           <p>
-            Two companies in Tirana. One places engineers with companies across Europe; the other builds
-            the systems that let a small team run like a large one.
+            Two companies in Tirana. One places engineers with companies across Europe. The other builds
+            the systems that let a small team work like a big one.
           </p>
         }
       />
@@ -102,7 +103,7 @@ export default function Ventures() {
       <section className="sec-dark">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(56px,6vw,88px)]">
           <p className="max-w-[30em] text-[17px] leading-relaxed text-[var(--text)]">
-            The story of how both came to exist, including the years spent trying to escape the first one,
+            The story of how both started, including the years I spent trying to pivot away from division5,
             is on the About page.
           </p>
           <Link href="/about" className="link-rule">

@@ -64,7 +64,7 @@ export default function Footer() {
               <p className="label">
                 <span className="slash">/</span>Field notes by email
               </p>
-              <p className="meta mt-1">The occasional essay, sent when there is something worth reading.</p>
+              <p className="meta mt-1">The occasional essay, when I have something worth sharing.</p>
               <SubscribeForm variant="inline" />
             </div>
           </div>

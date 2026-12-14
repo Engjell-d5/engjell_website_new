@@ -31,22 +31,24 @@ const playbookData = {
 export const metadata: Metadata = createMetadata({
   title: 'Productize and Scale',
   description:
-    'A free working playbook for service business founders. Eight steps to productize what you sell, find where the work really comes from, and put AI in the right order rather than first.',
+    'A free playbook for service business founders: eight steps to productize what you sell, see where your work comes from, and add AI in the right order.',
   path: '/playbook',
 });
 
 // Mirrors the eight steps in the PDF. If the document changes, this changes with
 // it: a lead magnet page that promises different contents to the asset is worse
-// than no page at all.
+// than no page at all. The step titles match the PDF word for word; the notes
+// were rewritten 2026-12-14 in his plain voice ("a mess, faster" is his own,
+// from Threads).
 const CONTENTS = [
-  ['What you actually sell', 'The offer you have already sold twice is the one the market voted for.'],
-  ['Who pays, and from where', 'Your last ten customers, by country and by how they really found you.'],
-  ['How the work really happens', 'Not the process diagram. The one with the workarounds in it.'],
-  ['Where the work comes from', 'Referral is not a channel. It is a ceiling with good manners.'],
-  ['What only you can do', 'What stops when you stop, and which of the three reasons it is.'],
-  ['One clean version of your numbers', 'Four rows. Any row with two answers breaks the next step.'],
-  ['Only now, automate', 'Starting here is the expensive mistake. It makes the mess run faster.'],
-  ['The next ninety days', 'One constraint, one process, one channel. Owners and dates against each.'],
+  ['What you actually sell', 'Start with the offer you’ve already sold more than once. That’s the one people are buying.'],
+  ['Who pays, and from where', 'Your last ten customers: where they’re based and how they found you.'],
+  ['How the work really happens', 'How the work gets done day to day, workarounds included.'],
+  ['Where the work comes from', 'Referrals are great, but they can only take you so far.'],
+  ['What only you can do', 'What stops when you’re not there, and which of three reasons explains it.'],
+  ['One clean version of your numbers', 'Four rows. If any row has two different answers, the next step won’t work.'],
+  ['Only now, automate', 'Most companies start here, and it’s an expensive mistake. Automate a mess and you get a mess, faster.'],
+  ['The next ninety days', 'One constraint, one process and one channel, each with an owner and a date.'],
 ];
 
 export default function PlaybookPage() {
@@ -65,9 +67,9 @@ export default function PlaybookPage() {
         lede={
           <>
             <p>
-              In May 2015 I founded division5 in Albania. I was 23, with no connections, no money, no
-              references and no experience. Eleven years of growing it taught me that whatever was blocking the
-              company was almost always something that existed only in my head.
+              I founded division5 in Albania in May 2015, when I was 23. Since then I’ve learned that
+              whatever is holding a company back is usually something that only exists in the founder’s
+              head. This playbook helps you get it out of yours and onto paper.
             </p>
             <div className="mt-8">
               <PlaybookCta variant="form" />
@@ -91,8 +93,8 @@ export default function PlaybookPage() {
               </h2>
             </div>
             <p className="max-w-[30em] text-[15px] leading-relaxed text-[var(--text)]">
-              A question you answer in your head is one you flatter yourself through. You finish with your
-              own document, not a set of ideas.
+              Writing the answers down keeps you honest. You finish with your own document, ready to work
+              from.
             </p>
           </div>
           <ol className="mt-12 grid gap-x-12 sm:grid-cols-2">
@@ -120,8 +122,8 @@ export default function PlaybookPage() {
               <Link href="/journal/how-to-scale-a-service-business-in-the-ai-era" className="text-link">
                 this essay
               </Link>
-              , which is the story rather than the work. Read that first if you want to know whether any of
-              this is worth your hour.
+              , which tells the story behind it. Read that first if you want to know whether this is worth
+              an hour of your time.
             </p>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
               Not a service business?{' '}
@@ -134,12 +136,12 @@ export default function PlaybookPage() {
           <div className="min-w-0 flex-[1_1_480px]">
             <SectionLabel>Rather not do it alone?</SectionLabel>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
-              I work through this with leadership teams, remotely over two weeks, in{' '}
+              I go through this with leadership teams in{' '}
               <Link href="/ai-sprint" className="text-link">
                 the AI Integration Sprint
               </Link>
-              : for a service business it starts with productizing what you sell, then puts AI in the right
-              order. The playbook is genuinely enough for plenty of people.
+              , remotely over two weeks. For a service business it starts with productizing what you sell,
+              then puts AI in the right order. That said, for plenty of people the playbook is enough.
             </p>
           </div>
         </div>

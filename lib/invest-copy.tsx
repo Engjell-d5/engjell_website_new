@@ -19,6 +19,9 @@ import { FIRST_BATCH_DEADLINE, FIRST_BATCH_DEADLINE_SQ, INVEST_PATHS, type Inves
  *   the loan word, as on /sq/pyetje-per-themeluesit. In Albanian prose his
  *   name is spelled Engjëll.
  * - Links to pages that exist only in English say so in Albanian.
+ *
+ * The English was rewritten 2026-12-14 to sound like his LinkedIn posts: plain,
+ * first person, contractions, no one-liners. Same facts. The Albanian is unchanged.
  */
 
 const strong = (t: ReactNode) => <strong className="text-[var(--ink)]">{t}</strong>;
@@ -80,19 +83,19 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     heroTitle: <>Engjëll means {mint('angel.')}</>,
     heroLede: [
       <>
-        I back B2B productized digital services, high-ticket B2B products, and services turned into software,
-        built in {strong('Albania and Kosovo')}.
+        I invest in B2B companies built in {strong('Albania and Kosovo')}: productized digital services,
+        high-ticket B2B products, and services turned into software.
       </>,
       <>
-        I am not a fund and there is no committee. Investment comes from me directly or through my ventures,{' '}
+        I’m not a fund and there’s no committee. The money comes from me directly or through my companies,{' '}
         <Link href="/ventures" className="text-link">
           division5 and divisionAI
         </Link>
-        , and which of those it is depends on what the business actually needs.
+        , depending on what the business needs.
       </>,
       <>
-        In 2027 division5 will back {strong('three companies')}. Early-stage founders are welcome: if the idea is
-        promising, apply even if you do not tick every box below.
+        In 2027 division5 will back {strong('three companies')}. Early-stage founders are welcome too. If the idea is
+        promising, apply even if you don’t tick every box below.
       </>,
       <>Applications for the {strong(`first batch close on ${FIRST_BATCH_DEADLINE}`)}.</>,
     ],
@@ -104,59 +107,59 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     categories: [
       {
         title: 'B2B productized digital services',
-        body: 'A service sold like a product. Fixed scope, fixed price, delivered the same way every time. The test is simple: if your second client costs you materially less to serve than your first, you are productized. If every project starts from a blank page, you are not, and that is the first thing worth fixing.',
+        body: 'A service sold like a product: fixed scope, fixed price, delivered the same way every time. Here’s a simple test. If your second client costs you a lot less to serve than your first, you’re productized. If every project starts from a blank page, you’re not, and that’s the first thing to fix.',
       },
       {
         title: 'Services as software',
-        body: 'Work that used to be sold by the hour, now delivered mostly by software with AI doing the labour and people kept on the judgement. The customer buys the outcome rather than a team, and your cost of serving the next one is close to nothing. If you are partway along that road, that is a good place to find me.',
+        body: 'Work that used to be sold by the hour, now done mostly by software. AI does the work and people make the decisions. The customer pays for the result instead of a team, and serving the next customer costs you almost nothing. If you’re partway there, I’d like to hear from you.',
       },
       {
         title: 'High-ticket B2B products',
-        body: 'Something sold to other businesses at a price that justifies a real sales conversation rather than a checkout button. High ticket matters because it forgives a small market. You do not need a million users in a country of three million people; you need a few hundred customers who are genuinely better off.',
+        body: 'A product sold to other businesses at a price high enough to need a real sales conversation. The high price makes up for a small market. You don’t need a million users in a country of three million people. You need a few hundred customers who are better off because of you.',
       },
     ],
     categoriesNote:
-      'These are where I am most useful, not a closed list. If your business is something else and you think it fits, apply anyway.',
+      'This is where I can help the most, but it’s not a closed list. If your business is something else and you think it fits, apply anyway.',
     whereLabel: 'Where',
     whereTitle: <>Built here, {mint('sold abroad')}</>,
     whereImageAlt: 'Developers in the audience at the Albanian Developers Conference 2023',
     whereBody: [
       <>
-        The company and the team are in Albania or Kosovo. The market is not. The businesses I want to back are
-        built to sell to customers in {strong('Europe, the US and beyond')}, whether that has started yet or is
-        still the plan.
+        The company and the team are in Albania or Kosovo. The market is abroad. I want to back businesses
+        built to sell in {strong('Europe, the US and beyond')}, whether they’ve already started or it’s still
+        the plan.
       </>,
       <>
-        A company selling only locally is capped by an economy of a few million people. Customers already paying
-        abroad count strongly in your favour, because landing the first one in Berlin or Chicago is the hardest
-        step. But it is not a condition. If you are early and the plan is credible, that is worth a conversation,
-        and making it repeatable is exactly what I am useful for.
+        A company that sells only at home can’t grow bigger than an economy of a few million people. Customers
+        already paying abroad count a lot in your favour, because landing the first one in Berlin or Chicago is
+        the hardest step. But it’s not a condition. If you’re early and the plan makes sense, let’s talk. Getting
+        from the first customer abroad to the tenth is exactly where I can help.
       </>,
       <>
-        Albania exports its best people. Everything I have built here is a bet that it does not have to, and this
-        is the same bet with a different instrument.
+        Too many of Albania’s best people leave. Everything I’ve built here is meant to give them a reason to
+        stay, and investing in founders is one more way to do that.
       </>,
     ],
     lookLabel: 'What I look for',
-    lookTitle: 'Evidence, not a pitch',
+    lookTitle: 'Four things that count in your favour',
     lookingFor: [
-      'Revenue, however small, or a buyer who has said yes. Early stage is fine; what counts is evidence that somebody will pay, not a guess that they might',
-      'Delivery that repeats, or a clear plan to make it repeat. The same thing sold twice beats a bespoke project sold once, every time',
-      'A founder who can name what the business is stuck on without rehearsing it first',
-      'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count strongly in your favour, and a credible plan to reach them counts too',
+      'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
+      'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
+      'A founder who knows exactly what the business is stuck on',
+      'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count a lot, and a realistic plan to reach them counts too',
     ],
-    lookCta: 'That is my business. Apply',
-    lookNote: `None of these is a hard requirement. Nine questions, most of them one line. First batch closes ${FIRST_BATCH_DEADLINE}.`,
+    lookCta: 'That’s my business. Apply',
+    lookNote: `None of these are must-haves. The application is nine questions, most of them one line. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
-    bringsTitle: 'The decade comes with the cheque',
+    bringsTitle: 'Six things that come with the money',
     bringsIntro: (
       <>
         I founded{' '}
         <Link href="/ventures" className="text-link">
           division5
         </Link>{' '}
-        in 2015 and spent the decade since turning a service business into something that runs on process rather
-        than on me remembering things. That decade is the asset.
+        in 2015. Since then I’ve spent most of my time turning a service business into one that doesn’t depend on
+        me remembering everything. You get that experience along with the money.
       </>
     ),
     bringsImageAlt: 'Engjell Rraklli recording an episode of Scaling the Unscalable',
@@ -165,76 +168,77 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     brings: [
       {
         title: 'Office space and infrastructure',
-        body: 'A place to work from in our office, with the infrastructure around it, so the team has somewhere real to build from on day one instead of kitchens and cafés.',
+        body: 'Space in our office, with everything you need to work, so your team has a proper place to build from on day one instead of kitchen tables and cafés.',
       },
       {
         title: 'Customers and the network around them',
-        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. Warm, and to someone who can actually decide, which is the only kind of introduction worth making.',
+        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. I introduce you myself, to the person who makes the decision.',
       },
       {
         title: 'Marketing and sales',
-        body: 'The hard part of a productized service is almost never building it. It is getting in front of buyers repeatably, without the founder personally closing every deal. That is the problem I have spent the longest on and the one most companies here are actually stuck on.',
+        body: 'Building a productized service is rarely the hard part. The hard part is getting in front of buyers again and again, without the founder closing every deal. I’ve spent more time on that than on anything else, and it’s where most companies here get stuck.',
       },
       {
         title: 'Mentoring on strategy and running the company',
-        body: 'Time with me on the decisions that shape the business: what to sell, to whom, at what price, and how to run the company so it does not depend on you remembering everything.',
+        body: 'Time with me on the big decisions: what to sell, to whom, at what price, and how to run the company so it doesn’t depend on you remembering everything.',
       },
       {
         title: 'Streamlining how you deliver',
-        body: 'Turning work that is reinvented per client into something that runs the same way every time. It is what makes a service business worth owning rather than worth working at, and it is a prerequisite for everything below it.',
+        body: 'Turning work you redo for every client into something that runs the same way every time. That’s what makes a service business worth owning, and you need it before you can automate anything.',
       },
       {
-        title: 'Automating what is left',
-        body: 'Once delivery is consistent it can be automated, and that is what divisionAI does: software underneath the operation, with AI inside it rather than bolted on the side. In that order, because automating a process nobody has straightened out first just makes the mess run faster.',
+        title: 'Automating what’s left',
+        // "A poor job faster" is his own line, from a Threads post.
+        body: 'Once delivery is consistent, you can automate it. That’s what divisionAI does: software designed around how you work, with AI built in from the start. The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.',
       },
     ],
     playbook: (
       <>
-        If you want to see how I think before you apply, the{' '}
+        Want to see how I think before you apply? The{' '}
         <Link href="/playbook" className="text-link">
           playbook
         </Link>{' '}
-        is free and it is the same material.
+        is free, and it’s the same material.
       </>
     ),
-    notForLabel: 'Where I am least useful',
-    notForTitle: 'A straight answer beats a polite maybe',
+    notForLabel: 'Where I’m least useful',
+    notForTitle: 'Four cases where I can’t help much',
     notForIntro:
-      'The call is open, so none of these rules you out. They are the cases where I am likely to help least, and I would rather say so now than after you have spent time on an application.',
+      'The call is open, so none of these rules you out. But I’d rather tell you now than after you’ve spent time on an application.',
     notFor: [
-      'Consumer apps. I would be guessing, and you deserve better than my guess',
-      'Agencies billing purely by the hour with nothing productized. That is a job, not a business you can sell',
-      'Businesses with no plan to sell beyond Albania and Kosovo. Good businesses, but the ceiling is the local economy and I cannot lift it for you',
-      'Anyone who wants a passive cheque. If money alone were enough, you would not need me specifically',
+      'Consumer apps. I don’t know that market well enough to help',
+      'Agencies that only bill by the hour, with nothing productized. That’s more of a job than a business you could sell one day',
+      'Businesses with no plan to sell beyond Albania and Kosovo. They can be good businesses, but they can only grow as big as the local market, and I can’t change that',
+      'Anyone who wants the money but not the help. The help is the most useful part of what I offer',
     ],
     sprint: (
       <>
-        If one of those is you, the work itself is still worth doing.{' '}
+        If that’s you, the work is still worth doing.{' '}
         <Link href="/ai-sprint" className="text-link">
           The AI Integration Sprint
         </Link>{' '}
-        is the same four sessions I would run with a company I had invested in, without the investment, and it is
-        open to anyone anywhere.
+        is the same four sessions I’d run with a company I invested in, just without the investment, and anyone
+        can book it, wherever they are.
       </>
     ),
     applyLabel: 'Apply',
     applyTitle: 'Nine questions, most of them one line',
     applyBody: [
       <>
-        {strong(`The first batch closes on ${FIRST_BATCH_DEADLINE}.`)} Applications that arrive after that are still
-        read, and go into the next batch.
+        {strong(`The first batch closes on ${FIRST_BATCH_DEADLINE}.`)} I’ll still read applications that come in
+        after that, and they’ll go into the next batch.
       </>,
       <>
-        I read these myself. If it is a fit you will hear from me within a week, and if it is not I will tell you
-        rather than leave you wondering.
+        I read every application myself. If it’s a fit, you’ll hear from me within a week. If it’s not, I’ll tell
+        you, so you’re not left waiting.
       </>,
       <>
         Want to go deeper first? The{' '}
         <Link href="/founder-questions" className="text-link">
           23 founder questions
         </Link>{' '}
-        are the ones I ask every founder before we work together. Answer them for yourself, and send them if you
-        want my read.
+        are the ones I ask every founder before we work together. Answer them for yourself, and send them to me if
+        you want my opinion.
       </>,
     ],
   },

@@ -73,21 +73,24 @@ export default function Speaking() {
         label="Speaking"
         title={
           <>
-            I talk about what <span className="text-[var(--primary-mint)]">actually happened.</span>
+            I talk about what we did, <span className="text-[var(--primary-mint)]">and what it cost.</span>
           </>
         }
         lede={
           <>
+            {/* Rewritten 2026-12-14 in his LinkedIn voice. The dig at
+                predictions is his: his Threads post of 2026-09-04 ("GPT 4 :
+                Next year AGI ... On repeat."). */}
             <p>
-              Most AI talks are predictions. Mine are post-mortems. I have spent {yearsOfBuilding()} years
-              building a tech company in Albania, and the last year rebuilding its operations around AI
-              agents, so I can tell an audience what the change cost rather than what it promises.
+              I’ve spent {yearsOfBuilding()} years building a tech company in Albania, and the last year
+              rebuilding how it runs around AI agents. There are enough people predicting what AI will do.
+              I’d rather tell you what it did at division5, what it cost us, and what went wrong.
             </p>
             <p className="mt-4">
-              Today more than 85% of division5&apos;s processes are automated, across sales, marketing,
+              Today more than 85% of division5’s processes are automated, across sales, marketing,
               recruitment, operations, HR and finance. A year ago people did all of it. Improving a process
-              used to take months and now takes weeks. The rule behind it fits on one slide: AI proposes, a
-              person decides. The numbers are real and I am happy to be asked about the parts that went badly.
+              used to take months. Now it takes weeks. AI does the work and a person still signs off on it.
+              Ask me about the parts that went badly too.
             </p>
           </>
         }
@@ -108,7 +111,7 @@ export default function Speaking() {
         <div className="wrap pad-y">
           <SectionLabel>Talks</SectionLabel>
           <h2 id="talks" className="h-section mt-3.5">
-            Three talks, each built on one argument
+            Three talks, one idea each
           </h2>
           <div className="reveal-stagger mt-10 grid gap-x-12 lg:grid-cols-2">
             {TALKS.map((talk) => (
@@ -164,12 +167,12 @@ export default function Speaking() {
               Recorded long-form conversations
             </h2>
             <p className="mt-4 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">
-              Hosting{' '}
+              I host{' '}
               <Link href="/podcast" className="text-link">
                 Scaling the Unscalable
               </Link>
-              . If you want to know how I handle an unscripted hour before booking me, that is the honest
-              way to find out.
+              . If you want to see how I do with an hour and no script before you book me, watch an episode
+              or two.
             </p>
           </div>
           <div className="min-w-0 flex-[1_1_380px]">
@@ -261,9 +264,9 @@ export default function Speaking() {
             Bios, ready to paste
           </h2>
           <p className="mt-5 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            I host a show myself, so I know what makes an episode easy to edit. I show up prepared, I do
-            not recite a pitch, and I am glad to return the favour and host you. Everything below is yours
-            to copy without asking.
+            I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t
+            pitch, and I’m happy to return the favour and have you on my show. Copy anything below, no
+            need to ask.
           </p>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {(
@@ -308,8 +311,8 @@ export default function Speaking() {
               Book me
             </h2>
             <p className="mt-4 max-w-[40em] text-[17px] font-medium leading-relaxed text-[var(--rich-black)]">
-              Tell me the audience, the date and the format, and I will tell you straight away whether I am
-              the right person for it. If I am not, I will usually know who is.
+              Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right
+              person for it. If I’m not, I usually know who is.
             </p>
             <p className="mt-3 text-[15px] font-medium text-[var(--rich-black)]">
               Running a call for papers? My talks are also on{' '}

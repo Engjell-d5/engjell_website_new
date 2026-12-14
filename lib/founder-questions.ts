@@ -19,6 +19,9 @@
  *   rather than "what would you never do?"), and natural Albanian, never a
  *   word-for-word translation of the English.
  * - Questions that look similar stay: he said they answer different things.
+ *
+ * 2026-12-14: the English text around the questions was reworded in his plain
+ * LinkedIn voice. The questions themselves, and all the Albanian, are unchanged.
  */
 
 export const FOUNDER_QUESTIONS_PATHS = {
@@ -88,14 +91,14 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     titleBefore: '23 questions for ',
     titleMint: 'founders',
     lede: [
-      'The questions I ask every founder who wants my help, as a consultant or as an investor. Answer them for yourself first. Writing an answer down is often where you find it.',
-      'Every question is optional. Send them if you want my honest read. Sending them commits neither of us to anything.',
+      'The questions I ask every founder who wants my help, as a consultant or as an investor. Answer them for yourself first. You often find the answer while you’re writing it down.',
+      'Every question is optional. Send me your answers if you want my honest opinion. Sending them doesn’t commit either of us to anything.',
     ],
     start: 'Start',
     otherLanguage: 'Shqip',
     partsLabel: 'Six parts',
     formLabel: 'The questions',
-    formTitle: 'Answer what helps, skip what does not',
+    formTitle: 'Answer what helps, skip what doesn’t',
     formNote:
       'Your answers are saved in this browser as you type, so you can stop and come back. Nothing leaves your computer until you press send.',
     select: 'Select',
@@ -173,7 +176,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
       },
     ],
     aboutTitle: 'Send them to me',
-    aboutNote: 'Only if you want my read. I read every one myself.',
+    aboutNote: 'Only if you want my opinion. I read every one myself.',
     name: 'Your name',
     email: 'Email',
     company: 'Company',
@@ -192,7 +195,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     answered: (n, total) => `${n} of ${total} answered`,
     sentTitle: 'Answers received',
     sentBody:
-      'I read these myself and will get back to you. Sending them commits neither of us to anything. Keep a copy for yourself: they are worth rereading in six months.',
+      'I read these myself and I’ll get back to you. Sending them doesn’t commit either of us to anything. Keep a copy for yourself. They’re worth rereading in six months.',
     errorGeneric:
       'Something went wrong on our side. Your answers are still saved in this browser. Please try again, or email info@engjellrraklli.com.',
     fileName: 'founder-questions.txt',
@@ -203,7 +206,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     relatedAfter: '.',
     metaTitle: '23 questions for founders',
     metaDescription:
-      'The questions Engjell Rraklli asks every founder who wants his help as a consultant or investor. Answer them for yourself, and send them if you want his read.',
+      'The questions Engjell Rraklli asks every founder who wants his help as a consultant or investor. Answer them for yourself, and send them if you want his opinion.',
   },
   sq: {
     label: 'Para se të punojmë bashkë',
