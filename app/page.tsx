@@ -120,8 +120,9 @@ export default async function Home() {
               <span className="chip">Tirana, Albania</span>
               <h1 className="mt-6 text-balance text-[clamp(46px,5.3vw,80px)] leading-[0.94] tracking-[0.012em]">
                 {/* Picked by him 2026-12-15, replacing "Building from Albania, for
-                    the rest of the world." AI integration consultancy is the
-                    core offer, so the buttons lead there. */}
+                    the rest of the world." The AI Integration Sprint button
+                    was taken out of the hero the same day at his request; the
+                    one button left leads to the free AI guide. */}
                 Entrepreneur. Investor. Founder of division5.{' '}
                 <span className="text-[var(--primary-mint)]">Building businesses since 21.</span>
               </h1>
@@ -135,9 +136,6 @@ export default async function Home() {
                 <Link href="/ai-guide" className="btn btn-primary">
                   Get the free AI guide
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link href="/ai-sprint" className="btn btn-secondary">
-                  The AI Integration Sprint
                 </Link>
               </div>
             </div>
