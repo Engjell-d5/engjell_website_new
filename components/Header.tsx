@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { TAGLINE } from '@/lib/bio';
+import Logo from '@/components/brand/Logo';
 import { isAlbanianPath, otherLanguagePath } from '@/lib/translations';
 
 /**
- * EN · SQ, the current language marked and the other a link to this page's
+ * EN · SQ, the current language plain and the other a link to this page's
  * translation (or the other language's front door). Text, not flags: flags
  * name countries, and Albanian is as much Kosovo's language as Albania's.
  */
@@ -17,7 +17,7 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
   const other = otherLanguagePath(pathname);
   const item = (code: 'EN' | 'SQ', current: boolean, name: string) =>
     current ? (
-      <span aria-current="true" className="text-[var(--primary-mint)]">
+      <span aria-current="true" className="text-ink">
         {code}
       </span>
     ) : (
@@ -26,15 +26,15 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
         hrefLang={code.toLowerCase()}
         lang={code.toLowerCase()}
         aria-label={name}
-        className="text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+        className="text-warm-muted transition-colors hover:text-forest"
       >
         {code}
       </Link>
     );
   return (
-    <span className={`flex items-center gap-2 text-[13px] font-bold tracking-[0.12em] ${className}`}>
+    <span className={`flex items-center gap-1.5 text-[13px] ${className}`}>
       {item('EN', !sq, 'English')}
-      <span aria-hidden="true" className="text-[var(--muted)]">
+      <span aria-hidden="true" className="text-warm-muted">
         ·
       </span>
       {item('SQ', sq, 'Shqip')}
@@ -42,20 +42,19 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
   );
 }
 
-// Four destinations and one action. The old bar carried nine links plus a
-// button, which asked a first-time visitor to choose between every audience
-// the site serves before they knew what it was. Everything else lives one
-// click down: the offers under Work with me, the rest in the footer.
+// Three destinations and one action (docs/redesign-2026-12/pages/*.html).
+// `match` keeps the right item lit on the pages that sit under it.
 const NAV = [
-  { href: '/journal', label: 'Journal', match: ['/journal'] },
-  { href: '/podcast', label: 'Podcast', match: ['/podcast'] },
-  { href: '/about', label: 'About', match: ['/about', '/ventures'] },
-  { href: '/work', label: 'Work with me', match: ['/work', '/speaking', '/invest', '/contact'] },
+  { href: '/about', label: 'Story', match: ['/about', '/press', '/sq'] },
+  { href: '/ventures', label: 'Companies', match: ['/ventures'] },
+  { href: '/journal', label: 'Notes', match: ['/journal', '/podcast', '/building-in-albania', '/playbook'] },
 ];
+const WORK = { href: '/work', label: 'Work with me', match: ['/work', '/speaking', '/invest', '/contact'] };
 
 export default function Header() {
   const pathname = usePathname() || '/';
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   // Close the menu on navigation, and stop the page scrolling under it.
   useEffect(() => setOpen(false), [pathname]);
@@ -65,32 +64,26 @@ export default function Header() {
       document.body.style.overflow = '';
     };
   }, [open]);
+  // A hairline under the bar only once the page has scrolled under it.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const isActive = (match: string[]) => match.some((m) => pathname === m || pathname.startsWith(m + '/'));
+  const isActive = (match: string[]) =>
+    match.some((m) => (m === '/sq' ? pathname === '/sq' : pathname === m || pathname.startsWith(m + '/')));
 
   return (
     <>
-      <header className="site-header">
-        <div className="wrap flex min-h-[76px] items-center justify-between gap-6">
-          <Link href="/" className="flex min-h-[48px] min-w-0 items-center gap-3.5" aria-label="Engjell Rraklli, home">
-            <img
-              src="/Engjell_Rraklli_White_Logo_Mark.svg"
-              alt=""
-              className="h-11 w-11 shrink-0 md:h-12 md:w-12"
-            />
-            <span className="flex min-w-0 flex-col gap-[3px]">
-              <span className="font-bebas text-[25px] leading-none tracking-[0.08em] text-[var(--ink)] md:text-[27px]">
-                Engjell Rraklli
-              </span>
-              {/* The descriptor is part of the brand: the one idea, from lib/bio.ts. */}
-              <span className="flex items-center gap-2 text-[9px] font-bold uppercase leading-tight tracking-[0.14em] text-[var(--muted)] sm:text-[10px] sm:tracking-[0.16em]">
-                <span className="block h-px w-6 shrink-0 bg-[var(--primary-mint)]" aria-hidden="true" />
-                <span>{TAGLINE}</span>
-              </span>
-            </span>
+      <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
+        <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
+          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli, home">
+            <Logo />
           </Link>
-  
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
             {NAV.map((item) => (
               <Link
                 key={item.href}
@@ -101,12 +94,21 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <LanguageSwitch pathname={pathname} className="ml-3 min-h-[46px] px-2" />
+            <Link
+              href={WORK.href}
+              aria-current={isActive(WORK.match) ? 'page' : undefined}
+              className={`inline-flex min-h-[44px] items-center rounded-full border border-ink px-5 text-[15px] transition-colors ${
+                isActive(WORK.match) ? 'bg-ink text-paper' : 'text-ink hover:bg-ink hover:text-paper'
+              }`}
+            >
+              {WORK.label}
+            </Link>
+            <LanguageSwitch pathname={pathname} className="min-h-[44px]" />
           </nav>
-  
+
           <button
             type="button"
-            className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center text-[var(--ink)] transition-colors hover:text-[var(--primary-mint)] lg:hidden"
+            className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center text-ink transition-colors hover:text-forest lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -120,19 +122,17 @@ export default function Header() {
       {/* Rendered outside <header>: its backdrop-filter makes it the containing
           block for fixed descendants, which collapsed this panel to 1px tall. */}
       {open && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[77px] z-[110] overflow-y-auto border-t border-[var(--line)] bg-[var(--deep)] lg:hidden"
-        >
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-[110] overflow-y-auto bg-paper lg:hidden">
           <nav aria-label="Main" className="wrap flex flex-col py-6">
-            {[{ href: '/', label: 'Home', match: ['/'] }, ...NAV].map((item) => {
+            {[{ href: '/', label: 'Home', match: ['/'] }, ...NAV, WORK].map((item) => {
               const active = item.href === '/' ? pathname === '/' : isActive(item.match);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`border-b border-[var(--line-soft)] py-4 font-bebas text-[34px] leading-none tracking-[0.04em] ${
-                    active ? 'text-[var(--primary-mint)]' : 'text-[var(--ink)]'
+                  aria-current={active ? 'page' : undefined}
+                  className={`border-b border-stone py-4 text-[30px] font-medium leading-tight tracking-[-0.02em] ${
+                    active ? 'text-forest' : 'text-ink'
                   }`}
                 >
                   {item.label}
