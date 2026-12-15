@@ -123,7 +123,7 @@ export default async function Home() {
                     the rest of the world." AI integration consultancy is the
                     core offer, so the buttons lead there. */}
                 Entrepreneur. Investor. Founder of division5.{' '}
-                <span className="text-[var(--primary-mint)]">Building businesses since 23.</span>
+                <span className="text-[var(--primary-mint)]">Building businesses since 21.</span>
               </h1>
               <p className="lede mt-7 max-w-[33em]">
                 I started division5 in Tirana in 2015. I was 23, with no money and no network. Today it
