@@ -4,67 +4,79 @@
 
 /* Fonts are loaded via next/font in layout.tsx (Montserrat, Bebas Neue). */
 
-/* ── Brand ────────────────────────────────────────────────────────────────
-   The brand book's colours, unchanged: rich black, mint, platinum, with
-   orange and purple as rare secondaries. Bebas Neue for display, Montserrat
-   for everything you read.
+/* ── Brand: Forest & Paper ───────────────────────────────────────────────
+   "Build what lasts." (docs/redesign-2026-12). Mostly warm paper and warm
+   black; forest green is the signature, not the colour of everything; dark
+   forest only in the footer. No gold, blue, gradients or second accent.
+   Montserrat in sentence case; Bebas Neue only for big numbers.
 
-   The page is dark, but not one long dark sheet. Sections change surface as
-   you scroll: rich black, a deeper grained black, light platinum for long
-   reading, and a mint banner when something needs to land. Each surface sets
-   the same semantic tokens, so a component placed inside .sec-light flips
-   its text and rules without knowing where it is. */
+   Sections set a surface (.sec-*). Each surface sets the same semantic
+   tokens (--ink, --text, --muted, --line, --accent-text), so a component
+   placed on forest flips its text and rules without knowing where it is. */
 :root {
-  --primary-mint: #23C18C;
-  --mint-hover: #4BD6A6;
-  --secondary-orange: #E29A4B;
-  --secondary-purple: #9450FF;
-  --rich-black: #001823;
-  --deep: #000C11;
-  --platinum: #E5E5E5;
+  --paper: #F6F4EE;       /* page background */
+  --sand: #ECE8E0;        /* second backgrounds, bands */
+  --stone: #DBD5CA;       /* borders, dividers */
+  --card: #FAF8F4;        /* cards on paper */
+  --warm-black: #1A1813;  /* type and logo */
+  --ink-2: #4A463E;       /* body text */
+  --warm-muted: #5C574D;  /* captions, meta */
+  --forest: #1E6B4F;      /* signature: buttons, quote band */
+  --forest-hover: #175A42;
+  --forest-deep: #0D261C; /* footer only */
+  --mint-on-forest: #D3E6DC;
+  --radius-card: 4px;
 
-  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  /* Older names, kept so pages not yet redrawn still resolve. "Mint" is now
+     the forest signature; --on-accent is text on a forest fill. */
+  --primary-mint: var(--forest);
+  --mint-hover: var(--forest-hover);
+  --secondary-orange: #A4471F;
+  --secondary-purple: var(--forest);
+  --rich-black: var(--warm-black);
+  --deep: var(--sand);
+  --platinum: var(--sand);
+  --on-accent: var(--paper);
 }
 
-/* Semantic tokens, dark surfaces (the default). Contrast against #001823:
-   ink 14.8:1, text 11:1, muted 7.1:1, mint as text 7.9:1. */
-:root, .sec-dark, .sec-deep {
-  --ink: #E5E5E5;
-  --text: #C3CFD4;
-  --muted: #8FA5AE;
-  --line: rgba(229, 229, 229, 0.13);
-  --line-soft: rgba(229, 229, 229, 0.08);
-  --accent-text: #23C18C;
-  --field-bg: #000C11;
-  --field-line: rgba(229, 229, 229, 0.22);
+/* Semantic tokens, paper surfaces (the default). Contrast on #F6F4EE:
+   ink 16:1, text 8.9:1, muted 6.6:1, forest as text 6.2:1. */
+:root, .sec-dark, .sec-deep, .sec-light, .sec-paper, .sec-sand {
+  --ink: var(--warm-black);
+  --text: var(--ink-2);
+  --muted: var(--warm-muted);
+  --line: var(--stone);
+  --line-strong: var(--warm-black);
+  --line-soft: #E4DFD5;
+  --accent-text: var(--forest);
+  --field-bg: var(--paper);
+  --field-line: var(--warm-black);
 }
 
-/* Light platinum surfaces. Bright mint fails as text here (2.1:1), so text
-   accents use the deeper #067150 (5.4:1); fills stay brand mint. */
-.sec-light {
-  --ink: #001823;
-  --text: #22363E;
-  --muted: #47595F;
-  --line: #C3C9C8;
-  --line-soft: #D2D7D6;
-  --accent-text: #067150;
-  --field-bg: #F3F4F2;
-  --field-line: #A9B3B2;
+/* Forest and dark-forest surfaces. */
+.sec-mint, .sec-forest, .sec-footer {
+  --ink: #FFFFFF;
+  --text: var(--mint-on-forest);
+  --muted: #A0BEB1;
+  --line: rgba(246, 244, 238, 0.22);
+  --line-strong: rgba(246, 244, 238, 0.5);
+  --line-soft: rgba(246, 244, 238, 0.14);
+  --accent-text: var(--paper);
+  --field-bg: rgba(246, 244, 238, 0.06);
+  --field-line: rgba(246, 244, 238, 0.4);
 }
 
-/* Aliases for the older component classes and inline var() references.
-   Declared on every surface so they resolve against that surface's tokens. */
-:root, .sec-dark, .sec-deep, .sec-light {
+/* Aliases for older component classes and inline var() references. */
+:root, .sec-dark, .sec-deep, .sec-light, .sec-paper, .sec-sand, .sec-mint, .sec-forest, .sec-footer {
   --text-primary: var(--ink);
   --text-secondary: var(--text);
   --text-muted: var(--text);
   --text-meta: var(--muted);
   --border-color: var(--line);
   --rule-faint: var(--line-soft);
-  --bg-dark: var(--deep);
-  --panel-bg: var(--rich-black);
-  --content-bg: var(--rich-black);
+  --bg-dark: var(--sand);
+  --panel-bg: var(--card);
+  --content-bg: var(--paper);
 }
 
 * { border-color: var(--line); }
@@ -72,224 +84,263 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background-color: var(--rich-black);
-  background-image: var(--noise);
+  background-color: var(--paper);
   color: var(--text);
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
+  font-weight: 400;
+  line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background-color: var(--primary-mint); color: var(--rich-black); }
+a { color: inherit; }
 
-/* In the base layer so any utility on the element (a colour, a tracking)
-   wins over these defaults. */
+::selection { background-color: var(--forest); color: var(--paper); }
+
+/* In the base layer so any utility on the element (a size, a tracking)
+   wins over these defaults. Headlines are Montserrat in sentence case. */
 @layer base {
   h1, h2, h3, h4 {
-    font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-family: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     color: var(--ink);
+    text-wrap: balance;
   }
-  .font-bebas, .display {
+  /* Bebas Neue is for big numbers only. */
+  .font-bebas, .display, .num {
     font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
     font-weight: 400;
+    letter-spacing: 0.01em;
   }
 }
 
 /* ── Surfaces ─────────────────────────────────────────────────────────── */
-.sec-dark { background-color: var(--rich-black); color: var(--text); }
-.sec-deep { background-color: var(--deep); background-image: var(--grain); color: var(--text); }
-.sec-light { background-color: var(--platinum); background-image: none; color: var(--text); }
-.sec-mint { background-color: var(--primary-mint); color: var(--rich-black); }
-.sec-mint h1, .sec-mint h2, .sec-mint h3 { color: var(--rich-black); }
+.sec-dark, .sec-paper, .sec-light { background-color: var(--paper); color: var(--text); }
+.sec-deep, .sec-sand { background-color: var(--sand); color: var(--text); }
+.sec-mint, .sec-forest { background-color: var(--forest); color: var(--text); }
+.sec-footer { background-color: var(--forest-deep); color: var(--text); }
 
-/* The one width every section aligns to. */
+/* The one width every section aligns to: 1280 with 48px gutters. */
 .wrap {
   width: 100%;
-  max-width: 1368px;
+  max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: clamp(20px, 5vw, 64px);
-  padding-right: clamp(20px, 5vw, 64px);
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
 }
 
-.pad-y { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
+.pad-y { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); }
 
 @layer components {
 
 /* ── Type ─────────────────────────────────────────────────────────────── */
-/* Section label: "/ JOURNAL". The slash is the brand's breadcrumb mark. */
-.label {
+/* Small uppercase label above a heading ("The story"). */
+.eyebrow, .label, .section-label, .page-label {
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted);
   line-height: 1.4;
+  color: var(--accent-text);
 }
-.label .slash { color: var(--primary-mint); margin-right: 0.35em; }
-.sec-light .label .slash { color: var(--accent-text); }
-
-/* Kept for older markup: same role as .label. */
-.section-label, .page-label {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+/* Grey variant, for meta labels inside cards. */
+.eyebrow-muted { color: var(--muted); letter-spacing: 0.12em; }
+/* The old "/ LABEL" slash mark is retired. */
+.label .slash { display: none; }
 
 .meta {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: var(--muted);
   text-transform: none;
 }
-.meta-sep { opacity: 0.45; padding: 0 0.15em; }
+.meta-sep { opacity: 0.5; padding: 0 0.15em; }
 
+/* Page headline (H1 on inner pages). */
+.h-display {
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+/* Homepage headline. */
+.h-hero {
+  font-size: clamp(56px, 9vw, 128px);
+  line-height: 0.92;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+/* Big section headline (homepage). */
+.h-2 {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+/* Section headline (inner pages). */
 .h-section {
-  font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(40px, 3.8vw, 58px);
-  line-height: 1;
-  letter-spacing: 0.03em;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
 .lede {
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.75;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
   color: var(--text);
   text-wrap: pretty;
 }
 
-/* Location chip, as on the original hero. */
+/* Location chip, small and quiet. */
 .chip {
   display: inline-block;
-  background: var(--primary-mint);
-  color: var(--rich-black);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  background: var(--forest);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 12px;
+  border-radius: 999px;
   line-height: 1.4;
 }
 
-/* A link that reads as an action: bold, mint rule underneath. */
+/* A link that reads as an action: an underline rule and an arrow. */
 .link-rule {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  font-size: 14px;
-  font-weight: 700;
+  gap: 0.4rem;
+  align-self: flex-start;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  padding-bottom: 2px;
   color: var(--ink);
-  border-bottom: 2px solid var(--primary-mint);
+  border-bottom: 1px solid currentColor;
   transition: color 0.2s ease;
 }
 .link-rule:hover { color: var(--accent-text); }
-.sec-light .link-rule { border-bottom-color: var(--accent-text); }
+.sec-mint .link-rule:hover, .sec-forest .link-rule:hover, .sec-footer .link-rule:hover { color: var(--mint-on-forest); }
 
 .text-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .text-link:hover { text-decoration-thickness: 2px; }
 
 /* ── Actions ──────────────────────────────────────────────────────────── */
-/* Square, like the brand. One filled style; everything else is an outline. */
+/* Pills: corners round only for pills, avatars and the logo. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
-  min-height: 52px;
+  gap: 0.5rem;
+  min-height: 50px;
   padding: 0 1.625rem;
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 1.2;
-  border: 1.5px solid transparent;
-  border-radius: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
   cursor: pointer;
   text-align: center;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
 }
-.btn-primary { background: var(--primary-mint); color: var(--rich-black); }
-.btn-primary:hover { background: var(--mint-hover); }
+/* Primary is warm black, as in the references; forest is for the one
+   action a section exists for. */
+.btn-primary, .btn-dark { background: var(--warm-black); color: var(--paper); }
+.btn-primary:hover, .btn-dark:hover { background: #33302A; }
+.btn-forest { background: var(--forest); color: var(--paper); }
+.btn-forest:hover { background: var(--forest-hover); }
 .btn-secondary, .btn-secondary-on-image {
   background: transparent;
   color: var(--ink);
-  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  border-color: var(--line-strong);
 }
-.btn-secondary:hover, .btn-secondary-on-image:hover { border-color: var(--primary-mint); color: var(--accent-text); }
-.btn-dark { background: var(--rich-black); color: var(--primary-mint); }
-.btn-dark:hover { background: #062a37; }
+.btn-secondary:hover, .btn-secondary-on-image:hover { border-color: var(--accent-text); color: var(--accent-text); }
 .btn-tertiary { background: transparent; color: var(--accent-text); padding-left: 0; padding-right: 0; min-height: 44px; }
 .btn-tertiary:hover { color: var(--ink); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+/* On forest the filled button turns paper. */
+.sec-mint .btn-primary, .sec-forest .btn-primary, .sec-footer .btn-primary { background: var(--paper); color: var(--warm-black); }
+.sec-mint .btn-primary:hover, .sec-forest .btn-primary:hover { background: #FFFFFF; }
+
+/* Filter and choice pills. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pill:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.pill[aria-pressed='true'], .pill[aria-current='page'], .pill.is-active { background: var(--warm-black); color: var(--paper); border-color: var(--warm-black); }
 
 /* ── Panels and fields ────────────────────────────────────────────────── */
-/* Outlined, never filled: a panel is a hairline around content, not a box. */
 .panel-inset {
-  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--radius-card);
 }
 .panel-inset-interactive { transition: border-color 0.2s ease; }
-.panel-inset-interactive:hover { border-color: var(--primary-mint); }
+.panel-inset-interactive:hover { border-color: var(--forest); }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 32px;
+  padding: clamp(24px, 3vw, 36px);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--primary-mint);
-  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--card);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-a.card:hover { border-color: var(--primary-mint); }
-.sec-light .card { background: #ECEDEB; }
+a.card:hover { border-color: var(--warm-black); }
 
 .field {
   background: var(--field-bg);
   border: 1px solid var(--field-line);
-  border-radius: 0;
+  border-radius: var(--radius-card);
   color: var(--ink);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .field::placeholder { color: var(--muted); opacity: 0.8; }
-.field:focus { border-color: var(--primary-mint); outline: none; }
-select.field option { background: var(--deep); color: #E5E5E5; }
+.field:focus { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); outline: none; }
+select.field option { background: var(--paper); color: var(--warm-black); }
 
 .form-label {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  margin-bottom: 0.4rem;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
 }
 
-/* Mint corner brackets, from the original contact form. */
+/* Ruled lists: a hairline above every row, one below the last. */
+.ruled > * { border-top: 1px solid var(--line); }
+.ruled { border-bottom: 1px solid var(--line); }
+.ruled-strong > * { border-top: 1px solid var(--line-strong); }
+.ruled-strong { border-bottom: 1px solid var(--line-strong); }
+
+/* Retired: the mint corner brackets. Kept as a no-op for older markup. */
 .brackets { position: relative; }
-.brackets::before, .brackets::after {
-  content: '';
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  pointer-events: none;
-  z-index: 1;
-}
-.brackets::before { left: -12px; top: -12px; border-top: 3px solid var(--primary-mint); border-left: 3px solid var(--primary-mint); }
-.brackets::after { right: -12px; bottom: -12px; border-bottom: 3px solid var(--primary-mint); border-right: 3px solid var(--primary-mint); }
 
 } /* end @layer components */
 
@@ -298,71 +349,69 @@ select.field option { background: var(--deep); color: #E5E5E5; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--rich-black) 94%, transparent);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
+.site-header.is-scrolled { border-bottom-color: var(--line); }
 
 .nav-link {
   position: relative;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 400;
+  padding: 10px 0;
   transition: color 0.2s ease;
 }
-.nav-link:hover { color: var(--ink); }
-.nav-link.active { color: var(--primary-mint); }
+.nav-link:hover { color: var(--forest); }
+.nav-link.active { color: var(--forest); }
 .nav-link.active::after {
   content: '';
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 0;
+  right: 0;
   bottom: 4px;
-  height: 2px;
-  background: var(--primary-mint);
+  height: 1px;
+  background: var(--forest);
 }
 
 /* ── Photo tiles ──────────────────────────────────────────────────────── */
-.tile { position: relative; display: block; overflow: hidden; background: var(--deep); aspect-ratio: 4 / 5; }
+.tile { position: relative; display: block; overflow: hidden; background: var(--sand); aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
 .tile img { transition: transform 0.6s ease; }
 .tile:hover img { transform: scale(1.03); }
 .tile::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 12, 17, 0.94) 0%, rgba(0, 12, 17, 0.55) 38%, rgba(0, 12, 17, 0.05) 70%);
+  background: linear-gradient(to top, rgba(26, 24, 19, 0.85) 0%, rgba(26, 24, 19, 0.45) 38%, rgba(26, 24, 19, 0) 70%);
   pointer-events: none;
 }
 
-/* ── Mint banner ──────────────────────────────────────────────────────── */
+/* ── Forest banner (was the rotated mint strip) ───────────────────────── */
 .banner-strip {
-  background: var(--primary-mint);
-  color: var(--rich-black);
-  transform: rotate(-2deg);
-  margin: 0 -40px;
-  padding: 14px 40px 4px;
-  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+  background: var(--forest);
+  color: var(--paper);
+  padding: 18px 40px 10px;
 }
 .banner-strip p, .banner-strip h1, .banner-strip h2 {
-  font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
-  font-size: clamp(64px, 12.2vw, 200px);
-  line-height: 0.86;
-  letter-spacing: 0.01em;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: clamp(48px, 9vw, 140px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
   margin: 0;
   text-align: center;
-  white-space: nowrap;
-  color: var(--rich-black);
+  color: var(--paper);
 }
 
 /* ── Article body ─────────────────────────────────────────────────────────
-   Long reading happens on the light surface. Content arrives as HTML from
-   the d5 editor, so these rules also neutralise inline colours and
-   positioning the editor may have left behind. */
+   Content arrives as HTML from the d5 editor, so these rules also
+   neutralise inline colours and positioning the editor may have left. */
 .blog-content {
   color: var(--text);
-  line-height: 1.8;
-  font-size: 18px;
+  line-height: 1.75;
+  font-size: 19px;
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
   max-width: 44rem;
   position: relative;
@@ -378,43 +427,46 @@ select.field option { background: var(--deep); color: #E5E5E5; }
   max-width: 100% !important;
   height: auto;
   margin: 2em 0 !important;
+  border-radius: var(--radius-card);
 }
 .blog-content p { margin: 0 0 1.4em; color: var(--text) !important; }
 .blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4, .blog-content h5, .blog-content h6 {
-  font-family: var(--font-bebas), 'Bebas Neue', Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-weight: 500;
   color: var(--ink) !important;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   margin: 1.8em 0 0.6em;
 }
-.blog-content h1 { font-size: 2.6em; }
-.blog-content h2 { font-size: 2.2em; }
-.blog-content h3 { font-size: 1.7em; }
-.blog-content h4 { font-size: 1.4em; }
-.blog-content a { color: var(--accent-text) !important; text-decoration: underline; text-underline-offset: 3px; }
+.blog-content h1 { font-size: 2em; }
+.blog-content h2 { font-size: 1.65em; }
+.blog-content h3 { font-size: 1.35em; }
+.blog-content h4 { font-size: 1.15em; }
+.blog-content a { color: var(--forest) !important; text-decoration: underline; text-underline-offset: 3px; }
 .blog-content a:hover { text-decoration-thickness: 2px; }
-.blog-content strong, .blog-content b { color: var(--ink) !important; font-weight: 700; }
+.blog-content strong, .blog-content b { color: var(--ink) !important; font-weight: 600; }
 .blog-content em, .blog-content i { font-style: italic; }
 .blog-content ul, .blog-content ol { margin: 0 0 1.4em; padding-left: 1.4em; color: var(--text) !important; }
-.blog-content ul { list-style: square; }
+.blog-content ul { list-style: disc; }
 .blog-content ol { list-style: decimal; }
 .blog-content li { margin-bottom: 0.5em; }
-.blog-content li::marker { color: var(--accent-text); }
+.blog-content li::marker { color: var(--forest); }
 .blog-content blockquote {
   margin: 2em 0;
   padding: 0.2em 0 0.2em 1.2em;
-  border-left: 3px solid var(--primary-mint);
+  border-left: 3px solid var(--forest);
   color: var(--ink) !important;
-  font-size: 1.15em;
+  font-size: 1.2em;
+  letter-spacing: -0.01em;
 }
 .blog-content code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 0.88em;
   padding: 0.15em 0.35em;
   border: 1px solid var(--line);
+  border-radius: 3px;
 }
-.blog-content pre { padding: 1.2em; overflow-x: auto; border: 1px solid var(--line); margin: 2em 0; }
+.blog-content pre { padding: 1.2em; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card); margin: 2em 0; }
 .blog-content pre code { border: 0; padding: 0; }
 .blog-content table, .blog-content th, .blog-content td { border-color: var(--line) !important; color: var(--text) !important; }
 .blog-content hr { border: 0; border-top: 1px solid var(--line); margin: 3em 0; }
@@ -423,28 +475,25 @@ select.field option { background: var(--deep); color: #E5E5E5; }
 .blog-subscribe-snippet, .blog-subscribe-snippet-inline { margin: 2.5em 0; }
 
 /* ── Motion and focus ─────────────────────────────────────────────────── */
+/* Slow and minimal: sections fade in once; nothing bounces or loops. */
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.animate-slide-up { animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* Scroll reveal (components/site/Reveal.tsx). Hidden only under
    html.reveal-ready, which the script adds after marking what's already on
-   screen, so no-JS visitors and crawlers see everything. Only opacity and
-   transform move, which the browser animates cheaply. */
-html.reveal-ready .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
-/* Transitions only on the way in, so hiding below-the-fold content when the
-   script starts is instant rather than a visible fade-out. */
+   screen, so no-JS visitors and crawlers see everything. */
+html.reveal-ready .reveal:not(.is-in) { opacity: 0; transform: translateY(14px); }
 html.reveal-ready .reveal.is-in {
   transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
-/* The one idea: a mint line draws across the three parts and a node lights
-   up at each as the line reaches it. Without JS, the line and nodes are
-   simply there. */
+/* A forest line draws across three parts (older pages). Without JS, the line
+   and nodes are simply there. */
 .parts-line { position: relative; }
 .parts-line::before {
   content: '';
@@ -454,7 +503,7 @@ html.reveal-ready .reveal.is-in {
   top: 0;
   z-index: 1;
   height: 1px;
-  background: var(--primary-mint);
+  background: var(--forest);
   transform-origin: left center;
 }
 .parts-line > li { position: relative; }
@@ -466,7 +515,8 @@ html.reveal-ready .reveal.is-in {
   z-index: 2;
   width: 9px;
   height: 9px;
-  background: var(--primary-mint);
+  border-radius: 999px;
+  background: var(--forest);
 }
 html.reveal-ready .parts-line.reveal:not(.is-in) { opacity: 1; transform: none; }
 html.reveal-ready .parts-line.reveal:not(.is-in)::before { transform: scaleX(0); }
@@ -479,8 +529,6 @@ html.reveal-ready .parts-line.reveal.is-in > li {
     opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* Same specificity as the transition shorthands above and placed after them,
-   so the delays aren't reset to 0 by the shorthand. */
 html.reveal-ready .parts-line.reveal.is-in > li:nth-child(1),
 html.reveal-ready .parts-line.reveal.is-in > li:nth-child(1)::before { transition-delay: 0.1s; }
 html.reveal-ready .parts-line.reveal.is-in > li:nth-child(2),
@@ -488,11 +536,7 @@ html.reveal-ready .parts-line.reveal.is-in > li:nth-child(2)::before { transitio
 html.reveal-ready .parts-line.reveal.is-in > li:nth-child(3),
 html.reveal-ready .parts-line.reveal.is-in > li:nth-child(3)::before { transition-delay: 1s; }
 
-/* Small hover and press touches */
-.btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
-a.card { transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-a.card:hover { transform: translateY(-3px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -502,23 +546,23 @@ a.card:hover { transform: translateY(-3px); }
     transition-duration: 0.01ms !important;
   }
   .tile:hover img { transform: none; }
-  a.card:hover, .btn:active { transform: none; }
+  .btn:active { transform: none; }
 }
 
-:focus-visible { outline: 2px solid var(--primary-mint); outline-offset: 2px; }
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--primary-mint); outline-offset: 0; }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.sec-mint :focus-visible, .sec-forest :focus-visible, .sec-footer :focus-visible { outline-color: var(--paper); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
 
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 200;
-  background: var(--primary-mint);
-  color: var(--rich-black);
-  font-weight: 700;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  background: var(--warm-black);
+  color: var(--paper);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 999px;
   padding: 10px 18px;
 }
 .skip-link:focus { left: 8px; top: 8px; }

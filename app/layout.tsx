@@ -14,7 +14,9 @@ import Reveal from "@/components/site/Reveal";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  // 400 text, 500 display, 600 headlines and wordmark. 700 stays only for
+  // older pages that still ask for bold, so the browser does not fake it.
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-montserrat",
   preload: true,
@@ -39,7 +41,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#001823',
+  themeColor: '#F6F4EE',
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';

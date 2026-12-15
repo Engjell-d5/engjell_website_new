@@ -129,6 +129,8 @@ export function createMetadata({
         },
     icons: {
       icon: [
+        // The ER monogram on forest (docs/redesign-2026-12/brand/favicon.svg).
+        { url: '/brand/favicon.svg', type: 'image/svg+xml' },
         { url: '/favicon.ico', sizes: 'any' },
         { url: '/icon.png', type: 'image/png', sizes: '32x32' },
         { url: '/android-launchericon-192-192.png', type: 'image/png', sizes: '192x192' },
