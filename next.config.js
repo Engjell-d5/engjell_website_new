@@ -77,7 +77,7 @@ const nextConfig = {
       // the founder questions into the Building in Albania guide, and the
       // contact page into the form on /work.
       { source: '/ai-guide', destination: '/journal', permanent: true },
-      { source: '/founder-questions', destination: '/building-in-albania', permanent: true },
+      { source: '/founder-questions', destination: '/building-in-albania#questions', permanent: true },
       { source: '/contact', destination: '/work#contact', permanent: true },
     ];
   },
