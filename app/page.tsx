@@ -119,11 +119,11 @@ export default async function Home() {
             <div className="min-w-0 flex-[1_1_560px] animate-slide-up">
               <span className="chip">Tirana, Albania</span>
               <h1 className="mt-6 text-balance text-[clamp(46px,5.3vw,80px)] leading-[0.94] tracking-[0.012em]">
-                {/* Picked by him 2026-11-12, replacing "Most service businesses are
-                    only as big as their founder. Mine was too." AI integration
-                    consultancy is the core offer, so the buttons lead there. */}
-                Building from Albania,{' '}
-                <span className="text-[var(--primary-mint)]">for the rest of the world.</span>
+                {/* Picked by him 2026-12-15, replacing "Building from Albania, for
+                    the rest of the world." AI integration consultancy is the
+                    core offer, so the buttons lead there. */}
+                Entrepreneur. Investor. Founder of division5.{' '}
+                <span className="text-[var(--primary-mint)]">Building businesses since 23.</span>
               </h1>
               <p className="lede mt-7 max-w-[33em]">
                 I started division5 in Tirana in 2015. I was 23, with no money and no network. Today it
