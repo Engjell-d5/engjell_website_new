@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { formatDateShort } from '@/lib/format';
 import { readingTimeMinutes } from '@/lib/reading-time';
@@ -15,60 +14,49 @@ export interface JournalItem {
 }
 
 /**
- * The journal as a ruled list: date and topic in the margin, the headline in
- * Bebas, the excerpt underneath, a small picture on the right on wide
- * screens. Shared by the homepage, /journal and the category pages so the
- * three can never drift apart again.
+ * Essays as a grid of paper cards: topic and kind on top, the title, the
+ * byline at the foot (docs/redesign-2026-12/pages/notes.html). Shared by
+ * /journal and the topic pages so the two never drift apart.
  */
 export default function JournalList({
   items,
-  showImages = true,
-  priorityFirst = false,
+  pinnedSlug,
 }: {
   items: JournalItem[];
-  showImages?: boolean;
+  /** Marks one card "Start here". */
+  pinnedSlug?: string | null;
+  /** Kept for callers; cards carry no images. */
   priorityFirst?: boolean;
+  showImages?: boolean;
 }) {
   return (
-    <ul className="border-b border-[var(--line)]">
-      {items.map((b, i) => {
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((b) => {
         const minutes = b.content ? readingTimeMinutes(b.content) : null;
+        const pinned = pinnedSlug && b.slug === pinnedSlug;
         return (
-          <li key={b.id}>
+          <li key={b.id} className="flex">
             <Link
               href={`/journal/${b.slug}`}
-              className="group flex flex-wrap items-start gap-x-10 gap-y-2 border-t border-[var(--line)] py-7"
+              className="group flex min-h-[220px] w-full flex-col gap-3.5 rounded-card border border-stone bg-card p-7 transition-colors hover:border-ink"
             >
-              <p className="meta mt-1.5 flex-[0_0_170px] leading-relaxed">
-                {b.publishedAt && (
-                  <time dateTime={new Date(b.publishedAt).toISOString()} className="block">
-                    {formatDateShort(b.publishedAt)}
-                  </time>
-                )}
-                <span className="block font-semibold text-[var(--accent-text)]">{b.category}</span>
-                {minutes !== null && <span className="block">{minutes} min read</span>}
+              <p className="eyebrow eyebrow-muted">
+                {pinned ? <span className="text-forest">Start here</span> : b.category || 'Essay'}
+                {' · Essay'}
               </p>
-              <div className="min-w-0 flex-[1_1_440px]">
-                <h3 className="text-[clamp(28px,2.4vw,36px)] leading-[1.04] tracking-[0.03em] transition-colors group-hover:text-[var(--accent-text)]">
-                  {b.title}
-                </h3>
-                {b.excerpt && (
-                  <p className="mt-2 max-w-[44em] text-[15px] leading-relaxed text-[var(--text)]">{b.excerpt}</p>
+              <h3 className="text-[clamp(22px,2vw,26px)] font-medium leading-[1.2] tracking-[-0.015em] text-ink transition-colors group-hover:text-forest">
+                {b.title}
+              </h3>
+              <p className="mt-auto text-[14px] text-warm-muted">
+                By Engjell Rraklli
+                {b.publishedAt && (
+                  <>
+                    {' · '}
+                    <time dateTime={new Date(b.publishedAt).toISOString()}>{formatDateShort(b.publishedAt)}</time>
+                  </>
                 )}
-              </div>
-              {showImages && b.imageUrl && (
-                <div className="relative hidden aspect-[3/2] w-[180px] shrink-0 overflow-hidden bg-[var(--deep)] lg:block">
-                  <Image
-                    src={b.imageUrl}
-                    alt=""
-                    fill
-                    quality={85}
-                    sizes="180px"
-                    priority={priorityFirst && i === 0}
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                </div>
-              )}
+                {minutes !== null && ` · ${minutes} min`}
+              </p>
             </Link>
           </li>
         );
