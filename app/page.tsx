@@ -58,16 +58,9 @@ const RECEIPTS = [
 ];
 
 
+// The AI Integration Sprint led this list from 2026-11-12 until he took it
+// off the site on 2026-12-15 (/ai-sprint now redirects to /work).
 const OFFERS = [
-  {
-    // His core offer since 2026-11-12, so it leads.
-    href: '/ai-sprint',
-    for: 'For any business adding AI',
-    title: 'The AI Integration Sprint',
-    body: 'Four remote sessions over two weeks with you and your leadership team. We figure out where AI fits in your business and what to do first. If you run a service business, we start by productizing what you sell. You get a written plan at the end.',
-    fact: '€7,500 fixed. If the first session isn’t useful, we stop and you pay nothing.',
-    go: 'How the sprint works',
-  },
   {
     // Replaced angel investing here: an engineering team is what most visitors
     // can actually buy, and investing is the least important of his positions
@@ -186,9 +179,9 @@ export default async function Home() {
         <div className="wrap pad-y">
           <SectionLabel>Work with me</SectionLabel>
           <h2 id="work-title" className="h-section mt-3.5">
-            Three ways to work together
+            Two ways to work together
           </h2>
-          <div className="reveal-stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal-stagger mt-10 grid gap-5 md:grid-cols-2">
             {OFFERS.map((o) => (
               <Link key={o.href} href={o.href} className="card">
                 <p className="label">{o.for}</p>

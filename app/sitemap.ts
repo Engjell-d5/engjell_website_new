@@ -48,11 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: { en: `${baseUrl}/ai-guide`, sq: `${baseUrl}/sq/udhezuesi-ai` } },
     },
     {
-      url: `${baseUrl}/ai-sprint`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/invest`,
       changeFrequency: 'monthly',
       priority: 0.9,

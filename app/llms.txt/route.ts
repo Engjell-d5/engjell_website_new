@@ -2,7 +2,7 @@ import { getBlogs } from '@/lib/data';
 import { EXPERTISE } from '@/lib/expertise';
 import { BIOS, ONE_LINE } from '@/lib/bio';
 import { SQ_ESSAYS, SQ_ONE_LINE } from '@/lib/sq';
-import { AI_SPRINT_PRICE, START_HERE_SLUG } from '@/lib/site';
+import { START_HERE_SLUG } from '@/lib/site';
 import { VENTURES } from '@/lib/ventures';
 import { PRESS } from '@/lib/press';
 import { SPEAKING_CREDITS, GUEST_APPEARANCES, JURY_AND_MENTORING } from '@/lib/speaking';
@@ -13,7 +13,7 @@ import { SPEAKING_CREDITS, GUEST_APPEARANCES, JURY_AND_MENTORING } from '@/lib/s
  * AI visibility sweeps showed assistants either couldn't find him at all or
  * pieced him together from third-party pages. This gives them the facts and
  * the pages to cite in one fetch. Every line comes from a constant the pages
- * themselves render (bio, ventures, sprint price, journal list), so it can't
+ * themselves render (bio, ventures, journal list), so it can't
  * drift from the site. Per request for the same reason as app/sitemap.ts: the
  * Docker build has no DATABASE_URL, so a build-time file would list no posts.
  */
@@ -51,7 +51,6 @@ export async function GET() {
     '',
     // Ordered by what matters most to him; investing is deliberately last.
     '## Work with him',
-    line('The AI Integration Sprint', '/ai-sprint', `his core offer: AI integration consultancy for any business. Four remote sessions with the leadership team to map processes and data, design the first AI agents and who approves them, and leave with a written plan; service businesses start by productizing what they sell. Fixed price ${AI_SPRINT_PRICE}; stop after session one and pay nothing.`),
     line('Speaking', '/speaking', 'book him for a conference talk, panel, workshop or podcast: running AI agents inside a real service business, bootstrapped growth, and the Albanian and Balkan tech ecosystem.'),
     `- [An engineering team through division5](https://division5.co/en/staff-augmentation): vetted AI-native engineers from Albania, Kosovo and the Balkans, one engineer or a whole team.`,
     line('Will AI 10x your business? (free guide)', '/ai-guide', 'ten pages, any business: five steps to put AI in, in the order that works, and the three things that make it hard. Also in Albanian.'),
@@ -59,7 +58,7 @@ export async function GET() {
     line('Productize and Scale playbook', '/playbook', 'free working playbook for service founders: eight steps to productize a service and find where it is stuck.'),
     line('Podcast: Scaling the Unscalable', '/podcast', 'how European service companies (agencies, consultancies, dev shops) use AI to productize what they sell and change how their teams work; founder and CTO guests, in English, new season from January 2027.'),
     line('About', '/about', 'his story, from founding division5 in May 2015 at 23 to today.'),
-    line('Contact', '/contact', 'for a talk, the sprint, a team, or anything else.'),
+    line('Contact', '/contact', 'for a talk, a team, or anything else.'),
     line('Angel investing', '/invest', 'B2B productized services and services-as-software built in Albania or Kosovo for international markets; division5 selects three companies in 2027, early-stage founders welcome, with office space, marketing and sales support, mentoring and financing.'),
     '',
     '## Stages',

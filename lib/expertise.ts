@@ -30,7 +30,7 @@ export const EXPERTISE: ExpertiseArea[] = [
   },
   {
     name: 'Scaling service businesses',
-    body: 'I spent eight years as the bottleneck in my own service business before I learned how to get out of the way. The playbook and the AI Integration Sprint came out of that.',
+    body: 'I spent eight years as the bottleneck in my own service business before I learned how to get out of the way. The playbook came out of that.',
     link: { href: '/playbook', label: 'The free playbook' },
   },
   {

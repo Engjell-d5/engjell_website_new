@@ -6,7 +6,7 @@
  * three speaker bios), each a list of activities: founded this, builds that,
  * hosts a podcast. Lists don't stick. One idea does, and every part of the
  * work answers it: division5 is the people, divisionAI the systems, the
- * Sprint and playbook the method, the podcast and talks where it is told.
+ * guides and playbook the method, the podcast and talks where it is told.
  *
  * Header, metadata, Person schema, /speaking and /llms.txt all read from
  * here. Paste the same text into LinkedIn, X, YouTube, podcast and conference
@@ -34,8 +34,8 @@ export const ONE_LINE =
 // old medium or long bio need the new text pasted in.
 export const BIOS = {
   short: `${ONE_LINE} He founded division5 and divisionAI, and hosts the podcast Scaling the Unscalable.`,
-  medium: `${ONE_LINE} He founded division5 in 2015, a marketplace that places vetted AI-native engineers from the Balkans with companies across Europe, and divisionAI, which makes business software with AI agents built in. He works with companies through a fixed-price AI sprint, speaks about running AI agents inside division5, and hosts the podcast Scaling the Unscalable.`,
-  long: `${ONE_LINE} He became an entrepreneur at 21 and founded division5 in 2015, at 23, with no money and no network. Nine other businesses he started along the way failed. He spent eight years as the bottleneck in his own company before he learned to get out of the way. Today division5 is a staffing marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. AI agents do most of the legwork there, and a person signs off on everything that goes out. divisionAI builds the same kind of systems for other companies. He works with other businesses through the AI Integration Sprint and a free guide, and for service businesses that starts with productizing what they sell. He writes about the limits founders set for themselves, hosts the podcast Scaling the Unscalable, and speaks about AI in operations, bootstrapping, and the tech scene in Albania and the Balkans.`,
+  medium: `${ONE_LINE} He founded division5 in 2015, a marketplace that places vetted AI-native engineers from the Balkans with companies across Europe, and divisionAI, which makes business software with AI agents built in. He speaks about running AI agents inside division5 and hosts the podcast Scaling the Unscalable.`,
+  long: `${ONE_LINE} He became an entrepreneur at 21 and founded division5 in 2015, at 23, with no money and no network. Nine other businesses he started along the way failed. He spent eight years as the bottleneck in his own company before he learned to get out of the way. Today division5 is a staffing marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. AI agents do most of the legwork there, and a person signs off on everything that goes out. divisionAI builds the same kind of systems for other companies. He wrote a free guide to bringing AI into any business, and a free playbook for service businesses on productizing what they sell. He writes about the limits founders set for themselves, hosts the podcast Scaling the Unscalable, and speaks about AI in operations, bootstrapping, and the tech scene in Albania and the Balkans.`,
 };
 
 export function wordCount(text: string): number {

@@ -149,7 +149,7 @@ export const SQ_EXPERTISE = [
   },
   {
     name: 'Rritja e bizneseve të shërbimeve',
-    body: 'Kalova tetë vjet si pengesa në biznesin tim të shërbimeve, derisa mësova si ta nxjerr veten prej saj. Playbook-u dhe AI Integration Sprint janë diagnostikat që dolën nga kjo përvojë.',
+    body: 'Kalova tetë vjet si pengesa në biznesin tim të shërbimeve, derisa mësova si ta nxjerr veten prej saj. Playbook-u është diagnostika që doli nga kjo përvojë.',
     link: { href: '/playbook', label: 'Playbook-u falas (në anglisht)' },
   },
   {

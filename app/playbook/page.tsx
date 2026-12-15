@@ -136,12 +136,11 @@ export default function PlaybookPage() {
           <div className="min-w-0 flex-[1_1_480px]">
             <SectionLabel>Rather not do it alone?</SectionLabel>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
-              I go through this with leadership teams in{' '}
-              <Link href="/ai-sprint" className="text-link">
-                the AI Integration Sprint
+              For plenty of people the playbook is enough. If you want to talk it through,{' '}
+              <Link href="/contact" className="text-link">
+                write to me
               </Link>
-              , remotely over two weeks. For a service business it starts with productizing what you sell,
-              then puts AI in the right order. That said, for plenty of people the playbook is enough.
+              .
             </p>
           </div>
         </div>

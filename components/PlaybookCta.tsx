@@ -80,16 +80,15 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
           <Download size={18} aria-hidden="true" />
           Download the PDF
         </a>
-        {/* The one moment worth mentioning the paid version: they have just
-            committed to reading it, and this is the only screen where that is
-            true. Deliberately quiet, and after the download rather than
-            instead of it. */}
+        {/* This pointed to the AI Integration Sprint until it was taken off
+            the site on 2026-12-15. Deliberately quiet, and after the download
+            rather than instead of it. */}
         <p className="mt-6 max-w-[52ch] border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-[var(--muted)]">
-          Want to go through it with your team instead of alone?{' '}
-          <a href="/ai-sprint" className="text-link">
-            The AI Integration Sprint
-          </a>{' '}
-          does that in two weeks, remotely. It starts with what you sell, then puts AI in the right order.
+          Questions while you work through it?{' '}
+          <a href="/contact" className="text-link">
+            Write to me
+          </a>
+          .
         </p>
       </div>
     );

@@ -61,7 +61,6 @@ export interface InvestCopy {
   notForTitle: string;
   notForIntro: string;
   notFor: string[];
-  sprint: ReactNode;
   applyLabel: string;
   applyTitle: string;
   applyBody: ReactNode[];
@@ -211,16 +210,6 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Businesses with no plan to sell beyond Albania and Kosovo. They can be good businesses, but they can only grow as big as the local market, and I can’t change that',
       'Anyone who wants the money but not the help. The help is the most useful part of what I offer',
     ],
-    sprint: (
-      <>
-        If that’s you, the work is still worth doing.{' '}
-        <Link href="/ai-sprint" className="text-link">
-          The AI Integration Sprint
-        </Link>{' '}
-        is the same four sessions I’d run with a company I invested in, just without the investment, and anyone
-        can book it, wherever they are.
-      </>
-    ),
     applyLabel: 'Apply',
     applyTitle: 'Nine questions, most of them one line',
     applyBody: [
@@ -385,16 +374,6 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Biznese pa plan për të shitur përtej Shqipërisë dhe Kosovës. Biznese të mira, por tavani është ekonomia vendase dhe unë nuk mund ta ngre për ju',
       'Kushdo që kërkon vetëm para, pa përfshirje. Nëse do të mjaftonin paratë, nuk do t’ju duhesha pikërisht unë',
     ],
-    sprint: (
-      <>
-        Nëse e njihni veten në njërën prej tyre, puna vetë ia vlen gjithsesi.{' '}
-        <Link href="/ai-sprint" className="text-link" hrefLang="en">
-          AI Integration Sprint
-        </Link>
-        {enOnly} përbëhet nga të njëjtat katër seanca që do të zhvilloja me një kompani ku kam investuar, pa
-        investimin, dhe është i hapur për këdo, kudo.
-      </>
-    ),
     applyLabel: 'Apliko',
     applyTitle: 'Nëntë pyetje, shumica me një rresht',
     applyBody: [

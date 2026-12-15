@@ -3,11 +3,10 @@
 import { useState } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
 
-const TOPICS = ['AI integration sprint', 'Speaking', 'Consulting', 'Partnership', 'Other'] as const;
+const TOPICS = ['Speaking', 'Consulting', 'Partnership', 'Other'] as const;
 
-// The sprint page preselects its own topic so those enquiries arrive tagged
-// rather than as generic consulting, which is the difference between a lead
-// you can price and one you have to interrogate first.
+// A page can preselect a topic so those enquiries arrive tagged. The AI
+// Integration Sprint page did this until it was removed on 2026-12-15.
 type Topic = (typeof TOPICS)[number];
 
 export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } = {}) {

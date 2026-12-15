@@ -96,15 +96,10 @@ export default function FounderQuestionsPage({ locale }: { locale: FqLocale }) {
             <p className="mt-5 text-[17px] leading-relaxed text-[var(--text)]">{c.formNote}</p>
             <p className="mt-3 text-[15px] leading-relaxed text-[var(--text)]">
               {c.relatedBefore}
-              <Link href="/ai-sprint" className="text-link" hrefLang="en">
-                {c.sprintLink}
-              </Link>
-              {c.relatedMiddle}
               <Link href={locale === 'sq' ? '/sq/investim' : '/invest'} className="text-link" hrefLang={locale}>
                 {c.investLink}
               </Link>
               {c.relatedAfter}
-              {c.englishNote && <span className="text-[var(--muted)]"> {c.englishNote}</span>}
             </p>
             <div className="mt-10">
               <FounderQuestionsForm locale={locale} />

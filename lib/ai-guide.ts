@@ -2,7 +2,8 @@
  * The free guide "Will AI 10x your business?" (EN) / "A do ta bëjë AI
  * biznesin tuaj x10?" (SQ), added 2026-11-12.
  *
- * The lead magnet for his core offer, AI integration consultancy (/ai-sprint).
+ * It was the lead magnet for the AI Integration Sprint until that was taken
+ * off the site on 2026-12-15; it now points readers to /contact.
  * It is for any business, unlike the Productize and Scale playbook, which is
  * for service founders only. The content is his five steps from the BNA 2026
  * deck; the PDFs are rendered from content/lead-magnets/will-ai-10x-your-
@@ -39,8 +40,8 @@ export interface GuideCopy {
   hard: string;
   helpLabel: string;
   helpTitle: string;
-  aiSprint: string;
-  aiSprintLink: string;
+  helpBody: string;
+  helpLink: string;
   serviceTitle: string;
   service: string;
   serviceLink: string;
@@ -72,14 +73,14 @@ export const AI_GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
       ['Add automation workflows', 'Last, and only for the steps that follow a fixed rule every time.'],
     ],
     hard: 'Plus the three things that make it hard: doing it well without spending a fortune, trusting an agent to act for you, and knowing when you have too much AI, or too little.',
-    helpLabel: 'Do it with me',
+    helpLabel: 'Talk to me',
     helpTitle: 'Rather not do it alone?',
-    aiSprint:
-      'This is what I do with companies. In the AI Integration Sprint we go through these five steps for your business, in four remote sessions over two weeks, and you get a written plan at the end.',
-    aiSprintLink: 'The AI Integration Sprint',
+    helpBody:
+      'If you want to talk through where AI fits in your business, write to me. I read every message.',
+    helpLink: 'Get in touch',
     serviceTitle: 'Run a service business?',
     service:
-      'Then the sprint starts by productizing what you sell, so AI goes onto work that repeats. If you’d rather do that part yourself, the Productize and Scale playbook is free.',
+      'Then start by productizing what you sell, so AI goes onto work that repeats. The Productize and Scale playbook covers that part, and it’s free.',
     serviceLink: 'Productize and Scale',
     metaTitle: 'Will AI 10x your business? A free guide',
     metaDescription:
@@ -104,14 +105,14 @@ export const AI_GUIDE_COPY: Record<GuideLocale, GuideCopy> = {
       ['Shtoni workflow-e automatizimi', 'Të fundit, dhe vetëm për hapat që ndjekin një rregull fiks çdo herë.'],
     ],
     hard: "Dhe tri gjërat që e bëjnë të vështirë: ta bësh mirë me kosto të ulët, t'i besosh një agjenti të veprojë si ti, dhe të gjesh balancën mes shumë AI-je dhe shumë pak.",
-    helpLabel: 'Bëjeni me mua',
+    helpLabel: 'Flisni me mua',
     helpTitle: 'Nuk doni ta bëni vetëm?',
-    aiSprint:
-      'Kjo është puna që bëj me kompanitë. Në AI Integration Sprint, katër seanca online në dy javë, i kalojmë këta pesë hapa për biznesin tuaj dhe dilni me një plan të shkruar.',
-    aiSprintLink: 'AI Integration Sprint',
+    helpBody:
+      'Nëse doni të flasim se ku hyn AI në biznesin tuaj, më shkruani. I lexoj të gjitha mesazhet.',
+    helpLink: 'Më shkruani',
     serviceTitle: 'Keni një biznes shërbimesh?',
     service:
-      'Sprint-i nis me produktizimin e asaj që shitni, që AI të vendoset mbi punë që përsëritet. Versioni falas i kësaj pjese është playbook-u Productize and Scale.',
+      'Atëherë nisni me produktizimin e asaj që shitni, që AI të vendoset mbi punë që përsëritet. Playbook-u Productize and Scale e mbulon këtë pjesë dhe është falas.',
     serviceLink: 'Productize and Scale',
     englishNote: 'Faqet e mësipërme janë në anglisht.',
     metaTitle: 'A do ta bëjë AI biznesin tuaj x10? Udhëzues falas',

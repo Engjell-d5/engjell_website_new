@@ -73,14 +73,11 @@ export interface FounderQuestionsCopy {
   sentBody: string;
   errorGeneric: string;
   fileName: string;
-  /** One line under the form intro pointing at the two offers. */
+  /** One line under the form intro pointing at angel investing. It named the
+   * AI Integration Sprint too until that was taken off the site on 2026-12-15. */
   relatedBefore: string;
-  sprintLink: string;
-  relatedMiddle: string;
   investLink: string;
   relatedAfter: string;
-  /** Only on the Albanian page: the linked pages are in English. */
-  englishNote?: string;
   metaTitle: string;
   metaDescription: string;
 }
@@ -199,9 +196,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     errorGeneric:
       'Something went wrong on our side. Your answers are still saved in this browser. Please try again, or email info@engjellrraklli.com.',
     fileName: 'founder-questions.txt',
-    relatedBefore: 'The two ways I work with founders are ',
-    sprintLink: 'the AI Integration Sprint',
-    relatedMiddle: ' and ',
+    relatedBefore: 'I also back founders through ',
     investLink: 'angel investing',
     relatedAfter: '.',
     metaTitle: '23 questions for founders',
@@ -321,12 +316,9 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     errorGeneric:
       'Diçka shkoi keq nga ana jonë. Përgjigjet janë ende të ruajtura në këtë shfletues. Provoni përsëri, ose shkruani te info@engjellrraklli.com.',
     fileName: 'pyetje-per-themeluesit.txt',
-    relatedBefore: 'Me themeluesit punoj në dy mënyra: ',
-    sprintLink: 'AI Integration Sprint',
-    relatedMiddle: ' dhe ',
-    investLink: 'investimi angel',
+    relatedBefore: 'Themeluesit i mbështes edhe përmes ',
+    investLink: 'investimit angel',
     relatedAfter: '.',
-    englishNote: 'Faqja e sprintit është në anglisht.',
     metaTitle: '23 pyetje për themeluesit',
     metaDescription:
       'Pyetjet që Engjëll Rraklli i bën çdo themeluesi që kërkon ndihmën e tij si konsulent ose investitor. Përgjigjuni për veten, dhe dërgojini nëse doni mendimin e tij.',

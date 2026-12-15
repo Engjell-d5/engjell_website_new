@@ -17,22 +17,13 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 export const metadata: Metadata = createMetadata({
   title: 'Work with Engjell Rraklli',
   description:
-    'Work with Engjell Rraklli: an AI integration sprint for your business, an engineering team through division5, a talk at your event, or angel investment.',
+    'Work with Engjell Rraklli: an engineering team through division5, a talk at your event, or angel investment.',
   path: '/work',
 });
 
+// The AI Integration Sprint led this list from 2026-11-12 until he took it
+// off the site on 2026-12-15 (/ai-sprint now redirects here).
 const OFFERS = [
-  {
-    // His core offer since 2026-11-12, so it leads. The Constraint Sprint was
-    // merged into it the same day (service businesses productize in session one).
-    href: '/ai-sprint',
-    image: '/photos/studio-ringlight.jpg',
-    for: 'For any business adding AI',
-    title: 'The AI Integration Sprint',
-    body: 'Four remote sessions over two weeks with you and your leadership team. We go through your processes and your data, decide where AI fits and what comes first, and design the first agents, including who approves their work. Service businesses start by productizing what they sell. You get a written plan at the end.',
-    facts: ['€7,500 fixed', 'Four sessions, two weeks, remote', 'Stop after session one and pay nothing'],
-    go: 'How the sprint works',
-  },
   {
     // The business that pays the salaries, and the one a visitor here is most
     // likely to buy. Every fact is published on division5.co's own page.
@@ -76,7 +67,7 @@ export default function WorkPage() {
         size="md"
         title={
           <>
-            Four ways to <span className="text-[var(--primary-mint)]">work together</span>
+            Three ways to <span className="text-[var(--primary-mint)]">work together</span>
           </>
         }
         lede={

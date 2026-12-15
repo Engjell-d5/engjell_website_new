@@ -193,9 +193,6 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
               </li>
             ))}
           </ul>
-          {/* Readers who recognise themselves above should not leave with
-              nothing; the sprint is the same work without the investment. */}
-          <p className="mt-10 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">{c.sprint}</p>
         </div>
       </section>
 

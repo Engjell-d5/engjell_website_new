@@ -19,11 +19,6 @@ export function yearsOfHiring(): number {
   return new Date().getFullYear() - HIRING_SINCE_YEAR;
 }
 
-// The AI Integration Sprint's fixed price (/ai-sprint, /llms.txt): four remote
-// sessions over two weeks. Set 2026-11-12, when the Constraint Sprint (same
-// price) was merged into it.
-export const AI_SPRINT_PRICE = '€7,500';
-
 // Journal listing config, shared by app/journal/page.tsx and app/sitemap.ts so
 // the two can never disagree about how many pages exist.
 export const POSTS_PER_PAGE = 10;

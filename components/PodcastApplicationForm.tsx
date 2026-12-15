@@ -10,8 +10,7 @@ import { Mic, Send } from 'lucide-react';
  * them open text boxes ("Your vision", "Tell me about yourself"), and had
  * received zero applications. This asks for what a host actually needs to
  * decide: who you are, where to look, which of the two Season 2 formats
- * fits, and one question that is the show's idea in miniature. A Teardown
- * applicant is also exactly who the AI Integration Sprint is for.
+ * fits, and one question that is the show's idea in miniature.
  *
  * 2026-12-11: formats and questions reworded for the January 2027 relaunch
  * (European service companies using AI to productize and change how teams

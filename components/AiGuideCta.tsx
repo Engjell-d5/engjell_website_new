@@ -31,11 +31,11 @@ export default function AiGuideCta() {
         </Link>
       </div>
       <p className="mt-6 max-w-[52ch] border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-[var(--muted)]">
-        Rather do it with me?{' '}
-        <Link href="/ai-sprint" className="text-link">
-          The AI Integration Sprint
-        </Link>{' '}
-        goes through the same steps for your business.
+        Questions about your own business?{' '}
+        <Link href="/contact" className="text-link">
+          Write to me
+        </Link>
+        .
       </p>
     </aside>
   );

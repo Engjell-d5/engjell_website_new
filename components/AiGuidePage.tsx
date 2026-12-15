@@ -117,9 +117,9 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
             <h2 id="help" className="mt-3.5 text-[clamp(36px,3.4vw,50px)] leading-[0.98]">
               {c.helpTitle}
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">{c.aiSprint}</p>
-            <Link href="/ai-sprint" className="btn btn-primary mt-6" hrefLang="en">
-              {c.aiSprintLink}
+            <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">{c.helpBody}</p>
+            <Link href="/contact" className="btn btn-primary mt-6" hrefLang="en">
+              {c.helpLink}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
