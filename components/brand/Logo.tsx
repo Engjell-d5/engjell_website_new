@@ -8,10 +8,10 @@
  * with `tone` (or a text colour on a parent when tone="current").
  */
 
-/** Monogram outline, viewBox 0 0 135.38 100. Same path as public/brand/er-monogram-*.svg. */
+/** Monogram outline (the bold joined ER), viewBox 0 0 125.83 100. Same path as public/brand/er-monogram-*.svg. */
 export const MONOGRAM_PATH =
-  'M0 0H15V100H0ZM0 0H101V13.5H0ZM0 43.25H50V56.75H0ZM0 86.5H60V100H0ZM72 0H87V100H72ZM101 0A32.38 28.38 0 0 1 101 56.75H79.5V43.25H101A17.68 14.88 0 0 0 101 13.5H79.5V0ZM89 50L106.5 50L135.38 100L117.53 100Z';
-export const MONOGRAM_RATIO = 135.38 / 100;
+  'M0 0H21.15V100H0ZM0 0H75V21.15H0ZM0 39.42H38.46V60.58H0ZM0 78.85H41.35V100H0ZM53.85 0H75V100H53.85ZM64.42 0H80.96V21.15H64.42ZM64.42 47.12H80.96V68.27H64.42ZM80.77 0A34.13 34.13 0 0 1 80.77 68.27H80.58V47.12H80.77A12.98 12.98 0 0 0 80.77 21.15H80.58V0ZM75 47.12L98.9 47.12L125.83 100L101.92 100Z';
+export const MONOGRAM_RATIO = 125.83 / 100;
 
 const TONES = {
   ink: '#1A1813',
@@ -38,7 +38,7 @@ export function Monogram({
     <svg
       width={+(height * MONOGRAM_RATIO).toFixed(2)}
       height={height}
-      viewBox="0 0 135.38 100"
+      viewBox="0 0 125.83 100"
       className={`block shrink-0 ${className}`}
       role={title ? 'img' : undefined}
       aria-label={title}

@@ -18,7 +18,7 @@ Design references and brand direction for the engjellrraklli.com redesign, agree
 | `pages/work.html` | `/work` | Three ways to work together + contact form; `/contact` redirects here |
 | `pages/press.html` | `/press` (new) | Fact sheet, three bios that open with the same sentence, photos, logo downloads, coverage |
 | `pages/building-in-albania.html` | `/building-in-albania` (new) | Outline only; chapter text still to be written with Engjell |
-| `pages/logo-system.html` | none | The monogram, wordmark, lockups, colour versions, favicon and avatars |
+| [Design canvas: Logos board](https://claude.ai/artifact/BoAM1U5D7UuEHUdGN2q3Gk#artboard-Logos18) | none | The monogram, wordmark, lockups, colour versions, favicon and avatars |
 
 Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `/founder-questions` → `/building-in-albania`, `/contact` → `/work#contact`.
 
@@ -27,7 +27,7 @@ Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `
 - Colours: see `brand/tokens.css`. Mostly warm paper and warm black; forest green is the signature, not the colour of everything. Dark forest only in the footer. No gold, blue, gradients or second accent.
 - Type: Montserrat in sentence case (600 headlines and wordmark, 500 display, 400 text). Bebas Neue only for big numbers. No ALL CAPS headlines (small uppercase labels are fine).
 - Corners: 4px for cards, photos and panels; 0 for full-bleed bands; 999px only for pill buttons and avatars.
-- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses `brand/favicon.svg` (heavier small-size cut).
+- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses brand/favicon.svg (small-size cut with a slightly wider gap). The mark is the bold joined ER (strokes about a fifth of the cap height), chosen by Engjell on 15 Dec over the lighter draft.
 - Motion: slow and minimal; sections fade in once; nothing bounces or loops.
 
 ## Copy rules
