@@ -27,7 +27,7 @@ export const POSTS_PER_PAGE = 10;
 // removed from the feed itself, so it also shifts the pagination maths, which
 // is exactly why the sitemap has to read the same constant.
 // Set to null to turn the slot off.
-export const START_HERE_SLUG: string | null = 'how-to-scale-a-service-business-in-the-ai-era';
+export const START_HERE_SLUG: string | null = 'service-vs-product';
 
 /** Number of paginated /journal pages for a given set of published slugs. */
 export function journalPageCount(publishedSlugs: string[]): number {

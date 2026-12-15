@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { formatDateShort } from '@/lib/format';
-import { readingTimeMinutes } from '@/lib/reading-time';
 
 export interface JournalItem {
   id: string;
@@ -14,49 +13,44 @@ export interface JournalItem {
 }
 
 /**
- * Essays as a grid of paper cards: topic and kind on top, the title, the
- * byline at the foot (docs/redesign-2026-12/pages/notes.html). Shared by
- * /journal and the topic pages so the two never drift apart.
+ * Essays as ruled rows: the title on the left, the category muted on the
+ * right. Shared by /journal and the topic pages so the two never drift apart.
  */
 export default function JournalList({
   items,
   pinnedSlug,
 }: {
   items: JournalItem[];
-  /** Marks one card "Start here". */
+  /** Marks one row "Start here". */
   pinnedSlug?: string | null;
-  /** Kept for callers; cards carry no images. */
+  /** Kept for callers; rows carry no images. */
   priorityFirst?: boolean;
   showImages?: boolean;
 }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="ruled">
       {items.map((b) => {
-        const minutes = b.content ? readingTimeMinutes(b.content) : null;
         const pinned = pinnedSlug && b.slug === pinnedSlug;
         return (
-          <li key={b.id} className="flex">
+          <li key={b.id}>
             <Link
               href={`/journal/${b.slug}`}
-              className="group flex min-h-[220px] w-full flex-col gap-3.5 rounded-card border border-stone bg-card p-7 transition-colors hover:border-ink"
+              className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1.5 py-5"
             >
-              <p className="eyebrow eyebrow-muted">
-                {pinned ? <span className="text-forest">Start here</span> : b.category || 'Essay'}
-                {' · Essay'}
-              </p>
-              <h3 className="text-[clamp(22px,2vw,26px)] font-medium leading-[1.2] tracking-[-0.015em] text-ink transition-colors group-hover:text-forest">
-                {b.title}
-              </h3>
-              <p className="mt-auto text-[14px] text-warm-muted">
-                By Engjell Rraklli
+              <span className="flex min-w-0 flex-[1_1_420px] flex-col gap-1">
+                <span className="text-[clamp(19px,1.7vw,22px)] font-medium leading-[1.3] tracking-[-0.01em] text-ink transition-colors group-hover:text-forest">
+                  {b.title}
+                </span>
                 {b.publishedAt && (
-                  <>
-                    {' · '}
-                    <time dateTime={new Date(b.publishedAt).toISOString()}>{formatDateShort(b.publishedAt)}</time>
-                  </>
+                  <time dateTime={new Date(b.publishedAt).toISOString()} className="text-[14px] text-warm-muted">
+                    {formatDateShort(b.publishedAt)}
+                  </time>
                 )}
-                {minutes !== null && ` · ${minutes} min`}
-              </p>
+              </span>
+              <span className="shrink-0 text-[15px] text-warm-muted">
+                {pinned ? <span className="text-forest">Start here · </span> : null}
+                {b.category || 'Essay'}
+              </span>
             </Link>
           </li>
         );

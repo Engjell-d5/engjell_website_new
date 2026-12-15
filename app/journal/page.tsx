@@ -5,14 +5,95 @@ import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import Pagination from '@/components/Pagination';
 import JournalList from '@/components/site/JournalList';
-import { PageIntro, SectionHead } from '@/components/site/Blocks';
+import SubscribeForm from '@/components/SubscribeForm';
+import { Num, SectionHead } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { toCategorySlug } from '@/lib/category-slug';
 import { splitEpisodeTitle } from '@/lib/format';
 import { journalPageCount, POSTS_PER_PAGE, START_HERE_SLUG } from '@/lib/site';
 
-/* Notes (docs/redesign-2026-12/pages/notes.html). */
+/* Notes on building what lasts. */
+
+const START_HERE = {
+  slug: START_HERE_SLUG ?? 'service-vs-product',
+  title: 'Service vs Product',
+  text: 'I spent years trying to pivot away from services, for three reasons I now know were wrong. Every business scales. Most founders just can’t scale theirs yet.',
+};
+
+// The three themes, each with essays picked by hand. Slugs checked against
+// the published sitemap on 15 Dec 2026; the build has no database, so they
+// are written out rather than looked up.
+const THEMES = [
+  {
+    title: 'Running a service business',
+    line: 'What eleven years of selling services taught me about scaling them.',
+    essays: [
+      {
+        slug: 'service-vs-product',
+        title: 'Service vs Product',
+        line: 'Why I tried to pivot away from services, and why each reason was really about me.',
+      },
+      {
+        slug: 'your-service-is-your-brand',
+        title: 'Your service is your brand',
+        line: 'Your brand isn’t your logo, name or font. It’s what clients experience.',
+      },
+      {
+        slug: 'provide-a-service-people-love-to-share',
+        title: 'Provide a service people love to share',
+        line: 'Four years of growth on referrals alone, with nothing spent on marketing or sales.',
+      },
+      {
+        slug: 'challenges-running-a-service-based-business',
+        title: 'Challenges running a service-based business',
+        line: 'Starting at 23 with no money, no connections and no experience.',
+      },
+    ],
+  },
+  {
+    title: 'Leading people',
+    line: 'Culture, kindness and staying steady while the company grows.',
+    essays: [
+      {
+        slug: 'culture-starts-at-the-top',
+        title: 'Culture starts at the top',
+        line: 'Past 15 people, I wrote our values down and got them wrong.',
+      },
+      {
+        slug: 'kindness-as-the-ultimate-business-hack',
+        title: 'Kindness as the ultimate business hack',
+        line: 'Business gets called a shark tank. After eleven years, I disagree.',
+      },
+      {
+        slug: 'entrepreneurship-is-a-rollercoaster',
+        title: 'Entrepreneurship is a rollercoaster',
+        line: 'Be humble in the highs, and don’t despair in the lows.',
+      },
+    ],
+  },
+  {
+    title: 'Building in Albania',
+    line: 'Why the Silicon Valley playbook doesn’t fit here, and what does.',
+    essays: [
+      {
+        slug: 'the-silicon-valley-illusion',
+        title: 'The Silicon Valley Illusion',
+        line: 'We keep importing a culture built for unlimited venture capital. We don’t need it.',
+      },
+      {
+        slug: 'make-your-journey-purposeful',
+        title: 'Make your journey purposeful',
+        line: 'Careers that let young Albanians build their future at home are purpose enough.',
+      },
+      {
+        slug: 'mirror-mirror-on-the-wall-who-is-the-most-successful-of-them-all',
+        title: 'Mirror mirror on the wall',
+        line: 'Why impact beats vanity metrics, and four questions to ask instead of comparing.',
+      },
+    ],
+  },
+];
 
 // Rendered per request. ISR (revalidate) is wedged in the deployed
 // standalone/proxy environment: pages prerendered empty at build (no
@@ -45,9 +126,9 @@ export async function generateMetadata(
   }
   // Each paginated page canonicalises to itself; only page 1 owns /journal.
   return createMetadata({
-    title: page > 1 ? `Notes, Page ${page}` : 'Notes on Building What Lasts',
+    title: page > 1 ? `Notes, Page ${page}` : 'Notes',
     description:
-      'Essays by Engjell Rraklli on building a profitable company in Albania, running a service business, and leading people. Plus the podcast, Scaling the Unscalable.',
+      'Essays by Engjell Rraklli on running a service business, leading people and building a company in Albania, written from what happened at division5.',
     path: page > 1 ? `/journal?page=${page}` : '/journal',
   });
 }
@@ -103,8 +184,11 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
     ).entries()
   ).map(([slug, name]) => ({ slug, name }));
 
-  const featured = videos.find((v) => v.featured) || videos[0];
-  const episode = featured ? splitEpisodeTitle(featured.title) : null;
+  // The newest episode by date, whatever is featured.
+  const latest = [...videos].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  )[0];
+  const episode = latest ? splitEpisodeTitle(latest.title) : null;
 
   const collectionData = {
     name: 'Engjell Rraklli: Notes on building what lasts',
@@ -123,44 +207,108 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
     },
   };
 
+
   return (
     <main id="main-content">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Notes', url: '/journal' }]} />
       <StructuredData type="CollectionPage" data={collectionData} />
 
-      <PageIntro
-        eyebrow="Notes"
-        title="Notes on building what lasts."
-        lede="Essays on building a profitable company in Albania, running a service business, and leading people. Plus the podcast, Scaling the Unscalable."
-      />
-
-      {/* The guide, page 1 only. It opens on the outline until the chapters are written. */}
-      {page === 1 && (
-        <section className="sec-paper" aria-label="The guide">
-          <div className="wrap pb-[clamp(56px,7vw,88px)]">
-            <article className="sec-forest flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card p-[clamp(28px,4.5vw,56px)]">
-              <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
-                <p className="eyebrow !text-forest-mint">The guide · New</p>
-                <h2 className="h-section !text-white">How to build a profitable company in Albania.</h2>
-                <p className="max-w-[640px] text-[clamp(18px,1.6vw,20px)] leading-normal text-forest-mint">
-                  Everything I learned in eleven years of building division5 from Tirana: what to sell first, who to sell to,
-                  how to hire, and how to stay profitable.
-                </p>
-              </div>
-              <Link href="/building-in-albania" className="btn btn-primary">
-                Read the guide
-              </Link>
-            </article>
+      {/* Hero */}
+      <section className="sec-paper">
+        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+          <div className="flex min-w-0 flex-[1_1_560px] animate-slide-up flex-col gap-7">
+            <p className="eyebrow">Notes</p>
+            <h1 className="h-display font-semibold">Notes on building what lasts.</h1>
+            <p className="lede max-w-[640px]">
+              Essays on running a service business, leading people and building a company in Albania. Written from what
+              happened at division5, including the mistakes.
+            </p>
           </div>
-        </section>
+          <Link
+            href={`/journal/${START_HERE.slug}`}
+            className="group flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(28px,3.4vw,44px)] transition-colors hover:border-ink"
+          >
+            <span className="eyebrow">Start here</span>
+            <span className="text-[clamp(30px,3.2vw,40px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink transition-colors group-hover:text-forest">
+              {START_HERE.title}
+            </span>
+            <span className="text-[17px] leading-[1.6] text-ink-2">{START_HERE.text}</span>
+            <span className="link-rule mt-2">Read the essay →</span>
+          </Link>
+        </div>
+      </section>
+
+      {page === 1 && (
+        <>
+          {/* Read by theme */}
+          <section id="themes" className="sec-paper scroll-mt-20" aria-labelledby="themes-title">
+            <div className="wrap flex flex-col gap-10 pb-[clamp(72px,9vw,112px)]">
+              <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
+                <p className="eyebrow">Read by theme</p>
+                <h2 id="themes-title" className="h-section">
+                  Three things I keep writing about.
+                </h2>
+              </div>
+              <div className="grid gap-x-10 gap-y-14 lg:grid-cols-3">
+                {THEMES.map((t, i) => (
+                  <div key={t.title} className="flex flex-col gap-4">
+                    <Num className="text-[56px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                    <h3 className="text-[clamp(24px,2.2vw,28px)] font-medium leading-[1.15] tracking-[-0.02em]">{t.title}</h3>
+                    <p className="text-[16px] leading-[1.55] text-warm-muted">{t.line}</p>
+                    <ul className="ruled mt-2">
+                      {t.essays.map((e) => (
+                        <li key={e.slug}>
+                          <Link href={`/journal/${e.slug}`} className="group flex flex-col gap-1 py-4">
+                            <span className="text-[17px] font-medium leading-[1.35] text-ink transition-colors group-hover:text-forest">
+                              {e.title}
+                            </span>
+                            <span className="text-[15px] leading-[1.5] text-warm-muted">{e.line}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* The guide */}
+          <section className="sec-paper" aria-labelledby="guide-title">
+            <div className="wrap pb-[clamp(72px,9vw,112px)]">
+              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card border border-stone bg-card p-[clamp(28px,4.5vw,56px)]">
+                <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+                  <p className="eyebrow">The guide · Being written</p>
+                  <h2 id="guide-title" className="h-section">
+                    How to build a profitable company in Albania.
+                  </h2>
+                  <p className="max-w-[680px] text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-ink-2">
+                    Everything eleven years of building division5 from Tirana taught me: what to sell first, who to sell to, how
+                    to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
+                  </p>
+                </div>
+                <Link href="/building-in-albania" className="btn btn-forest">
+                  See the outline
+                </Link>
+              </article>
+            </div>
+          </section>
+        </>
       )}
 
-      <section className="sec-paper" aria-label="Essays">
-        <div className="wrap flex flex-col gap-7 pb-[clamp(80px,9vw,112px)]">
+      {/* Every essay */}
+      <section id="all" className="sec-paper scroll-mt-20" aria-labelledby="all-title">
+        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+          <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
+            <p className="eyebrow">Every essay</p>
+            <h2 id="all-title" className="h-section">
+              Everything I’ve written.
+            </h2>
+          </div>
           <nav aria-label="Browse by topic">
             <ul className="flex flex-wrap gap-2.5">
               <li>
-                <Link href="/journal" className="pill" aria-current={page === 1 ? 'page' : undefined}>
+                <Link href="/journal#all" className="pill" aria-current={page === 1 ? 'page' : undefined}>
                   All
                 </Link>
               </li>
@@ -196,43 +344,65 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
           <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_420px] overflow-hidden rounded-card bg-stone">
             <Image
               src="/photos/podcast.jpg"
-              alt="Engjell Rraklli recording the podcast"
+              alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
               fill
               quality={85}
               sizes="(min-width: 1120px) 560px, 100vw"
               className="object-cover"
             />
           </div>
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
             <SectionHead
               eyebrow="Podcast"
               title="Scaling the Unscalable"
               id="podcast"
-              lede="A podcast by Engjell Rraklli. Conversations with founders about the parts of a business that don’t scale, until they have to."
+              lede="A podcast by Engjell Rraklli. Founders and CTOs of European service companies talk through what they changed: what they turned into a product, how their teams work now, and what it cost to get there. In English. New season from January 2027."
             />
-            {featured && episode && (
-              <a
-                href={`https://www.youtube.com/watch?v=${featured.videoId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col gap-2 border-t border-ink pt-5"
-              >
+            {latest && episode && (
+              <div className="flex flex-col gap-2 border-t border-ink pt-5">
                 <span className="eyebrow eyebrow-muted">Latest episode</span>
-                <span className="text-[21px] font-medium text-ink transition-colors group-hover:text-forest">{episode.title}</span>
-                {episode.guest && <span className="text-[16px] text-warm-muted">{episode.guest}</span>}
-              </a>
+                <span className="text-[21px] font-medium leading-[1.3] text-ink">{episode.title}</span>
+                {episode.guest && (
+                  <span className="text-[16px] text-warm-muted">
+                    {episode.guest.charAt(0).toUpperCase() + episode.guest.slice(1)}
+                  </span>
+                )}
+              </div>
             )}
-            <Link href="/podcast" className="link-rule">
-              All episodes →
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              {latest && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${latest.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-forest"
+                >
+                  Watch on YouTube ↗
+                </a>
+              )}
+              <Link href="/podcast" className="link-rule">
+                All episodes
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* TODO(redesign): the annual series ("Albanian founders building what
-          lasts") and the monthly newsletter are in the reference
-          (docs/redesign-2026-12/pages/notes.html) but are proposals, not real
-          yet. Add them here once they exist. */}
+      {/* Subscribe */}
+      <section className="sec-paper" aria-labelledby="subscribe-title">
+        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-[clamp(80px,9vw,112px)]">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
+            <p className="eyebrow">By email</p>
+            <h2 id="subscribe-title" className="h-section">
+              New notes, when I have something worth sharing.
+            </h2>
+            <p className="text-[17px] text-warm-muted">No schedule and no spam. Unsubscribe anytime.</p>
+          </div>
+          <div className="min-w-0 flex-[1_1_420px]">
+            <SubscribeForm variant="inline" />
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
