@@ -1,0 +1,39 @@
+# Redesign: Build what lasts (December 2026)
+
+Design references and brand direction for the engjellrraklli.com redesign, agreed in the 15 Dec 2026 brand sessions.
+
+- `brand-direction.md`: the brand platform (positioning, proof, voice, look, sitemap). Source of truth for copy and rules.
+- `pages/*.html`: one static design reference per page, open in a browser. They are references to port, not code to ship.
+- `brand/`: the ER monogram (SVG), favicon, avatars and colour tokens.
+- Live canvas with every board: https://claude.ai/artifact/BoAM1U5D7UuEHUdGN2q3Gk
+
+## Pages and routes
+
+| Reference | Route | Notes |
+|---|---|---|
+| `pages/home.html` | `/` | Hero "Build what lasts.", proof row, rings + timeline, quote band, companies, client logos, notes, work with me |
+| `pages/story.html` | `/about` | Entity page: answer-first summary, facts, four chapters, rings timeline, stages and press, FAQ (add FAQPage schema) |
+| `pages/companies.html` | `/ventures` | division5 and divisionAI, client logos, engineering team call to action |
+| `pages/notes.html` | `/journal` | Guide card, topic filters, essays grid, podcast, annual series and newsletter (both proposals, hide until real) |
+| `pages/work.html` | `/work` | Three ways to work together + contact form; `/contact` redirects here |
+| `pages/press.html` | `/press` (new) | Fact sheet, three bios that open with the same sentence, photos, logo downloads, coverage |
+| `pages/building-in-albania.html` | `/building-in-albania` (new) | Outline only; chapter text still to be written with Engjell |
+| `pages/logo-system.html` | none | The monogram, wordmark, lockups, colour versions, favicon and avatars |
+
+Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `/founder-questions` → `/building-in-albania`, `/contact` → `/work#contact`.
+
+## Look
+
+- Colours: see `brand/tokens.css`. Mostly warm paper and warm black; forest green is the signature, not the colour of everything. Dark forest only in the footer. No gold, blue, gradients or second accent.
+- Type: Montserrat in sentence case (600 headlines and wordmark, 500 display, 400 text). Bebas Neue only for big numbers. No ALL CAPS headlines (small uppercase labels are fine).
+- Corners: 4px for cards, photos and panels; 0 for full-bleed bands; 999px only for pill buttons and avatars.
+- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses `brand/favicon.svg` (heavier small-size cut).
+- Motion: slow and minimal; sections fade in once; nothing bounces or loops.
+
+## Copy rules
+
+- One H1 per page, real numbers instead of adjectives, first sentence answers the page's search.
+- Proof: founded division5 in 2015 at 23, profitable within 2 years, 500+ people employed along the way, 45 today, 100+ clients. The longest client since 2016 appears only in the homepage proof row, not in any timeline list.
+- BLOconomy 40 under 40: he was a candidate only. Never say listed or named.
+- No AI-integration positioning, no AI Integration Sprint.
+- Yellow highlighted text in the references marks placeholders to confirm (press email, guide reading time and date).

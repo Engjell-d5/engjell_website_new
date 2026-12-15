@@ -1,0 +1,17 @@
+:root {
+  /* Forest & Paper. Roughly 60% paper, 18% warm black, 12% forest, the rest sand and stone. */
+  --paper: #F6F4EE;      /* page background */
+  --sand: #ECE8E0;       /* second backgrounds, bands */
+  --stone: #DBD5CA;      /* borders, dividers */
+  --card: #FAF8F4;       /* cards on paper */
+  --ink: #1A1813;        /* warm black: type and logo */
+  --ink-2: #4A463E;      /* body text */
+  --muted: #5C574D;      /* captions, meta */
+  --forest: #1E6B4F;     /* signature: buttons, quote band, links on hover */
+  --forest-deep: #0D261C;/* footer only */
+  --mint-on-forest: #D3E6DC; /* secondary text on forest */
+  /* No gold, blue, gradients or second accent. */
+  --font-sans: 'Montserrat', system-ui, sans-serif;   /* 600 headlines/wordmark, 500 display, 400 text */
+  --font-numbers: 'Bebas Neue', sans-serif;           /* big numbers only */
+  --radius-card: 4px;    /* cards, photos, panels; full-bleed 0; pills 999px; nothing else above 8px */
+}
