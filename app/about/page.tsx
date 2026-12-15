@@ -2,135 +2,275 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import PageHero from '@/components/site/PageHero';
-import SectionLabel from '@/components/site/SectionLabel';
 import { createMetadata } from '@/lib/metadata';
-import { EXPERTISE } from '@/lib/expertise';
 import { PERSON } from '@/lib/person';
-import { VENTURES } from '@/lib/ventures';
-import { VALUES } from '@/lib/values';
 import { PRESS } from '@/lib/press';
+import { JURY_AND_MENTORING, SPEAKING_CREDITS } from '@/lib/speaking';
+import { PROOF } from '@/lib/proof';
+import Rings from '@/components/site/Rings';
+import { FounderQuote, Num, SectionHead } from '@/components/site/Blocks';
+
+/*
+ * The entity page (docs/redesign-2026-12/pages/story.html): an answer-first
+ * summary, key facts, the story in four chapters, the rings timeline, stages
+ * and press, and an FAQ whose schema is generated from the same list as the
+ * visible copy.
+ */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
-const profilePageData = {
-  name: 'About Engjell Rraklli',
-  url: `${siteUrl}/about`,
-  mainEntity: { '@type': 'Person', ...PERSON },
-};
-
 export const metadata: Metadata = createMetadata({
-  title: 'About Engjell Rraklli, Homegrown Albanian Tech Entrepreneur',
+  title: 'Engjell Rraklli, Albanian Entrepreneur and Founder of division5',
   description:
-    'Albanian tech entrepreneur Engjell Rraklli founded division5 in 2015 at 23. Eleven years of building engineering teams, AI-run operations and a service business.',
+    'Engjell Rraklli is an Albanian entrepreneur who founded division5 in Tirana in 2015, at 23, with no money and no connections. Profitable within two years, 500+ people employed.',
   path: '/about',
   languages: { en: '/about', sq: '/sq' },
 });
 
-// The story in chapters. Every fact here is from the pillar essay, the
-// speaking page or his own LinkedIn posts. Rewritten 2026-12-14 to sound like
-// his posts: plain, first person, no one-liners.
+/** The answer-first summary. Also the first FAQ answer, word for word. */
+const SUMMARY = `Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in ${PROOF.founded}, at ${PROOF.foundedAt}, with no money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients. Today it has ${PROOF.peopleToday} people.`;
+
+const FACTS = [
+  { k: 'Based in', v: 'Tirana, Albania' },
+  { k: 'Founded', v: 'division5 (2015), divisionAI (2025)' },
+  { k: 'Hosts', v: 'Scaling the Unscalable' },
+];
+
+const AT_A_GLANCE = [
+  { n: String(PROOF.founded), t: `Founded division5 in Tirana, at ${PROOF.foundedAt}` },
+  { n: `${PROOF.profitableWithinYears} years`, t: 'From founding to profitable' },
+  { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
+  { n: String(PROOF.peopleToday), t: 'People at division5 today' },
+  { n: PROOF.clients, t: 'Clients served' },
+];
+
+// Every fact here was already on the site (the old chapters, rewritten
+// 2026-12-14 in his voice), regrouped into four chapters.
 const CHAPTERS = [
   {
-    // division5 starting as a game studio is from his LinkedIn post about
-    // building games since he was 15.
-    when: 'May 2015',
-    title: 'No money, no network, no plan B',
-    body: 'I founded division5 at 23 as a game development company. I had no connections, no money, no references and no experience. The plan lasted until the money ran out, which didn’t take long. The only way to keep the company alive was to sell software development services, so that’s what we did.',
+    id: 'money',
+    when: '2015 · at 23',
+    title: 'The money ran out',
+    body: [
+      'I founded division5 at 23 as a game development company. I had no connections, no money, no references and no experience.',
+      'The plan lasted until the money ran out, which didn’t take long. The only way to keep the company alive was to sell software development services, so that’s what we did.',
+    ],
   },
   {
-    // Eight years, confirmed by him 2026-11-12 (was "five", while the essay
-    // said ten).
-    when: 'The first eight years',
-    title: 'Trying to escape',
-    body: 'Once we could pay salaries, I kept trying to pivot into a product. Every attempt took my attention away from the business that was paying those salaries, and none of the products got far enough to matter. I call it cheating on your business, and looking back, that’s exactly what I was doing.',
+    id: 'cheating',
+    when: 'Once we could pay salaries',
+    title: 'Cheating on the business',
+    body: [
+      'Once we could pay salaries, I kept trying to pivot into a product. Every attempt took my attention away from the business that was paying those salaries, and none of the products got far enough to matter.',
+      'I call it cheating on your business, and looking back, that’s exactly what I was doing.',
+    ],
   },
   {
-    when: 'Six years in',
-    title: 'I was the bottleneck',
-    body: 'Clients were attached to me, not to the company. Every proposal and every difficult call waited for me, and I took that as a sign I was essential. It was the opposite. I now believe every service business goes through this stage, and the way out is to build systems.',
+    id: 'out-of-the-way',
+    when: 'Eight years in',
+    title: 'Getting out of the way',
+    body: [
+      'Clients were attached to me, not to the company. Every proposal and every difficult call waited for me, and I took that as a sign I was essential. It was the opposite.',
+      'We wrote down how the work gets done and used it to train new people. After that, losing someone slowed us down, but it didn’t stop us.',
+    ],
   },
   {
-    when: '2022',
-    title: 'Writing it all down',
-    body: 'We wrote down how the work gets done and used it to train new people. After that, losing someone slowed us down, but it didn’t stop us.',
-  },
-  {
-    // divisionAI since 2025 (confirmed 2026-11-12); the dates after it are
-    // from his BNA 2026 deck. Replacing the ERP is from his LinkedIn post.
-    when: '2025',
-    title: 'Software first, then AI',
-    body: 'I started divisionAI to build software around the way we work, with AI built in from the start. In November 2025 division5 dropped its ERP and moved onto one system of our own, and the first AI agents followed in April 2026.',
-  },
-  {
+    id: 'now',
     when: 'Today',
-    title: 'Where we are now',
-    body: 'division5 is a marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. AI agents do most of the legwork, and a person still signs off on everything we send out.',
+    title: 'What it is now',
+    body: [
+      `division5 connects engineers across the Balkans with companies in Europe and beyond. ${PROOF.peopleToday} people work there today.`,
+      'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own.',
+    ],
   },
 ];
 
+// The story page's timeline adds divisionAI. The 2016 client stays out of it.
+const TIMELINE = [
+  { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
+  { when: `${PROOF.founded} · at ${PROOF.foundedAt}`, what: 'Founded division5 in Tirana with no money and no connections.' },
+  { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
+  { when: '2025', what: 'Founded divisionAI.' },
+  {
+    when: 'Today',
+    what: `${PROOF.peopleToday} people. ${PROOF.clients} clients served. ${PROOF.employedAlongTheWay} people employed along the way.`,
+  },
+];
+
+// Visible copy and FAQPage schema come from this one list.
+const FAQ = [
+  { q: 'Who is Engjell Rraklli?', a: SUMMARY },
+  {
+    q: 'What does division5 do?',
+    a: 'division5 is a software engineering company based in Tirana. It connects engineers across the Balkans with companies in Europe and beyond, and has served more than 100 clients since 2015.',
+  },
+  {
+    q: 'How did he start?',
+    a: 'With no money and no connections. division5 began as a game development studio; when the money ran out, it sold software development services to stay alive, and became profitable within two years.',
+  },
+  {
+    q: 'Does he invest in other founders?',
+    a: 'Yes. division5 is backing three companies in 2027 with office space, marketing and sales, mentoring and financing.',
+  },
+  {
+    q: 'Where is he based?',
+    a: 'Tirana, Albania. He speaks at events across Albania and Kosovo and hosts the podcast Scaling the Unscalable.',
+  },
+];
+
+// Only the two roles the reference shows. The BLOconomy entry in
+// lib/speaking.ts is a candidacy and is never presented as a listing.
+const JURY = JURY_AND_MENTORING.filter((j) => j.event === 'Albanian Skills' || j.event === 'Pirate Summit');
+
+const STAGES = [...SPEAKING_CREDITS].sort((a, b) => (b.date ?? `${b.year}`).localeCompare(a.date ?? `${a.year}`));
+
+const FOLLOW = [
+  { href: 'https://www.linkedin.com/in/engjell-rraklli-a8b20a68/', label: 'LinkedIn ↗' },
+  { href: 'https://x.com/RraklliEngjell', label: 'X ↗' },
+  { href: 'https://www.youtube.com/@engjellrraklli', label: 'YouTube ↗' },
+  { href: '/podcast', label: 'Podcast' },
+];
+
 export default function About() {
+  const profilePageData = {
+    name: 'About Engjell Rraklli',
+    url: `${siteUrl}/about`,
+    mainEntity: { '@type': 'Person', ...PERSON },
+  };
+  const faqData = {
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <main id="main-content">
-      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'About', url: '/about' }]} />
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Story', url: '/about' }]} />
       <StructuredData type="ProfilePage" data={profilePageData} />
+      <StructuredData type="FAQPage" data={faqData} />
 
-      <PageHero
-        label="About"
-        title={
-          <>
-            I started out building games. <span className="text-[var(--primary-mint)]">Then the money ran out.</span>
-          </>
-        }
-        lede={
-          <p>
-            I’m a tech entrepreneur in Tirana. I founded division5 in 2015 and divisionAI in 2025. For most
-            of that time I was the reason my own company couldn’t grow. This is how that happened, and what
-            I did about it.
-          </p>
-        }
-        image={{ src: '/photos/studio-smile.jpg', alt: 'Engjell Rraklli smiling in the podcast studio' }}
-      />
-
-      <section className="sec-light" aria-label="My story">
-        <div className="wrap pad-y">
-          <ol className="border-b border-[var(--line)]">
-            {CHAPTERS.map((c) => (
-              <li key={c.title} className="flex flex-wrap gap-x-12 gap-y-2 border-t border-[var(--line)] py-9">
-                <p className="label mt-2 flex-[0_0_210px] !text-[var(--accent-text)]">{c.when}</p>
-                <div className="min-w-0 max-w-[720px] flex-[1_1_520px]">
-                  <h2 className="text-[clamp(32px,2.8vw,42px)] leading-[1.02] tracking-[0.03em]">{c.title}</h2>
-                  <p className="mt-3.5 text-[17px] leading-[1.75] text-[var(--text)]">{c.body}</p>
+      {/* Answer first */}
+      <section className="sec-paper">
+        <div className="wrap pb-[clamp(56px,6vw,72px)] pt-[clamp(24px,4vw,48px)]">
+          <p className="eyebrow">The story · Albanian entrepreneur</p>
+          <h1 className="mt-7 max-w-[1120px] text-[clamp(52px,8.4vw,124px)] font-medium leading-[0.94] tracking-[-0.04em]">
+            No money, no network, no&nbsp;plan&nbsp;B.
+          </h1>
+          <div className="mt-14 flex flex-wrap items-start gap-x-24 gap-y-10">
+            <p className="min-w-0 max-w-[700px] flex-[1_1_560px] text-[clamp(19px,1.9vw,23px)] leading-normal text-ink-2">{SUMMARY}</p>
+            <dl className="ruled min-w-0 flex-[0_1_340px]">
+              {FACTS.map((f) => (
+                <div key={f.k} className="flex flex-col gap-1.5 py-4">
+                  <dt className="eyebrow eyebrow-muted">{f.k}</dt>
+                  <dd className="text-[17px] leading-snug text-ink">{f.v}</dd>
                 </div>
-              </li>
-            ))}
-          </ol>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
-      {/* What the story added up to. Assistants answer "who is an expert on X"
-          from pages that say so plainly and show the proof, so each area states
-          the claim, the evidence and where to check it. */}
-      <section className="sec-light" aria-labelledby="expertise">
-        {/* Same surface as the story above, so it continues without a second top gap. */}
-        <div className="wrap pad-y" style={{ paddingTop: 0 }}>
-          <SectionLabel>What I know</SectionLabel>
-          <h2 id="expertise" className="h-section mt-3.5">
-            What I’ve learned by doing it
-          </h2>
-          <div className="reveal-stagger mt-10 grid gap-x-12 sm:grid-cols-2">
-            {EXPERTISE.map((e) => (
-              <div key={e.name} className="border-t border-[var(--line)] py-7">
-                <h3 className="text-[30px] leading-[1.02] tracking-[0.03em]">{e.name}</h3>
-                <p className="mt-3 text-[16px] leading-[1.7] text-[var(--text)]">{e.body}</p>
-                {e.link.href.startsWith('http') ? (
-                  <a href={e.link.href} target="_blank" rel="noopener noreferrer" className="meta mt-3 inline-block underline underline-offset-4">
-                    {e.link.label} ↗
+      <figure className="m-0">
+        <div className="relative aspect-[4/3] w-full bg-sand sm:aspect-[21/9]">
+          <Image
+            src="/photos/stage.jpg"
+            alt="Engjell Rraklli speaking to a full room at the Albanian Developers Conference 2023 in Pristina"
+            fill
+            quality={85}
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: '50% 42%' }}
+          />
+        </div>
+        <figcaption className="wrap pt-3.5 text-[13px] text-warm-muted">Albanian Developers Conference, Pristina, 2023.</figcaption>
+      </figure>
+
+      {/* At a glance */}
+      <section aria-label="At a glance" className="sec-paper">
+        <div className="wrap pt-[clamp(64px,8vw,96px)]">
+          <dl className="grid grid-cols-2 border-y border-ink sm:grid-cols-3 lg:grid-cols-5">
+            {AT_A_GLANCE.map((f, i) => (
+              <div
+                key={f.t}
+                className={`flex flex-col gap-3 py-7 pr-4 lg:px-7 lg:first:pl-0 ${i > 0 ? 'lg:border-l lg:border-stone' : ''}`}
+              >
+                <dt className="sr-only">{f.t}</dt>
+                <dd className="flex flex-col gap-3">
+                  <Num className="text-[clamp(48px,5vw,64px)]">{f.n}</Num>
+                  <span aria-hidden="true" className="text-[15px] leading-[1.45] text-ink-2">
+                    {f.t}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Four chapters */}
+      <section id="chapters" className="sec-paper" aria-label="The story in four chapters">
+        <div className="wrap flex flex-wrap items-start gap-x-24 gap-y-14 py-[clamp(80px,10vw,128px)]">
+          <aside className="flex w-full flex-col gap-[18px] lg:sticky lg:top-28 lg:w-[300px] lg:flex-[0_0_300px]">
+            <p className="eyebrow">In four chapters</p>
+            <p className="text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+              Eleven years, one company, the long way.
+            </p>
+            <ol className="ruled mt-2">
+              {CHAPTERS.map((c, i) => (
+                <li key={c.id}>
+                  <a href={`#${c.id}`} className="group flex items-baseline gap-4 py-3.5">
+                    <span className="num w-[34px] shrink-0 text-[26px] leading-none text-forest">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="flex flex-col gap-0.5">
+                      <span className="text-[17px] font-medium text-ink transition-colors group-hover:text-forest">{c.title}</span>
+                      <span className="text-[13px] text-warm-muted">{c.when}</span>
+                    </span>
                   </a>
-                ) : (
-                  <Link href={e.link.href} className="meta mt-3 inline-block underline underline-offset-4">
-                    {e.link.label} →
-                  </Link>
+                </li>
+              ))}
+            </ol>
+          </aside>
+          <div className="flex min-w-0 max-w-[720px] flex-[1_1_560px] flex-col gap-16">
+            {CHAPTERS.map((c, i) => (
+              <div key={c.id} className="contents">
+                <article id={c.id} className="flex scroll-mt-28 flex-col gap-5">
+                  <p className="eyebrow">
+                    Chapter {String(i + 1).padStart(2, '0')} · {c.when}
+                  </p>
+                  <h2 className="text-[clamp(34px,3.4vw,44px)] font-medium leading-[1.05] tracking-[-0.025em]">{c.title}</h2>
+                  {c.body.map((p) => (
+                    <p key={p.slice(0, 24)} className="text-[clamp(18px,1.6vw,20px)] leading-[1.75] text-ink-2">
+                      {p}
+                    </p>
+                  ))}
+                </article>
+                {c.id === 'cheating' && (
+                  <div className="-mt-6 flex flex-col gap-10">
+                    <blockquote className="my-2 border-l-[3px] border-forest py-1.5 pl-8 text-[clamp(26px,2.8vw,34px)] leading-[1.3] tracking-[-0.015em] text-ink">
+                      “I call it cheating on your business.”
+                    </blockquote>
+                    <p className="text-[clamp(18px,1.6vw,20px)] leading-[1.75] text-ink-2">
+                      Nine other businesses I started along the way failed. division5 survived because it kept doing the one
+                      thing clients paid for.
+                    </p>
+                  </div>
+                )}
+                {c.id === 'out-of-the-way' && (
+                  <figure className="m-0">
+                    <div className="relative aspect-[3/2] overflow-hidden rounded-card bg-sand">
+                      <Image
+                        src="/photos/quote-conversation.jpg"
+                        alt="Engjell Rraklli in conversation at an event"
+                        fill
+                        quality={85}
+                        sizes="(min-width: 1120px) 720px, 100vw"
+                        className="object-cover"
+                        style={{ objectPosition: '50% 30%' }}
+                      />
+                    </div>
+                  </figure>
                 )}
               </div>
             ))}
@@ -138,120 +278,133 @@ export default function About() {
         </div>
       </section>
 
-      {/* Independent coverage (lib/press.ts). Same light surface as the
-          expertise above, so it reads as the evidence for it. */}
-      {PRESS.length > 0 && (
-        <section className="sec-light" aria-label="Written about me">
-          <div className="wrap pad-y" style={{ paddingTop: 0 }}>
-            <SectionLabel>Written about me</SectionLabel>
-            <ul className="reveal-stagger mt-6 border-b border-[var(--line)]">
-              {PRESS.map((p) => (
-                <li key={p.url}>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block border-t border-[var(--line)] py-6">
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="text-xl font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary-mint)]">
-                        {p.title}
-                      </span>
-                      <span className="meta">
-                        {p.outlet}, {new Date(p.date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })} ↗
-                      </span>
-                    </span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-[var(--text)]">{p.summary}</span>
-                  </a>
+      {/* Rings timeline */}
+      <section className="sec-sand" aria-labelledby="timeline">
+        <div className="wrap flex flex-wrap items-center gap-x-24 gap-y-14 py-[clamp(80px,10vw,120px)]">
+          <figure className="m-0 flex w-full min-w-0 max-w-[540px] flex-[1_1_440px] flex-col gap-4">
+            <Rings />
+            <figcaption className="text-[13px] leading-normal text-warm-muted">
+              One ring for every year since I was {PROOF.startedAt}. The green rings are the milestones; the outer one is
+              this year.
+            </figcaption>
+          </figure>
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
+            <SectionHead eyebrow="Timeline" title="Every year had to be earned." id="timeline" />
+            <ol className="ruled-strong">
+              {TIMELINE.map((t) => (
+                <li key={t.when} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 py-[22px]">
+                  <p className="eyebrow flex-[0_0_150px]">{t.when}</p>
+                  <p className="min-w-0 flex-[1_1_240px] text-[19px] leading-[1.45] text-ink">{t.what}</p>
                 </li>
               ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* A photograph at full width, between the reading and the rest. */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--deep)] md:aspect-[21/8]">
-        <Image
-          src="/photos/stage-adc-room.jpg"
-          alt="Engjell Rraklli speaking to a full room at the Albanian Developers Conference 2023 in Pristina"
-          fill
-          quality={85}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-
-      <section className="sec-deep" aria-labelledby="albania">
-        <div className="wrap pad-y">
-          <SectionLabel>Why I build in Albania</SectionLabel>
-          <div className="mt-4 flex flex-wrap gap-x-20 gap-y-10">
-            <div className="min-w-0 flex-[1_1_560px]">
-              <h2 id="albania" className="text-balance text-[clamp(44px,4.6vw,70px)] leading-[0.96]">
-                Albania exports its best people. Everything I build is a bet that it{' '}
-                <span className="text-[var(--primary-mint)]">doesn’t have to.</span>
-              </h2>
-              <p className="mt-6 max-w-[36em] text-base leading-relaxed text-[var(--text)]">
-                A young engineer here shouldn’t have to choose between the career they want and the country
-                they’re from. If we build companies here that can compete with anyone, they won’t have to.
-                That means serious projects, senior people to learn from, and room to grow into senior work
-                without getting on a plane.
-              </p>
-            </div>
-            <ul className="reveal-stagger min-w-0 flex-[1_1_380px] self-end border-b border-[var(--line)]">
-              {VENTURES.map((v) => (
-                <li key={v.name}>
-                  <a href={v.url} target="_blank" rel="noopener noreferrer" className="group block border-t border-[var(--line)] py-6">
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span className="text-xl font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary-mint)]">
-                        {v.name}
-                      </span>
-                      <span className="meta">
-                        {v.role} since {v.since} ↗
-                      </span>
-                    </span>
-                    <span className="mt-2 block text-[15px] leading-relaxed text-[var(--text)]">{v.description}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section className="sec-dark" aria-labelledby="values">
-        <div className="wrap pad-y">
-          <SectionLabel>What I believe</SectionLabel>
-          <h2 id="values" className="h-section mt-3.5">
-            Four things I learned the slow way
-          </h2>
-          <div className="reveal-stagger mt-10 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((v) => (
-              <div key={v.name} className="border-t border-[var(--line)] py-7">
-                <h3 className="text-[34px] leading-none tracking-[0.03em]">{v.name}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[var(--text)]">{v.description}</p>
-              </div>
+      <FounderQuote />
+
+      {/* Stages and press */}
+      <section className="sec-paper">
+        <div className="wrap flex flex-wrap gap-x-20 gap-y-16 py-[clamp(80px,10vw,128px)]">
+          <div className="flex min-w-0 flex-[1.1_1_480px] flex-col gap-7">
+            <SectionHead eyebrow="On stage" title="Where I’ve spoken." />
+            <ul className="ruled">
+              {STAGES.map((s) => (
+                <li key={`${s.event}-${s.year}`} className="flex items-baseline gap-6 py-3.5">
+                  <span className="num w-[60px] shrink-0 text-[26px] leading-none text-forest">{s.year}</span>
+                  <span className="min-w-0 flex-auto text-[18px] text-ink">{s.event}</span>
+                  <span className="shrink-0 text-[14px] text-warm-muted">{s.location.split(',')[0]}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/speaking" className="link-rule">
+              Book a talk →
+            </Link>
+          </div>
+
+          <div id="press" className="flex min-w-0 flex-[1_1_420px] flex-col gap-7">
+            <SectionHead eyebrow="In the press" title="Where I’ve been featured." />
+            <div className="flex flex-col gap-4">
+              {[...PRESS]
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .map((p) => (
+                  <a
+                    key={p.url}
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col gap-3 rounded-card border border-stone bg-card p-7 transition-colors hover:border-ink"
+                  >
+                    <span className="flex justify-between gap-3">
+                      <span className="text-[24px] font-semibold tracking-[-0.01em] text-ink">{p.outlet}</span>
+                      <span className="text-[14px] text-warm-muted">{p.date.slice(0, 4)}</span>
+                    </span>
+                    <span className="text-[18px] leading-[1.45] text-ink-2">{p.title}</span>
+                    <span className="link-rule text-[15px]">Read the article ↗</span>
+                  </a>
+                ))}
+            </div>
+            <div className="mt-3 flex flex-col gap-3">
+              <p className="eyebrow eyebrow-muted">Jury and mentoring</p>
+              <ul className="ruled">
+                {JURY.map((j) => (
+                  <li key={j.event} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3.5">
+                    <span className="text-[17px] text-ink">
+                      {j.event === 'Pirate Summit' ? 'Pirate Summit, Cologne' : j.event}{' '}
+                      <span className="text-warm-muted">· {j.role}</span>
+                    </span>
+                    <span className="text-[14px] text-warm-muted">{j.years}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link href="/press" className="link-rule">
+              Press kit and bios →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="sec-sand" aria-labelledby="faq">
+        <div className="wrap flex flex-wrap gap-x-24 gap-y-10 py-[clamp(80px,10vw,120px)]">
+          <div className="flex-[0_1_340px]">
+            <SectionHead eyebrow="Questions" title="What people ask." id="faq" />
+          </div>
+          <div className="ruled-strong min-w-0 flex-[1_1_600px]">
+            {FAQ.map((f, i) => (
+              <details key={f.q} className="group py-6" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[clamp(19px,1.8vw,21px)] font-medium text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden="true" className="text-[24px] leading-none text-forest">
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p className="mt-3.5 max-w-[820px] text-[18px] leading-[1.65] text-ink-2">{f.a}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec-mint">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-[clamp(56px,6vw,88px)]">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <h2 className="text-balance text-[clamp(40px,4vw,62px)] leading-[0.96]">
-              If this sounds like your company, start with the playbook.
-            </h2>
-            <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
-              It’s the same set of questions I go through with leadership teams, written so you can work
-              through them on your own.
-            </p>
-          </div>
+      {/* Follow along */}
+      <section className="sec-paper">
+        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-[clamp(64px,7vw,88px)]">
+          <p className="text-[28px] font-medium tracking-[-0.015em] text-ink">Follow along.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/playbook" className="btn btn-dark">
-              Get the free playbook
-            </Link>
-            <Link href="/work" className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]">
-              Work with me
-            </Link>
-            <Link href="/speaking" className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]">
-              Book a talk
-            </Link>
+            {FOLLOW.map((f) =>
+              f.href.startsWith('http') ? (
+                <a key={f.href} href={f.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary min-h-[46px]">
+                  {f.label}
+                </a>
+              ) : (
+                <Link key={f.href} href={f.href} className="btn btn-secondary min-h-[46px]">
+                  {f.label}
+                </Link>
+              ),
+            )}
           </div>
         </div>
       </section>
