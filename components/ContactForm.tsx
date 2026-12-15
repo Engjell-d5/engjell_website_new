@@ -1,40 +1,43 @@
 'use client';
 
 import { useState } from 'react';
-import { Send, CheckCircle2 } from 'lucide-react';
 
-const TOPICS = ['Speaking', 'Consulting', 'Partnership', 'Other'] as const;
+// The four reasons people write (docs/redesign-2026-12/pages/work.html).
+const TOPICS = ['An engineering team', 'Speaking', 'Investing', 'Something else'] as const;
+export type Topic = (typeof TOPICS)[number];
 
-// A page can preselect a topic so those enquiries arrive tagged. The AI
-// Integration Sprint page did this until it was removed on 2026-12-15.
-type Topic = (typeof TOPICS)[number];
-
-export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } = {}) {
+/**
+ * The contact form on /work#contact. Posts to the existing /api/contact
+ * route (spam checks, database row, forward to D5). The topic and company
+ * travel in the message body so they reach the inbox without a schema
+ * change; company is also sent on its own, which the D5 forward reads.
+ */
+export default function ContactForm({ defaultTopic = 'An engineering team' }: { defaultTopic?: Topic } = {}) {
+  const [topic, setTopic] = useState<Topic>(defaultTopic);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    topic: defaultTopic ?? '',
+    company: '',
     message: '',
     website: '', // Honeypot field
   });
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
-  const [message, setMessage] = useState('');
-  const [formStartTime] = useState(Date.now()); // Track when form was loaded
+  const [error, setError] = useState('');
+  const [formStartTime] = useState(Date.now());
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
-    setMessage('');
+    setError('');
+
+    const header = [`Topic: ${topic}`, formData.company.trim() && `Company: ${formData.company.trim()}`]
+      .filter(Boolean)
+      .join('\n');
 
     try {
       const response = await fetch('/api/contact', {
@@ -43,25 +46,23 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          // The API stores name/email/message; carry the topic in the message
-          // body so it reaches the inbox without a schema change.
-          message: formData.topic
-            ? `Topic: ${formData.topic}\n\n${formData.message}`
-            : formData.message,
+          company: formData.company,
+          message: `${header}\n\n${formData.message}`,
+          // Investing enquiries are filed with the pitches in D5.
+          ...(topic === 'Investing' ? { kind: 'invest' } : {}),
           website: formData.website,
           formStartTime,
         }),
       });
 
       const data = await response.json();
-
       if (response.ok) {
         setSent(true);
       } else {
-        setMessage(data.error || 'Failed to send message');
+        setError(data.error || 'Failed to send message');
       }
-    } catch (error) {
-      setMessage('Something went wrong on our side. Please try again, or email info@engjellrraklli.com directly.');
+    } catch {
+      setError('Something went wrong on our side. Please try again, or email info@engjellrraklli.com directly.');
     } finally {
       setLoading(false);
     }
@@ -69,19 +70,21 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
 
   if (sent) {
     return (
-      <div className="panel-inset flex flex-col items-center gap-4 p-8 text-center md:p-10">
-        <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
-        <h3 className="text-[36px] leading-none tracking-[0.03em]">Message sent</h3>
-        <p className="max-w-xs text-sm text-[var(--text)]">
-          Thanks for writing. I read every message myself and usually reply within two business days.
+      <div className="flex flex-col items-start gap-4 rounded-card border border-stone bg-card p-8 md:p-10" role="status">
+        <p className="eyebrow">Message sent</p>
+        <p className="text-[clamp(24px,2.4vw,30px)] font-medium leading-tight tracking-[-0.02em] text-ink">
+          Thanks for writing.
+        </p>
+        <p className="max-w-[28em] text-[17px] leading-relaxed text-ink-2">
+          I read every message myself and usually reply within two business days.
         </p>
         <button
           type="button"
           onClick={() => {
             setSent(false);
-            setFormData({ name: '', email: '', topic: '', message: '', website: '' });
+            setFormData({ name: '', email: '', company: '', message: '', website: '' });
           }}
-          className="btn btn-tertiary"
+          className="link-rule mt-2"
         >
           Send another message
         </button>
@@ -89,12 +92,25 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
     );
   }
 
+  const field = 'field w-full px-4 text-[16px] disabled:opacity-50';
+
   return (
-    <div className="panel-inset flex flex-col p-7 md:p-10">
-      
-      <form className="space-y-6" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+      <fieldset className="flex flex-col gap-2.5">
+        <legend className="form-label">What is it about?</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {TOPICS.map((t) => (
+            <button key={t} type="button" className="pill" aria-pressed={topic === t} onClick={() => setTopic(t)} disabled={loading}>
+              {t}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="form-label">Name</label>
+          <label htmlFor="contact-name" className="form-label">
+            Your name
+          </label>
           <input
             id="contact-name"
             type="text"
@@ -104,11 +120,13 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
             onChange={handleChange}
             required
             disabled={loading}
-            className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
+            className={`${field} h-14`}
           />
         </div>
         <div>
-          <label htmlFor="contact-email" className="form-label">Email</label>
+          <label htmlFor="contact-email" className="form-label">
+            Email
+          </label>
           <input
             id="contact-email"
             type="email"
@@ -118,68 +136,59 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
             onChange={handleChange}
             required
             disabled={loading}
-            className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
+            className={`${field} h-14`}
           />
         </div>
-        <div>
-          <label htmlFor="contact-topic" className="form-label">What's this about?</label>
-          <select
-            id="contact-topic"
-            name="topic"
-            value={formData.topic}
-            onChange={handleChange}
-            required
-            disabled={loading}
-            className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
-          >
-            <option value="" disabled>Select a topic</option>
-            {TOPICS.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="contact-message" className="form-label">Message</label>
-          <textarea
-            id="contact-message"
-            rows={4}
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-            disabled={loading}
-            className="w-full field p-3 text-sm resize-none font-montserrat disabled:opacity-50"
-          ></textarea>
-        </div>
-        {/* Honeypot field - hidden from users but visible to bots */}
+      </div>
+      <div>
+        <label htmlFor="contact-company" className="form-label">
+          Company (optional)
+        </label>
         <input
+          id="contact-company"
           type="text"
-          name="website"
-          value={formData.website}
+          name="company"
+          autoComplete="organization"
+          value={formData.company}
           onChange={handleChange}
-          tabIndex={-1}
-          autoComplete="off"
-          style={{ position: 'absolute', left: '-9999px' }}
-          aria-hidden="true"
-        />
-        {/* Only ever an error: the success path swaps the whole form for the
-            confirmation panel above, so this used to carry a dead
-            "successfully" branch that could never render. */}
-        {message && (
-          <p role="alert" className="text-sm text-[var(--secondary-orange)]">
-            {message}
-          </p>
-        )}
-        <button 
-          type="submit"
           disabled={loading}
-          className="btn btn-primary w-full"
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          {loading ? 'Sending…' : 'Send message'}
-        </button>
-      </form>
-    </div>
+          className={`${field} h-14`}
+        />
+      </div>
+      <div>
+        <label htmlFor="contact-message" className="form-label">
+          Message
+        </label>
+        <textarea
+          id="contact-message"
+          rows={6}
+          name="message"
+          value={formData.message}
+          onChange={handleChange}
+          required
+          disabled={loading}
+          className={`${field} min-h-[160px] resize-y py-3`}
+        />
+      </div>
+      {/* Honeypot field - hidden from users but visible to bots */}
+      <input
+        type="text"
+        name="website"
+        value={formData.website}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        style={{ position: 'absolute', left: '-9999px' }}
+        aria-hidden="true"
+      />
+      {error && (
+        <p role="alert" className="text-[15px] text-[var(--secondary-orange)]">
+          {error}
+        </p>
+      )}
+      <button type="submit" disabled={loading} className="btn btn-primary self-start">
+        {loading ? 'Sending…' : 'Send message'}
+      </button>
+    </form>
   );
 }
-

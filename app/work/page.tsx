@@ -1,134 +1,120 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/StructuredData';
-import PageHero from '@/components/site/PageHero';
-import SectionLabel from '@/components/site/SectionLabel';
+import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
+import ContactForm from '@/components/ContactForm';
+import { Num, PageIntro, SectionHead } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
-import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 
-/**
- * The hub behind "Work with me" in the header. The offers used to be
- * reachable only from the footer and from each other; this is the one page
- * that lays them side by side, says who each is for, and points everyone
- * else at the contact form.
+/*
+ * Work with me (docs/redesign-2026-12/pages/work.html): three ways to work
+ * together and the contact form, which /contact now points to.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Work with Engjell Rraklli',
   description:
-    'Work with Engjell Rraklli: an engineering team through division5, a talk at your event, or angel investment.',
+    'Work with Engjell Rraklli: an engineering team from division5, a talk at your event, or backing for your company. Or tell him what you are working on.',
   path: '/work',
 });
 
-// The AI Integration Sprint led this list from 2026-11-12 until he took it
-// off the site on 2026-12-15 (/ai-sprint now redirects here).
-const OFFERS = [
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
+
+const WAYS = [
   {
-    // The business that pays the salaries, and the one a visitor here is most
-    // likely to buy. Every fact is published on division5.co's own page.
-    href: 'https://division5.co/en/staff-augmentation',
-    image: '/photos/studio-profile.jpg',
-    for: 'For CTOs and engineering leads',
     title: 'An engineering team',
-    body: 'My company division5 builds software teams from vetted, AI-native engineers in Albania, Kosovo and the rest of the Balkans, for companies in Europe and beyond. One engineer or a whole team. They work in your tools and on your hours.',
-    facts: ['Relevant profiles, usually within 24 hours', 'An introduction video for every candidate', 'Central European Time, full overlap with EU teams'],
-    go: 'Hire through division5',
+    body: 'A dedicated team of engineers from division5, built around your product.',
+    points: ['Engineers from across the Balkans', '100+ clients served since 2015', 'Vetted by division5 before they join your team'],
+    cta: { href: '#contact', label: 'Talk about a team →' },
   },
   {
-    href: '/speaking',
-    image: '/photos/stage-adc-wide.jpg',
-    for: 'For organisers and podcast hosts',
     title: 'Speaking',
-    body: 'I talk about what happened when we put AI agents into division5: what they took over, what we wouldn’t let them touch, and what it cost us.',
-    facts: ['Conference talks and panels', 'Half-day workshops', 'Podcast guest spots'],
-    go: 'Topics and bios',
+    body: 'Talks on building a company outside Silicon Valley, and what it cost. For conferences, universities and company events.',
+    points: [
+      'Services don’t scale, and other things I believed for ten years',
+      'Building a tech company outside Silicon Valley',
+      'Keynotes, panels and workshops',
+    ],
+    cta: { href: '/speaking', label: 'Book a talk →' },
   },
   {
-    href: '/invest',
-    image: '/photos/kosict-smile.jpg',
-    for: 'For founders in Albania and Kosovo',
-    title: 'Angel investing',
-    // "You invest in people" is his own line, from his LinkedIn post on the
-    // 2027 batch.
-    body: 'I believe you don’t invest in ideas, you invest in people. In 2027 division5 will back three founders from Albania and Kosovo building B2B productized services, services turned into software or high-ticket B2B products to sell abroad. Early-stage founders can apply too. Office space, sales help and mentoring come with the money.',
-    facts: ['No fund, no committee', `First batch closes ${FIRST_BATCH_DEADLINE}`, 'An answer within a week'],
-    go: 'Apply for the first batch',
+    title: 'Investing',
+    body: 'division5 is backing three companies in 2027. We bring office space, marketing and sales, mentoring and financing.',
+    points: ['Early-stage founders welcome', 'Paying customers abroad are a strong signal', 'Albania and Kosovo first'],
+    cta: { href: '/invest', label: 'Apply →' },
   },
 ];
 
 export default function WorkPage() {
+  const contactPageData = {
+    name: 'Work with Engjell Rraklli',
+    url: `${siteUrl}/work`,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name: 'Engjell Rraklli',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'business inquiries',
+        url: `${siteUrl}/work#contact`,
+        email: 'info@engjellrraklli.com',
+        availableLanguage: ['English', 'Albanian'],
+      },
+    },
+  };
+
   return (
     <main id="main-content">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Work with me', url: '/work' }]} />
+      <StructuredData type="ContactPage" data={contactPageData} />
 
-      <PageHero
-        label="Work with me"
-        size="md"
-        title={
-          <>
-            Three ways to <span className="text-[var(--primary-mint)]">work together</span>
-          </>
-        }
-        lede={
-          <p>
-            Everything here comes from running my own companies, so each offer is narrow on purpose.
-            If none of them fits, write to me anyway.
-          </p>
-        }
-        actions={
-          <Link href="/contact" className="btn btn-secondary">
-            Something else? Get in touch
-          </Link>
-        }
+      <PageIntro
+        eyebrow="Work with me"
+        title="Three ways to work together."
+        lede="Most people come to me for an engineering team, a talk, or backing for their company. If it’s something else, tell me anyway."
       />
 
-      {OFFERS.map((o, i) => (
-        <section key={o.href} className={i % 2 === 0 ? 'sec-deep' : 'sec-light'} aria-labelledby={`offer-${i}`}>
-          <div className={`wrap flex flex-wrap items-center gap-x-16 gap-y-10 py-[clamp(56px,6vw,96px)] ${i % 2 === 1 ? 'flex-row-reverse' : ''}`}>
-            <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_420px] overflow-hidden bg-[var(--deep)]">
-              <Image src={o.image} alt="" fill quality={85} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-            <div className="min-w-0 flex-[1_1_440px]">
-              <SectionLabel>{o.for}</SectionLabel>
-              <h2 id={`offer-${i}`} className="mt-3.5 text-[clamp(46px,4.8vw,72px)] leading-[0.94]">
-                {o.title}
-              </h2>
-              <p className="mt-5 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">{o.body}</p>
-              <ul className="mt-6 flex flex-col gap-2 border-t border-[var(--line)] pt-5">
-                {o.facts.map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-[15px] font-semibold text-[var(--ink)]">
-                    <span className="block h-2 w-2 shrink-0 bg-[var(--primary-mint)]" aria-hidden="true" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Link href={o.href} className={`btn mt-8 ${i % 2 === 1 ? 'btn-dark' : 'btn-primary'}`}>
-                {o.go}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      ))}
+      <section className="sec-paper" aria-label="Ways to work together">
+        <div className="wrap pb-[clamp(80px,9vw,112px)]">
+          <ol className="grid gap-5 lg:grid-cols-3">
+            {WAYS.map((w, i) => (
+              <li key={w.title} className="flex flex-col gap-[18px] rounded-card border border-stone bg-card p-[clamp(28px,3vw,36px)]">
+                <Num className="text-[56px] leading-[0.9] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h2 className="text-[clamp(26px,2.4vw,32px)] font-medium leading-[1.1] tracking-[-0.02em]">{w.title}</h2>
+                <p className="text-[18px] leading-[1.65] text-ink-2">{w.body}</p>
+                <ul className="ruled">
+                  {w.points.map((p) => (
+                    <li key={p} className="py-3.5 text-[17px] leading-[1.45] text-ink">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={w.cta.href} className="link-rule mt-auto">
+                  {w.cta.label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <section className="sec-mint">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(48px,5vw,80px)]">
-          <h2 className="max-w-[16em] text-balance text-[clamp(38px,3.8vw,58px)] leading-[0.96]">
-            Not sure which one fits? Write to me and I’ll point you to the right one.
-          </h2>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-dark">
-              Get in touch
-            </Link>
-            {/* btn-secondary inherits light ink, unreadable on mint, so this
-                outline is spelled out in the band's own dark. */}
-            <Link
-              href="/founder-questions"
-              className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]"
-            >
-              Or answer the founder questions
-            </Link>
+      <section className="sec-sand" aria-labelledby="contact-title">
+        <div id="contact" className="wrap flex scroll-mt-24 flex-wrap gap-x-20 gap-y-12 py-[clamp(80px,9vw,112px)]">
+          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
+            <SectionHead
+              eyebrow="Contact"
+              title="Tell me what you’re working on."
+              lede="A few lines are enough to start."
+              id="contact-title"
+            />
+            <p className="text-[15px] text-warm-muted">
+              Or email{' '}
+              <a href="mailto:info@engjellrraklli.com" className="text-ink underline underline-offset-4 hover:text-forest">
+                info@engjellrraklli.com
+              </a>
+              . I read every message myself, in English or Albanian.
+            </p>
+          </div>
+          <div className="min-w-0 flex-[1.3_1_520px]">
+            <ContactForm />
           </div>
         </div>
       </section>
