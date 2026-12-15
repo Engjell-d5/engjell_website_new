@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import PageHero from '@/components/site/PageHero';
-import SectionLabel from '@/components/site/SectionLabel';
 import { createMetadata } from '@/lib/metadata';
 import { VENTURES } from '@/lib/ventures';
+import { PROOF } from '@/lib/proof';
+import { ClientLogos, Num, PageIntro, SectionHead } from '@/components/site/Blocks';
+
+/* Companies (docs/redesign-2026-12/pages/companies.html). */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const FOUNDER = {
@@ -16,98 +17,113 @@ const FOUNDER = {
 } as const;
 
 export const metadata: Metadata = createMetadata({
-  title: 'division5 & divisionAI',
+  title: 'Companies: division5 and divisionAI',
   description:
-    "Engjell Rraklli's companies: division5, a staffing marketplace for vetted AI-native Balkan engineers, and divisionAI, business systems with AI agents inside them. Built in Tirana.",
+    'The companies Engjell Rraklli built in Tirana: division5, engineers from across the Balkans working with companies in Europe since 2015, and divisionAI, founded in 2025.',
   path: '/ventures',
 });
 
-// What each company is for, in a line, beyond the one-line description the
-// Organization schema carries. Rewritten 2026-12-14 in his plain LinkedIn
-// voice, in the same words as the About chapters.
+// What each company is, beyond the one-line description the Organization
+// schema carries (brand platform wording, docs/redesign-2026-12).
 const DETAIL: Record<string, string> = {
-  division5:
-    'I started division5 in May 2015 with no money and no network. To keep it alive, we sold software development services. Today it places vetted AI-native engineers from across the Balkans with companies in Europe and beyond, picked for their skills and for how well they fit.',
-  divisionAI:
-    'We build software around the way a company works, with AI built in from the start. AI agents do most of the legwork, and a person still signs off on every decision that goes out. It’s how more than 85% of the processes at division5 now run.',
+  division5: 'Started with no money and no connections, and built one happy client at a time.',
+  divisionAI: 'division5 runs on its own system, built by divisionAI.',
 };
+
+const D5_FACTS = [
+  { n: String(PROOF.peopleToday), t: 'People today' },
+  { n: PROOF.employedAlongTheWay, t: 'Employed along the way' },
+  { n: PROOF.clients, t: 'Clients served' },
+  { n: `${PROOF.profitableWithinYears} years`, t: 'To profitable' },
+];
 
 export default function Ventures() {
   return (
     <main id="main-content">
-      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Ventures', url: '/ventures' }]} />
+      <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Companies', url: '/ventures' }]} />
       {VENTURES.map((v) => (
         <StructuredData
           key={v.name}
           type="Organization"
           data={{
+            '@id': v.entityId,
             name: v.name,
             url: v.url,
             // Same string the page renders, so schema and page never diverge.
             description: v.description,
+            foundingDate: String(v.since),
             founder: FOUNDER,
           }}
         />
       ))}
 
-      <PageHero
-        label="Ventures"
-        size="md"
-        title={
-          <>
-            What I <span className="text-[var(--primary-mint)]">build</span>
-          </>
-        }
-        lede={
-          <p>
-            Two companies in Tirana. One places engineers with companies across Europe. The other builds
-            the systems that let a small team work like a big one.
-          </p>
-        }
+      <PageIntro
+        eyebrow="Companies"
+        title="Companies built to last."
+        lede="Two companies, both from Tirana. One has been delivering for eleven years; the other is just getting started."
       />
 
-      {VENTURES.map((v, i) => (
-        <section key={v.name} className={i % 2 === 0 ? 'sec-light' : 'sec-deep'} aria-labelledby={`venture-${i}`}>
-          <div className="wrap pad-y flex flex-wrap items-end gap-x-20 gap-y-8">
-            <div className="min-w-0 flex-[1_1_520px]">
-              <SectionLabel>
-                {v.role} since {v.since}
-              </SectionLabel>
-              {/* Brand names keep their own casing, so not Bebas here. */}
-              <h2
-                id={`venture-${i}`}
-                className="mt-4 font-montserrat text-[clamp(56px,7vw,112px)] font-extrabold leading-[0.9] tracking-[-0.03em]"
+      <section className="sec-paper" aria-label="The companies">
+        <div className="wrap flex flex-col gap-6 pb-[clamp(80px,10vw,120px)]">
+          {VENTURES.map((v) => {
+            const lead = v.name === 'division5';
+            const host = v.url.replace(/^https?:\/\//, '');
+            return (
+              <article
+                key={v.name}
+                className={`${lead ? 'sec-forest border-forest' : 'border-stone bg-card'} flex flex-col gap-8 rounded-card border p-[clamp(28px,4vw,48px)]`}
               >
-                {v.name}
-              </h2>
-              <p className="mt-6 max-w-[34em] text-[clamp(18px,1.5vw,22px)] font-medium leading-snug text-[var(--ink)]">
-                {v.description}
-              </p>
-            </div>
-            <div className="min-w-0 flex-[1_1_380px]">
-              <p className="text-[17px] leading-relaxed text-[var(--text)]">{DETAIL[v.name]}</p>
-              <a
-                href={v.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`btn mt-7 ${i % 2 === 0 ? 'btn-dark' : 'btn-primary'}`}
-              >
-                Visit {v.name}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </section>
-      ))}
+                <div className="flex flex-wrap justify-between gap-4">
+                  <p className={`eyebrow ${lead ? '!text-forest-mint !tracking-[0.12em]' : 'eyebrow-muted'}`}>
+                    Founded {v.since} · Tirana
+                  </p>
+                  <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule text-[15px]">
+                    {host} ↗
+                  </a>
+                </div>
+                <h2 className="text-[clamp(44px,5vw,64px)] font-medium leading-none tracking-[-0.03em]">{v.name}</h2>
+                <p className="max-w-[720px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[var(--text)]">
+                  {v.description} {DETAIL[v.name]}
+                </p>
+                {lead && (
+                  <dl className="flex flex-wrap gap-x-8 gap-y-6">
+                    {D5_FACTS.map((f) => (
+                      <div key={f.t} className="flex flex-[1_1_150px] flex-col gap-1.5 border-t border-[#2F7D60] pt-3.5">
+                        <dt className="sr-only">{f.t}</dt>
+                        <dd className="flex flex-col gap-1.5">
+                          <Num className="text-[44px] !text-white">{f.n}</Num>
+                          <span aria-hidden="true" className="text-[15px] text-forest-mint">
+                            {f.t}
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-      <section className="sec-dark">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(56px,6vw,88px)]">
-          <p className="max-w-[30em] text-[17px] leading-relaxed text-[var(--text)]">
-            The story of how both started, including the years I spent trying to pivot away from division5,
-            is on the About page.
-          </p>
-          <Link href="/about" className="link-rule">
-            Read my story
+      <section className="sec-sand" aria-labelledby="clients">
+        <div className="wrap flex flex-col gap-8 py-[clamp(80px,9vw,112px)]">
+          <SectionHead eyebrow="Clients" title="Some of the companies division5 works with." id="clients" />
+          <ClientLogos />
+        </div>
+      </section>
+
+      <section className="sec-paper" aria-labelledby="team">
+        <div className="wrap flex flex-wrap items-center justify-between gap-8 py-[clamp(80px,9vw,112px)]">
+          <SectionHead
+            eyebrow="Work with division5"
+            title="Need an engineering team?"
+            lede="A dedicated team of engineers from division5, built around your product."
+            id="team"
+            className="max-w-[720px]"
+          />
+          <Link href="/work#contact" className="btn btn-primary self-start">
+            Talk to division5
           </Link>
         </div>
       </section>
