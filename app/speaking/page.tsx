@@ -327,7 +327,7 @@ export default function Speaking() {
               .
             </p>
           </div>
-          <Link href="/contact" className="btn btn-dark">
+          <Link href="/work#contact" className="btn btn-dark">
             Get in touch
           </Link>
         </div>

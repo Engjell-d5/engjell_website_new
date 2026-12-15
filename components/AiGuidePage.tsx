@@ -118,7 +118,7 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
               {c.helpTitle}
             </h2>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">{c.helpBody}</p>
-            <Link href="/contact" className="btn btn-primary mt-6" hrefLang="en">
+            <Link href="/work#contact" className="btn btn-primary mt-6" hrefLang="en">
               {c.helpLink}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

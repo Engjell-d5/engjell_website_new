@@ -47,32 +47,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/ai-guide`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-      alternates: { languages: { en: `${baseUrl}/ai-guide`, sq: `${baseUrl}/sq/udhezuesi-ai` } },
-    },
-    {
       url: `${baseUrl}/invest`,
       changeFrequency: 'monthly',
       priority: 0.9,
       alternates: { languages: { en: `${baseUrl}/invest`, sq: `${baseUrl}/sq/investim` } },
     },
     {
-      url: `${baseUrl}/founder-questions`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
-    },
-    {
       url: `${baseUrl}/work`,
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      changeFrequency: 'monthly',
-      priority: 0.7,
     },
     // The Albanian pages (lib/sq.ts), each naming its English original.
     {
@@ -85,7 +68,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/sq/udhezuesi-ai`,
       changeFrequency: 'monthly',
       priority: 0.8,
-      alternates: { languages: { en: `${baseUrl}/ai-guide`, sq: `${baseUrl}/sq/udhezuesi-ai` } },
     },
     {
       url: `${baseUrl}/sq/investim`,
@@ -97,7 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/sq/pyetje-per-themeluesit`,
       changeFrequency: 'monthly',
       priority: 0.7,
-      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
     },
     ...SQ_ESSAYS.map((e) => ({
       url: `${baseUrl}/sq/shkrime/${e.slug}`,

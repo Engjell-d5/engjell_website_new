@@ -32,7 +32,7 @@ export default function AiGuideCta() {
       </div>
       <p className="mt-6 max-w-[52ch] border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-[var(--muted)]">
         Questions about your own business?{' '}
-        <Link href="/contact" className="text-link">
+        <Link href="/work#contact" className="text-link">
           Write to me
         </Link>
         .

@@ -73,6 +73,12 @@ const nextConfig = {
         destination: '/sq/udhezuesi-ai?utm_source=bna-2026&utm_medium=talk&utm_campaign=ai-guide',
         permanent: false,
       })),
+      // "Build what lasts" redesign (2026-12): the AI guide folds into Notes,
+      // the founder questions into the Building in Albania guide, and the
+      // contact page into the form on /work.
+      { source: '/ai-guide', destination: '/journal', permanent: true },
+      { source: '/founder-questions', destination: '/building-in-albania', permanent: true },
+      { source: '/contact', destination: '/work#contact', permanent: true },
     ];
   },
   // Headers for caching and security.

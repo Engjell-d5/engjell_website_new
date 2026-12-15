@@ -137,7 +137,7 @@ export default function PlaybookPage() {
             <SectionLabel>Rather not do it alone?</SectionLabel>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
               For plenty of people the playbook is enough. If you want to talk it through,{' '}
-              <Link href="/contact" className="text-link">
+              <Link href="/work#contact" className="text-link">
                 write to me
               </Link>
               .
