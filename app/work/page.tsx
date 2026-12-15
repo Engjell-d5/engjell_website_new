@@ -1,47 +1,171 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
-import { Num, PageIntro, SectionHead } from '@/components/site/Blocks';
+import TopicLink from '@/components/site/TopicLink';
+import { ClientLogos, Num } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
+import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 
 /*
- * Work with me (docs/redesign-2026-12/pages/work.html): three ways to work
- * together and the contact form, which /contact now points to.
+ * Work with me: three offers, narrow on purpose, and a direct line for
+ * anything else. /contact redirects to #contact here.
  */
 export const metadata: Metadata = createMetadata({
-  title: 'Work with Engjell Rraklli',
+  title: 'Work with me',
   description:
-    'Work with Engjell Rraklli: an engineering team from division5, a talk at your event, or backing for your company. Or tell him what you are working on.',
+    'Hire an engineering team through division5, book a talk, or apply for backing from Engjell Rraklli. Three offers, and a direct line for anything else.',
   path: '/work',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
-const WAYS = [
+const ROUTER = [
+  { n: '01', title: 'An engineering team', line: 'For CTOs and engineering leads', href: '#team' },
+  { n: '02', title: 'A talk at your event', line: 'For organisers and podcast hosts', href: '#speaking' },
+  { n: '03', title: 'Backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
+  { n: '04', title: 'Something else', line: 'Write to me directly', href: '#contact' },
+];
+
+const STEPS = [
+  { title: 'Send the brief.', line: 'The role, the stack, the seniority and when you need them.' },
   {
-    title: 'An engineering team',
-    body: 'A dedicated team of engineers from division5, built around your product.',
-    points: ['Engineers from across the Balkans', '100+ clients served since 2015', 'Vetted by division5 before they join your team'],
-    cta: { href: '#contact', label: 'Talk about a team →' },
+    title: 'See profiles, usually within 24 hours.',
+    line: 'Each with project history, availability and a recorded technical interview you can watch first.',
   },
   {
-    title: 'Speaking',
-    body: 'Talks on building a company outside Silicon Valley, and what it cost. For conferences, universities and company events.',
-    points: [
-      'Services don’t scale, and other things I believed for ten years',
-      'Building a tech company outside Silicon Valley',
-      'Keynotes, panels and workshops',
-    ],
-    cta: { href: '/speaking', label: 'Book a talk →' },
-  },
-  {
-    title: 'Investing',
-    body: 'division5 is backing three companies in 2027. We bring office space, marketing and sales, mentoring and financing.',
-    points: ['Early-stage founders welcome', 'Paying customers abroad are a strong signal', 'Albania and Kosovo first'],
-    cta: { href: '/invest', label: 'Apply →' },
+    title: 'Meet them, then start.',
+    line: 'You confirm the fit before anyone starts, and every engagement begins with a 30-day trial.',
   },
 ];
+
+const TEAM_FACTS = [
+  'Central European Time, so their hours overlap fully with yours',
+  'Offices in Tirana and Cologne',
+  'More than 100 clients since 2015',
+];
+
+const STAGES = [
+  { year: '2026', event: 'BNA Tirana Conference' },
+  { year: '2024', event: 'LEAPin Albania' },
+  { year: '2023', event: 'Albanian Developers Conference, Pristina' },
+  { year: '2023', event: 'KosICT, Pristina' },
+  { year: '2019', event: 'Startup Grind Tirana' },
+];
+
+// Two of the three talks in lib/speaking.ts: the AI talk stays on /speaking
+// but out of the lead here (his call, 15 Dec 2026). Abstracts as written for
+// this page.
+const TALKS_HERE = [
+  {
+    title: 'Services don’t scale, and other things I believed for ten years',
+    abstract:
+      'For years I believed services can’t scale. The real problem was me, the founder. Which limits turned out to be ones I set myself, and how I got out of the way.',
+    audience: 'For founders, particularly bootstrapped and service-based',
+  },
+  {
+    title: 'Building a tech company outside Silicon Valley',
+    abstract:
+      'What it takes to build a lasting tech business from Albania without venture capital, where cash flow matters more than funding announcements.',
+    audience: 'For founders and ecosystem builders in emerging tech markets',
+  },
+];
+
+const FORMATS = ['Conference talks and panels', 'Half-day workshops', 'Podcast guest spots'];
+
+const THESES = [
+  {
+    name: 'B2B productized services',
+    line: 'A service sold like a product: fixed scope, fixed price, delivered the same way every time.',
+  },
+  {
+    name: 'Services as software',
+    line: 'Work that used to be sold by the hour, now done mostly by software. The customer pays for the result.',
+  },
+  {
+    name: 'High-ticket B2B products',
+    line: 'Sold to other businesses at a price high enough to need a real sales conversation.',
+  },
+];
+
+const WITH_THE_MONEY = [
+  'Space in our office, from day one',
+  'Introductions to the companies we already work with',
+  'Help with marketing and sales, where most companies here get stuck',
+  'Time with me on the big decisions',
+];
+
+// "31 January 2027" from lib/invest.ts, shortened for the stat.
+const deadlineShort = FIRST_BATCH_DEADLINE.replace(/^(\d+) (\w{3})\w* (\d{4})$/, '$1 $2 $3');
+
+const INVEST_STATS = [
+  { n: deadlineShort, t: 'The first batch closes' },
+  { n: '9', t: 'Questions, most of them one line' },
+  { n: '1 week', t: 'To hear back if it’s a fit' },
+];
+
+/** Small uppercase label used inside a section. */
+function Label({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`eyebrow eyebrow-muted ${className}`}>{children}</p>;
+}
+
+/** Ruled list of plain rows. */
+function Ruled({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="ruled">
+      {items.map((it, i) => (
+        <li key={i} className="py-3.5 text-[17px] leading-[1.45] text-ink">
+          {it}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The frame every offer shares: a warm black rule, then a left column with
+ * the number, label and headline, and the content on the right.
+ */
+function Offer({
+  id,
+  n,
+  label,
+  title,
+  aside,
+  children,
+  top,
+  band = false,
+}: {
+  id: string;
+  n: string;
+  label: string;
+  title: string;
+  aside?: ReactNode;
+  children: ReactNode;
+  top?: ReactNode;
+  band?: boolean;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={`${band ? 'sec-sand' : 'sec-paper'} scroll-mt-20`}>
+      <div className={`wrap ${band ? 'py-[clamp(72px,9vw,112px)]' : 'pb-[clamp(72px,9vw,112px)]'}`}>
+        {top}
+        <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-ink pt-10">
+          <div className="flex min-w-0 flex-[0_1_400px] flex-col gap-4">
+            <Num className="text-[clamp(64px,7vw,88px)] !text-forest">{n}</Num>
+            <p className="eyebrow">{label}</p>
+            <h2 id={`${id}-title`} className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.025em]">
+              {title}
+            </h2>
+            {aside}
+          </div>
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-10">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function WorkPage() {
   const contactPageData = {
@@ -66,58 +190,236 @@ export default function WorkPage() {
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Work with me', url: '/work' }]} />
       <StructuredData type="ContactPage" data={contactPageData} />
 
-      <PageIntro
-        eyebrow="Work with me"
-        title="Three ways to work together."
-        lede="Most people come to me for an engineering team, a talk, or backing for their company. If it’s something else, tell me anyway."
-      />
+      {/* Hero */}
+      <section className="sec-paper">
+        <div className="wrap pb-[clamp(72px,9vw,120px)] pt-[clamp(24px,3vw,40px)]">
+          <div className="flex animate-slide-up flex-col gap-7">
+            <p className="eyebrow">Work with me</p>
+            <h1 className="text-[clamp(52px,9vw,116px)] font-semibold leading-[0.93] tracking-[-0.04em] text-ink">
+              Three offers, narrow on purpose.
+            </h1>
+          </div>
+          <div className="mt-[clamp(40px,5vw,64px)] flex flex-wrap gap-x-16 gap-y-10">
+            <p className="min-w-0 flex-[1_1_420px] text-[clamp(19px,1.8vw,23px)] leading-[1.5] text-warm-muted">
+              Each one comes out of eleven years of running my own companies. If none of them fits, write to me anyway.
+            </p>
+            <nav aria-label="On this page" className="min-w-0 flex-[1_1_480px]">
+              <ol className="ruled">
+                {ROUTER.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} className="group flex items-center gap-5 py-4">
+                      <Num className="w-[44px] shrink-0 text-[34px] !text-forest">{r.n}</Num>
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="text-[19px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-forest">
+                          {r.title}
+                        </span>
+                        <span className="text-[15px] text-warm-muted">{r.line}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-[20px] text-ink transition-transform group-hover:translate-y-0.5">
+                        ↓
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </section>
 
-      <section className="sec-paper" aria-label="Ways to work together">
-        <div className="wrap pb-[clamp(80px,9vw,112px)]">
-          <ol className="grid gap-5 lg:grid-cols-3">
-            {WAYS.map((w, i) => (
-              <li key={w.title} className="flex flex-col gap-[18px] rounded-card border border-stone bg-card p-[clamp(28px,3vw,36px)]">
-                <Num className="text-[56px] leading-[0.9] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h2 className="text-[clamp(26px,2.4vw,32px)] font-medium leading-[1.1] tracking-[-0.02em]">{w.title}</h2>
-                <p className="text-[18px] leading-[1.65] text-ink-2">{w.body}</p>
-                <ul className="ruled">
-                  {w.points.map((p) => (
-                    <li key={p} className="py-3.5 text-[17px] leading-[1.45] text-ink">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <Link href={w.cta.href} className="link-rule mt-auto">
-                  {w.cta.label}
-                </Link>
+      {/* 01 · An engineering team */}
+      <Offer id="team" n="01" label="For CTOs and engineering leads" title="An engineering team, through division5.">
+        <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
+          division5 is the company I started in Tirana in 2015. It adds engineers from Albania, Kosovo and the rest of the
+          Balkans to teams in Europe and beyond. One engineer or a whole team. They work in your tools, your sprints and your
+          codebase, and you direct the work.
+        </p>
+        <div className="flex flex-col gap-5">
+          <Label>How it works</Label>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex flex-col gap-2.5 border-t border-ink pt-4">
+                <Num className="text-[40px] !text-forest">{i + 1}</Num>
+                <p className="text-[18px] font-medium leading-[1.3] text-ink">{s.title}</p>
+                <p className="text-[15px] leading-[1.55] text-warm-muted">{s.line}</p>
               </li>
             ))}
           </ol>
         </div>
-      </section>
+        <div className="flex flex-col gap-5">
+          <Label>Clients include</Label>
+          <ClientLogos tile="card" />
+        </div>
+        <Ruled items={TEAM_FACTS} />
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href="https://division5.co/en/staff-augmentation"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-forest"
+          >
+            Request engineer profiles ↗
+          </a>
+          <TopicLink topic="An engineering team" className="link-rule">
+            Or tell me about it first
+          </TopicLink>
+        </div>
+      </Offer>
 
-      <section className="sec-sand" aria-labelledby="contact-title">
-        <div id="contact" className="wrap flex scroll-mt-24 flex-wrap gap-x-20 gap-y-12 py-[clamp(80px,9vw,112px)]">
-          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-6">
-            <SectionHead
-              eyebrow="Contact"
-              title="Tell me what you’re working on."
-              lede="A few lines are enough to start."
-              id="contact-title"
-            />
+      {/* 02 · A talk at your event */}
+      <Offer
+        id="speaking"
+        n="02"
+        label="For organisers and podcast hosts"
+        title="A talk at your event."
+        top={
+          <figure className="m-0 mb-[clamp(48px,6vw,72px)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand sm:aspect-[21/9]">
+              <Image
+                src="/photos/stage-adc-room.jpg"
+                alt="Engjell Rraklli on stage at the Albanian Developers Conference 2023, in front of a full audience"
+                fill
+                quality={85}
+                sizes="(min-width: 1280px) 1184px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '50% 45%' }}
+              />
+            </div>
+            <figcaption className="meta mt-3">Albanian Developers Conference, Pristina, 2023.</figcaption>
+          </figure>
+        }
+        aside={
+          <div className="mt-6 flex flex-col gap-4">
+            <Label>Recent stages</Label>
+            <ul className="ruled">
+              {STAGES.map((s) => (
+                <li key={s.event} className="flex items-baseline gap-4 py-3">
+                  <Num className="w-[48px] shrink-0 text-[24px] !text-forest">{s.year}</Num>
+                  <span className="text-[16px] leading-[1.4] text-ink">{s.event}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
+      >
+        <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
+          I talk about what building division5 from Tirana taught me, including the parts that went wrong. In English or
+          Albanian.
+        </p>
+        <div className="flex flex-col gap-8">
+          {TALKS_HERE.map((t) => (
+            <article key={t.title} className="flex flex-col gap-3 border-t border-ink pt-5">
+              <h3 className="text-[clamp(23px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em]">{t.title}</h3>
+              <p className="text-[17px] leading-[1.6] text-ink-2">{t.abstract}</p>
+              <p className="text-[15px] text-warm-muted">{t.audience}</p>
+            </article>
+          ))}
+        </div>
+        <div className="flex flex-col gap-4">
+          <Label>Formats</Label>
+          <Ruled items={FORMATS} />
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <TopicLink topic="Speaking" className="btn btn-forest">
+            Ask about a date
+          </TopicLink>
+          <Link href="/speaking" className="link-rule">
+            Topics, formats and bios
+          </Link>
+        </div>
+      </Offer>
+
+      {/* 03 · Backing for your company */}
+      <Offer
+        id="investing"
+        n="03"
+        label="For founders in Albania and Kosovo"
+        title="Backing for your company."
+        aside={
+          <figure className="m-0 mt-6 max-w-[400px]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/kosict-smile.jpg"
+                alt="Engjell Rraklli in conversation with an attendee at KosICT in Pristina"
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 400px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '50% 35%' }}
+              />
+            </div>
+            <figcaption className="meta mt-3">KosICT, Pristina, 2023.</figcaption>
+          </figure>
+        }
+      >
+        <blockquote className="m-0">
+          <p className="text-[clamp(28px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+            “You don’t invest in ideas. You invest in people.”
+          </p>
+        </blockquote>
+        <p className="text-[18px] leading-[1.65] text-ink-2">
+          In 2027 division5 will back three companies built in Albania or Kosovo to sell abroad. Early-stage founders can
+          apply too. I’m not a fund and there’s no committee: the money comes from me directly or through my companies.
+        </p>
+        <div className="flex flex-col gap-4">
+          <Label>What I invest in</Label>
+          <ul className="ruled">
+            {THESES.map((t) => (
+              <li key={t.name} className="flex flex-col gap-1 py-4">
+                <span className="text-[18px] font-semibold text-ink">{t.name}</span>
+                <span className="text-[16px] leading-[1.5] text-warm-muted">{t.line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-4">
+          <Label>What comes with the money</Label>
+          <Ruled items={WITH_THE_MONEY} />
+        </div>
+        <dl className="grid gap-6 sm:grid-cols-3">
+          {INVEST_STATS.map((s) => (
+            <div key={s.t} className="flex flex-col-reverse justify-end gap-1.5">
+              <dt className="text-[15px] leading-[1.4] text-warm-muted">{s.t}</dt>
+              <dd>
+                <Num className="text-[clamp(40px,4vw,52px)] !text-forest">{s.n}</Num>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href="/invest#apply" className="btn btn-forest">
+            Apply for the first batch
+          </Link>
+          <Link href="/invest" className="link-rule">
+            What I invest in, in full
+          </Link>
+        </div>
+      </Offer>
+
+      {/* 04 · Something else */}
+      <Offer
+        id="contact"
+        n="04"
+        label="Something else"
+        title="Tell me what you’re working on."
+        band
+        aside={
+          <div className="mt-2 flex flex-col gap-4">
+            <p className="text-[17px] leading-[1.6] text-ink-2">
+              A few lines are enough. I read every message myself and usually reply within two business days, in English or
+              Albanian.
+            </p>
             <p className="text-[15px] text-warm-muted">
               Or email{' '}
               <a href="mailto:info@engjellrraklli.com" className="text-ink underline underline-offset-4 hover:text-forest">
                 info@engjellrraklli.com
               </a>
-              . I read every message myself, in English or Albanian.
             </p>
           </div>
-          <div className="min-w-0 flex-[1.3_1_520px]">
-            <ContactForm />
-          </div>
-        </div>
-      </section>
+        }
+      >
+        <ContactForm />
+      </Offer>
     </main>
   );
 }

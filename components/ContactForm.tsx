@@ -1,10 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 // The four reasons people write (docs/redesign-2026-12/pages/work.html).
 const TOPICS = ['An engineering team', 'Speaking', 'Investing', 'Something else'] as const;
 export type Topic = (typeof TOPICS)[number];
+
+/** Fired by components/site/TopicLink so a link to #contact can pick the topic. */
+export const CONTACT_TOPIC_EVENT = 'contact-topic';
 
 /**
  * The contact form on /work#contact. Posts to the existing /api/contact
@@ -25,6 +28,15 @@ export default function ContactForm({ defaultTopic = 'An engineering team' }: { 
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [formStartTime] = useState(Date.now());
+
+  useEffect(() => {
+    const onTopic = (e: Event) => {
+      const t = (e as CustomEvent<string>).detail;
+      if ((TOPICS as readonly string[]).includes(t)) setTopic(t as Topic);
+    };
+    window.addEventListener(CONTACT_TOPIC_EVENT, onTopic);
+    return () => window.removeEventListener(CONTACT_TOPIC_EVENT, onTopic);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -186,7 +198,7 @@ export default function ContactForm({ defaultTopic = 'An engineering team' }: { 
           {error}
         </p>
       )}
-      <button type="submit" disabled={loading} className="btn btn-primary self-start">
+      <button type="submit" disabled={loading} className="btn btn-forest self-start">
         {loading ? 'Sending…' : 'Send message'}
       </button>
     </form>
