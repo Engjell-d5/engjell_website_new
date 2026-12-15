@@ -23,20 +23,21 @@
 export const TAGLINE = 'Entrepreneur. Investor. Founder of division5.';
 
 /** First sentence of every bio, and the default page description (under 160 characters). */
-// Rewritten 2026-12-15 when he moved away from AI-integration positioning
-// (it was "Engjell Rraklli helps businesses integrate AI, from Tirana...").
-// Ages and year from the homepage receipts and the about page.
+// The brand platform's one identical first sentence (docs/redesign-2026-12,
+// 15 Dec 2026): the same words on the site, LinkedIn, X, YouTube, the
+// podcast, speaker bios and Crunchbase, so people and AI answers file him
+// under "Albanian entrepreneur". Was "Engjell Rraklli is an entrepreneur and
+// investor from Tirana...".
 export const ONE_LINE =
-  'Engjell Rraklli is an entrepreneur and investor from Tirana. He has been building businesses since 21 and founded division5 in 2015.';
+  'Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in 2015.';
 
-// The medium and long bios after ONE_LINE were rewritten 2026-12-14 in plain
-// words, like his LinkedIn posts. ONE_LINE and the short bio are unchanged,
-// because ONE_LINE is also the Google description. Profiles that carry the
-// old medium or long bio need the new text pasted in.
+// The three bios from the press kit (docs/redesign-2026-12/pages/press.html).
+// Each opens with ONE_LINE. Rewritten 15 Dec 2026 without the AI-integration
+// positioning; profiles that carry the old text need the new one pasted in.
 export const BIOS = {
-  short: `${ONE_LINE} He also founded divisionAI, and hosts the podcast Scaling the Unscalable.`,
-  medium: `${ONE_LINE} division5 is a marketplace that places vetted AI-native engineers from the Balkans with companies across Europe, and divisionAI, which makes business software with AI agents built in. He speaks about running AI agents inside division5 and hosts the podcast Scaling the Unscalable.`,
-  long: `${ONE_LINE} He was 23 when he started division5, with no money and no network. Nine other businesses he started along the way failed. He spent eight years as the bottleneck in his own company before he learned to get out of the way. Today division5 is a staffing marketplace that connects vetted AI-native engineers across the Balkans with companies in Europe and beyond. AI agents do most of the legwork there, and a person signs off on everything that goes out. divisionAI builds the same kind of systems for other companies. He wrote a free guide to bringing AI into any business, and a free playbook for service businesses on productizing what they sell. He writes about the limits founders set for themselves, hosts the podcast Scaling the Unscalable, and speaks about AI in operations, bootstrapping, and the tech scene in Albania and the Balkans.`,
+  short: `${ONE_LINE} He also founded divisionAI and hosts the podcast Scaling the Unscalable.`,
+  medium: `${ONE_LINE} He was 23, with no money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients; 45 people work there today. He also founded divisionAI, hosts the podcast Scaling the Unscalable, and speaks about building companies in Albania and the Balkans.`,
+  long: `${ONE_LINE} He was 23, with no money and no connections, and the company began as a game development studio. When the money ran out, division5 sold software development services to stay alive, and became profitable within two years. Since then it has employed more than 500 people and served more than 100 clients; 45 people work there today. Along the way he learned to stop chasing new products and to build systems so the company no longer depended on him. He founded divisionAI in 2025 to build business software around the way companies already work. He hosts the podcast Scaling the Unscalable and has spoken at BNA Tirana Conference, LEAPin Albania, the Albanian Developers Conference and KosICT.`,
 };
 
 export function wordCount(text: string): number {
