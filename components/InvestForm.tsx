@@ -195,7 +195,7 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
     return (
       <div className="panel-inset flex flex-col items-center gap-4 p-8 text-center md:p-10">
         <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
-        <h3 className="text-[36px] leading-none tracking-[0.03em]">{t.sentTitle}</h3>
+        <h3 className="text-[36px] font-medium leading-[1.1] tracking-[-0.02em]">{t.sentTitle}</h3>
         <p className="max-w-xs text-sm text-[var(--text)]">{t.sentBody}</p>
       </div>
     );

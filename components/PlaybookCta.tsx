@@ -148,7 +148,7 @@ export function PlaybookCover({ className = 'w-full max-w-[280px]' }: { classNam
       <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] bg-[var(--primary-mint)]" />
       <div className="absolute inset-0 flex flex-col border border-[rgba(229,229,229,0.12)] bg-[var(--rich-black)] p-[26px] text-[#E5E5E5]">
         <img src="/Engjell_Rraklli_White_Logo_Mark.svg" alt="" className="h-[34px] w-[34px]" />
-        <p className="mt-5 font-bebas text-[42px] leading-[0.95] tracking-[0.03em] text-white">
+        <p className="mt-5 text-[42px] font-medium leading-[1.05] tracking-[-0.02em] text-white">
           Productize <span className="text-[var(--primary-mint)]">and</span> Scale
         </p>
         <p className="mt-3 text-xs leading-relaxed text-[#CBD5E1]">

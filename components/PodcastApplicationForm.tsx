@@ -84,7 +84,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
           <Mic className="h-4 w-4 text-[var(--primary-mint)]" aria-hidden="true" />
           Scaling the Unscalable
         </p>
-        <h2 id="podcast-apply-title" className="mt-2 text-[40px] leading-none tracking-[0.03em]">
+        <h2 id="podcast-apply-title" className="mt-2 text-[40px] font-medium leading-[1.1] tracking-[-0.02em]">
           Apply to be a guest
         </h2>
       </div>

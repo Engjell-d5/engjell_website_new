@@ -104,7 +104,7 @@ export default function PlaybookPage() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[30px] leading-[1.02] tracking-[0.03em]">{title}</h3>
+                  <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{note}</p>
                 </div>
               </li>

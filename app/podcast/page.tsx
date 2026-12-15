@@ -177,7 +177,7 @@ export default async function Podcast() {
       <MintBanner text="Scaling the Unscalable" as="h1" id="podcast-title">
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
           <div className="min-w-0 max-w-[46em]">
-            <p className="m-0 font-bebas text-[clamp(30px,2.8vw,42px)] leading-[1.02] tracking-[0.02em] text-[var(--ink)]">
+            <p className="m-0 text-[clamp(30px,2.8vw,42px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
               {TAGLINE}
             </p>
             <p className="mt-3 text-[17px] leading-relaxed text-[var(--text)]">
@@ -254,7 +254,7 @@ export default async function Podcast() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[28px] leading-[1.02] tracking-[0.03em]">{t.title}</h3>
+                  <h3 className="text-[28px] font-medium leading-[1.12] tracking-[-0.02em]">{t.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{t.body}</p>
                 </div>
               </div>
@@ -345,7 +345,7 @@ export default async function Podcast() {
             <h2 className="text-balance text-[clamp(36px,3.6vw,56px)] leading-[0.96]">
               New episodes from January 2027.
             </h2>
-            <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
+            <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--on-accent)]">
               Subscribe on YouTube and you’ll see the first one as soon as it’s out.
             </p>
           </div>

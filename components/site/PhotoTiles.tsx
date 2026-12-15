@@ -36,7 +36,7 @@ export default function PhotoTiles({ tiles, label = 'What I do' }: { tiles: Tile
           />
           <span
             aria-hidden="true"
-            className="absolute right-6 top-6 z-[2] flex h-11 w-11 items-center justify-center bg-[var(--primary-mint)] font-bold text-[var(--rich-black)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="absolute right-6 top-6 z-[2] flex h-11 w-11 items-center justify-center bg-[var(--primary-mint)] font-bold text-[var(--on-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           >
             ↗
           </span>
@@ -44,7 +44,7 @@ export default function PhotoTiles({ tiles, label = 'What I do' }: { tiles: Tile
             <SectionLabel keepCase={t.keepCase} className="!text-[var(--primary-mint)]">
               {t.label}
             </SectionLabel>
-            <h3 className="mt-2.5 text-[clamp(54px,5vw,76px)] leading-[0.9] tracking-[0.02em] !text-white">{t.title}</h3>
+            <h3 className="mt-2.5 text-[clamp(54px,5vw,76px)] font-medium leading-[1] tracking-[-0.03em] !text-white">{t.title}</h3>
             <p className="mt-2.5 max-w-[22em] text-[15px] leading-relaxed text-[#D5DEE1]">{t.body}</p>
           </div>
         </Link>

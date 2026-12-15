@@ -116,7 +116,7 @@ export default function Speaking() {
           <div className="reveal-stagger mt-10 grid gap-x-12 lg:grid-cols-2">
             {TALKS.map((talk) => (
               <article key={talk.title} className="border-t border-[var(--line)] py-9">
-                <h3 className="text-[clamp(32px,2.8vw,40px)] leading-[1.02] tracking-[0.03em]">{talk.title}</h3>
+                <h3 className="text-[clamp(32px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em]">{talk.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-[var(--text)]">{talk.abstract}</p>
                 <p className="label mt-5 !text-[var(--accent-text)]">For {talk.audience}</p>
                 <ul className="mt-3 flex flex-col gap-2">
@@ -145,7 +145,7 @@ export default function Speaking() {
           <div className="reveal-stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FORMATS.map((f) => (
               <div key={f.name} className="card">
-                <h3 className="text-[32px] leading-none tracking-[0.03em]">{f.name}</h3>
+                <h3 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em]">{f.name}</h3>
                 <p className="text-[15px] leading-relaxed text-[var(--text)]">{f.detail}</p>
               </div>
             ))}
@@ -310,11 +310,11 @@ export default function Speaking() {
             <h2 id="book-title" className="text-[clamp(48px,5vw,80px)] leading-[0.92]">
               Book me
             </h2>
-            <p className="mt-4 max-w-[40em] text-[17px] font-medium leading-relaxed text-[var(--rich-black)]">
+            <p className="mt-4 max-w-[40em] text-[17px] font-medium leading-relaxed text-[var(--on-accent)]">
               Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right
               person for it. If I’m not, I usually know who is.
             </p>
-            <p className="mt-3 text-[15px] font-medium text-[var(--rich-black)]">
+            <p className="mt-3 text-[15px] font-medium text-[var(--on-accent)]">
               Running a call for papers? My talks are also on{' '}
               <a
                 href="https://sessionize.com/engjell-rraklli"

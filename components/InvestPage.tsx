@@ -81,7 +81,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {c.categories.map((x) => (
               <div key={x.title} className="card">
-                <h3 className="text-[32px] leading-[1.02] tracking-[0.03em]">{x.title}</h3>
+                <h3 className="text-[32px] font-medium leading-[1.12] tracking-[-0.02em]">{x.title}</h3>
                 <p className="text-[15px] leading-relaxed text-[var(--text)]">{x.body}</p>
               </div>
             ))}
@@ -168,7 +168,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[30px] leading-[1.02] tracking-[0.03em]">{item.title}</h3>
+                  <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{item.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{item.body}</p>
                 </div>
               </div>

@@ -43,7 +43,7 @@ export default function Pagination({
         {pages.map((n) => (
           <li key={n}>
             {n === page ? (
-              <span aria-current="page" className={`${box} border-[var(--primary-mint)] bg-[var(--primary-mint)] text-[var(--rich-black)]`}>
+              <span aria-current="page" className={`${box} border-[var(--primary-mint)] bg-[var(--primary-mint)] text-[var(--on-accent)]`}>
                 {n}
               </span>
             ) : (

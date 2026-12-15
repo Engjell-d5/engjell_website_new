@@ -64,7 +64,7 @@ export default function AboutSq() {
               <li key={c.title} className="flex flex-wrap gap-x-12 gap-y-2 border-t border-[var(--line)] py-9">
                 <p className="label mt-2 flex-[0_0_210px] !text-[var(--accent-text)]">{c.when}</p>
                 <div className="min-w-0 max-w-[720px] flex-[1_1_520px]">
-                  <h2 className="text-[clamp(32px,2.8vw,42px)] leading-[1.02] tracking-[0.03em]">{c.title}</h2>
+                  <h2 className="text-[clamp(32px,2.8vw,42px)] font-medium leading-[1.12] tracking-[-0.02em]">{c.title}</h2>
                   <p className="mt-3.5 text-[17px] leading-[1.75] text-[var(--text)]">{c.body}</p>
                 </div>
               </li>
@@ -82,7 +82,7 @@ export default function AboutSq() {
           <div className="mt-10 grid gap-x-12 sm:grid-cols-2">
             {SQ_EXPERTISE.map((e) => (
               <div key={e.name} className="border-t border-[var(--line)] py-7">
-                <h3 className="text-[30px] leading-[1.02] tracking-[0.03em]">{e.name}</h3>
+                <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{e.name}</h3>
                 <p className="mt-3 text-[16px] leading-[1.7] text-[var(--text)]">{e.body}</p>
                 {e.link.href.startsWith('http') ? (
                   <a href={e.link.href} target="_blank" rel="noopener noreferrer" className="meta mt-3 inline-block underline underline-offset-4">
@@ -164,7 +164,7 @@ export default function AboutSq() {
             {SQ_ESSAYS.map((e) => (
               <li key={e.slug} className="border-t border-[var(--line)] py-7">
                 <Link href={`/sq/shkrime/${e.slug}`} className="group block">
-                  <span className="block text-[clamp(28px,2.6vw,38px)] font-bebas leading-[1.02] tracking-[0.02em] text-[var(--ink)] group-hover:text-[var(--accent-text)]">
+                  <span className="block text-[clamp(28px,2.6vw,38px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--accent-text)]">
                     {e.title}
                   </span>
                   <span className="mt-2 block max-w-[46em] text-[16px] leading-relaxed text-[var(--text)]">{e.description}</span>
@@ -184,7 +184,7 @@ export default function AboutSq() {
           <div className="mt-10 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
             {SQ_VALUES.map((v) => (
               <div key={v.name} className="border-t border-[var(--line)] py-7">
-                <h3 className="text-[34px] leading-none tracking-[0.03em]">{v.name}</h3>
+                <h3 className="text-[34px] font-medium leading-[1.1] tracking-[-0.02em]">{v.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-[var(--text)]">{v.description}</p>
               </div>
             ))}
@@ -221,7 +221,7 @@ export default function AboutSq() {
             <h2 className="text-balance text-[clamp(40px,4vw,62px)] leading-[0.96]">
               Për një fjalim, një ekip inxhinierësh ose një bisedë.
             </h2>
-            <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--rich-black)]">
+            <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--on-accent)]">
               Më shkruaj në shqip ose në anglisht.
             </p>
           </div>
@@ -232,13 +232,13 @@ export default function AboutSq() {
             <Link
               href="/speaking"
               hrefLang="en"
-              className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]"
+              className="btn border-[var(--on-accent)] text-[var(--on-accent)] hover:bg-[var(--on-accent)] hover:text-[var(--forest)]"
             >
               Fjalime (në anglisht)
             </Link>
             <Link
               href="/sq/investim"
-              className="btn border-[var(--rich-black)] text-[var(--rich-black)] hover:bg-[var(--rich-black)] hover:text-[var(--primary-mint)]"
+              className="btn border-[var(--on-accent)] text-[var(--on-accent)] hover:bg-[var(--on-accent)] hover:text-[var(--forest)]"
             >
               Investim për sipërmarrje
             </Link>

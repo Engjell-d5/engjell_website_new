@@ -15,7 +15,7 @@ function GuideCover({ locale }: { locale: GuideLocale }) {
       <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] bg-[var(--primary-mint)]" />
       <div className="absolute inset-0 flex flex-col border border-[rgba(229,229,229,0.12)] bg-[var(--rich-black)] p-[26px] text-[#E5E5E5]">
         <img src="/Engjell_Rraklli_White_Logo_Mark.svg" alt="" className="h-[34px] w-[34px]" />
-        <p className="mt-5 font-bebas text-[40px] leading-[0.95] tracking-[0.03em] text-white">
+        <p className="mt-5 text-[40px] font-medium leading-[1.05] tracking-[-0.02em] text-white">
           {c.titleBefore}
           <span className="text-[var(--primary-mint)]">{c.titleMint}</span>
           {c.titleAfter}
@@ -100,7 +100,7 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[30px] leading-[1.02] tracking-[0.03em]">{title}</h3>
+                  <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{note}</p>
                 </div>
               </li>

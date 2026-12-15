@@ -186,7 +186,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
     return (
       <div className="panel-inset flex flex-col items-center gap-4 p-8 text-center md:p-10">
         <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
-        <h3 className="text-[36px] leading-none tracking-[0.03em]">{c.sentTitle}</h3>
+        <h3 className="text-[36px] font-medium leading-[1.1] tracking-[-0.02em]">{c.sentTitle}</h3>
         <p className="max-w-md text-sm leading-relaxed text-[var(--text)]">{c.sentBody}</p>
         <button type="button" onClick={download} className="btn btn-secondary mt-2">
           <Download className="h-4 w-4" aria-hidden="true" />
@@ -203,7 +203,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
       {numbered.map((g) => (
         <fieldset key={g.title} className="space-y-8">
           {/* A legend does not pick up the site's h1–h3 type, so it names Bebas itself. */}
-          <legend className="mb-8 font-bebas text-[clamp(30px,2.8vw,40px)] leading-[1.02] tracking-[0.03em] text-[var(--ink)]">
+          <legend className="mb-8 text-[clamp(30px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
             {g.title}
           </legend>
           {g.questions.map((q) => (
@@ -253,7 +253,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
       <fieldset className="space-y-6 border-t border-[var(--line)] pt-12">
         <legend className="sr-only">{c.aboutTitle}</legend>
         <div>
-          <p className="font-bebas text-[clamp(30px,2.8vw,40px)] leading-[1.02] tracking-[0.03em] text-[var(--ink)]" aria-hidden="true">
+          <p className="text-[clamp(30px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]" aria-hidden="true">
             {c.aboutTitle}
           </p>
           <p className="mt-2 text-sm text-[var(--text)]">{c.aboutNote}</p>
