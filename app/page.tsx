@@ -113,11 +113,13 @@ export default async function Home() {
               <span className="chip">Tirana, Albania</span>
               <h1 className="mt-6 text-balance text-[clamp(46px,5.3vw,80px)] leading-[0.94] tracking-[0.012em]">
                 {/* Picked by him 2026-12-15, replacing "Building from Albania, for
-                    the rest of the world." The AI Integration Sprint button
-                    was taken out of the hero the same day at his request; the
+                    the rest of the world." The same day he shortened it to this
+                    line alone; "Entrepreneur. Investor. Founder of division5."
+                    stays as the header tagline (lib/bio.ts). The AI Integration
+                    Sprint button was taken out of the hero that day too; the
                     one button left leads to the free AI guide. */}
-                Entrepreneur. Investor. Founder of division5.{' '}
-                <span className="text-[var(--primary-mint)]">Building businesses since 21.</span>
+                Building businesses{' '}
+                <span className="text-[var(--primary-mint)]">since 21.</span>
               </h1>
               <p className="lede mt-7 max-w-[33em]">
                 I started division5 in Tirana in 2015. I was 23, with no money and no network. Today it
