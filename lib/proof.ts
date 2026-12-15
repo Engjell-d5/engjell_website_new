@@ -1,0 +1,54 @@
+/**
+ * The proof, as numbers (brand platform, docs/redesign-2026-12). Repeated
+ * everywhere: homepage, story, companies, press, bios. One list so they
+ * never disagree. Change a number only on his word.
+ *
+ * The 2016 client relationship belongs in the homepage proof row only, never
+ * in a timeline list (his call, 15 Dec 2026).
+ */
+export const PROOF = {
+  /** Age he started testing business ideas. */
+  startedAt: 21,
+  /** division5 founded in Tirana, at 23. */
+  founded: 2015,
+  foundedAt: 23,
+  /** Profitable within this many years of founding (at 25). */
+  profitableWithinYears: 2,
+  profitableAt: 25,
+  employedAlongTheWay: '500+',
+  peopleToday: 45,
+  clients: '100+',
+  /** Homepage proof row only. */
+  longestClientSince: 2016,
+} as const;
+
+/** The origin line: hero sub-line and every bio. */
+export const ORIGIN_LINE =
+  'I started in Tirana with no money and no connections, and built division5 one happy client at a time.';
+
+/** The founder quote, signed. Homepage and story page. */
+export const FOUNDER_QUOTE =
+  'One happy client at a time started as the only way I could build. Eleven years later, it’s the only way I want to.';
+
+/** Timeline from 21 to today (homepage). The story page adds divisionAI. */
+export const TIMELINE = [
+  { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
+  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana with no money and no connections.' },
+  { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
+  {
+    when: 'Today',
+    what: `${PROOF.peopleToday} people. ${PROOF.clients} clients served. ${PROOF.employedAlongTheWay} people employed along the way.`,
+  },
+];
+
+/** Some of the companies division5 works with (logos from division5.co). */
+export const CLIENT_LOGOS = [
+  { src: '/clients/logo-kpmg.png', alt: 'KPMG Advisory', h: 34 },
+  { src: '/clients/logo-esprinet.png', alt: 'Esprinet', h: 30 },
+  { src: '/clients/logo-digited.png', alt: 'Digit’Ed', h: 30 },
+  { src: '/clients/logo-chargecloud.png', alt: 'Chargecloud', h: 26 },
+  { src: '/clients/logo-circle-garage.png', alt: 'Circle Garage', h: 34 },
+  { src: '/clients/logo-rausgegangen.png', alt: 'Rausgegangen', h: 44 },
+  { src: '/clients/logo-synapsia.png', alt: 'Synapsia', h: 26 },
+  { src: '/clients/logo-tonsturm.png', alt: 'Tonsturm', h: 28 },
+];

@@ -180,7 +180,7 @@ a { color: inherit; }
   color: var(--ink);
 }
 /* Big section headline (homepage). */
-.h-2 {
+.h-big {
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.04;
   font-weight: 500;

@@ -24,8 +24,9 @@ export const VENTURES: Venture[] = [
     name: 'division5',
     url: 'https://division5.co',
     entityId: 'https://division5.co/#organization',
-    description:
-      'A staffing marketplace connecting vetted AI-native engineers across the Balkans with companies in Europe and beyond.',
+    // Brand platform wording, 15 Dec 2026. Was "A staffing marketplace
+    // connecting vetted AI-native engineers...", AI-integration positioning.
+    description: 'Engineers from across the Balkans, working with companies in Europe and beyond.',
     image: '/ventures-division5.jpg',
     role: 'Founder',
     since: 2015,
