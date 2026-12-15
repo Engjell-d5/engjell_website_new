@@ -18,7 +18,9 @@
  */
 
 /** Header descriptor and WebSite schema description. */
-export const TAGLINE = "Building companies that don't need their founder";
+// Picked by him 2026-12-15, replacing "Building companies that don't need
+// their founder". Matches the first line of the homepage headline.
+export const TAGLINE = 'Entrepreneur. Investor. Founder of division5.';
 
 /** First sentence of every bio, and the default page description (under 160 characters). */
 // AI integration first since 2026-11-12, when he named it his core offer.
