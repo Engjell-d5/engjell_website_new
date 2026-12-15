@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import { createMetadata } from '@/lib/metadata';
 import { VENTURES } from '@/lib/ventures';
 import { PROOF } from '@/lib/proof';
-import { ClientLogos, Num, PageIntro, SectionHead } from '@/components/site/Blocks';
+import { ClientLogos, Num } from '@/components/site/Blocks';
 
-/* Companies (docs/redesign-2026-12/pages/companies.html). */
+/* Companies: division5 is the people, divisionAI the systems. */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const FOUNDER = {
@@ -17,25 +18,61 @@ const FOUNDER = {
 } as const;
 
 export const metadata: Metadata = createMetadata({
-  title: 'Companies: division5 and divisionAI',
+  title: 'Companies',
   description:
-    'The companies Engjell Rraklli built in Tirana: division5, engineers from across the Balkans working with companies in Europe since 2015, and divisionAI, founded in 2025.',
+    'division5 and divisionAI, the two companies Engjell Rraklli started in Tirana: the people, and the systems.',
   path: '/ventures',
 });
 
-// What each company is, beyond the one-line description the Organization
-// schema carries (brand platform wording, docs/redesign-2026-12).
-const DETAIL: Record<string, string> = {
-  division5: 'Started with no money and no connections, and built one happy client at a time.',
-  divisionAI: 'division5 runs on its own system, built by divisionAI.',
-};
-
-const D5_FACTS = [
-  { n: String(PROOF.peopleToday), t: 'People today' },
-  { n: PROOF.employedAlongTheWay, t: 'Employed along the way' },
-  { n: PROOF.clients, t: 'Clients served' },
-  { n: `${PROOF.profitableWithinYears} years`, t: 'To profitable' },
+const JUMP = [
+  { href: '#division5', name: 'division5', meta: 'Founded 2015 · Tirana', cue: 'The people ↓' },
+  { href: '#divisionai', name: 'divisionAI', meta: 'Founded 2025 · Tirana', cue: 'The systems ↓' },
 ];
+
+const D5_STATS = [
+  { n: String(PROOF.peopleToday), t: 'People at division5 today' },
+  { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
+  { n: PROOF.clients, t: 'Clients served' },
+  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitable' },
+];
+
+const AI_STATS = [
+  { n: 'Nov 2025', t: 'division5 moved onto one system' },
+  { n: 'Apr 2026', t: 'The first agents started work' },
+  { n: '85%+', t: 'Of division5’s processes now automated' },
+];
+
+function Stats({ items, cols }: { items: { n: string; t: string }[]; cols: string }) {
+  return (
+    <dl className={`grid gap-x-8 gap-y-8 ${cols}`}>
+      {items.map((s) => (
+        <div key={s.t} className="flex flex-col-reverse justify-end gap-1.5 border-t border-stone pt-4">
+          <dt className="text-[15px] leading-[1.4] text-warm-muted">{s.t}</dt>
+          <dd>
+            <Num className="text-[clamp(44px,4.6vw,60px)] !text-forest">{s.n}</Num>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function SmallLabel({ children }: { children: ReactNode }) {
+  return <p className="eyebrow eyebrow-muted">{children}</p>;
+}
+
+function ClosingCard({ label, title, text, href, link }: { label: string; title: string; text: string; href: string; link: string }) {
+  return (
+    <Link href={href} className="card group flex-[1_1_440px] !gap-4 hover:border-ink">
+      <p className="eyebrow">{label}</p>
+      <h3 className="text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
+        {title}
+      </h3>
+      <p className="text-[17px] leading-[1.6] text-ink-2">{text}</p>
+      <span className="link-rule mt-auto">{link}</span>
+    </Link>
+  );
+}
 
 export default function Ventures() {
   return (
@@ -57,74 +94,147 @@ export default function Ventures() {
         />
       ))}
 
-      <PageIntro
-        eyebrow="Companies"
-        title="Companies built to last."
-        lede="Two companies, both from Tirana. One has been delivering for eleven years; the other is just getting started."
-      />
-
-      <section className="sec-paper" aria-label="The companies">
-        <div className="wrap flex flex-col gap-6 pb-[clamp(80px,10vw,120px)]">
-          {VENTURES.map((v) => {
-            const lead = v.name === 'division5';
-            const host = v.url.replace(/^https?:\/\//, '');
-            return (
-              <article
-                key={v.name}
-                className={`${lead ? 'sec-forest border-forest' : 'border-stone bg-card'} flex flex-col gap-8 rounded-card border p-[clamp(28px,4vw,48px)]`}
-              >
-                <div className="flex flex-wrap justify-between gap-4">
-                  <p className={`eyebrow ${lead ? '!text-forest-mint !tracking-[0.12em]' : 'eyebrow-muted'}`}>
-                    Founded {v.since} · Tirana
-                  </p>
-                  <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule text-[15px]">
-                    {host} ↗
+      {/* Hero */}
+      <section className="sec-paper">
+        <div className="wrap pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+          <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
+            <p className="eyebrow">Companies</p>
+            <h1 className="h-display font-semibold">The people, and the systems.</h1>
+            <p className="lede max-w-[720px]">
+              Two companies, both started in Tirana. division5 is the people: engineers from across the Balkans, working with
+              companies in Europe and beyond. divisionAI is the systems: software built around the way a company already works.
+            </p>
+          </div>
+          <nav aria-label="The companies" className="mt-[clamp(40px,5vw,64px)]">
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {JUMP.map((j) => (
+                <li key={j.href}>
+                  <a
+                    href={j.href}
+                    className="group flex items-end justify-between gap-6 rounded-card border border-stone bg-card p-[clamp(24px,3vw,36px)] transition-colors hover:border-ink"
+                  >
+                    <span className="flex flex-col gap-2">
+                      <span className="text-[clamp(32px,3.4vw,44px)] font-semibold leading-none tracking-[-0.03em] text-ink">
+                        {j.name}
+                      </span>
+                      <span className="text-[15px] text-warm-muted">{j.meta}</span>
+                    </span>
+                    <span className="shrink-0 text-[16px] text-ink transition-colors group-hover:text-forest">{j.cue}</span>
                   </a>
-                </div>
-                <h2 className="text-[clamp(44px,5vw,64px)] font-medium leading-none tracking-[-0.03em]">{v.name}</h2>
-                <p className="max-w-[720px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[var(--text)]">
-                  {v.description} {DETAIL[v.name]}
-                </p>
-                {lead && (
-                  <dl className="flex flex-wrap gap-x-8 gap-y-6">
-                    {D5_FACTS.map((f) => (
-                      <div key={f.t} className="flex flex-[1_1_150px] flex-col gap-1.5 border-t border-[#2F7D60] pt-3.5">
-                        <dt className="sr-only">{f.t}</dt>
-                        <dd className="flex flex-col gap-1.5">
-                          <Num className="text-[44px] !text-white">{f.n}</Num>
-                          <span aria-hidden="true" className="text-[15px] text-forest-mint">
-                            {f.t}
-                          </span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-              </article>
-            );
-          })}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
-      <section className="sec-sand" aria-labelledby="clients">
-        <div className="wrap flex flex-col gap-8 py-[clamp(80px,9vw,112px)]">
-          <SectionHead eyebrow="Clients" title="Some of the companies division5 works with." id="clients" />
-          <ClientLogos />
+      {/* division5 */}
+      <section id="division5" className="sec-paper scroll-mt-20" aria-labelledby="division5-title">
+        <div className="wrap pb-[clamp(80px,9vw,120px)]">
+          <div className="flex flex-col gap-10 border-t border-ink pt-10">
+            <div className="flex flex-col gap-5">
+              <p className="eyebrow">Founded May 2015 · Tirana</p>
+              <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
+                <h2 id="division5-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.035em]">
+                  division5
+                </h2>
+                <a href="https://division5.co" target="_blank" rel="noopener noreferrer" className="link-rule">
+                  division5.co ↗
+                </a>
+              </div>
+              <p className="lede max-w-[760px]">
+                Engineers from across the Balkans, working with companies in Europe and beyond. One engineer or a whole team,
+                working in the client’s tools and on the client’s hours.
+              </p>
+            </div>
+            <div className="flex max-w-[760px] flex-col gap-4">
+              <SmallLabel>How it started</SmallLabel>
+              <p className="text-[18px] leading-[1.7] text-ink-2">
+                I started division5 at 23 with no money and no network. It began as a game development company. When the money
+                ran out, we sold software development services to keep it alive, and that became the company.
+              </p>
+              <p className="text-[18px] leading-[1.7] text-ink-2">
+                It became profitable within two years, and grew from there one happy client at a time.
+              </p>
+            </div>
+            <Stats items={D5_STATS} cols="grid-cols-2 lg:grid-cols-4" />
+            <div className="flex flex-col gap-5">
+              <SmallLabel>Clients include</SmallLabel>
+              <ClientLogos tile="card" />
+            </div>
+            <p className="max-w-[760px] text-[16px] leading-[1.6] text-warm-muted">
+              Offices in Tirana and Cologne. Case studies with KPMG Advisory, Esprinet and Rausgegangen are on division5.co.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a href="https://division5.co" target="_blank" rel="noopener noreferrer" className="btn btn-forest">
+                Visit division5.co ↗
+              </a>
+              <Link href="/work#team" className="link-rule">
+                Hire an engineering team
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="sec-paper" aria-labelledby="team">
-        <div className="wrap flex flex-wrap items-center justify-between gap-8 py-[clamp(80px,9vw,112px)]">
-          <SectionHead
-            eyebrow="Work with division5"
-            title="Need an engineering team?"
-            lede="A dedicated team of engineers from division5, built around your product."
-            id="team"
-            className="max-w-[720px]"
+      {/* divisionAI */}
+      <section id="divisionai" className="sec-sand scroll-mt-20" aria-labelledby="divisionai-title">
+        <div className="wrap flex flex-col gap-10 py-[clamp(80px,9vw,120px)]">
+          <div className="flex flex-col gap-5">
+            <p className="eyebrow">Founded 2025 · Tirana</p>
+            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
+              <h2 id="divisionai-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.035em]">
+                divisionAI
+              </h2>
+              <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="link-rule">
+                divisionai.co ↗
+              </a>
+            </div>
+            <p className="lede max-w-[760px]">
+              Business systems with AI agents inside them, for operations that used to need a whole department.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-16 gap-y-10">
+            <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+              <SmallLabel>What it does</SmallLabel>
+              <p className="text-[18px] leading-[1.7] text-ink-2">
+                We build software around the way a company already works, with AI built in from the start. Agents do most of the
+                legwork, and a person still signs off on every decision that goes out.
+              </p>
+            </div>
+            <blockquote className="m-0 min-w-0 flex-[1_1_480px] border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)]">
+              <p className="text-[clamp(24px,2.6vw,34px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
+                “The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.”
+              </p>
+            </blockquote>
+          </div>
+          <div className="flex flex-col gap-5">
+            <SmallLabel>Tested in-house first</SmallLabel>
+            <Stats items={AI_STATS} cols="sm:grid-cols-3" />
+          </div>
+          <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="btn btn-forest self-start">
+            Visit divisionai.co ↗
+          </a>
+        </div>
+      </section>
+
+      {/* Closing row */}
+      <section className="sec-paper" aria-label="More">
+        <div className="wrap flex flex-wrap gap-5 py-[clamp(80px,9vw,112px)]">
+          <ClosingCard
+            label="Investing"
+            title="In 2027, division5 will back three companies."
+            text="Built in Albania or Kosovo, to sell abroad. Office space, introductions, sales help and mentoring come with the money."
+            href="/work#investing"
+            link="How to apply →"
           />
-          <Link href="/work#contact" className="btn btn-primary self-start">
-            Talk to division5
-          </Link>
+          <ClosingCard
+            label="The story"
+            title="How both started, including the years I spent trying to pivot away from division5."
+            text="The money running out, the products that went nowhere, and learning to get out of the way."
+            href="/about"
+            link="Read the story →"
+          />
         </div>
       </section>
     </main>
