@@ -102,9 +102,6 @@ export default function Header() {
               </Link>
             ))}
             <LanguageSwitch pathname={pathname} className="ml-3 min-h-[46px] px-2" />
-            <Link href="/ai-guide" className="btn btn-primary ml-3 min-h-[46px] px-5 text-[13px]">
-              Free AI guide
-            </Link>
           </nav>
   
           <button
@@ -143,9 +140,6 @@ export default function Header() {
               );
             })}
             <LanguageSwitch pathname={pathname} className="mt-8 min-h-[48px] text-[16px]" />
-            <Link href="/ai-guide" className="btn btn-primary mt-4">
-              Get the free AI guide
-            </Link>
           </nav>
         </div>
       )}

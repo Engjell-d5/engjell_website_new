@@ -15,11 +15,11 @@
 import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 
 export const SQ_ONE_LINE =
-  'Engjëll Rraklli ndërton biznese shërbimesh që nuk varen nga themeluesi i tyre: me inxhinierë të verifikuar, agjentë AI dhe sisteme të shkruara, nga Tirana.';
+  'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ndërton biznese që në moshën 21-vjeçare dhe themeloi division5 në vitin 2015.';
 
 export const SQ_BIOS = {
-  short: `${SQ_ONE_LINE} Është themelues i division5 dhe divisionAI, dhe drejton podcastin Scaling the Unscalable.`,
-  medium: `${SQ_ONE_LINE} Themeloi division5 në 2015, një platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë, dhe divisionAI, që ndërton sisteme biznesi me agjentë AI brenda tyre. Flet për përdorimin e agjentëve AI në një kompani reale dhe drejton podcastin Scaling the Unscalable.`,
+  short: `${SQ_ONE_LINE} Themeloi edhe divisionAI dhe drejton podcastin Scaling the Unscalable.`,
+  medium: `${SQ_ONE_LINE} division5 është një platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë. Themeloi edhe divisionAI, që ndërton sisteme biznesi me agjentë AI brenda tyre. Flet për përdorimin e agjentëve AI në një kompani reale dhe drejton podcastin Scaling the Unscalable.`,
 };
 
 export const SQ_CHAPTERS = [

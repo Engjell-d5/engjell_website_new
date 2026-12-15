@@ -10,7 +10,6 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
       { href: '/journal', label: 'Journal' },
       { href: '/podcast', label: 'Podcast' },
       { href: '/playbook', label: 'Free playbook' },
-      { href: '/ai-guide', label: 'Free AI guide' },
     ],
   },
   {

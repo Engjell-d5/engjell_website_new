@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
@@ -115,9 +114,11 @@ export default async function Home() {
                 {/* Picked by him 2026-12-15, replacing "Building from Albania, for
                     the rest of the world." The same day he shortened it to this
                     line alone; "Entrepreneur. Investor. Founder of division5."
-                    stays as the header tagline (lib/bio.ts). The AI Integration
-                    Sprint button was taken out of the hero that day too; the
-                    one button left leads to the free AI guide. */}
+                    stays as the header tagline (lib/bio.ts). The hero buttons (AI
+                    Integration Sprint, then the free AI guide) and the line
+                    "Now I help other businesses do the same." were taken out
+                    that day too, when he moved away from AI-integration
+                    positioning. */}
                 Building businesses{' '}
                 <span className="text-[var(--primary-mint)]">since 21.</span>
               </h1>
@@ -125,14 +126,8 @@ export default async function Home() {
                 I started division5 in Tirana in 2015. I was 23, with no money and no network. Today it
                 places engineers from across the Balkans with companies in Europe, and we’ve automated more
                 than 85% of our processes with AI agents and workflows. People still make the calls that
-                matter. Now I help other businesses do the same.
+                matter.
               </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/ai-guide" className="btn btn-primary">
-                  Get the free AI guide
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
             <figure className="m-0 w-full max-w-[430px] flex-[1_1_300px]">
               <div className="brackets">

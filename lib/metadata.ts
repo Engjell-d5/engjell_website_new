@@ -3,9 +3,9 @@ import { ONE_LINE } from '@/lib/bio';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const siteName = 'Engjell Rraklli';
-// AI integration first (his core offer since 2026-11-12), Albania second,
-// matching the homepage opening "Building from Albania".
-const defaultTitle = 'Engjell Rraklli: AI Integration, Building from Albania';
+// Picked 2026-12-15 to match the header tagline (lib/bio.ts TAGLINE). It was
+// "Engjell Rraklli: AI Integration, Building from Albania".
+const defaultTitle = 'Engjell Rraklli: Entrepreneur, Investor, Founder of division5';
 // The one idea from lib/bio.ts, so a page without its own description still says it.
 const defaultDescription = ONE_LINE;
 
