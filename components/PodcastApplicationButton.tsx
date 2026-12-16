@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Mic, X } from 'lucide-react';
 import PodcastApplicationForm from '@/components/PodcastApplicationForm';
 
-export default function PodcastApplicationButton() {
+export default function PodcastApplicationButton({ className = 'btn btn-forest w-full' }: { className?: string }) {
   const [open, setOpen] = useState(false);
 
   // Escape closes the dialog, and the page behind it stops scrolling.
@@ -21,7 +21,7 @@ export default function PodcastApplicationButton() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="btn btn-forest w-full">
+      <button type="button" onClick={() => setOpen(true)} className={className}>
         <Mic className="h-4 w-4 shrink-0" aria-hidden="true" />
         Apply to be a guest
       </button>

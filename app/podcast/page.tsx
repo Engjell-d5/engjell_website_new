@@ -1,16 +1,16 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
+import Link from 'next/link';
 import PodcastApplicationButton from '@/components/PodcastApplicationButton';
-import EpisodeArchive from '@/components/site/EpisodeArchive';
-import RingTile from '@/components/site/RingTile';
-import { formatDateShort, formatDuration, splitEpisodeTitle } from '@/lib/format';
-import { Num } from '@/components/site/Blocks';
-import { ForestBand, Rule, Section, Trail } from '@/components/site/Frame';
+import PodcastArchive, { type ArchiveEpisode } from '@/components/site/PodcastArchive';
+import { formatDuration, splitEpisodeTitle } from '@/lib/format';
+import { Rule } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { getVideos } from '@/lib/data';
 import { PERSON } from '@/lib/person';
 import Motion from '@/components/site/Motion';
+import './podcast.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const SERIES_ID = `${siteUrl}/podcast#series`;
@@ -43,35 +43,51 @@ export const metadata: Metadata = createMetadata({
 // Brand review, 16 Dec 2026: a premise with tension instead of a claim stated as fact.
 const TAGLINE = 'Services don’t scale. Or so we’ve been told.';
 
+/** The new season starts in January 2027; everything before is the show's earlier focus. */
+const NEW_SEASON_FROM = '2027-01-01';
+
+// Copy below from the Podcast Open Spread draft (16 Dec 2026).
 const FOR = [
-  'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',
-  'CTOs and technical leads changing how their teams build and deliver',
-  'Operators whose delivery still depends on a handful of senior people',
-  'Anyone selling expertise by the hour who is looking for more repeatable ways to deliver',
+  { who: 'Founders and partners', what: 'Deciding what to productize first.' },
+  { who: 'CTOs and technical leads', what: 'Changing how their teams build and deliver.' },
+  { who: 'Operators', what: 'Whose delivery still depends on a handful of senior people.' },
+  { who: 'Anyone selling expertise by the hour', what: 'Looking for more repeatable ways to deliver.' },
 ];
 
 const TAKEAWAYS = [
   {
-    title: 'What to productize first',
-    body: 'How one company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
+    title: 'What to productize first.',
+    body: 'How a company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
   },
   {
-    title: 'What runs without people',
-    body: 'Which parts of delivery now run on software and AI, which tools and workflows, and where a person still has to decide.',
+    title: 'What runs without people.',
+    body: 'Which parts of delivery now run on software and AI, which workflows they use, and where a person still has to decide.',
   },
+  { title: 'How the team changed.', body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.' },
   {
-    title: 'How the team changed',
-    body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.',
+    title: 'How the selling changed.',
+    body: 'Moving from hours and day rates to packages, outcomes or software, and how clients responded.',
   },
-  {
-    title: 'How the selling changed',
-    body: 'Moving from hours and day rates to packages, outcomes or software, and how clients reacted.',
-  },
-  {
-    title: 'What went wrong',
-    body: 'The mistakes, the trade-offs and what they’d do differently, not just the wins.',
-  },
+  { title: 'What went wrong.', body: 'The mistakes, trade-offs and what they’d do differently, not just the wins.' },
 ];
+
+/** "PT1H15M6S" -> "1h 15m"; under an hour, "47 min". */
+function humanDuration(iso: string): string {
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
+  if (!m) return '';
+  const h = parseInt(m[1] || '0', 10);
+  const min = parseInt(m[2] || '0', 10);
+  return h > 0 ? `${h}h ${min}m` : `${min} min`;
+}
+
+const shortDate = (iso: string) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+
+function seriesGroup(series: string | null): ArchiveEpisode['group'] {
+  if (series?.startsWith('Scaling the Unscalable')) return 'scaling';
+  if (series?.startsWith('Unfiltered Entrepreneurship')) return 'unfiltered';
+  return 'other';
+}
 
 interface YouTubeVideo {
   id: string;
@@ -165,8 +181,24 @@ export default async function Podcast() {
     ...(allVideos[0]?.publishedAt ? { dateModified: allVideos[0].publishedAt } : {}),
   };
 
+  const episodes: ArchiveEpisode[] = allVideos.map((v) => {
+    const t = splitEpisodeTitle(v.title);
+    return {
+      id: v.id,
+      videoId: v.videoId,
+      title: t.title,
+      meta: t.series ?? shortDate(v.publishedAt),
+      length: formatDuration(v.duration),
+      thumbnailUrl: v.thumbnailUrl,
+      group: seriesGroup(t.series),
+    };
+  });
+  const featuredEarlier = featuredVideo ? (featuredVideo.publishedAt ?? '') < NEW_SEASON_FROM : false;
+  const guest = featured?.guest ? featured.guest.charAt(0).toUpperCase() + featured.guest.slice(1) : null;
+  const subscribeUrl = `${YOUTUBE_CHANNEL}?sub_confirmation=1`;
+
   return (
-    <main id="main-content">
+    <main id="main-content" className="pc">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Podcast', url: '/podcast' }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesSchema) }} />
       {itemListData && <StructuredData type="ItemList" data={itemListData} />}
@@ -174,182 +206,244 @@ export default async function Podcast() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectSchema) }} />
       )}
 
-      {/* Show masthead (Edition 05): the show on pine, its title set large, the studio photo uncovering beside it. */}
-      <section className="sec-forest overflow-hidden" aria-labelledby="show-title">
-        <div className="wrap grid gap-x-6 gap-y-12 pb-[clamp(56px,7vw,112px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
-          <div className="flex min-w-0 animate-slide-up flex-col gap-7 lg:col-span-7">
-            <Trail items={[{ name: 'Notes', url: '/journal' }, { name: 'Podcast' }]} />
-            <div>
+      {/* The show on pine */}
+      <section className="pc-hero" aria-labelledby="show-title">
+        <div className="wrap">
+          <nav className="pc-crumbs" aria-label="Breadcrumb">
+            <Link href="/journal">Notes</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Podcast</span>
+          </nav>
+          <div className="pc-grid">
+            <div className="pc-show">
               <Rule />
-              <p className="eyebrow !text-[#9DC5B9]">Podcast</p>
+              <p className="eyebrow">Podcast</p>
+              <h1 id="show-title">Scaling the Unscalable</h1>
+              <p className="pc-byline">A podcast by Engjell Rraklli</p>
+              <p className="pc-thesis">{TAGLINE}</p>
+              <p className="pc-intro">
+                Conversations with founders and CTOs about how European agencies, consultancies and dev shops turn what they sell into
+                products, and what changes in their teams when they do.
+              </p>
+              <div className="pc-actions">
+                <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Subscribe on YouTube <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#guest" className="pc-arrow">
+                  Apply as a guest <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
-            <h1 id="show-title" className="text-[clamp(56px,8.4vw,136px)] font-semibold leading-[0.9] tracking-[-0.04em] text-white">
-              Scaling the <span className="block">Unscalable</span>
-            </h1>
-            <p className="-mt-2 text-[16px] text-forest-mint">A podcast by Engjell Rraklli</p>
-            <p className="max-w-[640px] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.25] tracking-[-0.015em] text-white">
-              {TAGLINE}
-            </p>
-            <p className="max-w-[600px] text-body text-forest-mint">
-              How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their
-              teams when they do. Founder and CTO guests, in English. <strong className="font-medium text-white">New season from January 2027.</strong>
-            </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-              <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-forest">
-                Subscribe on YouTube ↗
-              </a>
-              <a href="#guest" className="link-rule !text-paper">
-                Apply as a guest
-              </a>
-            </div>
-          </div>
-          <div className="min-w-0 self-end lg:col-span-5">
-            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-[#0E5E4F]">
-              <Image
-                src="/photos/podcast.jpg"
-                alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
-                fill
-                quality={85}
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '45% 35%' }}
-              />
+            <figure className="pc-studio">
+              <div className="pc-photo" data-m="photo">
+                <Image
+                  src="/photos/studio-smile.jpg"
+                  alt="Engjell Rraklli recording Scaling the Unscalable at a podcast microphone"
+                  width={1600}
+                  height={2000}
+                  quality={85}
+                  priority
+                  sizes="(max-width: 780px) 84vw, 38vw"
+                />
+              </div>
+              <figcaption>In the studio, Tirana.</figcaption>
+            </figure>
+            <div className="pc-studio-meta">
+              <span>Founders and CTOs · In English</span>
+              {episodes.length > 0 && (
+                <a href="#episodes">
+                  Browse all {episodes.length} episodes <span aria-hidden="true">&nbsp;↓</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* About and who it is for */}
-      <Section id="about" className="!flex-row flex-wrap !gap-x-16">
-        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-          <p className="eyebrow">About the show</p>
-          <h2 id="about-title" className="h-section">
-            Service companies sell time. That’s starting to change.
-          </h2>
-          <div className="flex flex-col gap-4 text-body text-ink-2">
-            <p>
-              Agencies, consultancies and dev shops have traditionally sold time. More clients often meant more people. Some
-              companies are changing that relationship, and many of them are doing it quietly.
-            </p>
-            <p>
-              Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder or CTO of a
-              European service company and we go through what they changed: what they turned into a product, what they
-              automated, how their team works now, and what it cost to get there.
-            </p>
-            <p>
-              I run division5, a service company I started in Tirana in 2015. We’ve been working through the same transition,
-              putting processes into one system and introducing agents and workflows. I’d be having these conversations
-              anyway. The point is to understand how service businesses can grow without losing the quality of their work.
-              Episodes are in English, and long enough to get into the details.
-            </p>
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-          <p className="eyebrow eyebrow-muted">Who it’s for</p>
-          <ul className="ruled">
-            {FOR.map((item) => (
-              <li key={item} className="py-4 text-[16px] leading-[1.55] text-ink">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* What listeners get */}
-      <Section id="get" label="What you’ll get" title="What you take from each episode.">
-        <ol className="grid gap-x-12 md:grid-cols-2">
-          {TAKEAWAYS.map((t, i) => (
-            <li key={t.title} className="flex gap-5 border-t border-stone py-6">
-              <Num className="w-[44px] shrink-0 text-[36px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[21px] font-semibold leading-[1.25] tracking-[-0.015em]">{t.title}</h3>
-                <p className="text-[16px] leading-[1.55] text-ink-2">{t.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
+      {/* One featured conversation */}
       {featuredVideo && featured && (
-        <section id="featured" className="sec-sand" aria-labelledby="featured-title">
-          <div className="wrap grid items-center gap-x-16 gap-y-10 py-major lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <RingTile
-              className="aspect-[16/10] w-full"
-              top="Scaling the Unscalable"
-              bottom={`Featured · ${formatDuration(featuredVideo.duration)}`}
-            />
-            <div className="flex min-w-0 flex-col gap-5">
-              <p className="eyebrow">Featured episode</p>
-              <h2 id="featured-title" className="h-section">
-                {featured.title}
-              </h2>
-              {featured.guest && <p className="text-body text-ink-2">{featured.guest}</p>}
-              <p className="meta">{formatDateShort(featuredVideo.publishedAt)}</p>
+        <section className="pc-feature" aria-label="Featured episode">
+          <div className="wrap pc-grid">
+            <figure className="pc-media">
+              <div className="pc-video">
+                <span className="pc-fallback">Featured video{featured.series ? ` · ${featured.series}` : ''}</span>
+                {featuredVideo.thumbnailUrl && (
+                  <Image
+                    src={featuredVideo.thumbnailUrl}
+                    alt={`Episode thumbnail: ${featured.title}`}
+                    fill
+                    quality={85}
+                    sizes="(max-width: 780px) 92vw, 56vw"
+                  />
+                )}
+                <a
+                  className="pc-play"
+                  href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Play ${featured.title} on YouTube`}
+                >
+                  <span className="pc-play-disc" aria-hidden="true">
+                    ▶
+                  </span>
+                </a>
+              </div>
+              <figcaption>
+                <span>{featuredEarlier ? 'From the earlier series' : 'The new season'}</span>
+                <a href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`} target="_blank" rel="noopener noreferrer">
+                  Open on YouTube ↗
+                </a>
+              </figcaption>
+            </figure>
+            <div className="pc-feature-copy">
+              <p className="eyebrow">Featured conversation</p>
+              <h2>{featured.title}</h2>
+              {guest && <p className="pc-guest">{guest}</p>}
+              <p className="pc-meta">{[featured.series, humanDuration(featuredVideo.duration)].filter(Boolean).join(' · ')}</p>
+              {featuredEarlier && <p className="pc-note">Part of the show’s earlier conversations on the human side of building a company.</p>}
               <a
                 href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary self-start"
+                className="pc-arrow"
               >
-                Watch on YouTube ↗
+                Watch the episode <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </section>
       )}
 
-      <Section
-        id="episodes"
-        rule
-        afterBand
-        label="Episodes"
-        title="Every conversation so far."
-        note="Episodes before 2027 are from the show’s earlier focus: founders and the human side of building a company. They’re all still here."
-      >
-        {allVideos.length === 0 ? (
-          <p className="text-ink-2">Episodes are loading from YouTube. Check back shortly.</p>
-        ) : (
-          <EpisodeArchive episodes={allVideos} />
-        )}
-      </Section>
-
-      {/* Where to listen: YouTube only, until Spotify or Apple exist. */}
-      <ForestBand
-        id="subscribe"
-        title="New episodes from January 2027."
-        action={
-          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Subscribe on YouTube ↗
-          </a>
-        }
-      >
-        <p className="max-w-[40em] text-body">
-          Subscribe on YouTube and you’ll see the first one as soon as it’s out.
-        </p>
-      </ForestBand>
-      <section id="guest" className="sec-sand scroll-mt-20" aria-labelledby="guest-title">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-std">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
-            <p className="eyebrow">Be a guest</p>
-            <h2 id="guest-title" className="h-section">
-              Changed how your company works?
-            </h2>
-            <p className="max-w-[40em] text-body text-ink-2">
-              The new season is for founders and CTOs of European service companies (agencies, consultancies, dev shops)
-              who have turned what they sell into a product, or changed how their team works. Come on for a{' '}
-              <strong className="font-medium text-ink">Conversation</strong> about what you changed and how, or a{' '}
-              <strong className="font-medium text-ink">Teardown</strong>, where you bring the part you’re stuck on and we
-              work through it on camera.
-            </p>
-            <p className="max-w-[40em] text-body text-ink-2">
-              You get the full episode, short clips for your own channels and a link to your company in the episode
-              description. I read guest applications myself.
+      {/* Every episode */}
+      <section id="episodes" className="pc-archive" aria-labelledby="archive-title">
+        <div className="wrap">
+          <div className="pc-grid">
+            <div className="pc-archive-head">
+              <p className="eyebrow pc-muted">Episode archive</p>
+              <h2 id="archive-title" data-m="lines">
+                Every conversation so far.
+              </h2>
+            </div>
+            <p className="pc-archive-intro">
+              Earlier conversations cover the human side of building a company. Explore the full archive while the new season takes shape.
             </p>
           </div>
-          <div className="w-full max-w-[340px]">
-            <PodcastApplicationButton />
+          {episodes.length === 0 ? (
+            <p className="pc-archive-empty">Episodes are loading from YouTube. Check back shortly.</p>
+          ) : (
+            <PodcastArchive episodes={episodes} />
+          )}
+          <div className="pc-archive-note">
+            <span>Every episode links to the original YouTube video.</span>
+            <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="pc-arrow">
+              See the channel <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* The next season */}
+      <section id="about" className="pc-season" aria-labelledby="season-title">
+        <div className="wrap">
+          <div className="pc-grid">
+            <div className="pc-season-head">
+              <p className="eyebrow pc-muted">The next season</p>
+              <h2 id="season-title" data-m="lines">
+                Service companies sell time. That’s starting to change.
+              </h2>
+            </div>
+            <aside className="pc-season-card">
+              <p className="eyebrow">Planned launch</p>
+              <p className="pc-season-date num">Jan 2027</p>
+              <p>Subscribe to be there when the new conversations begin.</p>
+              <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="pc-arrow">
+                Subscribe on YouTube <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
+          </div>
+          <div className="pc-grid pc-about">
+            <div className="pc-about-copy">
+              <p>
+                Agencies, consultancies and dev shops have traditionally sold time. More clients often meant more people. Some companies are
+                changing that relationship, and many of them are doing it quietly.
+              </p>
+              <p>
+                Scaling the Unscalable is where they talk about it. I sit down with a founder or CTO and go through what they changed: what
+                they turned into a product, what they automated, how their team works now, and what it cost to get there.
+              </p>
+              <p>
+                I run division5, a service company I started in Tirana in 2015. We’ve been working through the same transition, putting
+                processes into one system and introducing agents and workflows. I’d be having these conversations anyway.
+              </p>
+            </div>
+            <aside className="pc-audience">
+              <p className="eyebrow pc-muted">Who it’s for</p>
+              <ul>
+                {FOR.map((f) => (
+                  <li key={f.who}>
+                    <strong>{f.who}</strong>
+                    {f.what}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* What you take away */}
+      <section id="get" className="pc-takeaways" aria-labelledby="take-title">
+        <div className="wrap pc-grid">
+          <div className="pc-take-head">
+            <p className="eyebrow pc-muted">In each new conversation</p>
+            <h2 id="take-title" data-m="lines">
+              What you take away.
+            </h2>
+          </div>
+          <ol className="pc-take-list">
+            {TAKEAWAYS.map((t, i) => (
+              <li key={t.title} className="pc-take">
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Be a guest */}
+      <section id="guest" className="pc-guest-sec" aria-labelledby="guest-title">
+        <div className="wrap pc-grid">
+          <div className="pc-guest-head">
+            <p className="eyebrow pc-muted">Be a guest</p>
+            <h2 id="guest-title" data-m="lines">
+              Changed how your company works?
+            </h2>
+            <p>
+              The next season is for founders and CTOs of European service companies (agencies, consultancies and dev shops) who have
+              turned what they sell into a product or changed how their team works.
+            </p>
+            <p>I’m interested in what you changed, why, and what you learned in the process.</p>
+            <PodcastApplicationButton className="btn btn-primary" />
+          </div>
+          <div className="pc-formats">
+            <p className="eyebrow pc-muted">Two formats</p>
+            <article className="pc-format">
+              <h3>Conversation.</h3>
+              <p>Tell the story of what you changed, how you did it, and what happened afterwards.</p>
+            </article>
+            <article className="pc-format">
+              <h3>Teardown.</h3>
+              <p>Bring a real constraint you’re stuck on. We’ll work through it together on camera.</p>
+            </article>
+            <p className="pc-benefit">
+              You get the full episode, short clips for your own channels and a link to your company in the episode description.
+            </p>
           </div>
         </div>
       </section>
