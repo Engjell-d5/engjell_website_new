@@ -66,17 +66,21 @@ const nextConfig = {
         permanent: true,
       })),
       // Short link on his BNA Tirana 2026 slides (QR code + spoken), to the
-      // Albanian AI guide. Temporary so it can be repointed later; the UTM tags
+      // Albanian AI guide, now retired, so it lands on the Albanian essays.
+      // Temporary so it can be repointed later; the UTM tags
       // let GA4 count the visits that came from the session.
       ...['/bna', '/BNA'].map((source) => ({
         source,
-        destination: '/sq/udhezuesi-ai?utm_source=bna-2026&utm_medium=talk&utm_campaign=ai-guide',
+        destination: '/sq?utm_source=bna-2026&utm_medium=talk&utm_campaign=ai-guide#shkrime',
         permanent: false,
       })),
       // "Build what lasts" redesign (2026-12): the AI guide folds into Notes,
       // the founder questions into the Building in Albania guide, and the
       // contact page into the form on /work.
       { source: '/ai-guide', destination: '/journal', permanent: true },
+      // The Albanian AI guide goes the same way, to the Albanian essays on /sq
+      // (there is no /sq/shkrime index page).
+      { source: '/sq/udhezuesi-ai', destination: '/sq#shkrime', permanent: true },
       { source: '/founder-questions', destination: '/building-in-albania#questions', permanent: true },
       { source: '/contact', destination: '/work#contact', permanent: true },
     ];

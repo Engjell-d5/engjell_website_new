@@ -44,15 +44,18 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
 
 // Three destinations and one action (docs/redesign-2026-12/pages/*.html).
 // `match` keeps the right item lit on the pages that sit under it.
-const NAV = [
-  { href: '/about', label: 'Story', match: ['/about', '/sq'] },
-  { href: '/ventures', label: 'Companies', match: ['/ventures'] },
-  { href: '/journal', label: 'Notes', match: ['/journal', '/podcast', '/building-in-albania', '/playbook'] },
+// `sq` is the label on the Albanian pages (/sq/...), where Story points to
+// the Albanian story, /sq. The other items have no Albanian page yet.
+const NAV: { href: string; label: string; sq: string; sqHref?: string; match: string[] }[] = [
+  { href: '/about', label: 'Story', sq: 'Historia', sqHref: '/sq', match: ['/about', '/sq'] },
+  { href: '/ventures', label: 'Companies', sq: 'Kompanitë', match: ['/ventures'] },
+  { href: '/journal', label: 'Notes', sq: 'Shkrime', match: ['/journal', '/podcast', '/building-in-albania', '/playbook'] },
 ];
-const WORK = { href: '/work', label: 'Work with me', match: ['/work', '/speaking', '/invest', '/contact'] };
+const WORK = { href: '/work', label: 'Work with me', sq: 'Puno me mua', match: ['/work', '/speaking', '/invest', '/contact'] };
 
 export default function Header() {
   const pathname = usePathname() || '/';
+  const sq = isAlbanianPath(pathname);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -87,11 +90,11 @@ export default function Header() {
             {NAV.map((item) => (
               <Link
                 key={item.href}
-                href={item.href}
+                href={(sq && 'sqHref' in item && item.sqHref) || item.href}
                 className={`nav-link ${isActive(item.match) ? 'active' : ''}`}
                 aria-current={isActive(item.match) ? 'page' : undefined}
               >
-                {item.label}
+                {sq ? item.sq : item.label}
               </Link>
             ))}
             <Link
@@ -101,7 +104,7 @@ export default function Header() {
                 isActive(WORK.match) ? 'bg-ink text-paper' : 'text-ink hover:bg-ink hover:text-paper'
               }`}
             >
-              {WORK.label}
+              {sq ? WORK.sq : WORK.label}
             </Link>
             <LanguageSwitch pathname={pathname} className="min-h-[44px]" />
           </nav>
@@ -124,18 +127,18 @@ export default function Header() {
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-[110] overflow-y-auto bg-paper lg:hidden">
           <nav aria-label="Main" className="wrap flex flex-col py-6">
-            {[{ href: '/', label: 'Home', match: ['/'] }, ...NAV, WORK].map((item) => {
+            {[{ href: '/', label: 'Home', sq: 'Kreu', match: ['/'] }, ...NAV, WORK].map((item) => {
               const active = item.href === '/' ? pathname === '/' : isActive(item.match);
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={(sq && 'sqHref' in item && item.sqHref) || item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`border-b border-stone py-4 text-[30px] font-medium leading-tight tracking-[-0.02em] ${
                     active ? 'text-forest' : 'text-ink'
                   }`}
                 >
-                  {item.label}
+                  {sq ? item.sq : item.label}
                 </Link>
               );
             })}

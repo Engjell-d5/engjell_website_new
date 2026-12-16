@@ -12,12 +12,12 @@ export const SQ_ESSAY_SLUGS = [
 
 const PAIRS: { en: string; sq: string }[] = [
   { en: '/about', sq: '/sq' },
-  // Literal rather than imported from lib/ai-guide.ts, which this client
-  // module would otherwise pull into every page's bundle along with its copy.
-  { en: '/ai-guide', sq: '/sq/udhezuesi-ai' },
-  // Literal for the same reason: lib/founder-questions.ts carries both
-  // languages' copy.
-  { en: '/founder-questions', sq: '/sq/pyetje-per-themeluesit' },
+  // The English founder questions live on the guide now (/founder-questions
+  // redirects there), so the switch pairs the guide with the Albanian
+  // questions and never lands on a redirect. The AI guides are retired.
+  // Literal rather than imported from lib/founder-questions.ts, which this
+  // client module would otherwise pull into every page's bundle.
+  { en: '/building-in-albania', sq: '/sq/pyetje-per-themeluesit' },
   // Literal too: lib/invest.ts is small, but lib/invest-copy.tsx is not.
   { en: '/invest', sq: '/sq/investim' },
   ...SQ_ESSAY_SLUGS.map((e) => ({ en: `/journal/${e.enSlug}`, sq: `/sq/shkrime/${e.slug}` })),
