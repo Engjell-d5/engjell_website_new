@@ -21,30 +21,36 @@ export type PersonalValue = {
   description: string;
 };
 
+// Rewritten 16 Dec 2026 after the brand review: his principles (fair,
+// independent, persistent, good to people) rather than business lessons.
+// The words come from his own brand-brief answers ("doing what's right is
+// not negotiable, even if it backfires", "I don't owe anyone anything",
+// "business must be just to its people"). Discipline and patience now live
+// in the essays.
 export const VALUES: readonly PersonalValue[] = [
   {
-    name: 'Kindness',
-    icon: 'Heart',
-    description:
-      'Treat people well and they come back. A satisfied client pays the invoice. A client who trusts you brings you the next three.',
-  },
-  {
-    name: 'Persistence',
-    icon: 'Mountain',
-    description:
-      'Stick with one thing long enough and it starts to pay off. Every time I changed direction, I started again from zero.',
-  },
-  {
-    name: 'Discipline',
+    name: 'Do what’s right.',
     icon: 'ShieldCheck',
     description:
-      'Write it down. Every time the company got stuck, the thing blocking it was something only I knew.',
+      'Doing what’s right is not negotiable, even when it backfires. Success means little if I have to give up what I believe in to get it.',
   },
   {
-    name: 'Patience',
+    name: 'Stay independent.',
+    icon: 'Mountain',
+    description:
+      'division5 grew without outside money, and I don’t owe anyone anything. I want the people around me to have more of that freedom too.',
+  },
+  {
+    name: 'Stay persistent.',
     icon: 'Hourglass',
     description:
-      'I judge a business by its cash flow. Ten years of steady growth beats ten years of pivoting.',
+      'I’ve failed more often than I’ve succeeded. Nine businesses didn’t make it, and I tried game development more than once. What lasted was what I kept working on.',
+  },
+  {
+    name: 'Treat people well.',
+    icon: 'Heart',
+    description:
+      'A business has to be fair to the people who build it. How we treat them says more about us than anything we achieve.',
   },
 ] as const;
 

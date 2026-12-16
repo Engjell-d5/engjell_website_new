@@ -39,7 +39,8 @@ export const metadata: Metadata = createMetadata({
   path: '/podcast',
 });
 
-const TAGLINE = 'Services were never meant to scale. Some companies are proving otherwise.';
+// Brand review, 16 Dec 2026: a premise with tension instead of a claim stated as fact.
+const TAGLINE = 'Services don’t scale. Or so we’ve been told.';
 
 const FOR = [
   'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',

@@ -8,6 +8,7 @@ import { ForestBand, Head, Hero, Section } from '@/components/site/Frame';
 import { wordCount } from '@/lib/bio';
 import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
+import { PROOF } from '@/lib/proof';
 import { VENTURES } from '@/lib/ventures';
 import { SQ_BIOS, SQ_CHAPTERS, SQ_ESSAYS, SQ_EXPERTISE, SQ_ONE_LINE, SQ_VALUES, SQ_VENTURE_LINES } from '@/lib/sq';
 
@@ -46,8 +47,8 @@ export default function AboutSq() {
       <StructuredData type="ProfilePage" data={profilePageData} />
 
       <Hero
-        label="Rreth meje"
-        title="Doja të ndërtoja lojëra. Tregu kishte plane të tjera."
+        label="Historia ime · Sipërmarrës shqiptar"
+        title="Ndërtoj me kushtet e&nbsp;mia."
         aside={
           <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
             <Image
@@ -64,9 +65,8 @@ export default function AboutSq() {
         }
       >
         <p className="max-w-[640px] text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
-          Jam sipërmarrës shqiptar teknologjie në Tiranë. Themelova division5 në 2015 dhe divisionAI në 2025, dhe për pjesën
-          më të madhe të kësaj kohe isha arsyeja pse kompania ime nuk rritej. Kjo është si ndodhi, dhe çfarë bëra për ta
-          ndryshuar.
+          Nisa të ndërtoj biznese në moshën {PROOF.startedAt}-vjeçare. Gjatë rrugës mësova çfarë duhet për të ndërtuar
+          diçka që zgjat, çfarë do të thotë vërtet pavarësia, dhe pse mënyra si ia dalim ka po aq rëndësi sa vetë suksesi.
         </p>
         <Link href="/about" className="link-rule" hrefLang="en" lang="en">
           English
@@ -83,7 +83,11 @@ export default function AboutSq() {
               <p className="mt-2 flex-[0_0_210px] text-[15px] text-forest">{c.when}</p>
               <div className="flex min-w-0 max-w-[720px] flex-[1_1_520px] flex-col gap-3">
                 <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{c.title}</h3>
-                <p className="text-body text-ink-2">{c.body}</p>
+                {c.body.map((para) => (
+                  <p key={para.slice(0, 32)} className="text-body text-ink-2">
+                    {para}
+                  </p>
+                ))}
               </div>
             </li>
           ))}
@@ -124,15 +128,27 @@ export default function AboutSq() {
           </div>
           <div className="flex flex-wrap gap-x-16 gap-y-10">
             <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
-              <p className="eyebrow">Pse ndërtoj në Shqipëri</p>
+              {/* The Albanian "Why I build" (app/page.tsx, brand review 16 Dec 2026). */}
+              <p className="eyebrow">Pse ndërtoj këtu</p>
               <h2 id="shqiperia-title" className="h-section">
-                Shqipëria eksporton njerëzit e saj më të mirë. Gjithçka që ndërtoj është një bast se nuk ka pse ta bëjë.
+                Nuk duhet të ikësh për të ndërtuar diçka të madhe.
               </h2>
               <p className="max-w-[36em] text-body text-ink-2">
-                Një inxhinier i ri këtu nuk duhet të zgjedhë mes karrierës që do dhe vendit nga vjen. Ndërto këtu kompani që
-                plotësojnë standardin botëror, dhe nuk ka më pse të zgjedhë. Kjo do të thotë projekte reale, njerëz me përvojë
-                nga të cilët mëson, dhe strukturë për t’u rritur në punë të nivelit të lartë pa hipur në avion.
+                Shumë njerëz të talentuar largohen nga Shqipëria, sepse karriera ose kompania që duan duket e mundur vetëm diku
+                tjetër. Dua që më shumë njerëz këtu të kenë zgjedhjen ta ndërtojnë punën dhe jetën që duan pa ikur nga shtëpia.
               </p>
+              <p className="max-w-[36em] text-body text-ink-2">
+                Shumë njerëz këtu besojnë se suksesi të jepet, përmes lidhjeve të duhura. Gjithçka që ndërtoj synon të tregojë
+                se ai mund të fitohet.
+              </p>
+              <div className="flex flex-wrap gap-x-8 gap-y-3">
+                <Link href="/sq/pyetje-per-themeluesit" className="link-rule">
+                  23 pyetje për themeluesit
+                </Link>
+                <Link href="/sq/investim" className="link-rule">
+                  Si i mbështes themeluesit
+                </Link>
+              </div>
             </div>
             <ul className="ruled min-w-0 flex-[1_1_380px] self-end">
               {VENTURES.map((v) => (
@@ -174,7 +190,7 @@ export default function AboutSq() {
         </div>
       </section>
 
-      <Section id="vlerat" label="Çfarë mbaj" title="Katër gjëra që i mësova me kohë.">
+      <Section id="vlerat" label="Çfarë besoj" title="Disa gjëra nuk negociohen.">
         <div className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
           {SQ_VALUES.map((v) => (
             <div key={v.name} className="flex flex-col gap-3 border-t border-stone py-6">

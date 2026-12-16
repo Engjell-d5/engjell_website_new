@@ -88,8 +88,17 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         </div>
       </section>
 
-      <Section id="look-for" afterBand label={c.lookLabel} title={c.lookTitle}>
-        <NumberedColumns items={c.lookingFor.map((body) => ({ body }))} four />
+      {/* Why he invests: the personal reason, right after the pine band (brand review, 16 Dec 2026). */}
+      <Section id="why" afterBand label={c.whyLabel} title={c.whyTitle}>
+        <div className="flex max-w-[760px] flex-col gap-4 text-body text-ink-2">
+          {c.whyBody.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="look-for" label={c.lookLabel} title={c.lookTitle}>
+        <NumberedColumns items={c.lookingFor.map((body) => ({ body }))} />
         {/* The point where a fitting founder decides; the way in should be right there. */}
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href="#apply" className="btn btn-forest">

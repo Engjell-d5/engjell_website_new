@@ -5,7 +5,7 @@ import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { ONE_LINE } from '@/lib/bio';
 import { VENTURES } from '@/lib/ventures';
-import { ORIGIN_LINE, PROOF } from '@/lib/proof';
+import { INTRO_LINE, PROOF } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
 import RingsBand from '@/components/site/RingsBand';
 import BrandReveal from '@/components/site/BrandReveal';
@@ -89,7 +89,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Second screen: the portrait beside the origin line */}
+      {/* Second screen: the portrait beside who he is (brand review, 16 Dec 2026). */}
       <section id="intro" className="sec-paper scroll-mt-20" aria-label="Introduction">
         <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-10 pb-std pt-[clamp(32px,4vw,56px)]">
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_360px] flex-col gap-3.5">
@@ -109,8 +109,14 @@ export default async function Home() {
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-[7_1_480px] flex-col gap-8">
-            <p className="max-w-[640px] text-[clamp(26px,3vw,40px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
-              {ORIGIN_LINE}
+            <div className="flex flex-col gap-4">
+              <p className="eyebrow">Engjell Rraklli</p>
+              <p className="text-[clamp(34px,4vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
+                Entrepreneur and builder.
+              </p>
+            </div>
+            <p className="max-w-[640px] text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.35] tracking-[-0.015em] text-ink-2">
+              {INTRO_LINE}
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <Link href="/about" className="btn btn-primary">
@@ -131,15 +137,15 @@ export default async function Home() {
             <p className="eyebrow">Track record</p>
             <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.employedAlongTheWay}</Num>
             <p className="max-w-[420px] text-[20px] leading-[1.45] text-ink-2">
-              People employed along the way. {PROOF.peopleToday} today.
+              People division5 has employed since 2015. {PROOF.peopleToday} work there today.
             </p>
           </div>
           <dl className="flex min-w-0 flex-[7_1_460px] flex-col border-b border-ink">
             {[
-              { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
-              { n: PROOF.clients, t: 'Clients served.' },
+              { n: PROOF.network, t: 'Professionals in division5’s network across the Balkans.' },
+              { n: PROOF.clients, t: 'Clients division5 has served.' },
               { n: String(yearsInBusiness()), t: 'Years in business, since May 2015.' },
-              { n: String(PROOF.longestClientSince), t: 'Our longest client, still with us.' },
+              { n: String(PROOF.longestClientSince), t: 'Our longest client relationship began that year. It’s still going.' },
             ].map((r) => (
               <div key={r.t} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-ink py-6">
                 <dt className="flex-[0_0_170px]">
@@ -157,9 +163,36 @@ export default async function Home() {
         id="story"
         label="The story"
         title="One ring at a time."
-        intro="With no money and no connections, the only way to stay in business was to deliver. Every year had to be earned."
+        intro="From the first year, the only way to stay in business was to deliver. Every year had to be earned."
         link={{ href: '/about', label: 'Read the full story →' }}
       />
+
+      {/* Why I build: the purpose, between the story and the companies (brand review, 16 Dec 2026). */}
+      <section id="why" className="sec-sand" aria-labelledby="why-title">
+        <div className="wrap grid gap-x-16 gap-y-8 py-major md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
+          <div className="flex flex-col gap-5">
+            <p className="eyebrow">Why I build</p>
+            <h2 id="why-title" className="h-big">
+              You shouldn’t have to leave to build something great.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-6 text-body text-ink-2 md:pt-12">
+            <p>
+              Too many talented people leave Albania because the career or the company they want seems possible only
+              somewhere else. I want more people here to have the choice to build the work and the life they want without
+              leaving home.
+            </p>
+            <p>
+              A lot of people here believe success is given, through the right connections. Everything I build is meant to
+              show that it can be earned.
+            </p>
+            <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2">
+              <Arrow href="/building-in-albania">How to build a profitable company in Albania →</Arrow>
+              <Arrow href="/invest">How I back founders →</Arrow>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Companies: ruled rows, the founding year in Bebas. */}
       <section id="companies" className="sec-paper" aria-labelledby="companies-title">

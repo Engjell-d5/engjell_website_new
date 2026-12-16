@@ -108,8 +108,8 @@ export default function BuildingInAlbania() {
           <div className="mt-[clamp(32px,4vw,48px)] flex flex-wrap items-start gap-x-16 gap-y-10">
             <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
               <p className="lede max-w-[680px]">
-                A practical guide from eleven years of building division5 in Tirana, with no money and no connections at the
-                start. Written for founders in Albania, Kosovo and the diaspora.
+                A practical guide from eleven years of building division5 in Tirana, starting with no connections. Written for
+                founders in Albania, Kosovo and the diaspora.
               </p>
               <p className="text-[15px] text-warm-muted">By Engjell Rraklli · Being written, one chapter at a time</p>
             </div>

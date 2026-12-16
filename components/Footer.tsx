@@ -1,9 +1,47 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Monogram } from '@/components/brand/Logo';
+import { isAlbanianPath } from '@/lib/translations';
 
 // The dark forest base every page closes on (docs/redesign-2026-12). The
 // newsletter that used to sit here is hidden until there is one to offer.
-const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+// On the Albanian pages (/sq/...) the labels are Albanian, the same words as the
+// header's Albanian menu (brand review, 16 Dec 2026). "Build what lasts."
+// stays in English until there is an Albanian line.
+type Column = { title: string; links: { href: string; label: string; external?: boolean }[] };
+
+const ELSEWHERE = [
+  { href: 'https://www.linkedin.com/in/engjell-rraklli-a8b20a68/', label: 'LinkedIn ↗', external: true },
+  { href: 'https://x.com/RraklliEngjell', label: 'X ↗', external: true },
+  { href: 'https://www.youtube.com/@engjellrraklli', label: 'YouTube ↗', external: true },
+  { href: 'mailto:info@engjellrraklli.com', label: 'Email', external: true },
+];
+
+const COLUMNS_SQ: Column[] = [
+  {
+    title: 'Faqja',
+    links: [
+      { href: '/sq', label: 'Historia' },
+      { href: '/ventures', label: 'Kompanitë' },
+      { href: '/journal', label: 'Shkrime' },
+      { href: '/podcast', label: 'Podcast' },
+      { href: '/work', label: 'Puno me mua' },
+      { href: '/press', label: 'Për mediat' },
+    ],
+  },
+  { title: 'Rrjetet', links: ELSEWHERE },
+  {
+    title: 'Gjuha',
+    links: [
+      { href: '/', label: 'English' },
+      { href: '/sq', label: 'Shqip' },
+    ],
+  },
+];
+
+const COLUMNS: Column[] = [
   {
     title: 'Site',
     links: [
@@ -15,15 +53,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
       { href: '/press', label: 'Press kit' },
     ],
   },
-  {
-    title: 'Elsewhere',
-    links: [
-      { href: 'https://www.linkedin.com/in/engjell-rraklli-a8b20a68/', label: 'LinkedIn ↗', external: true },
-      { href: 'https://x.com/RraklliEngjell', label: 'X ↗', external: true },
-      { href: 'https://www.youtube.com/@engjellrraklli', label: 'YouTube ↗', external: true },
-      { href: 'mailto:info@engjellrraklli.com', label: 'Email', external: true },
-    ],
-  },
+  { title: 'Elsewhere', links: ELSEWHERE },
   {
     title: 'Language',
     links: [
@@ -36,6 +66,8 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
 const linkClass = 'text-[15px] text-[#BCD6CC] transition-colors hover:text-white';
 
 export default function Footer() {
+  const sq = isAlbanianPath(usePathname() || '/');
+  const columns = sq ? COLUMNS_SQ : COLUMNS;
   return (
     <footer className="sec-footer">
       <div className="wrap flex flex-col gap-16 pb-12 pt-[clamp(72px,8vw,96px)]">
@@ -47,7 +79,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
-            {COLUMNS.map((col) => (
+            {columns.map((col) => (
               <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">
                 {col.links.map((l) =>
                   l.external ? (
@@ -70,7 +102,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-[rgba(252,251,249,0.18)] pt-6 text-[13px] text-[#9DC5B9]">
-          <span>&copy; {new Date().getFullYear()} Engjell Rraklli · Tirana</span>
+          <span>
+            &copy; {new Date().getFullYear()} Engjell Rraklli · {sq ? 'Tiranë' : 'Tirana'}
+          </span>
           <a href="mailto:info@engjellrraklli.com" className="transition-colors hover:text-white">
             info@engjellrraklli.com
           </a>

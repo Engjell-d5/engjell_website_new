@@ -21,7 +21,7 @@ const FOUNDER = {
 export const metadata: Metadata = createMetadata({
   title: 'Companies',
   description:
-    'division5 and divisionAI, the two companies Engjell Rraklli started in Tirana: the people, and the systems.',
+    'division5 and divisionAI, the two companies Engjell Rraklli built in Tirana for clients abroad.',
   path: '/ventures',
 });
 
@@ -101,10 +101,10 @@ export default function Ventures() {
         <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
             <div><Rule /><p className="eyebrow">Companies</p></div>
-            <h1 className="h-display font-semibold">The people, and the systems.</h1>
+            <h1 className="h-display font-semibold">Companies built to last.</h1>
             <p className="lede max-w-[720px]">
-              Two companies, both started in Tirana. division5 is the people: engineers from across the Balkans, working with
-              companies in Europe and beyond. divisionAI is our R&amp;D company for AI.
+              Two companies, both built in Tirana for clients abroad. division5 connects engineers from across the Balkans
+              with companies in Europe and beyond. divisionAI is our R&amp;D company for AI.
             </p>
           </div>
           <nav aria-label="The companies" className="mt-[clamp(40px,5vw,64px)]">
@@ -152,8 +152,8 @@ export default function Ventures() {
             <div className="flex max-w-[760px] flex-col gap-4">
               <SmallLabel>How it started</SmallLabel>
               <p className="text-body text-ink-2">
-                I started division5 at 23 with no money and no network. It began as a game development company. When the money
-                ran out, we sold software development services to keep it alive, and that became the company.
+                I started division5 at 23. It began as a game development company. When the little money I had ran out, we
+                sold software development services to keep it alive, and that became the company.
               </p>
               <p className="text-body text-ink-2">
                 It became profitable within two years, and grew from there one happy client at a time.

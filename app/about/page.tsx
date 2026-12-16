@@ -24,13 +24,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com'
 export const metadata: Metadata = createMetadata({
   title: 'Engjell Rraklli, Albanian Entrepreneur and Founder of division5',
   description:
-    'Engjell Rraklli is an Albanian entrepreneur who founded division5 in Tirana in 2015, at 23, with no money and no connections. Profitable within two years, 500+ people employed.',
+    'Engjell Rraklli is an Albanian entrepreneur who founded division5 in Tirana in 2015, at 23, with no outside money and no connections. Profitable within two years, 500+ people employed.',
   path: '/about',
   languages: { en: '/about', sq: '/sq' },
 });
 
 /** The answer-first summary. Also the first FAQ answer, word for word. */
-const SUMMARY = `Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in ${PROOF.founded}, at ${PROOF.foundedAt}, with no money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients. Today it has ${PROOF.peopleTodayWords} people and a network of ${PROOF.networkWords} professionals in the Balkans.`;
+const SUMMARY = `Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in ${PROOF.founded}, at ${PROOF.foundedAt}, with no outside money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients. Today it has ${PROOF.peopleTodayWords} people and a network of ${PROOF.networkWords} professionals in the Balkans.`;
+
+/** The first-person lead above the summary (brand review, 16 Dec 2026). */
+const LEAD = `I started building businesses at ${PROOF.startedAt}. Along the way I’ve learned what it takes to build something that lasts, what independence really means, and why how we succeed matters as much as success itself.`;
 
 const FACTS = [
   { k: 'Based in', v: 'Tirana, Albania' },
@@ -48,15 +51,18 @@ const AT_A_GLANCE = [
 ];
 
 // Every fact here was already on the site (the old chapters, rewritten
-// 2026-12-14 in his voice), regrouped into four chapters.
+// 2026-12-14 in his voice), regrouped into chapters. Chapter 05 and the
+// last paragraph of 04 came with the brand review (16 Dec 2026), from his
+// own answers in the brand brief: success given versus earned, the choice
+// to stay, building in Albania.
 const CHAPTERS = [
   {
     id: 'money',
     when: '2015 · at 23',
-    title: 'The money ran out',
+    title: 'No money, no network, no plan B',
     body: [
-      'I founded division5 at 23 as a game development company. I had no connections, no money, no references and no experience.',
-      'The plan lasted until the money ran out, which didn’t take long. The only way to keep the company alive was to sell software development services, so that’s what we did.',
+      'I founded division5 at 23 as a game development company. I had no connections, no references, no experience and very little money.',
+      'The plan lasted until that money ran out, which didn’t take long. The only way to keep the company alive was to sell software development services, so that’s what we did.',
     ],
   },
   {
@@ -84,6 +90,16 @@ const CHAPTERS = [
     body: [
       `division5 connects engineers across the Balkans with companies in Europe and beyond. Today division5 employs ${PROOF.peopleTodayWords} people and has a network of ${PROOF.networkWords} professionals in the Balkans.`,
       'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own.',
+      'Today my time goes to three things: the companies, the founders division5 will back from 2027, and writing down what I’ve learned, so the next founder here starts further ahead than I did.',
+    ],
+  },
+  {
+    id: 'why-here',
+    when: 'Why Albania',
+    title: 'Why I build here',
+    body: [
+      'A lot of people here believe success is given: you need the right connections. I started without them, and I want to show that success can be earned.',
+      'Too many talented people leave because the career or the company they want seems possible only somewhere else. I want them to have the choice to stay. That’s why division5 hires here, why we’ll back founders here from 2027, and why I’m writing a guide to building a profitable company in Albania.',
     ],
   },
 ];
@@ -91,7 +107,7 @@ const CHAPTERS = [
 // The story page's timeline adds divisionAI. The 2016 client stays out of it.
 const TIMELINE = [
   { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { when: `${PROOF.founded} · at ${PROOF.foundedAt}`, what: 'Founded division5 in Tirana with no money and no connections.' },
+  { when: `${PROOF.founded} · at ${PROOF.foundedAt}`, what: 'Founded division5 in Tirana.' },
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   { when: '2025', what: 'Founded divisionAI.' },
   {
@@ -109,7 +125,7 @@ const FAQ = [
   },
   {
     q: 'How did he start?',
-    a: 'With no money and no connections. division5 began as a game development studio; when the money ran out, it sold software development services to stay alive, and became profitable within two years.',
+    a: 'With no outside money and no connections. division5 began as a game development studio; when the little money he had ran out, it sold software development services to stay alive, and became profitable within two years.',
   },
   {
     q: 'Does he invest in other founders?',
@@ -157,11 +173,14 @@ export default function About() {
       {/* Answer first */}
       <section className="sec-paper">
         <div className="wrap pb-[clamp(56px,6vw,72px)] pt-[clamp(24px,4vw,48px)]">
-          <div><Rule /><p className="eyebrow">The story · Albanian entrepreneur</p></div>
+          <div><Rule /><p className="eyebrow">My story · Albanian entrepreneur</p></div>
           <h1 className="mt-7 max-w-[1120px] text-[clamp(52px,8.4vw,124px)] font-semibold leading-[0.94] tracking-[-0.03em]">
-            No money, no network, no&nbsp;plan&nbsp;B.
+            Building on my own&nbsp;terms.
           </h1>
-          <div className="mt-14 flex flex-wrap items-start gap-x-24 gap-y-10">
+          <p className="mt-10 max-w-[900px] text-[clamp(22px,2.4vw,30px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
+            {LEAD}
+          </p>
+          <div className="mt-12 flex flex-wrap items-start gap-x-24 gap-y-10">
             <p className="min-w-0 max-w-[700px] flex-[1_1_560px] text-[clamp(19px,1.9vw,23px)] leading-normal text-ink-2">{SUMMARY}</p>
             <dl className="ruled min-w-0 flex-[0_1_340px]">
               {FACTS.map((f) => (
@@ -214,10 +233,10 @@ export default function About() {
       </section>
 
       {/* Four chapters */}
-      <section id="chapters" className="sec-paper" aria-label="The story in four chapters">
+      <section id="chapters" className="sec-paper" aria-label="The story in five chapters">
         <div className="wrap flex flex-wrap items-start gap-x-24 gap-y-14 py-major">
           <aside className="flex w-full flex-col gap-[18px] lg:sticky lg:top-28 lg:w-[300px] lg:flex-[0_0_300px]">
-            <p className="eyebrow">In four chapters</p>
+            <p className="eyebrow">In five chapters</p>
             <p className="text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Eleven years, one company, the long way.
             </p>
@@ -287,7 +306,7 @@ export default function About() {
       {/* Beliefs: the four values from lib/values.ts. */}
       <section className="sec-paper" aria-labelledby="beliefs-title">
         <div className="wrap flex flex-col gap-12 py-major">
-          <SectionHead eyebrow="Values" title="What I believe." id="beliefs-title" />
+          <SectionHead eyebrow="What I believe" title="Some things are not negotiable." id="beliefs-title" />
           <ol className="grid gap-x-12 md:grid-cols-2">
             {VALUES.map((v, i) => (
               <li key={v.name} className="flex flex-col gap-3 border-t border-stone py-8">
@@ -317,7 +336,7 @@ export default function About() {
             <figcaption className="text-[13px] leading-normal text-warm-muted">On the jury, Albanian Skills, 2024.</figcaption>
           </figure>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
-            <SectionHead eyebrow="Beyond division5" title="Time I give back." id="beyond-title" />
+            <SectionHead eyebrow="Beyond my companies" title="Time I give back." id="beyond-title" />
             <ul className="ruled">
               {JURY.map((j) => (
                 <li key={j.event} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4">

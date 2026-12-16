@@ -116,8 +116,7 @@ export default function Speaking() {
       >
         <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
           <p>
-            I’ve spent {yearsOfBuilding()} years building a tech company in Albania, starting with no money and no
-            connections. There are enough people predicting what will happen. I’d rather tell you what happened at
+            I’ve spent {yearsOfBuilding()} years building a tech company in Albania. There are enough people predicting what will happen. I’d rather tell you what happened at
             division5, what it cost us, and what went wrong.
           </p>
           <p>

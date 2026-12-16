@@ -67,9 +67,10 @@ const PHOTOS = [
 ];
 
 const MARKS: { tone: LogoTone; bg: string; caption: string; file: string }[] = [
-  { tone: 'ink', bg: 'bg-paper border border-stone', caption: 'Warm black on paper · Default', file: '/brand/er-monogram-black.svg' },
-  { tone: 'forest', bg: 'bg-paper border border-stone', caption: 'Forest on paper · Signature', file: '/brand/er-monogram-forest.svg' },
-  { tone: 'paper', bg: 'bg-forest', caption: 'Paper on forest · Covers and avatars', file: '/brand/er-monogram-paper.svg' },
+  // Captions use the locked colour names (pine, warm white, graphite), brand book Edition 04.
+  { tone: 'forest', bg: 'bg-paper border border-stone', caption: 'Pine on warm white · Default', file: '/brand/er-monogram-forest.svg' },
+  { tone: 'paper', bg: 'bg-forest', caption: 'White on pine · Covers and avatars', file: '/brand/er-monogram-paper.svg' },
+  { tone: 'ink', bg: 'bg-paper border border-stone', caption: 'Graphite · Single-colour print', file: '/brand/er-monogram-black.svg' },
 ];
 
 function Head({ id, label, title, note }: { id: string; label: string; title: string; note?: string }) {

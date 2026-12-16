@@ -57,7 +57,7 @@ export const TALKS: Talk[] = [
     // Abstracts and takeaways rewritten 2026-12-14 in his LinkedIn voice. The
     // titles are unchanged: they may also be on Sessionize and in programmes.
     abstract:
-      'How division5 went from people running every process to more than 85% automated in a year. Plus the five steps any business can follow: list your processes, put the data in one place, build software on it, then add agents and automated workflows.',
+      'How division5 went from people running every process to more than 85% automated in a year. Plus the four steps any business can follow: list your processes, put the data in one place, build software on it, then add agents and automated workflows.',
     audience: 'Business owners and managers, technical or not',
     takeaways: [
       'The four steps behind every process change, and how AI cut each cycle from months to weeks',
@@ -312,8 +312,8 @@ export const FORMATS = [
  * version is a small piece of friction that costs bookings.
  */
 export const DECLINES = [
-  'Predictions. If I haven’t done it myself, I have nothing useful to say about it',
+  'Predictions. I talk about what I’ve done myself',
   'Tool roundups and vendor comparisons. I’m not a good judge, and I have a conflict of interest',
-  'Panels where everyone agrees. Nobody wants to watch that',
+  'Panels where everyone agrees. I’d rather we disagree on stage',
   'Anything where I’d have to pretend a project went smoothly',
 ];

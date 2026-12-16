@@ -45,7 +45,7 @@ const STEPS = [
 
 const TEAM_FACTS = [
   `A network of ${PROOF.networkWords} professionals across the Balkans`,
-  'Central European Time, so their hours overlap fully with yours',
+  'Central European Time, so their hours overlap fully with teams in Europe',
   'Offices in Tirana and Cologne',
   'More than 100 clients since 2015',
 ];
@@ -105,7 +105,7 @@ const deadlineShort = FIRST_BATCH_DEADLINE.replace(/^(\d+) (\w{3})\w* (\d{4})$/,
 
 const INVEST_STATS = [
   { n: deadlineShort, t: 'The first batch closes' },
-  { n: '9', t: 'Questions, most of them one line' },
+  { n: '8', t: 'Questions, most of them one line' },
   { n: '1 week', t: 'To hear back if it’s a fit' },
 ];
 

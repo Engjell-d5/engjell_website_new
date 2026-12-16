@@ -370,7 +370,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
           <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
             <p className="eyebrow">Podcast · Scaling the Unscalable</p>
             <h2 id="podcast" className="h-section">
-              Services were never meant to scale. Some companies are proving otherwise.
+              Services don’t scale. Or so we’ve been told.
             </h2>
             {latest && episode && <p className="text-body text-ink-2">Latest episode: {episode.title}</p>}
           </div>

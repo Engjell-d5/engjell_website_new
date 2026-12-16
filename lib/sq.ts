@@ -8,50 +8,58 @@
  * facts as the English site, in Albanian, with hreflang tying each page to its
  * English original.
  *
- * Every claim mirrors English copy that is already live: lib/bio.ts,
+ * Every claim mirrors the English copy: lib/bio.ts,
  * the /about chapters, lib/expertise.ts, lib/values.ts, lib/ventures.ts.
  * Change the English first, then this.
  */
+import { PROOF } from '@/lib/proof';
 import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 
+// Mirrors ONE_LINE and BIOS in lib/bio.ts (rewritten after the brand review,
+// 16 Dec 2026): the whole person first, no AI positioning.
 export const SQ_ONE_LINE =
-  'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ndërton biznese që në moshën 21-vjeçare dhe themeloi division5 në vitin 2015.';
+  'Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI, dy kompani të ndërtuara në Tiranë për klientë jashtë vendit.';
 
 export const SQ_BIOS = {
-  short: `${SQ_ONE_LINE} Themeloi edhe divisionAI dhe drejton podcastin Scaling the Unscalable.`,
-  medium: `${SQ_ONE_LINE} division5 është një platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë. Themeloi edhe divisionAI, që ndërton sisteme biznesi me agjentë AI brenda tyre. Flet për përdorimin e agjentëve AI në një kompani reale dhe drejton podcastin Scaling the Unscalable.`,
+  short: `${SQ_ONE_LINE} Mbështet themelues në Shqipëri dhe Kosovë dhe drejton podcastin Scaling the Unscalable.`,
+  medium: `${SQ_ONE_LINE} Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare, dhe e bëri fitimprurëse brenda dy vjetësh. Që atëherë kompania ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve, dhe sot punëson mbi 50 njerëz. Puna e tij synon kompani që zgjasin, mbështetjen e themeluesve dhe më shumë mundësi për njerëzit në Shqipëri që ta ndërtojnë karrierën në vendin e tyre. Drejton podcastin Scaling the Unscalable.`,
 };
 
+// The same chapters as /about. The fifth English chapter, why Albania, is the
+// "Pse ndërtoj këtu" section further down /sq.
 export const SQ_CHAPTERS = [
   {
-    when: 'Maj 2015',
+    when: `${PROOF.founded} · në moshën ${PROOF.foundedAt}`,
     title: 'Pa para, pa rrjet, pa plan B',
-    body: 'Themelova division5 në moshën 23 vjeç, pa lidhje, pa para, pa referenca dhe pa përvojë. Plani im zgjati derisa mbaruan paratë, gjë që nuk vonoi shumë. E vetmja mënyrë për ta mbajtur kompaninë gjallë ishte të shisnim shërbime zhvillimi software-i, ndaj këtë shitëm.',
+    body: [
+      'Themelova division5 në moshën 23 vjeç, si kompani që zhvillonte lojëra. Nuk kisha lidhje, referenca, përvojë, dhe kisha shumë pak para.',
+      'Plani zgjati derisa mbaruan ato para, gjë që nuk vonoi shumë. E vetmja mënyrë për ta mbajtur kompaninë gjallë ishte të shisnim shërbime zhvillimi software-i, ndaj këtë bëmë.',
+    ],
   },
   {
-    when: 'Tetë vitet e para',
+    when: 'Kur mundëm të paguanim rrogat',
     title: 'Duke u përpjekur të ikja',
-    body: 'Sapo u bëmë të qëndrueshëm financiarisht, vazhdova të provoja të kthehesha drejt një produkti. Çdo përpjekje ia hiqte vëmendjen biznesit që paguante rrogat, dhe asnjë produkt nuk shkoi aq larg sa të kishte rëndësi. Unë e quaj tradhti ndaj biznesit tënd, sepse duke parë pas, kjo ishte.',
+    body: [
+      'Sapo mundëm të paguanim rrogat, vazhdova të provoja të kthehesha drejt një produkti. Çdo përpjekje ia hiqte vëmendjen biznesit që i paguante ato rroga, dhe asnjë produkt nuk shkoi aq larg sa të kishte rëndësi.',
+      'Unë e quaj tradhti ndaj biznesit tënd, dhe duke parë pas, pikërisht këtë po bëja.',
+    ],
   },
   {
-    when: 'Gjashtë vjet më vonë',
+    when: 'Tetë vjet më vonë',
     title: 'Pengesa kishte emrin tim',
-    body: 'Klientët ishin të lidhur me mua, jo me kompaninë. Çdo ofertë dhe çdo telefonatë e vështirë priste radhën te unë, dhe unë e lexoja këtë si shenjë se isha i domosdoshëm. Ishte e kundërta. Varësia nga themeluesi nuk është tipar i bizneseve të shërbimeve. Është një fazë, dhe del prej saj duke ndërtuar sisteme.',
-  },
-  {
-    when: '2022',
-    title: 'Gjithçka në letër',
-    body: 'E shkruam si bëhet realisht puna dhe e futëm në mënyrën si mësojnë njerëzit e rinj, që largimi i dikujt të ishte një pengesë dhe jo një boshllëk.',
-  },
-  {
-    when: '2025',
-    title: 'AI poshtë gjithçkaje',
-    body: 'Nisa divisionAI për të vënë software poshtë këtij operacioni, me AI brenda tij dhe jo të ngjitur anash. Në nëntor 2025 division5 kaloi në një sistem të vetëm, dhe agjentët e parë AI erdhën në prill 2026.',
+    body: [
+      'Klientët ishin të lidhur me mua, jo me kompaninë. Çdo ofertë dhe çdo telefonatë e vështirë priste radhën te unë, dhe unë e lexoja këtë si shenjë se isha i domosdoshëm. Ishte e kundërta.',
+      'E shkruam si bëhet realisht puna dhe e përdorëm për të trajnuar njerëzit e rinj. Pas kësaj, largimi i dikujt na ngadalësonte, por nuk na ndalte.',
+    ],
   },
   {
     when: 'Sot',
-    title: 'Çfarë u bë',
-    body: 'division5 është një platformë që lidh inxhinierë të verifikuar nga i gjithë Ballkani që punojnë me AI me kompani në Evropë e më gjerë. Agjentët bëjnë tani pjesën më të madhe të punës së montimit, dhe një njeri vendos ende për çdo gjë që del nga kompania. Sot division5 punëson mbi 50 njerëz dhe ka një rrjet me mbi 4.000 profesionistë në Ballkan.',
+    title: 'Ku jemi sot',
+    body: [
+      `division5 lidh inxhinierë nga i gjithë Ballkani me kompani në Evropë e më gjerë. Sot punëson mbi 50 njerëz dhe ka një rrjet me mbi ${PROOF.networkSq.replace('+', '')} profesionistë në Ballkan.`,
+      'Në 2025 nisa divisionAI për të ndërtuar software rreth mënyrës si punojmë. Sot division5 punon mbi një sistem të vetin.',
+      'Koha ime shkon te tri gjëra: kompanitë, themeluesit që division5 do të mbështesë nga 2027, dhe shkrimi i asaj që kam mësuar, që themeluesi i radhës këtu të nisë më përpara se unë.',
+    ],
   },
 ];
 
@@ -137,16 +145,15 @@ export const SQ_ESSAYS: SqEssay[] = [
 ];
 
 export const SQ_EXPERTISE = [
-  // Same order as lib/expertise.ts: engineering teams first.
   {
     name: 'Ekipe inxhinierësh në Shqipëri dhe Kosovë',
-    body: 'Ndërtoj ekipe inxhinierësh në Shqipëri që nga 2015, fillimisht për projektet e klientëve të division5 dhe sot si platformë që verifikon inxhinierë nga i gjithë Ballkani, për kompani në Evropë e më gjerë.',
+    body: 'Ndërtoj ekipe inxhinierësh në Shqipëri që nga 2015, fillimisht për projektet e klientëve të division5 dhe sot me inxhinierë nga i gjithë Ballkani, për kompani në Evropë e më gjerë.',
     link: { href: 'https://division5.co', label: 'division5' },
   },
   {
-    name: 'Automatizimi i një biznesi shërbimesh',
-    body: 'Te division5, mbi 85% e proceseve tani kryhen nga agjentë dhe flukse pune të automatizuara, dhe një njeri miraton ende çdo gjë që del nga kompania. divisionAI ndërton të njëjtat sisteme për kompani të tjera.',
-    link: { href: `/sq/shkrime/${SQ_ESSAYS[0].slug}`, label: SQ_ESSAYS[0].title },
+    name: 'Mbështetja e themeluesve',
+    body: 'Nga 2027, division5 do të mbështesë tri kompani të ndërtuara në Shqipëri ose Kosovë që shesin jashtë vendit, me zyrë, marketing dhe shitje, mentorim dhe financim.',
+    link: { href: '/sq/investim', label: 'Investime në sipërmarrje' },
   },
   {
     name: 'Rritja e bizneseve të shërbimeve',
@@ -155,34 +162,34 @@ export const SQ_EXPERTISE = [
   },
   {
     name: 'Ekosistemi shqiptar i teknologjisë',
-    body: 'Shqipëria eksporton njerëzit e saj më të mirë, dhe gjithçka që ndërtoj është një bast se nuk ka pse ta bëjë: kompani në Tiranë që plotësojnë standardin botëror, që inxhinierët e rinj të rriten në punë të nivelit të lartë pa hipur në avion.',
+    body: 'Ndërtoj kompani në Tiranë që punojnë me standard botëror, ku inxhinierët e rinj rriten në punë të nivelit të lartë pa pasur nevojë të ikin.',
     link: { href: `/sq/shkrime/${SQ_ESSAYS[1].slug}`, label: SQ_ESSAYS[1].title },
   },
 ];
 
-/** Same order and names as lib/values.ts. */
+/** Same order and meaning as lib/values.ts (rewritten 16 Dec 2026 after the brand review). */
 export const SQ_VALUES = [
   {
-    name: 'Mirësia',
-    description: 'Mirësia është levë, jo butësi. Një klient i kënaqur paguan faturën. Një klient që të beson të sjell tre të tjerët.',
+    name: 'Bëj atë që është e drejtë.',
+    description: 'Të bësh atë që është e drejtë nuk negociohet, edhe kur të kthehet kundër. Suksesi vlen pak nëse duhet të heq dorë nga ajo që besoj për ta arritur.',
   },
   {
-    name: 'Këmbëngulja',
-    description: 'Qëndro me një gjë mjaftueshëm gjatë dhe ajo shumëfishohet. Ndrysho drejtim dhe nis nga zero, pa marrë asgjë me vete.',
+    name: 'Mbetu i pavarur.',
+    description: 'division5 u rrit pa para nga jashtë, dhe nuk i detyrohem askujt asgjë. Dua që edhe njerëzit përreth meje ta kenë më shumë këtë liri.',
   },
   {
-    name: 'Disiplina',
-    description: 'Shkruaje. Sa herë që kompania ngecte, ajo që e bllokonte ekzistonte vetëm në kokën time.',
+    name: 'Mos u dorëzo.',
+    description: 'Kam dështuar më shpesh sesa ia kam dalë. Nëntë biznese nuk ecën, dhe lojërat i provova më shumë se një herë. Ajo që zgjati ishte ajo mbi të cilën vazhdova të punoja.',
   },
   {
-    name: 'Durimi',
-    description: 'Matësi është fluksi i parasë, jo njoftimi për një investim. Një dekadë rritjeje e qëndrueshme mund një dekadë ndryshimesh drejtimi.',
+    name: 'Trajtoji mirë njerëzit.',
+    description: 'Një biznes duhet të jetë i drejtë me njerëzit që e ndërtojnë. Si i trajtojmë ata thotë më shumë për ne se çdo gjë që arrijmë.',
   },
 ];
 
 /** Venture lines for /sq, keyed by lib/ventures.ts names. */
 export const SQ_VENTURE_LINES: Record<string, string> = {
-  division5: 'Platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë e më gjerë.',
+  division5: 'Lidh inxhinierë nga i gjithë Ballkani me kompani në Evropë e më gjerë.',
   // His R&D wording (16 Dec 2026).
   divisionAI: 'Kompania jonë e kërkimit dhe zhvillimit për AI.',
 };

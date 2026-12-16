@@ -28,9 +28,17 @@ export const PROOF = {
   longestClientSince: 2016,
 } as const;
 
-/** The origin line: hero sub-line and every bio. */
+/**
+ * Who he is, in one line: the homepage's second screen. Replaced the origin
+ * line there after the brand review (16 Dec 2026): the origin story lives on
+ * /about, the homepage introduces the whole person.
+ */
+export const INTRO_LINE =
+  'I build companies from Albania, back founders who want to build their own, and share what I learn along the way.';
+
+/** The origin line, for the story page and long bios only. */
 export const ORIGIN_LINE =
-  'I started in Tirana with no money and no connections, and built division5 one happy client at a time.';
+  'I started in Tirana with no outside money and no connections, and built division5 one happy client at a time.';
 
 /** The founder quote, signed. Homepage and story page. */
 export const FOUNDER_QUOTE =
@@ -39,7 +47,7 @@ export const FOUNDER_QUOTE =
 /** Timeline from 21 to today (homepage). The story page adds divisionAI. */
 export const TIMELINE = [
   { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana with no money and no connections.' },
+  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   {
     when: 'Today',

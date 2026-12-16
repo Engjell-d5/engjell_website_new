@@ -45,6 +45,10 @@ export interface InvestCopy {
   whereTitle: ReactNode;
   whereImageAlt: string;
   whereBody: ReactNode[];
+  /** Why he invests: the personal reason (brand review, 16 Dec 2026). */
+  whyLabel: string;
+  whyTitle: string;
+  whyBody: ReactNode[];
   lookLabel: string;
   lookTitle: string;
   lookingFor: string[];
@@ -138,16 +142,26 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         stay, and investing in founders is one more way to do that.
       </>,
     ],
+    whyLabel: 'Why I invest',
+    whyTitle: 'Backing people who build.',
+    whyBody: [
+      <>
+        I know what it’s like to start with little behind you. Today I can give founders some of what I had to
+        figure out on my own: experience, introductions, an office and capital.
+      </>,
+      <>I want to work with ambitious people who care about what they build and how they build it.</>,
+    ],
     lookLabel: 'What I look for',
-    lookTitle: 'Four things that count in your favour',
+    lookTitle: 'Five things that count in your favour',
     lookingFor: [
       'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
       'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
       'A founder who knows exactly what the business is stuck on',
+      'A founder who does what they say, and treats customers and their team fairly',
       'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count a lot, and a realistic plan to reach them counts too',
     ],
     lookCta: 'That’s my business. Apply',
-    lookNote: `None of these are must-haves. The application is nine questions, most of them one line. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
+    lookNote: `None of these are must-haves. The application is eight questions, most of them one line. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
     bringsTitle: 'Six things that come with the money',
     bringsIntro: (
@@ -205,12 +219,12 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'The call is open, so none of these rules you out. But I’d rather tell you now than after you’ve spent time on an application.',
     notFor: [
       'Consumer apps. I don’t know that market well enough to help',
-      'Agencies that only bill by the hour, with nothing productized. That’s more of a job than a business you could sell one day',
+      'Agencies that only bill by the hour, with no plan to productize. I’m most useful once delivery can be made repeatable',
       'Businesses with no plan to sell beyond Albania and Kosovo. They can be good businesses, but they can only grow as big as the local market, and I can’t change that',
-      'Anyone who wants the money but not the help. The help is the most useful part of what I bring',
+      'Founders who want capital without a partner. The help is the most useful part of what I bring',
     ],
     applyLabel: 'Apply',
-    applyTitle: 'Nine questions, most of them one line',
+    applyTitle: 'Eight questions, most of them one line',
     applyBody: [
       <>
         {strong(`The first batch closes on ${FIRST_BATCH_DEADLINE}.`)} I’ll still read applications that come in
@@ -232,7 +246,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
   },
 
   sq: {
-    metaTitle: 'Investim angel në Shqipëri dhe Kosovë',
+    metaTitle: 'Investime në sipërmarrje në Shqipëri dhe Kosovë',
     metaDescription:
       'Investim, zyrë dhe mentorim nga Engjëll Rraklli dhe division5 për kompani B2B të ndërtuara në Shqipëri ose Kosovë për tregjet e huaja. Tri në 2027.',
     crumbs: [
@@ -246,7 +260,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     heroTitle: 'Mbështetje për themeluesit në Shqipëri dhe Kosovë.',
     heroLede: [
       <>
-        Investoj në shërbime dixhitale B2B të produktizuara, në produkte B2B me vlerë të lartë dhe në shërbime të
+        Investoj në shërbime B2B të standardizuara që shiten si produkte, në produkte B2B me vlerë të lartë dhe në shërbime të
         shndërruara në softuer, të ndërtuara në {strong('Shqipëri dhe Kosovë')}.
       </>,
       <>
@@ -270,7 +284,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     whatTitle: 'Tri lloje biznesesh',
     categories: [
       {
-        title: 'Shërbime dixhitale B2B të produktizuara',
+        title: 'Shërbime B2B të standardizuara, që shiten si produkte',
         body: 'Një shërbim që shitet si produkt: fushë e përcaktuar, çmim i përcaktuar, i ofruar në të njëjtën mënyrë çdo herë. Testi është i thjeshtë: nëse klienti i dytë ju kushton dukshëm më pak për t’i shërbyer se i pari, jeni të produktizuar. Nëse çdo projekt nis nga faqja e bardhë, nuk jeni, dhe kjo është gjëja e parë që ia vlen të rregullohet.',
       },
       {
@@ -300,20 +314,30 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         një bisedë, dhe ta bëjmë këtë të përsëritshëm është pikërisht aty ku jam i dobishëm.
       </>,
       <>
-        Shqipëria eksporton njerëzit e saj më të mirë. Gjithçka që kam ndërtuar këtu është një bast se nuk ka pse
-        ta bëjë, dhe ky është i njëjti bast me një instrument tjetër.
+        Shumë njerëz të talentuar largohen nga Shqipëria. Gjithçka që kam ndërtuar këtu synon t’u japë një arsye
+        për të qëndruar, dhe investimi te themeluesit është një mënyrë më shumë.
       </>,
     ],
+    whyLabel: 'Pse investoj',
+    whyTitle: 'Mbështes njerëzit që ndërtojnë.',
+    whyBody: [
+      <>
+        E di si është të nisësh pa shumë pas krahëve. Sot mund t’u jap themeluesve disa nga gjërat që m’u desh t’i
+        zbuloja vetë: përvojë, njohje, zyrë dhe kapital.
+      </>,
+      <>Dua të punoj me njerëz ambiciozë, që u intereson çfarë ndërtojnë dhe si e ndërtojnë.</>,
+    ],
     lookLabel: 'Çfarë kërkoj',
-    lookTitle: 'Fakte, jo prezantime',
+    lookTitle: 'Pesë gjëra që peshojnë në favorin tuaj',
     lookingFor: [
       'Të ardhura, sado të vogla, ose një blerës që ka thënë po. Faza e hershme është në rregull; ajo që vlen është prova se dikush do të paguajë, jo hamendja se mund të paguajë',
       'Një shërbim që ofrohet njësoj çdo herë, ose një plan i qartë për ta arritur këtë. E njëjta gjë e shitur dy herë është gjithmonë më mirë se një projekt me porosi i shitur një herë',
       'Një themelues që e thotë ku ka ngecur biznesi pa pasur nevojë ta përgatisë përgjigjen',
+      'Një themelues që bën atë që thotë, dhe që i trajton drejt klientët dhe ekipin',
       'Një treg përtej Shqipërisë dhe Kosovës. Klientët që paguajnë tashmë në Evropë ose SHBA peshojnë shumë në favorin tuaj, por vlen edhe një plan i besueshëm për t’i arritur',
     ],
     lookCta: 'Ky është biznesi im. Apliko',
-    lookNote: `Asnjë prej tyre nuk është kusht i detyrueshëm. Nëntë pyetje, shumica me një rresht. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
+    lookNote: `Asnjë prej tyre nuk është kusht i detyrueshëm. Tetë pyetje, shumica me një rresht. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
     bringsLabel: 'Çfarë sjell përveç parave',
     bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë',
     bringsIntro: (
@@ -368,12 +392,12 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Thirrja është e hapur, ndaj asnjë prej këtyre nuk ju përjashton. Janë rastet ku ka gjasa të ndihmoj më pak, dhe më mirë ta them tani sesa pasi të keni harxhuar kohë me aplikimin.',
     notFor: [
       'Aplikacione për konsumatorë. Do të hamendësoja, dhe ju meritoni më shumë se hamendjen time',
-      'Agjenci që faturojnë vetëm me orë, pa asgjë të produktizuar. Kjo është një punë, jo një biznes që mund ta shisni',
+      'Agjenci që faturojnë vetëm me orë, pa plan për ta standardizuar punën. Jam më i dobishëm kur ofrimi i punës mund të bëhet i përsëritshëm',
       'Biznese pa plan për të shitur përtej Shqipërisë dhe Kosovës. Biznese të mira, por tavani është ekonomia vendase dhe unë nuk mund ta ngre për ju',
-      'Kushdo që kërkon vetëm para, pa përfshirje. Nëse do të mjaftonin paratë, nuk do t’ju duhesha pikërisht unë',
+      'Themelues që kërkojnë vetëm kapital, pa një partner. Ndihma është pjesa më e vlefshme e asaj që sjell',
     ],
     applyLabel: 'Apliko',
-    applyTitle: 'Nëntë pyetje, shumica me një rresht',
+    applyTitle: 'Tetë pyetje, shumica me një rresht',
     applyBody: [
       <>
         {strong(`Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`)} Aplikimet që vijnë pas kësaj date lexohen
