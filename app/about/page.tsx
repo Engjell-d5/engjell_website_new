@@ -28,7 +28,7 @@ export const metadata: Metadata = createMetadata({
 });
 
 /** The answer-first summary. Also the first FAQ answer, word for word. */
-const SUMMARY = `Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in ${PROOF.founded}, at ${PROOF.foundedAt}, with no money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients. Today it has ${PROOF.peopleToday} people.`;
+const SUMMARY = `Engjell Rraklli is an Albanian entrepreneur and the founder of division5, a Tirana-based software engineering company he started in ${PROOF.founded}, at ${PROOF.foundedAt}, with no money and no connections. division5 became profitable within two years, has employed more than 500 people and has served more than 100 clients. Today it has ${PROOF.peopleTodayWords} people and a network of ${PROOF.networkWords} professionals in the Balkans.`;
 
 const FACTS = [
   { k: 'Based in', v: 'Tirana, Albania' },
@@ -40,7 +40,8 @@ const AT_A_GLANCE = [
   { n: String(PROOF.founded), t: `Founded division5 in Tirana, at ${PROOF.foundedAt}` },
   { n: `${PROOF.profitableWithinYears} years`, t: 'From founding to profitable' },
   { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
-  { n: String(PROOF.peopleToday), t: 'People at division5 today' },
+  { n: PROOF.peopleToday, t: 'People at division5 today' },
+  { n: PROOF.network, t: 'Professionals in our network across the Balkans' },
   { n: PROOF.clients, t: 'Clients served' },
 ];
 
@@ -79,7 +80,7 @@ const CHAPTERS = [
     when: 'Today',
     title: 'What it is now',
     body: [
-      `division5 connects engineers across the Balkans with companies in Europe and beyond. ${PROOF.peopleToday} people work there today.`,
+      `division5 connects engineers across the Balkans with companies in Europe and beyond. Today division5 employs ${PROOF.peopleTodayWords} people and has a network of ${PROOF.networkWords} professionals in the Balkans.`,
       'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own.',
     ],
   },
@@ -93,7 +94,7 @@ const TIMELINE = [
   { when: '2025', what: 'Founded divisionAI.' },
   {
     when: 'Today',
-    what: `${PROOF.peopleToday} people. ${PROOF.clients} clients served. ${PROOF.employedAlongTheWay} people employed along the way.`,
+    what: `${PROOF.peopleToday} people today, a network of ${PROOF.network} professionals in the Balkans, ${PROOF.clients} clients served and ${PROOF.employedAlongTheWay} people employed along the way.`,
   },
 ];
 
@@ -191,7 +192,7 @@ export default function About() {
       {/* At a glance */}
       <section aria-label="At a glance" className="sec-paper">
         <div className="wrap pt-[clamp(64px,8vw,96px)]">
-          <dl className="grid grid-cols-2 border-y border-ink sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="grid grid-cols-2 border-y border-ink sm:grid-cols-3 lg:grid-cols-6">
             {AT_A_GLANCE.map((f, i) => (
               <div
                 key={f.t}

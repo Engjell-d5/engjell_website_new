@@ -30,10 +30,11 @@ const JUMP = [
 ];
 
 const D5_STATS = [
-  { n: String(PROOF.peopleToday), t: 'People at division5 today' },
+  { n: PROOF.peopleToday, t: 'People at division5 today' },
+  { n: PROOF.network, t: 'Professionals in our network across the Balkans' },
   { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
   { n: PROOF.clients, t: 'Clients served' },
-  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitable' },
+  { n: `${PROOF.profitableWithinYears}`, t: 'Years from founding to profitable' },
 ];
 
 const AI_STATS = [
@@ -157,7 +158,7 @@ export default function Ventures() {
                 It became profitable within two years, and grew from there one happy client at a time.
               </p>
             </div>
-            <Stats items={D5_STATS} cols="grid-cols-2 lg:grid-cols-4" />
+            <Stats items={D5_STATS} cols="grid-cols-2 md:grid-cols-3 lg:grid-cols-5" />
             <div className="flex flex-col gap-5">
               <SmallLabel>Clients include</SmallLabel>
               <ClientLogos tile="card" />

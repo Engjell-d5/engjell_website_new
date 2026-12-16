@@ -51,7 +51,7 @@ export const SQ_CHAPTERS = [
   {
     when: 'Sot',
     title: 'Çfarë u bë',
-    body: 'division5 është një platformë që lidh inxhinierë të verifikuar nga i gjithë Ballkani që punojnë me AI me kompani në Evropë e më gjerë. Agjentët bëjnë tani pjesën më të madhe të punës së montimit, dhe një njeri vendos ende për çdo gjë që del nga kompania.',
+    body: 'division5 është një platformë që lidh inxhinierë të verifikuar nga i gjithë Ballkani që punojnë me AI me kompani në Evropë e më gjerë. Agjentët bëjnë tani pjesën më të madhe të punës së montimit, dhe një njeri vendos ende për çdo gjë që del nga kompania. Sot division5 punëson mbi 50 njerëz dhe ka një rrjet me mbi 4.000 profesionistë në Ballkan.',
   },
 ];
 

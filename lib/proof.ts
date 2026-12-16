@@ -16,7 +16,13 @@ export const PROOF = {
   profitableWithinYears: 2,
   profitableAt: 25,
   employedAlongTheWay: '500+',
-  peopleToday: 45,
+  /** People at division5 today: '50+' in stats, peopleTodayWords in sentences (his word, 16 Dec 2026). */
+  peopleToday: '50+',
+  peopleTodayWords: 'more than 50',
+  /** division5's network of professionals in the Balkans (his word, 16 Dec 2026). */
+  network: '4,000+',
+  networkSq: '4.000+',
+  networkWords: 'more than 4,000',
   clients: '100+',
   /** Homepage proof row only. */
   longestClientSince: 2016,
@@ -37,7 +43,7 @@ export const TIMELINE = [
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   {
     when: 'Today',
-    what: `${PROOF.peopleToday} people. ${PROOF.clients} clients served. ${PROOF.employedAlongTheWay} people employed along the way.`,
+    what: `${PROOF.peopleToday} people today, a network of ${PROOF.network} professionals in the Balkans, ${PROOF.clients} clients served and ${PROOF.employedAlongTheWay} people employed along the way.`,
   },
 ];
 

@@ -36,7 +36,7 @@ const FACTS: { k: string; v: ReactNode }[] = [
   { k: 'Founder of', v: 'division5 (2015) and divisionAI (2025)' },
   {
     k: 'Company',
-    v: `division5: ${PROOF.peopleToday} people today, more than ${PROOF.employedAlongTheWay.replace('+', '')} employed along the way, more than ${PROOF.clients.replace('+', '')} clients, profitable within ${PROOF.profitableWithinYears === 2 ? 'two' : PROOF.profitableWithinYears} years`,
+    v: `division5: ${PROOF.peopleTodayWords} people today, a network of ${PROOF.networkWords} professionals in the Balkans, more than ${PROOF.employedAlongTheWay.replace('+', '')} employed along the way, more than ${PROOF.clients.replace('+', '')} clients, profitable within ${PROOF.profitableWithinYears === 2 ? 'two' : PROOF.profitableWithinYears} years`,
   },
   { k: 'Podcast', v: 'Scaling the Unscalable, a podcast by Engjell Rraklli' },
   {

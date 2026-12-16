@@ -8,6 +8,7 @@ import TopicLink from '@/components/site/TopicLink';
 import { ClientLogos, Num } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
 import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
+import { PROOF } from '@/lib/proof';
 
 /*
  * Work with me: three offers, narrow on purpose, and a direct line for
@@ -42,6 +43,7 @@ const STEPS = [
 ];
 
 const TEAM_FACTS = [
+  `A network of ${PROOF.networkWords} professionals across the Balkans`,
   'Central European Time, so their hours overlap fully with yours',
   'Offices in Tirana and Cologne',
   'More than 100 clients since 2015',
