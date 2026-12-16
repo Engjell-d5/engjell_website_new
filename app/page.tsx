@@ -206,7 +206,9 @@ export default async function Home() {
                     {v === d5 ? ' · Tirana' : ''}
                   </p>
                   <h3 className="text-[clamp(36px,3.4vw,44px)] font-medium leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
-                  <p className="text-[19px] leading-normal text-ink-2">{v.description}</p>
+                  <p className="text-[19px] leading-normal text-ink-2">
+                    {v.name === 'divisionAI' ? 'Our R&D company for AI. Everything it builds runs at division5 first.' : v.description}
+                  </p>
                   {v === d5 && (
                     <p className="text-[15px] leading-normal text-ink">
                       {PROOF.peopleToday} people today · {PROOF.clients} clients · profitable within {PROOF.profitableWithinYears} years

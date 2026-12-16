@@ -183,5 +183,6 @@ export const SQ_VALUES = [
 /** Venture lines for /sq, keyed by lib/ventures.ts names. */
 export const SQ_VENTURE_LINES: Record<string, string> = {
   division5: 'Platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë e më gjerë.',
-  divisionAI: 'Sisteme biznesi me agjentë AI brenda tyre, për operacione që dikur kërkonin një departament të tërë.',
+  // His R&D wording (16 Dec 2026).
+  divisionAI: 'Kompania jonë e kërkimit dhe zhvillimit për AI. Çdo gjë që ndërton funksionon fillimisht te division5.',
 };
