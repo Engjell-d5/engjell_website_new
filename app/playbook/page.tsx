@@ -41,7 +41,7 @@ export const metadata: Metadata = createMetadata({
 // were rewritten 2026-12-14 in his plain voice ("a mess, faster" is his own,
 // from Threads).
 const CONTENTS = [
-  ['What you actually sell', 'Start with the offer you’ve already sold more than once. That’s the one people are buying.'],
+  ['What you actually sell', 'Start with what you’ve already sold more than once. That’s what people are buying.'],
   ['Who pays, and from where', 'Your last ten customers: where they’re based and how they found you.'],
   ['How the work really happens', 'How the work gets done day to day, workarounds included.'],
   ['Where the work comes from', 'Referrals are great, but they can only take you so far.'],

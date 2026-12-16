@@ -11,23 +11,23 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 import { PROOF } from '@/lib/proof';
 
 /*
- * Work with me: three ways to work with me, and a direct line for
+ * Work with me: three ways to work together, and a direct line for
  * anything else. /contact redirects to #contact here.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Work with me',
   description:
-    'Hire an engineering team through division5, book a talk, or apply for backing from Engjell Rraklli. Three ways to work with me, and a direct line for anything else.',
+    'Hire an engineering team through division5, invite Engjell to speak, or get backing for your company. Three ways to work together, and a direct line for anything else.',
   path: '/work',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
 const ROUTER = [
-  { n: '01', title: 'An engineering team', line: 'For CTOs and engineering leads', href: '#team' },
-  { n: '02', title: 'A talk at your event', line: 'For organisers and podcast hosts', href: '#speaking' },
-  { n: '03', title: 'Backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
-  { n: '04', title: 'Something else', line: 'Write to me directly', href: '#contact' },
+  { n: '01', title: 'Build your team with division5', line: 'For CTOs and engineering leads', href: '#team' },
+  { n: '02', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '#speaking' },
+  { n: '03', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
+  { n: '04', title: 'Or just write to me', line: 'About anything else', href: '#contact' },
 ];
 
 const STEPS = [
@@ -127,12 +127,11 @@ function Ruled({ items }: { items: ReactNode[] }) {
 }
 
 /**
- * The frame every offer shares: a warm black rule, then a left column with
- * the number, label and headline, and the content on the right.
+ * The frame every section shares: a stone rule, then a left column with
+ * the label and headline, and the content on the right.
  */
-function Offer({
+function Way({
   id,
-  n,
   label,
   title,
   aside,
@@ -141,7 +140,6 @@ function Offer({
   band = false,
 }: {
   id: string;
-  n: string;
   label: string;
   title: string;
   aside?: ReactNode;
@@ -153,9 +151,8 @@ function Offer({
     <section id={id} aria-labelledby={`${id}-title`} className={`${band ? 'sec-sand' : 'sec-paper'} scroll-mt-20`}>
       <div className={`wrap ${band ? 'py-[clamp(72px,9vw,112px)]' : 'pb-[clamp(72px,9vw,112px)]'}`}>
         {top}
-        <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-ink pt-10">
+        <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-stone pt-10">
           <div className="flex min-w-0 flex-[0_1_400px] flex-col gap-4">
-            <Num className="text-[clamp(64px,7vw,88px)] !text-forest">{n}</Num>
             <p className="eyebrow">{label}</p>
             <h2 id={`${id}-title`} className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.025em]">
               {title}
@@ -194,20 +191,17 @@ export default function WorkPage() {
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap pb-[clamp(72px,9vw,120px)] pt-[clamp(24px,3vw,40px)]">
-          <div className="flex animate-slide-up flex-col gap-7">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-[clamp(72px,9vw,120px)] pt-[clamp(24px,3vw,40px)]">
+          <div className="flex min-w-0 flex-[7_1_520px] animate-slide-up flex-col gap-8">
             <p className="eyebrow">Work with me</p>
-            <h1 className="text-[clamp(52px,9vw,116px)] font-semibold leading-[0.93] tracking-[-0.04em] text-ink">
-              Three ways to work with me.
+            <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink">
+              Three ways to work together.
             </h1>
-          </div>
-          <div className="mt-[clamp(40px,5vw,64px)] flex flex-wrap gap-x-16 gap-y-10">
-            <p className="min-w-0 flex-[1_1_420px] text-[clamp(19px,1.8vw,23px)] leading-[1.5] text-warm-muted">
-              Most people who get in touch want one of three things: engineers for their team, a talk at their event, or support
-              for their company. Whichever it is, you’ll be talking to me. And if it’s something else, write to me anyway. I read
-              every message myself.
-            </p>
-            <nav aria-label="On this page" className="min-w-0 flex-[1_1_480px]">
+            <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">
+              <p>Whether you need engineers, a speaker or backing for your company, it starts the same way: a conversation.</p>
+              <p>I read every message myself and usually reply within two business days, in English or Albanian.</p>
+            </div>
+            <nav aria-label="On this page" className="max-w-[620px]">
               <ol className="ruled">
                 {ROUTER.map((r) => (
                   <li key={r.href}>
@@ -228,11 +222,26 @@ export default function WorkPage() {
               </ol>
             </nav>
           </div>
+          <figure className="m-0 min-w-0 flex-[5_1_340px]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/kosict-conversation.jpg"
+                alt="Engjell Rraklli talking with another attendee at KosICT in Pristina"
+                fill
+                priority
+                quality={85}
+                sizes="(min-width: 1024px) 460px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '30% 40%' }}
+              />
+            </div>
+            <figcaption className="meta mt-3">KosICT, Pristina.</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* 01 · An engineering team */}
-      <Offer id="team" n="01" label="For CTOs and engineering leads" title="An engineering team, through division5.">
+      {/* Build your team */}
+      <Way id="team" label="For CTOs and engineering leads" title="Build your team with division5.">
         <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
           division5 is the company I started in Tirana in 2015. It adds engineers from Albania, Kosovo and the rest of the
           Balkans to teams in Europe and beyond. One engineer or a whole team. They work in your tools, your sprints and your
@@ -268,14 +277,14 @@ export default function WorkPage() {
             Or tell me about it first
           </TopicLink>
         </div>
-      </Offer>
+      </Way>
 
-      {/* 02 · A talk at your event */}
-      <Offer
+      {/* Invite me to speak */}
+      <Way
         id="speaking"
-        n="02"
+       
         label="For organisers and podcast hosts"
-        title="A talk at your event."
+        title="Invite me to speak."
         top={
           <figure className="m-0 mb-[clamp(48px,6vw,72px)]">
             <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand sm:aspect-[21/9]">
@@ -331,14 +340,14 @@ export default function WorkPage() {
             Topics, formats and bios
           </Link>
         </div>
-      </Offer>
+      </Way>
 
-      {/* 03 · Backing for your company */}
-      <Offer
+      {/* Get backing */}
+      <Way
         id="investing"
-        n="03"
+       
         label="For founders in Albania and Kosovo"
-        title="Backing for your company."
+        title="Get backing for your company."
         aside={
           <figure className="m-0 mt-6 max-w-[400px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
@@ -398,12 +407,12 @@ export default function WorkPage() {
             What I invest in, in full
           </Link>
         </div>
-      </Offer>
+      </Way>
 
-      {/* 04 · Something else */}
-      <Offer
+      {/* Or just write to me */}
+      <Way
         id="contact"
-        n="04"
+       
         label="Something else"
         title="Tell me what you’re working on."
         band
@@ -423,7 +432,7 @@ export default function WorkPage() {
         }
       >
         <ContactForm />
-      </Offer>
+      </Way>
     </main>
   );
 }

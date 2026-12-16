@@ -33,10 +33,10 @@ export const metadata: Metadata = createMetadata({
 
 // The three ways to work with me from /work, in Albanian. They open the English /work page;
 // the Albanian investment page, /sq/investim, is linked from the band below.
-const OFERTAT = [
-  { n: '01', title: 'Një ekip inxhinierësh', line: 'Për CTO dhe drejtues ekipesh teknike', href: '/work#team' },
-  { n: '02', title: 'Një fjalim në eventin tuaj', line: 'Për organizatorë eventesh dhe podcastesh', href: '/work#speaking' },
-  { n: '03', title: 'Mbështetje për kompaninë tuaj', line: 'Për themelues në Shqipëri dhe Kosovë', href: '/work#investing' },
+const MENYRAT = [
+  { n: '01', title: 'Ndërto ekipin tënd me division5', line: 'Për CTO dhe drejtues ekipesh teknike', href: '/work#team' },
+  { n: '02', title: 'Më fto të flas', line: 'Për organizatorë eventesh dhe podcastesh', href: '/work#speaking' },
+  { n: '03', title: 'Merr mbështetje për kompaninë tënde', line: 'Për themelues në Shqipëri dhe Kosovë', href: '/work#investing' },
 ];
 
 export default function AboutSq() {
@@ -209,10 +209,10 @@ export default function AboutSq() {
       </Section>
 
       {/* The three ways to work with me, as on the English home and /work. */}
-      <Section id="puno" label="Puno me mua" title="Tri mënyra për të punuar me mua.">
+      <Section id="puno" label="Puno me mua" title="Tri mënyra për të punuar bashkë.">
         <nav aria-label="Mënyrat për të punuar me mua">
           <ol className="ruled">
-            {OFERTAT.map((o) => (
+            {MENYRAT.map((o) => (
               <li key={o.href}>
                 <Link href={o.href} className="group flex items-center gap-5 py-5" hrefLang={o.href.startsWith('/sq') ? undefined : 'en'}>
                   <Num className="w-[48px] shrink-0 text-[38px] !text-forest">{o.n}</Num>

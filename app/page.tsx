@@ -13,7 +13,7 @@ import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
 /*
  * Homepage, "Build what lasts." (docs/redesign-2026-12/pages/home.html).
  * Hero, proof row, the story in rings, the founder quote, the companies,
- * notes, and the three ways to work with me from /work.
+ * notes, and the three ways to work together from /work.
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
@@ -24,11 +24,11 @@ export const metadata: Metadata = createMetadata({
   path: '/',
 });
 
-// The three ways to work with me, as on /work.
-const OFFERS = [
-  { n: '01', title: 'An engineering team', line: 'For CTOs and engineering leads', href: '/work#team' },
-  { n: '02', title: 'A talk at your event', line: 'For organisers and podcast hosts', href: '/work#speaking' },
-  { n: '03', title: 'Backing for your company', line: 'For founders in Albania and Kosovo', href: '/work#investing' },
+// The three ways to work together, as on /work.
+const WAYS = [
+  { n: '01', title: 'Build your team with division5', line: 'For CTOs and engineering leads', href: '/work#team' },
+  { n: '02', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '/work#speaking' },
+  { n: '03', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '/work#investing' },
 ];
 
 /** Small English number words for the ring count ("twelve"). */
@@ -288,12 +288,12 @@ export default async function Home() {
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Work with me</p>
               <h2 id="work-title" className="h-big">
-                Three ways to work with me.
+                Three ways to work together.
               </h2>
             </div>
             <nav aria-label="Ways to work with me">
               <ol className="ruled">
-                {OFFERS.map((o) => (
+                {WAYS.map((o) => (
                   <li key={o.href}>
                     <Link href={o.href} className="group flex items-center gap-5 py-5">
                       <Num className="w-[48px] shrink-0 text-[38px] !text-forest">{o.n}</Num>

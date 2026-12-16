@@ -207,7 +207,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Consumer apps. I don’t know that market well enough to help',
       'Agencies that only bill by the hour, with nothing productized. That’s more of a job than a business you could sell one day',
       'Businesses with no plan to sell beyond Albania and Kosovo. They can be good businesses, but they can only grow as big as the local market, and I can’t change that',
-      'Anyone who wants the money but not the help. The help is the most useful part of what I offer',
+      'Anyone who wants the money but not the help. The help is the most useful part of what I bring',
     ],
     applyLabel: 'Apply',
     applyTitle: 'Nine questions, most of them one line',
