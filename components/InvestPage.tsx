@@ -2,18 +2,22 @@ import Image from 'next/image';
 import InvestForm from '@/components/InvestForm';
 import InvestApplyBar from '@/components/InvestApplyBar';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import { Num } from '@/components/site/Blocks';
-import { Head, Hero, Rule, Section } from '@/components/site/Frame';
-import RingTile from '@/components/site/RingTile';
+import { Rule } from '@/components/site/Frame';
 import { VENTURES } from '@/lib/ventures';
 import { INVEST_PATHS, type InvestLocale } from '@/lib/invest';
 import { INVEST_COPY } from '@/lib/invest-copy';
 import Motion from '@/components/site/Motion';
+import '@/app/invest/invest.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
 /**
  * /invest and /sq/investim. Copy and its rules are in lib/invest-copy.tsx.
+ * Layout in the Open Spread style of Story, Companies and Work with me
+ * (16 Dec 2026): the opening beside the 2027 plan, his line on pine with the
+ * jury photo, three ruled rows of what he invests in, the where spread, what
+ * comes with the money, the criteria beside where he is least useful, and
+ * the application with its form. Styles: app/invest/invest.css (iv-).
  *
  * Every H2 is phrased as the question a founder would actually type, which is
  * also how a model retrieves. No FAQ schema: it comes back when there are
@@ -44,141 +48,232 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
   };
 
   return (
-    <main id="main-content" lang={locale}>
+    <main id="main-content" lang={locale} className="iv">
       {locale === 'en' && <StructuredData type="Service" data={investData} />}
       <Breadcrumbs items={c.crumbs} />
 
-      <Hero
-        label={c.heroLabel}
-        title={c.heroTitle}
-        aside={<RingTile className="aspect-square w-full" />}
-      >
-        <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-warm-muted [&_strong]:font-medium [&_strong]:text-ink">
-          {c.heroLede.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-          <a href="#apply" className="btn btn-forest">
-            {c.applyCta}
-          </a>
-          <a href="#what" className="link-rule">
-            {c.whatCta}
-          </a>
-        </div>
-      </Hero>
-
-      {/* Why I invest: the pine statement right after the hero (layout and copy master, 16 Dec 2026). */}
-      <section id="why" className="sec-forest scroll-mt-20" aria-labelledby="why-title">
-        <div className="wrap py-major">
-          <div className="flex max-w-[760px] flex-col gap-6">
-            <div>
-              <Rule />
-              <p className="eyebrow">{c.whyLabel}</p>
-            </div>
-            <h2 id="why-title" className="h-big !text-paper">
-              {c.whyTitle}
-            </h2>
-            {c.whyBody.map((p, i) => (
-              <p key={i} className="text-[clamp(19px,1.6vw,22px)] leading-[1.55] text-paper">
+      {/* Opening, beside the 2027 plan */}
+      <section className="iv-hero" aria-labelledby="invest-title">
+        <div className="wrap iv-grid">
+          <div className="iv-hero-copy">
+            <Rule />
+            <p className="eyebrow">{c.heroLabel}</p>
+            <h1 id="invest-title">{c.heroTitle}</h1>
+            <p className="iv-lead">{c.heroLede[0]}</p>
+            {c.heroLede.slice(1, 2).map((p, i) => (
+              <p key={i} className="iv-body">
                 {p}
               </p>
+            ))}
+            <div className="iv-actions">
+              <a href="#apply" className="btn btn-primary">
+                {c.applyCta} <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#what" className="iv-arrow">
+                {c.whatCta} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+          <aside className="iv-plan" aria-label={c.planLabel}>
+            <p className="eyebrow">{c.planLabel}</p>
+            <p className="num iv-year" aria-hidden="true">
+              2027
+            </p>
+            {c.heroLede.slice(2).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </aside>
+        </div>
+      </section>
+
+      {/* Why I invest: his line on pine, the jury photo, the reason */}
+      <section id="why" className="iv-why" aria-labelledby="why-title">
+        <div className="wrap">
+          <div className="iv-grid iv-head">
+            <div className="iv-heading">
+              <p className="eyebrow iv-muted">{c.whyLabel}</p>
+              <h2 id="why-title" data-m="lines">
+                {c.whyTitle}
+              </h2>
+            </div>
+          </div>
+          <div className="iv-grid iv-why-grid">
+            <figure className="iv-statement">
+              <blockquote>“{c.quote}”</blockquote>
+              <figcaption>{c.quoteBy}</figcaption>
+            </figure>
+            <figure className="iv-jury">
+              <div className="iv-photo" data-m="photo">
+                <Image
+                  src="/photos/jury-albanian-skills-2024.jpg"
+                  alt={c.juryAlt}
+                  width={1400}
+                  height={1131}
+                  quality={85}
+                  sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 80vw"
+                  style={{ objectPosition: '50% 42%' }}
+                />
+              </div>
+              <figcaption className="iv-caption">{c.juryCaption}</figcaption>
+            </figure>
+            <div className="iv-why-copy">
+              {c.whyBody.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What I invest in: three ruled rows */}
+      <section id="what" className="iv-what" aria-labelledby="what-title">
+        <div className="wrap">
+          <div className="iv-grid iv-head">
+            <div className="iv-heading">
+              <p className="eyebrow iv-muted">{c.whatLabel}</p>
+              <h2 id="what-title" data-m="lines">
+                {c.whatTitle}
+              </h2>
+            </div>
+            <p className="iv-summary">{c.categoriesNote}</p>
+          </div>
+          <ol className="iv-rows">
+            {c.categories.map((x, i) => (
+              <li key={x.title} className="iv-row">
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3>{x.title}</h3>
+                <p>{x.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Where: built here, sold abroad */}
+      <section id="where" className="iv-where" aria-labelledby="where-title">
+        <div className="wrap iv-grid">
+          <figure className="iv-where-photo">
+            <div className="iv-photo" data-m="photo">
+              <Image
+                src="/photos/adc-audience.jpg"
+                alt={c.whereImageAlt}
+                width={1600}
+                height={1200}
+                quality={85}
+                sizes="(min-width: 780px) 40vw, 92vw"
+              />
+            </div>
+          </figure>
+          <div className="iv-where-copy">
+            <p className="eyebrow iv-muted">{c.whereLabel}</p>
+            <h2 id="where-title" data-m="lines">
+              {c.whereTitle}
+            </h2>
+            {c.whereBody.map((p, i) => (
+              <p key={i}>{p}</p>
             ))}
           </div>
         </div>
       </section>
 
-      <Section id="what" afterBand label={c.whatLabel} title={c.whatTitle} note={c.categoriesNote}>
-        <NumberedColumns items={c.categories} />
-      </Section>
-
-      {/* Where: 7:5 editorial split with the Albania and Kosovo context photo. */}
-      <Section id="where" label={c.whereLabel} title={c.whereTitle}>
-        <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 text-body text-ink-2 lg:col-span-7 lg:pr-10 [&_strong]:font-medium [&_strong]:text-ink">
-            {c.whereBody.map((p, i) => (
-              <p key={i}>{p}</p>
+      {/* What comes with the money */}
+      <section id="brings" className="iv-brings" aria-labelledby="brings-title">
+        <div className="wrap">
+          <div className="iv-grid iv-brings-head">
+            <div className="iv-heading">
+              <p className="eyebrow iv-muted">{c.bringsLabel}</p>
+              <h2 id="brings-title" data-m="lines">
+                {c.bringsTitle}
+              </h2>
+              <p className="iv-brings-intro">{c.bringsIntro}</p>
+            </div>
+            <figure className="iv-brings-photo">
+              <div className="iv-photo" data-m="photo">
+                <Image
+                  src="/photos/studio-profile.jpg"
+                  alt={c.bringsImageAlt}
+                  width={2000}
+                  height={1500}
+                  quality={85}
+                  sizes="(min-width: 780px) 36vw, 92vw"
+                  style={{ objectPosition: '48% 46%' }}
+                />
+              </div>
+            </figure>
+          </div>
+          <ol className="iv-brings-list">
+            {c.brings.map((x, i) => (
+              <li key={x.title}>
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3>{x.title}</h3>
+                <p>{x.body}</p>
+              </li>
             ))}
-          </div>
-          <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-5">
-            <Image
-              src="/photos/adc-audience.jpg"
-              alt={c.whereImageAlt}
-              fill
-              quality={85}
-              sizes="(min-width: 1024px) 520px, 100vw"
-              className="object-cover"
-            />
-          </div>
+          </ol>
+          <p className="iv-playbook">{c.playbook}</p>
         </div>
-      </Section>
+      </section>
 
-      <Section id="look-for" label={c.lookLabel} title={c.lookTitle}>
-        <ol className="border-b border-stone">
-          {c.lookingFor.map((body, i) => (
-            <li key={body} className="flex gap-6 border-t border-stone py-5">
-              <Num className="w-[48px] shrink-0 text-[36px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-              <p className="max-w-[52em] text-body text-ink">{body}</p>
-            </li>
-          ))}
-        </ol>
-        {/* The point where a fitting founder decides; the way in should be right there. */}
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href="#apply" className="btn btn-forest">
-            {c.lookCta}
-          </a>
-          <p className="max-w-[40em] text-[15px] text-warm-muted">{c.lookNote}</p>
-        </div>
-      </Section>
-
-      <Section id="brings" className="!gap-10">
-        <div className="flex flex-wrap items-end gap-x-16 gap-y-8">
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-            <Head id="brings" label={c.bringsLabel} title={c.bringsTitle} />
-            <p className="max-w-[46em] text-body text-ink-2">{c.bringsIntro}</p>
+      {/* What I look for, beside where I'm least useful */}
+      <section className="iv-fit" aria-label={`${c.lookLabel} · ${c.notForLabel}`}>
+        <div className="wrap iv-grid">
+          <div id="look-for" className="iv-look">
+            <p className="eyebrow iv-muted">{c.lookLabel}</p>
+            <h2 data-m="lines">{c.lookTitle}</h2>
+            <ol>
+              {c.lookingFor.map((body, i) => (
+                <li key={body}>
+                  <span className="num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="iv-actions">
+              <a href="#apply" className="btn btn-primary">
+                {c.lookCta} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p className="iv-note">{c.lookNote}</p>
           </div>
-          <div data-m="photo" className="relative aspect-[4/3] w-full min-w-0 max-w-[440px] flex-[1_1_300px] overflow-hidden rounded-card bg-sand">
-            <Image
-              src="/photos/studio-profile.jpg"
-              alt={c.bringsImageAlt}
-              fill
-              quality={85}
-              sizes="(min-width: 1024px) 440px, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <aside id="not-for" className="iv-notfor">
+            <p className="eyebrow iv-muted">{c.notForLabel}</p>
+            <h2>{c.notForTitle}</h2>
+            <p className="iv-notfor-intro">{c.notForIntro}</p>
+            <ul>
+              {c.notFor.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </aside>
         </div>
-        <NumberedList items={c.brings} cols />
-        <p className="max-w-[46em] text-[16px] leading-[1.6] text-warm-muted">{c.playbook}</p>
-      </Section>
+      </section>
 
-      <Section id="not-for" band className="!flex-row flex-wrap !gap-x-16">
-        <div className="min-w-0 flex-[1_1_380px]">
-          <Head id="not-for" label={c.notForLabel} title={c.notForTitle} note={c.notForIntro} />
-        </div>
-        <ul className="min-w-0 flex-[1_1_520px] border-b border-stone">
-          {c.notFor.map((item) => (
-            <li key={item} className="border-t border-stone py-5 text-body text-ink">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <section id="apply" className="sec-paper scroll-mt-20" aria-labelledby="apply-title">
-        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-std">
-          <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
-            <Head id="apply" label={c.applyLabel} title={c.applyTitle} />
-            <ol className="flex flex-col">
+      {/* Apply */}
+      <section id="apply" className="iv-apply" aria-labelledby="apply-title">
+        <div className="wrap iv-grid">
+          <div className="iv-apply-copy">
+            <p className="eyebrow iv-muted">{c.applyLabel}</p>
+            <h2 id="apply-title" data-m="lines">
+              {c.applyTitle}
+            </h2>
+            <ol>
               {c.applyBody.map((p, i) => (
-                <li key={i} className="flex gap-5 border-t border-stone py-5">
-                  <Num className="w-[40px] shrink-0 text-[32px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                  <p className="max-w-[34em] text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">{p}</p>
+                <li key={i}>
+                  <span className="num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <p>{p}</p>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="min-w-0 flex-[1_1_560px]">
+          <div className="iv-form-panel">
             <InvestForm locale={locale} />
           </div>
         </div>
@@ -186,37 +281,5 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
       <InvestApplyBar locale={locale} />
       <Motion />
     </main>
-  );
-}
-
-/** Numbered ruled list: Bebas number in forest, title and body. */
-function NumberedList({ items, cols = false }: { items: { title: string; body: string }[]; cols?: boolean }) {
-  return (
-    <ol className={`grid gap-x-12 ${cols ? 'md:grid-cols-2' : ''}`}>
-      {items.map((x, i) => (
-        <li key={x.title} className="flex gap-6 border-t border-stone py-6">
-          <Num className="w-[48px] shrink-0 text-[40px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-          <div className="flex min-w-0 flex-col gap-2">
-            <h3 className="text-[clamp(20px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{x.title}</h3>
-            <p className="max-w-[60em] text-[16px] leading-[1.6] text-ink-2">{x.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** Numbered columns: a Bebas number, an optional title and the body. Three across, or four with `four`. */
-function NumberedColumns({ items, four = false }: { items: { title?: string; body: string }[]; four?: boolean }) {
-  return (
-    <ol className={`grid gap-x-10 gap-y-2 md:grid-cols-2 ${four ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
-      {items.map((x, i) => (
-        <li key={x.title ?? x.body} className="flex flex-col gap-3 border-t border-stone pb-6 pt-6">
-          <Num className="text-[44px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-          {x.title && <h3 className="text-[clamp(20px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{x.title}</h3>}
-          <p className={`text-ink-2 ${x.title ? 'text-[16px] leading-[1.6]' : 'text-body !text-ink'}`}>{x.body}</p>
-        </li>
-      ))}
-    </ol>
   );
 }

@@ -46,6 +46,13 @@ export interface InvestCopy {
   whereTitle: ReactNode;
   whereImageAlt: string;
   whereBody: ReactNode[];
+  /** The label over the big 2027 in the opening (Open Spread layout, 16 Dec 2026). */
+  planLabel: string;
+  /** His line from the Work with me draft, set on pine beside the jury photo. */
+  quote: string;
+  quoteBy: string;
+  juryAlt: string;
+  juryCaption: string;
   /** Why he invests: the personal reason (brand review, 16 Dec 2026). */
   whyLabel: string;
   whyTitle: string;
@@ -106,7 +113,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     whatCta: 'What I invest in',
     heroImageAlt: 'Engjell Rraklli listening during a conversation at KosICT in Prishtina',
     whatLabel: 'What I invest in',
-    whatTitle: 'Three kinds of business',
+    whatTitle: 'Three kinds of business.',
     categories: [
       {
         title: 'B2B productized digital services',
@@ -142,6 +149,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         founders who build enduring businesses here is another way I can contribute to that.
       </>,
     ],
+    planLabel: 'The 2027 call',
+    quote: 'You don’t invest in ideas. You invest in people.',
+    quoteBy: 'Engjell Rraklli',
+    juryAlt: 'Engjell Rraklli seated with fellow jury members at Albanian Skills',
+    juryCaption: 'On the jury · Albanian Skills, 2024.',
     whyLabel: 'Why I invest',
     whyTitle: 'Backing founders who build for the long term.',
     whyBody: [
@@ -153,7 +165,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
     ],
     lookLabel: 'What I look for',
-    lookTitle: 'Five things that count in your favour',
+    lookTitle: 'Five things that count in your favour.',
     lookingFor: [
       'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
       'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
@@ -164,7 +176,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     lookCta: 'That’s my business. Apply',
     lookNote: `These are considerations, not automatic exclusions. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
-    bringsTitle: 'Six things that come with the money',
+    bringsTitle: 'Six things that come with the money.',
     bringsIntro: (
       <>
         I founded{' '}
@@ -215,7 +227,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>
     ),
     notForLabel: 'Where I’m least useful',
-    notForTitle: 'Four cases where I can’t help much',
+    notForTitle: 'Four cases where I can’t help much.',
     notForIntro:
       'The call is open, so none of these rules you out. But I’d rather tell you now than after you’ve spent time on an application.',
     notFor: [
@@ -281,7 +293,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     whatCta: 'Ku investoj',
     heroImageAlt: 'Engjëll Rraklli duke dëgjuar gjatë një bisede në KosICT, Prishtinë',
     whatLabel: 'Ku investoj',
-    whatTitle: 'Tri lloje biznesesh',
+    whatTitle: 'Tri lloje biznesesh.',
     categories: [
       {
         title: 'Shërbime digjitale B2B të standardizuara',
@@ -317,6 +329,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         ardhmen e tyre. Mbështetja e themeluesve është një mënyrë tjetër për të kontribuar.
       </>,
     ],
+    planLabel: 'Thirrja për 2027',
+    quote: 'Nuk investon në ide. Investon te njerëzit.',
+    quoteBy: 'Engjëll Rraklli',
+    juryAlt: 'Engjëll Rraklli në jurinë e Albanian Skills, me anëtarët e tjerë të jurisë',
+    juryCaption: 'Në juri · Albanian Skills, 2024.',
     whyLabel: 'Pse investoj',
     whyTitle: 'Mbështes themeluesit që ndërtojnë për të ardhmen.',
     whyBody: [
@@ -328,7 +345,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
     ],
     lookLabel: 'Çfarë kërkoj',
-    lookTitle: 'Pesë gjëra që vlerësoj',
+    lookTitle: 'Pesë gjëra që vlerësoj.',
     lookingFor: [
       'Të ardhura, sado të vogla, ose një blerës që ka thënë po. Faza e hershme është në rregull; ajo që vlen është prova se dikush do të paguajë, jo hamendja se mund të paguajë',
       'Një shërbim që ofrohet njësoj çdo herë, ose një plan i qartë për ta arritur këtë. E njëjta gjë e shitur dy herë është gjithmonë më mirë se një projekt me porosi i shitur një herë',
@@ -339,7 +356,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     lookCta: 'Ky është biznesi im. Apliko',
     lookNote: `Këto janë kritere orientuese, jo kushte përjashtuese. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
     bringsLabel: 'Çfarë sjell përveç parave',
-    bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë',
+    bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë.',
     bringsIntro: (
       <>
         E themelova{' '}

@@ -1,0 +1,185 @@
+/*
+ * Invest (/invest and /sq/investim), in the Open Spread style of Story,
+ * Companies and Work with me (16 Dec 2026). There was no draft for this page:
+ * the pieces come from the Work with me draft (his line on pine beside the
+ * jury photo) and the Companies draft (the big 2027 on a pine card).
+ * Layout in components/InvestPage.tsx. Every class starts with iv-.
+ */
+
+.iv { --iv-gap: clamp(18px, 1.7vw, 26px); --iv-line: #D4D5CE; --iv-rule: #C4C8C0; --iv-soft: #C6DAD2; }
+.iv .iv-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--iv-gap); }
+.iv h1, .iv h2, .iv h3 { font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--ink); overflow-wrap: normal; }
+.iv .iv-arrow { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.iv .iv-arrow:hover { text-decoration-thickness: 2px; }
+.iv .eyebrow.iv-muted { color: var(--muted); }
+.iv .iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 22px; margin-top: 28px; }
+.iv .iv-photo { position: relative; overflow: hidden; border-radius: 4px; background: var(--sand); }
+.iv .iv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.iv .iv-caption { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 11px; }
+.iv section[id], .iv [id='look-for'], .iv [id='not-for'] { scroll-margin-top: 80px; }
+.iv .iv-head { align-items: end; margin-bottom: 33px; }
+.iv .iv-heading { grid-column: 1 / 8; }
+.iv .iv-heading .eyebrow { margin-bottom: 13px; }
+.iv .iv-heading h2 { font-size: clamp(38px, 4.3vw, 60px); max-width: 15ch; }
+.iv .iv-summary { grid-column: 9 / 13; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+
+/* ── Opening, beside the 2027 plan ───────────────────────────────────── */
+.iv-hero { padding: clamp(45px, 5.7vw, 82px) 0 72px; }
+.iv-hero .iv-grid { align-items: end; }
+.iv-hero-copy { grid-column: 1 / 8; padding-right: 12px; }
+.iv .iv-hero-copy h1 { font-size: clamp(44px, 5.4vw, 78px); max-width: 13ch; margin: 17px 0 27px; line-height: 1.01; }
+.iv-lead { font-size: clamp(21px, 2vw, 29px); line-height: 1.3; font-weight: 500; letter-spacing: -0.024em; max-width: 32ch; color: var(--ink); }
+.iv-lead strong { font-weight: 600; }
+.iv-body { font-size: 18px; line-height: 1.52; max-width: 46ch; margin-top: 16px; color: var(--ink-2); }
+.iv-plan { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(25px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+.iv-plan .eyebrow { color: var(--iv-soft); }
+.iv-plan .iv-year { font-size: clamp(88px, 10vw, 150px); line-height: 0.86; color: var(--paper); letter-spacing: -0.01em; margin: 6px 0 8px; }
+.iv-plan p:not(.eyebrow):not(.iv-year) { font-size: 17px; line-height: 1.45; max-width: 36ch; }
+.iv .iv-plan strong { color: var(--paper); font-weight: 600; }
+.iv-plan a { color: var(--paper); }
+.iv-plan a:focus-visible { outline-color: var(--tangerine); }
+
+/* ── Why I invest ────────────────────────────────────────────────────── */
+.iv-why { background: var(--sand); padding: 62px 0 78px; }
+.iv-why-grid { align-items: start; }
+.iv-statement { grid-area: 1 / 1 / 3 / 8; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(25px, 4vw, 57px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; margin: 0; }
+.iv-statement blockquote { margin: 0; font-size: clamp(33px, 4.2vw, 58px); line-height: 1.04; letter-spacing: -0.048em; font-weight: 600; max-width: 14ch; color: var(--paper); }
+.iv-statement figcaption { font-size: 14px; color: var(--iv-soft); }
+.iv-jury { grid-area: 2 / 8 / 4 / 13; margin: 23px 0 0; min-width: 0; }
+.iv-jury .iv-photo { aspect-ratio: 1.2; }
+.iv-why-copy { grid-area: 3 / 1 / 4 / 7; padding-top: 13px; }
+.iv-why-copy p { font-size: 19px; line-height: 1.5; max-width: 46ch; color: var(--ink-2); }
+
+/* ── What I invest in: three ruled rows ──────────────────────────────── */
+.iv-what { padding: 78px 0 70px; }
+.iv-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--iv-line); }
+.iv-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--iv-gap); align-items: start; padding: 28px 0 30px; border-top: 1px solid var(--iv-line); }
+.iv-row .num { grid-column: 1 / 2; font-size: clamp(44px, 4.4vw, 64px); line-height: 0.9; color: var(--forest); }
+.iv .iv-row h3 { grid-column: 2 / 7; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; max-width: 16ch; padding-top: 4px; }
+.iv-row p { grid-column: 7 / 13; font-size: 18px; line-height: 1.52; max-width: 52ch; color: var(--ink-2); padding-top: 6px; }
+
+/* ── Where ───────────────────────────────────────────────────────────── */
+.iv-where { padding: 20px 0 82px; }
+.iv-where .iv-grid { align-items: center; }
+.iv-where-photo { grid-column: 1 / 6; margin: 0; }
+.iv-where-photo .iv-photo { aspect-ratio: 0.95; }
+.iv-where-copy { grid-column: 7 / 13; }
+.iv-where-copy .eyebrow { margin-bottom: 13px; }
+.iv .iv-where-copy h2 { font-size: clamp(40px, 4.6vw, 66px); max-width: 12ch; margin-bottom: 26px; }
+.iv-where-copy p:not(.eyebrow) { font-size: 18px; line-height: 1.55; max-width: 48ch; color: var(--ink-2); }
+.iv-where-copy p:not(.eyebrow) + p { margin-top: 14px; }
+.iv-where-copy strong { font-weight: 500; }
+
+/* ── What comes with the money ───────────────────────────────────────── */
+.iv-brings { padding: 70px 0 76px; border-top: 1px solid var(--iv-line); }
+.iv-brings-head { align-items: end; margin-bottom: 40px; }
+.iv-brings-intro { font-size: 19px; line-height: 1.5; max-width: 48ch; margin-top: 22px; color: var(--ink-2); }
+.iv-brings-photo { grid-column: 9 / 13; margin: 0; }
+.iv-brings-photo .iv-photo { aspect-ratio: 1.33; }
+.iv-brings-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--iv-gap); }
+.iv-brings-list li { border-top: 1px solid var(--iv-line); padding: 24px 12px 30px 0; display: flex; flex-direction: column; gap: 10px; }
+.iv-brings-list .num { font-size: 44px; line-height: 0.9; color: var(--forest); }
+.iv .iv-brings-list h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.15; letter-spacing: -0.03em; max-width: 18ch; }
+.iv-brings-list p { font-size: 16px; line-height: 1.52; color: var(--ink-2); max-width: 40ch; }
+.iv-playbook { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--iv-line); font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 70ch; }
+
+/* ── What I look for, beside where I'm least useful ──────────────────── */
+.iv-fit { padding: 0 0 82px; }
+.iv-fit .iv-grid { align-items: start; }
+.iv-look { grid-column: 1 / 8; border-top: 1px solid var(--ink); padding-top: 30px; }
+.iv-look .eyebrow { margin-bottom: 13px; }
+.iv .iv-look h2 { font-size: clamp(36px, 4vw, 56px); max-width: 15ch; margin-bottom: 26px; }
+.iv-look ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--iv-line); }
+.iv-look li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; border-top: 1px solid var(--iv-line); }
+.iv-look li .num { font-size: 36px; line-height: 0.95; color: var(--forest); }
+.iv-look li p { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 56ch; }
+.iv-note { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 14px; max-width: 52ch; }
+.iv-notfor { grid-column: 9 / 13; background: var(--sand); border-radius: 4px; padding: 28px 28px 30px; margin-top: 30px; }
+.iv-notfor .eyebrow { margin-bottom: 12px; }
+.iv .iv-notfor h2 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -0.035em; max-width: 16ch; margin-bottom: 14px; }
+.iv-notfor-intro { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-bottom: 14px; }
+.iv-notfor ul { list-style: none; margin: 0; padding: 0; }
+.iv-notfor li { font-size: 16px; line-height: 1.5; color: var(--ink); padding: 14px 0; border-top: 1px solid var(--iv-rule); }
+
+/* ── Apply ───────────────────────────────────────────────────────────── */
+.iv-apply { padding: 78px 0 86px; border-top: 1px solid var(--iv-line); }
+.iv-apply .iv-grid { align-items: start; }
+.iv-apply-copy { grid-column: 1 / 6; padding-right: 8px; }
+.iv-apply-copy .eyebrow { margin-bottom: 13px; }
+.iv .iv-apply-copy h2 { font-size: clamp(40px, 4.4vw, 63px); max-width: 12ch; margin-bottom: 26px; }
+.iv-apply-copy ol { list-style: none; margin: 0; padding: 0; }
+.iv-apply-copy li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid var(--iv-line); }
+.iv-apply-copy li .num { font-size: 32px; line-height: 0.95; color: var(--forest); }
+.iv-apply-copy li p { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.iv-apply-copy strong { font-weight: 500; }
+.iv-form-panel { grid-column: 7 / 13; min-width: 0; } /* InvestForm brings its own panel */
+
+@media (max-width: 1080px) {
+  .iv-hero-copy { grid-column: 1 / 8; }
+  .iv-plan { grid-column: 8 / 13; }
+  .iv .iv-summary { grid-column: 8 / 13; }
+  .iv .iv-row h3 { grid-column: 2 / 6; }
+  .iv-row p { grid-column: 6 / 13; }
+  .iv-where-copy { grid-column: 6 / 13; }
+  .iv-brings-photo { grid-column: 8 / 13; }
+  .iv-brings-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .iv-look { grid-column: 1 / 13; }
+  .iv-notfor { grid-column: 1 / 13; margin-top: 18px; }
+  .iv-apply-copy { grid-column: 1 / 6; }
+  .iv-form-panel { grid-column: 6 / 13; }
+}
+
+@media (max-width: 780px) {
+  .iv-hero { padding: 44px 0 52px; }
+  .iv-hero-copy, .iv-plan { grid-column: 1 / 13; }
+  .iv-hero-copy { padding-right: 0; }
+  .iv-plan { margin-top: 18px; }
+  .iv .iv-heading, .iv .iv-summary { grid-column: 1 / 13; }
+  .iv .iv-summary { max-width: 46ch; }
+  .iv-why { padding: 42px 0 53px; }
+  .iv-statement { grid-area: 1 / 1 / 2 / 13; min-height: 250px; margin-right: 28px; }
+  .iv-jury { grid-area: 2 / 3 / 3 / 13; margin-top: 0; }
+  .iv-why-copy { grid-area: 3 / 1 / 4 / 13; padding: 0; }
+  .iv-what { padding: 52px 0 48px; }
+  .iv-row { grid-template-columns: 52px minmax(0, 1fr); gap: 10px 16px; padding: 22px 0 24px; }
+  .iv-row .num { grid-column: 1; grid-row: 1 / 3; font-size: 42px; }
+  .iv .iv-row h3 { grid-column: 2; }
+  .iv-row p { grid-column: 2; padding-top: 0; }
+  .iv-where { padding: 8px 0 56px; }
+  .iv-where-photo { grid-column: 1 / 11; }
+  .iv-where-photo .iv-photo { aspect-ratio: 1.3; }
+  .iv-where-copy { grid-column: 1 / 13; margin-top: 12px; }
+  .iv-brings { padding: 48px 0 52px; }
+  .iv-brings-head .iv-heading { grid-column: 1 / 13; }
+  .iv-brings-photo { grid-column: 3 / 13; margin-top: 8px; }
+  .iv-brings-list { grid-template-columns: 1fr; }
+  .iv-brings-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px 16px; padding: 20px 0 22px; }
+  .iv-brings-list .num { grid-row: 1 / 3; font-size: 38px; }
+  .iv-fit { padding-bottom: 56px; }
+  .iv-apply { padding: 51px 0 57px; }
+  .iv-apply-copy, .iv-form-panel { grid-column: 1 / 13; }
+  .iv-apply-copy { padding: 0; }
+  .iv-form-panel { margin-top: 10px; }
+}
+
+@media (max-width: 540px) {
+  .iv { --iv-gap: 18px; }
+  .iv .iv-hero-copy h1 { font-size: 44px; }
+  .iv-lead { font-size: 21px; }
+  .iv-body, .iv .iv-summary, .iv-why-copy p, .iv-where-copy p:not(.eyebrow), .iv-brings-intro { font-size: 17px; }
+  .iv .iv-heading h2, .iv .iv-where-copy h2, .iv .iv-apply-copy h2 { font-size: 40px; }
+  .iv .iv-look h2 { font-size: 36px; }
+  .iv-plan .iv-year { font-size: 96px; }
+  .iv-statement { margin-right: 18px; min-height: 215px; padding: 26px; }
+  .iv-statement blockquote { font-size: 39px; }
+  .iv-jury { grid-area: 2 / 2 / 3 / 13; }
+  .iv-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 12px; }
+  .iv-row .num { font-size: 36px; }
+  .iv .iv-row h3 { font-size: 26px; }
+  .iv-row p, .iv-look li p { font-size: 17px; }
+  .iv-look li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .iv-look li .num { font-size: 30px; }
+  .iv-brings-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 6px 12px; }
+  .iv-brings-list .num { font-size: 32px; }
+  .iv-notfor { padding: 23px; }
+}
