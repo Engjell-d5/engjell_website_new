@@ -45,9 +45,9 @@ const STEPS = [
 ];
 
 const AI_AREAS = [
-  { title: 'Make repeatable work systematic.', line: 'Turn recurring tasks into software-supported workflows.' },
+  { title: 'Turn recurring tasks into workflows.', line: 'Software takes over the steps your team repeats.' },
   { title: 'Build agents into the systems you use.', line: 'Integrate AI into the processes and tools people already rely on.' },
-  { title: 'Keep people responsible.', line: 'Protect human judgment and accountability where they matter.' },
+  { title: 'Keep people responsible.', line: 'Agents do the routine work. People stay responsible for the decisions.' },
 ];
 
 // Two of the three talks in lib/speaking.ts: the AI talk stays on /speaking
@@ -120,7 +120,7 @@ export default function WorkPage() {
             <Rule />
             <p className="eyebrow">Work with me</p>
             <h1 id="page-title">Four ways to work together.</h1>
-            <p className="wk-lead">If you’re building something that needs to last, let’s talk about where I can help.</p>
+            <p className="wk-lead">There are four ways I can help, depending on what you’re building. If none of them fits, write to me directly.</p>
             <p className="wk-intro">Start with what you’re working on. I read every message myself.</p>
             <div className="wk-direct">
               <div className="wk-photo">
@@ -169,7 +169,7 @@ export default function WorkPage() {
               <p className="eyebrow">
                 <span className="normal-case tracking-normal">division5</span> · For founders, CTOs and hiring managers
               </p>
-              <h2 id="team-title" data-m="lines">Build a team that lasts.</h2>
+              <h2 id="team-title" data-m="lines">Build your team.</h2>
             </div>
             <p className="wk-summary">People who join your team and work the way it works.</p>
           </div>
@@ -228,7 +228,7 @@ export default function WorkPage() {
               <h2 id="ai-title" data-m="lines">Build AI into your business.</h2>
             </div>
             <p className="wk-summary">
-              Intelligence built to last means changing how the work gets done, not just proving what the technology can do.
+              We start with the work your team repeats, and build AI into the systems they already use.
             </p>
           </div>
           <div className="wk-grid">
@@ -344,7 +344,7 @@ export default function WorkPage() {
           </div>
           <div className="wk-grid wk-invest-intro">
             <figure className="wk-statement">
-              <blockquote>“You don’t invest in ideas. You invest in people.”</blockquote>
+              <blockquote>“I want more companies to be built here.”</blockquote>
               <figcaption>Engjell Rraklli</figcaption>
             </figure>
             <figure className="wk-jury">

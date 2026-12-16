@@ -44,9 +44,9 @@ export const metadata: Metadata = createMetadata({
 // The four ways to work together, as on /work (Edition 05), as plain lines.
 const WAYS = [
   { title: 'Build your team.', who: 'division5', line: 'Founders, CTOs and hiring managers', href: '/work#team' },
-  { title: 'Bring AI into your business.', who: 'divisionAI', line: 'Founders and operations leaders', href: '/work#ai' },
-  { title: 'Discuss an investment.', who: 'Investments', line: 'Founders building for the long term in Albania and Kosovo', href: '/work#investing' },
+  { title: 'Build AI into your business.', who: 'divisionAI', line: 'Founders and operations leaders', href: '/work#ai' },
   { title: 'Invite me to speak.', who: 'Speaking', line: 'Events, teams and podcast hosts', href: '/work#speaking' },
+  { title: 'Get backing for your company.', who: 'Investments', line: 'Founders building for the long term in Albania and Kosovo', href: '/work#investing' },
 ];
 
 // Three essays to start with, picked by hand (slugs as on /journal), so the
@@ -129,8 +129,8 @@ export default async function Home() {
             data-m="lines"
             className="max-w-[24ch] text-[clamp(32px,3.9vw,60px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-10"
           >
-            I started building companies because I wanted the freedom to shape my own future.{' '}
-            <span className="text-forest">Today, I build them to help others do the same.</span>
+            I started building companies because I wanted{' '}
+            <span className="text-forest">the freedom to shape my own future.</span>
           </h2>
           <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-1 lg:row-start-2">
             <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
@@ -153,9 +153,12 @@ export default async function Home() {
               <span className="eyebrow eyebrow-muted">Founder, entrepreneur</span>
             </p>
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
-              Through <span className="whitespace-nowrap">division5</span> and divisionAI, I help businesses build teams and
-              systems they can keep improving. Through entrepreneurship and investment, I want to create more opportunities for
-              people to build their future in Albania.
+              At {PROOF.foundedAt}, I founded <span className="whitespace-nowrap">division5</span> in Tirana. Building it taught me
+              that independence comes from creating something of real value, earning people’s trust and doing the work consistently
+              over time.
+            </p>
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+              I want to build businesses that give more people the opportunity to shape their own future, here in Albania.
             </p>
             <div className="pt-1">
               <Link href="/about" className="btn btn-primary">
@@ -180,8 +183,8 @@ export default async function Home() {
               </div>
               <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
                 <strong className="block pb-2 font-semibold text-ink">I build companies that help businesses build what lasts.</strong>
-                From Tirana, we help businesses around the world find the people they need and build AI systems that improve how
-                they work.
+                Through <span className="whitespace-nowrap">division5</span>, we help companies find the people they need. Through
+                divisionAI, we build systems that improve how businesses work. Both started in Tirana.
               </p>
             </div>
             {VENTURES.map((v) =>
@@ -297,7 +300,7 @@ export default async function Home() {
               A career shouldn’t mean leaving home.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              Independence is worth earning without compromising what’s right. I want the next generation in Albania to have the
+              I wanted independence, but not at any cost. I want the next generation in Albania to have the
               freedom to build world-class careers here. Building companies and backing founders is how I want to expand that
               choice.
             </p>
@@ -406,10 +409,10 @@ export default async function Home() {
               </h2>
             </div>
             <p className="max-w-[420px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-              If you’re building something you want to be proud of in ten years, let’s talk.
+              There are four ways I can help, depending on what you’re building. If none of them fits, write to me directly.
             </p>
             <a href="mailto:info@engjellrraklli.com" className="link-rule self-start">
-              Email me directly ↗
+              info@engjellrraklli.com ↗
             </a>
             <div className="mt-4 flex max-w-[440px] flex-col rounded-card bg-sand px-6 pb-2 pt-6">
               <p className="eyebrow eyebrow-muted pb-3">Resources for founders</p>

@@ -150,18 +150,17 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
     ],
     planLabel: 'The 2027 call',
-    quote: 'You don’t invest in ideas. You invest in people.',
+    quote: 'I know how hard it is to build a company from Albania and find customers abroad. I’ve spent more than a decade doing it.',
     quoteBy: 'Engjell Rraklli',
     juryAlt: 'Engjell Rraklli seated with fellow jury members at Albanian Skills',
     juryCaption: 'On the jury · Albanian Skills, 2024.',
     whyLabel: 'Why I invest',
-    whyTitle: 'Backing founders who build for the long term.',
+    whyTitle: 'I want more companies to be built here.',
     whyBody: [
       <>
-        I know how much there is to figure out when you start a business. Today I can offer other founders
-        experience, introductions, infrastructure and capital. I want to work with people who care about what they
-        build and how they build it: businesses that solve real problems, earn customers’ trust and create value over
-        time.
+        Today, I can offer other founders some of what I had to figure out along the way: experience, introductions,
+        infrastructure and capital. I want to back people who care about what they build, how they build it and the
+        people they build it with.
       </>,
     ],
     lookLabel: 'What I look for',
@@ -169,14 +168,14 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     lookingFor: [
       'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
       'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
-      'A founder who knows exactly what the business is stuck on',
+      'A founder who can say where the business is stuck',
       'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count, and a realistic plan to reach them counts too',
       'A founder who treats people fairly, takes responsibility and is honest about what isn’t working',
     ],
     lookCta: 'That’s my business. Apply',
     lookNote: `These are considerations, not automatic exclusions. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
-    bringsTitle: 'Six things that come with the money.',
+    bringsTitle: 'Experience, people and a place to work.',
     bringsIntro: (
       <>
         I founded{' '}
@@ -197,7 +196,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Customers and the network around them',
-        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. I introduce you myself, to the person who makes the decision.',
+        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. Where it fits, I make the introduction myself.',
       },
       {
         title: 'Marketing and sales',
@@ -209,7 +208,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Streamlining how you deliver',
-        body: 'Turning work you redo for every client into something that runs the same way every time. That’s what makes a service business worth owning, and you need it before you can automate anything.',
+        body: 'Turning work you redo for every client into something that runs the same way every time. It makes a service business easier to run and to grow, and you need it before you can automate anything.',
       },
       {
         title: 'Automating what’s left',
@@ -330,18 +329,17 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
     ],
     planLabel: 'Thirrja për 2027',
-    quote: 'Nuk investon në ide. Investon te njerëzit.',
+    quote: 'E di sa e vështirë është të ndërtosh një kompani nga Shqipëria dhe të gjesh klientë jashtë saj. E kam bërë për më shumë se një dekadë.',
     quoteBy: 'Engjëll Rraklli',
     juryAlt: 'Engjëll Rraklli në jurinë e Albanian Skills, me anëtarët e tjerë të jurisë',
     juryCaption: 'Në juri · Albanian Skills, 2024.',
     whyLabel: 'Pse investoj',
-    whyTitle: 'Mbështes themeluesit që ndërtojnë për të ardhmen.',
+    whyTitle: 'Dua që këtu të ndërtohen më shumë kompani.',
     whyBody: [
       <>
-        E di sa shumë gjëra duhet të mësosh kur nis një biznes. Sot mund t’u ofroj themeluesve të tjerë përvojë,
-        njohje, infrastrukturë dhe kapital. Dua të punoj me njerëz që kujdesen për atë që ndërtojnë dhe mënyrën se
-        si e ndërtojnë: biznese që zgjidhin probleme reale, fitojnë besimin e klientëve dhe krijojnë vlerë
-        afatgjatë.
+        Sot mund t’u ofroj themeluesve të tjerë një pjesë të asaj që më është dashur ta zbuloj vetë gjatë rrugës:
+        përvojë, njohje, infrastrukturë dhe kapital. Dua të mbështes njerëz që kujdesen për atë që ndërtojnë, për
+        mënyrën si e ndërtojnë dhe për njerëzit me të cilët e ndërtojnë.
       </>,
     ],
     lookLabel: 'Çfarë kërkoj',
@@ -349,7 +347,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     lookingFor: [
       'Të ardhura, sado të vogla, ose një blerës që ka thënë po. Faza e hershme është në rregull; ajo që vlen është prova se dikush do të paguajë, jo hamendja se mund të paguajë',
       'Një shërbim që ofrohet njësoj çdo herë, ose një plan i qartë për ta arritur këtë. E njëjta gjë e shitur dy herë është gjithmonë më mirë se një projekt me porosi i shitur një herë',
-      'Një themelues që e thotë ku ka ngecur biznesi pa pasur nevojë ta përgatisë përgjigjen',
+      'Një themelues që e di ku ka ngecur biznesi',
       'Një treg përtej Shqipërisë dhe Kosovës. Klientët që paguajnë në Evropë ose SHBA janë avantazh, por vlen edhe një plan i besueshëm për t’i arritur',
       'Një themelues që sillet me drejtësi, merr përgjegjësi dhe flet hapur për atë që nuk funksionon',
     ],
@@ -375,7 +373,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Klientë dhe rrjeti përreth tyre',
-        body: 'Njohje me kompanitë me të cilat punojmë tashmë përmes division5 dhe divisionAI, dhe me njerëzit përreth tyre. Njohje të ngrohta, me dikë që vendos vërtet, sepse vetëm të tillat ia vlejnë.',
+        body: 'Prezantime me kompanitë me të cilat punojmë tashmë përmes division5 dhe divisionAI, dhe me njerëzit përreth tyre. Kur ka kuptim, prezantimin e bëj vetë.',
       },
       {
         title: 'Marketing dhe shitje',
@@ -387,11 +385,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Një mënyrë e qartë për ta ofruar punën',
-        body: 'Ta ktheni punën që e rishpikni për çdo klient në diçka që ecën njësoj çdo herë. Kjo e bën një biznes shërbimesh të vlefshëm për ta zotëruar, jo vetëm për të punuar në të, dhe është parakusht për gjithçka më poshtë.',
+        body: 'Ta ktheni punën që e rishpikni për çdo klient në diçka që ecën njësoj çdo herë. Kjo e bën një biznes shërbimesh më të lehtë për ta drejtuar dhe rritur, dhe është parakusht për gjithçka më poshtë.',
       },
       {
         title: 'Automatizimi i asaj që mbetet',
-        body: 'Kur ofrimi i punës bëhet i qëndrueshëm, mund të automatizohet, dhe këtë bën divisionAI: softuer poshtë operacionit, me AI brenda tij, jo të ngjitur anash. Pikërisht në këtë rend, sepse automatizimi i një procesi që askush nuk e ka rregulluar më parë thjesht e bën rrëmujën të ecë më shpejt.',
+        body: 'Kur ofrimi i punës bëhet i qëndrueshëm, mund të automatizohet, dhe këtë bën divisionAI: softuer i ndërtuar rreth proceseve të biznesit, me AI brenda tij. Pikërisht në këtë rend, sepse automatizimi i një procesi që askush nuk e ka rregulluar më parë thjesht e bën rrëmujën të ecë më shpejt.',
       },
     ],
     playbook: (

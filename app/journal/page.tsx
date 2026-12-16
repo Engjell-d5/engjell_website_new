@@ -24,7 +24,7 @@ import './notes.css';
 const START_HERE = {
   slug: START_HERE_SLUG ?? 'service-vs-product',
   title: 'Service vs Product',
-  text: 'I spent years trying to pivot away from services, for three reasons I now know were wrong. Every business scales. Most founders just can’t scale theirs yet.',
+  text: 'I spent years trying to pivot away from services, because I thought they couldn’t scale. Eventually, I realized I was the constraint.',
 };
 
 // Rendered per request. ISR (revalidate) is wedged in the deployed

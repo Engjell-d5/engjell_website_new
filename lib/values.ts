@@ -25,7 +25,7 @@ export type PersonalValue = {
 // principles with one-word names.
 export const VALUES: readonly PersonalValue[] = [
   {
-    name: 'Fairness',
+    name: 'Justice',
     icon: 'ShieldCheck',
     description:
       'Do what’s right, even when it costs you. I don’t want success to come at the expense of the way I treat people.',

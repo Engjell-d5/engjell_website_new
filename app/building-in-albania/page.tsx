@@ -30,7 +30,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com'
 const CHAPTERS: { title: string; body: string; start: { label: string; href: string } | null }[] = [
   {
     title: 'Start with a service that pays',
-    body: 'Why I sold software services when the game money ran out, and why a service business is the fastest honest route to profit in Albania.',
+    body: 'Why I sold software services when the game money ran out, and why I believe selling services is a practical way to build a profitable business in Albania.',
     start: { label: 'Service vs Product', href: '/journal/service-vs-product' },
   },
   {

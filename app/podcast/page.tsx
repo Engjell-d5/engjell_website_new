@@ -60,7 +60,7 @@ const TAKEAWAYS = [
     body: 'How a company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
   },
   {
-    title: 'What runs without people.',
+    title: 'What they automated.',
     body: 'Which parts of delivery now run on software and AI, which workflows they use, and where a person still has to decide.',
   },
   { title: 'How the team changed.', body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.' },

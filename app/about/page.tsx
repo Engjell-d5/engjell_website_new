@@ -281,10 +281,7 @@ export default function About() {
                   sign I was essential. It was the opposite.
                 </p>
                 <p>We wrote down how the work gets done and used it to train new people. After that, losing someone slowed us down, but it didn’t stop us.</p>
-                <p>
-                  For me, that’s part of building something that lasts: building a business that can keep going without one person holding it
-                  together.
-                </p>
+                <p>I wanted a business that could keep going without me holding it together.</p>
               </div>
             </div>
           </section>
@@ -302,7 +299,7 @@ export default function About() {
                   experience reinforced something I learned the hard way: lasting value comes from the way a business operates, not the latest
                   tool.
                 </p>
-                <p>Through both companies, we now help other businesses build capabilities they can keep improving.</p>
+                <p>Today, we apply what we learned at division5 to the businesses we work with.</p>
               </div>
               <p className="st-side-statement">I build companies that help businesses build what lasts.</p>
               <div className="st-companies">
@@ -535,7 +532,7 @@ export default function About() {
         <div className="wrap st-grid">
           <h2 id="next-title" data-m="lines">What are you building?</h2>
           <div className="st-next-actions">
-            <p>If you’re building something you want to be proud of in ten years, let’s talk.</p>
+            <p>There are four ways I can help, depending on what you’re building. If none of them fits, write to me directly.</p>
             <div className="st-actions">
               <Link href="/ventures" className="btn btn-primary">
                 Explore my companies <span aria-hidden="true">→</span>

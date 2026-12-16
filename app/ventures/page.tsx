@@ -88,9 +88,8 @@ export default function Ventures() {
               </h1>
               <p className="co-lead">I build companies that help businesses build what lasts.</p>
               <p className="co-description">
-                At division5, that means helping companies find the people they need from across the Balkans. At divisionAI, it means
-                building intelligence into the systems businesses rely on. Both are about giving companies the foundations to keep
-                growing.
+                <span className="whitespace-nowrap">division5</span> helps companies find the people they need. divisionAI builds AI into
+                the systems businesses rely on. Both were founded in Tirana and work with businesses internationally.
               </p>
             </div>
             <nav className="co-index" aria-label="Explore the companies">
@@ -108,7 +107,6 @@ export default function Ventures() {
               </a>
             </nav>
           </div>
-          <p className="co-pivot">Founded in Tirana. Working with businesses internationally.</p>
         </div>
       </section>
 
@@ -235,7 +233,7 @@ export default function Ventures() {
 
           <div className="co-grid co-ai-story">
             <div className="co-ai-process">
-              <h4>Beyond the demo. Into the business.</h4>
+              <h4>Software around the way a company works.</h4>
               <p>Our AI research and development company builds software around how a company works, with AI integrated into its workflows.</p>
               <p>
                 Agents handle routine work, while people retain responsibility for decisions. The aim is to make the way a company operates
@@ -286,7 +284,7 @@ export default function Ventures() {
           <div className="co-invest">
             <div>
               <p className="eyebrow">Investing</p>
-              <h2 data-m="lines">Backing the next companies built to last.</h2>
+              <h2 data-m="lines">Backing founders in Albania and Kosovo.</h2>
               <p>
                 In 2027, division5 plans to back three companies. Built in Albania or Kosovo, to sell abroad. Office space, introductions,
                 sales help and mentoring come with the money.
