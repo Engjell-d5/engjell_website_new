@@ -2,12 +2,14 @@ import { MetadataRoute } from 'next';
 import { getBlogs } from '@/lib/data';
 import { toCategorySlug } from '@/lib/category-slug';
 import { journalPageCount } from '@/lib/site';
+import { ESSAY_THEME, NOTE_THEMES } from '@/lib/notes-themes';
 import { SQ_ESSAYS } from '@/lib/sq';
 
-// The Docker build runs without DATABASE_URL, so a build-time sitemap would
-// have no blog routes, and ISR revalidation is wedged in the deployed
-// environment (see app/journal/page.tsx). Generate per request instead;
-// sitemap traffic is rare enough that the DB cost is negligible.
+// Essays come from the d5 API (lib/data/blogs.ts), which the Docker build
+// can't reach without its key, so a build-time sitemap would have no blog
+// routes, and ISR revalidation is wedged in the deployed environment (see
+// app/journal/page.tsx). Generate per request instead; sitemap traffic is
+// rare enough that the fetch cost is negligible.
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -20,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: baseUrl,
       changeFrequency: 'daily',
       priority: 1,
+      // /sq is the Albanian home (16 Dec 2026), so the two homes name each other.
+      alternates: { languages: { en: baseUrl, sq: `${baseUrl}/sq` } },
     },
     {
       url: `${baseUrl}/about`,
@@ -62,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/sq`,
       changeFrequency: 'monthly',
       priority: 0.8,
-      alternates: { languages: { en: `${baseUrl}/about`, sq: `${baseUrl}/sq` } },
+      alternates: { languages: { en: baseUrl, sq: `${baseUrl}/sq` } },
     },
     {
       url: `${baseUrl}/sq/investim`,
@@ -83,17 +87,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  // Dynamic blog routes, derive lastModified from real content
-  // Skip database queries during build if DATABASE_URL is not available
-  if (!process.env.DATABASE_URL) {
-    console.warn('DATABASE_URL not set during build, skipping dynamic blog routes in sitemap');
-    return [
-      ...staticRoutes,
-      { url: `${baseUrl}/journal`, changeFrequency: 'daily', priority: 0.9 },
-      { url: `${baseUrl}/podcast`, changeFrequency: 'weekly', priority: 0.8 },
-    ];
-  }
-
+  // Dynamic blog routes, derive lastModified from real content. getBlogs
+  // returns an empty list when the d5 API is unreachable, so the sitemap
+  // still lists every static page.
   try {
     const blogs = await getBlogs();
     const publishedBlogs = blogs.filter((blog: any) => blog.published);
@@ -138,25 +134,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     ];
 
-    // Category pages, derived from published blog categories, deduplicated by slug.
-    // Each category's lastModified is its most recent post's update time.
-    const categoryMap = new Map<string, Date | undefined>();
-    for (const b of publishedBlogs) {
-      if (!b.category) continue;
-      const slug = toCategorySlug(b.category);
-      if (!slug) continue;
-      const candidate = b.updatedAt ? new Date(b.updatedAt) : b.publishedAt ? new Date(b.publishedAt) : undefined;
-      const existing = categoryMap.get(slug);
-      if (!existing || (candidate && candidate > existing)) {
-        categoryMap.set(slug, candidate);
-      }
-    }
-    const categoryRoutes: MetadataRoute.Sitemap = Array.from(categoryMap.entries()).map(([slug, lastModified]) => ({
-      url: `${baseUrl}/journal/category/${slug}`,
-      lastModified,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    }));
+    // The four Notes themes (lib/notes-themes.ts) are the category pages to
+    // index; the older DB category URLs still render but are left out. A theme
+    // with no essays 404s, so it is listed only once it has one. Its
+    // lastModified is its most recent essay's update time.
+    const latestOf = (b: any) =>
+      b.updatedAt ? new Date(b.updatedAt) : b.publishedAt ? new Date(b.publishedAt) : undefined;
+    const categoryRoutes: MetadataRoute.Sitemap = NOTE_THEMES.flatMap((theme) => {
+      const posts = publishedBlogs.filter((b: any) => {
+        const key = ESSAY_THEME[b.slug];
+        return key ? key === theme.key : toCategorySlug(b.category) === theme.slug;
+      });
+      if (posts.length === 0) return [];
+      const lastModified = posts.reduce<Date | undefined>((latest, b: any) => {
+        const candidate = latestOf(b);
+        return candidate && (!latest || candidate > latest) ? candidate : latest;
+      }, undefined);
+      return [
+        {
+          url: `${baseUrl}/journal/category/${theme.slug}`,
+          lastModified,
+          changeFrequency: 'weekly' as const,
+          priority: 0.6,
+        },
+      ];
+    });
 
     return [...staticRoutes, ...dynamicListingRoutes, ...categoryRoutes, ...blogRoutes];
   } catch (error) {
