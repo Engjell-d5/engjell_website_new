@@ -284,7 +284,7 @@ export default function About() {
       <section className="sec-sand" aria-labelledby="timeline">
         <div className="wrap flex flex-wrap items-center gap-x-24 gap-y-14 py-major">
           <figure className="m-0 flex w-full min-w-0 max-w-[540px] flex-[1_1_440px] flex-col gap-4">
-            <Rings />
+            <Rings variant="understatedLight" />
             <figcaption className="text-[13px] leading-normal text-warm-muted">
               One ring for every year since I was {PROOF.startedAt}.
             </figcaption>

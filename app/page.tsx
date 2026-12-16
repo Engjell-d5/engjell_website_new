@@ -7,7 +7,7 @@ import { ONE_LINE } from '@/lib/bio';
 import { VENTURES } from '@/lib/ventures';
 import { ORIGIN_LINE, PROOF, TIMELINE } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
-import Rings, { CompanyRings } from '@/components/site/Rings';
+import Rings from '@/components/site/Rings';
 import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
 import { yearsInBusiness } from '@/lib/site';
 
@@ -153,7 +153,7 @@ export default async function Home() {
       <section id="story" className="sec-sand" aria-labelledby="story-title">
         <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_380px] flex-col gap-5">
-            <Rings className="mx-auto max-w-[560px]" />
+            <Rings variant="understatedLight" className="mx-auto max-w-[560px]" />
             <figcaption className="max-w-[440px] text-[14px] leading-normal text-warm-muted">
               One ring for every year since I was {PROOF.startedAt}.
             </figcaption>
@@ -229,7 +229,6 @@ export default async function Home() {
                     Visit {v.name} ↗
                   </Arrow>
                 </div>
-                <CompanyRings since={v.since} name={v.name} />
               </article>
             ))}
           </div>
