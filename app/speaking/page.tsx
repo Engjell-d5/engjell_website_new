@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { MapPin, X } from 'lucide-react';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import PageHero from '@/components/site/PageHero';
-import SectionLabel from '@/components/site/SectionLabel';
+import CopyButton from '@/components/site/CopyButton';
+import { Num } from '@/components/site/Blocks';
+import { ForestBand, Head, Hero, Section, SmallLabel } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
 import { yearsOfBuilding } from '@/lib/site';
@@ -58,280 +58,255 @@ const speakingPageData = {
 export const metadata: Metadata = createMetadata({
   title: 'Speaking and Podcast Appearances',
   description:
-    'Talks on scaling service businesses with AI agents, bootstrapped growth, and building software companies outside Silicon Valley. Booking, topics and bios.',
+    'Talks on building a service business that lasts, growing without outside money, and building a tech company outside Silicon Valley. Booking, topics and bios.',
   path: '/speaking',
 });
 
+const BIO_LIST = [
+  { name: 'Short', text: BIOS.short },
+  { name: 'Medium', text: BIOS.medium },
+  { name: 'Long', text: BIOS.long },
+];
+
+/** A ruled row: name (linked when there is a source), a muted detail, and a right-hand meta. */
+function CreditRow({ name, url, detail, meta }: { name: string; url?: string; detail?: string; meta: string }) {
+  return (
+    <li className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+      <span className="flex min-w-0 flex-[1_1_260px] flex-col gap-1">
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer" className="text-[17px] font-medium text-ink hover:text-forest">
+            {name} ↗
+          </a>
+        ) : (
+          <span className="text-[17px] font-medium text-ink">{name}</span>
+        )}
+        {detail && <span className="text-[15px] leading-[1.5] text-warm-muted">{detail}</span>}
+      </span>
+      <span className="shrink-0 text-[14px] text-warm-muted">{meta}</span>
+    </li>
+  );
+}
+
 export default function Speaking() {
+  const credits = [...SPEAKING_CREDITS].sort((a, b) => (b.date ?? `${b.year}`).localeCompare(a.date ?? `${a.year}`));
   return (
     <main id="main-content">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Speaking', url: '/speaking' }]} />
       <StructuredData type="ProfilePage" data={speakingPageData} />
 
-      {/* Positioning first: what is different, rather than a CV. */}
-      <PageHero
+      <Hero
         label="Speaking"
-        title={
-          <>
-            I talk about what we did, <span className="text-[var(--primary-mint)]">and what it cost.</span>
-          </>
+        title="I talk about what we did, and what it cost."
+        aside={
+          <figure className="m-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/stage-kosict-slide.jpg"
+                alt="Engjell Rraklli on stage beside his speaker slide"
+                fill
+                quality={85}
+                priority
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '30% 40%' }}
+              />
+            </div>
+          </figure>
         }
-        lede={
-          <>
-            {/* Rewritten 2026-12-14 in his LinkedIn voice. The dig at
-                predictions is his: his Threads post of 2026-09-04 ("GPT 4 :
-                Next year AGI ... On repeat."). */}
-            <p>
-              I’ve spent {yearsOfBuilding()} years building a tech company in Albania, and the last year
-              rebuilding how it runs around AI agents. There are enough people predicting what AI will do.
-              I’d rather tell you what it did at division5, what it cost us, and what went wrong.
-            </p>
-            <p className="mt-4">
-              Today more than 85% of division5’s processes are automated, across sales, marketing,
-              recruitment, operations, HR and finance. A year ago people did all of it. Improving a process
-              used to take months. Now it takes weeks. AI does the work and a person still signs off on it.
-              Ask me about the parts that went badly too.
-            </p>
-          </>
-        }
-        actions={
-          <>
-            <a href="#book" className="btn btn-primary">
-              Book me
-            </a>
-            <a href="#bios" className="btn btn-secondary">
-              Bios for producers
-            </a>
-          </>
-        }
-        image={{ src: '/photos/stage-kosict-slide.jpg', alt: 'Engjell Rraklli on stage beside his speaker slide', landscape: true }}
-      />
+      >
+        <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
+          <p>
+            I’ve spent {yearsOfBuilding()} years building a tech company in Albania, starting with no money and no
+            connections. There are enough people predicting what will happen. I’d rather tell you what happened at
+            division5, what it cost us, and what went wrong.
+          </p>
+          <p>
+            division5 became profitable within two years, has employed more than 500 people and has worked with more than
+            100 clients. In the last year we also automated more than 85% of how it runs, and a person still signs off on
+            the work. Ask me about the parts that went badly too.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+          <a href="#book" className="btn btn-forest">
+            Book me
+          </a>
+          <a href="#bios" className="link-rule">
+            Bios for producers
+          </a>
+        </div>
+      </Hero>
 
-      <section className="sec-light" aria-labelledby="talks">
-        <div className="wrap pad-y">
-          <SectionLabel>Talks</SectionLabel>
-          <h2 id="talks" className="h-section mt-3.5">
-            Three talks, one idea each
-          </h2>
-          <div className="reveal-stagger mt-10 grid gap-x-12 lg:grid-cols-2">
-            {TALKS.map((talk) => (
-              <article key={talk.title} className="border-t border-[var(--line)] py-9">
-                <h3 className="text-[clamp(32px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em]">{talk.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-[var(--text)]">{talk.abstract}</p>
-                <p className="label mt-5 !text-[var(--accent-text)]">For {talk.audience}</p>
-                <ul className="mt-3 flex flex-col gap-2">
+      <Section id="talks" label="Talks" title="Three talks, one idea each.">
+        <div className="flex flex-col gap-12">
+          {TALKS.map((talk, i) => (
+            <article key={talk.title} className="flex flex-wrap gap-x-16 gap-y-6 border-t border-ink pt-6">
+              <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
+                <Num className="text-[44px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h3 className="text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.02em]">{talk.title}</h3>
+                <p className="text-[17px] leading-[1.6] text-ink-2">{talk.abstract}</p>
+                <p className="text-[15px] text-warm-muted">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
+              </div>
+              <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
+                <SmallLabel>What people leave with</SmallLabel>
+                <ul className="ruled">
                   {talk.takeaways.map((t) => (
-                    <li key={t} className="flex gap-3 text-[15px] leading-relaxed text-[var(--ink)]">
-                      <span className="mt-[0.6em] block h-1.5 w-1.5 shrink-0 bg-[var(--primary-mint)]" aria-hidden="true" />
-                      <span>{t}</span>
+                    <li key={t} className="py-3 text-[16px] leading-[1.5] text-ink">
+                      {t}
                     </li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="sec-dark" aria-labelledby="formats">
-        <div className="wrap pad-y">
-          <SectionLabel>Formats</SectionLabel>
-          <h2 id="formats" className="h-section mt-3.5">
-            Stage, panel, room or microphone
+      <Section id="formats" label="Formats" title="Stage, panel, room or microphone." note="In English or Albanian.">
+        <ul className="ruled">
+          {FORMATS.map((f) => (
+            <li key={f.name} className="flex flex-wrap items-baseline gap-x-10 gap-y-1 py-5">
+              <span className="flex-[0_0_220px] text-[20px] font-medium text-ink">{f.name}</span>
+              <span className="min-w-0 flex-[1_1_360px] text-[16px] leading-[1.55] text-ink-2">{f.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Where a booker asks whether the person can hold an audience. Recorded
+          conversations answer that, and can be checked before deciding. */}
+      <Section id="proof" className="!flex-row flex-wrap !gap-x-16">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
+          <p className="eyebrow">Proof you can check</p>
+          <Num className="text-[clamp(96px,11vw,160px)] !text-forest">{HOSTED_EPISODES}</Num>
+          <h2 id="proof-title" className="text-[clamp(28px,3vw,40px)] font-medium leading-[1.1] tracking-[-0.02em]">
+            Recorded long-form conversations.
           </h2>
-          <p className="mt-5 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            In English or Albanian.
+          <p className="max-w-[36em] text-[17px] leading-[1.6] text-ink-2">
+            I host{' '}
+            <Link href="/podcast" className="text-ink underline underline-offset-4 hover:text-forest">
+              Scaling the Unscalable
+            </Link>
+            . If you want to see how I do with an hour and no script before you book me, watch an episode or two.
           </p>
-          <div className="reveal-stagger mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FORMATS.map((f) => (
-              <div key={f.name} className="card">
-                <h3 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em]">{f.name}</h3>
-                <p className="text-[15px] leading-relaxed text-[var(--text)]">{f.detail}</p>
-              </div>
-            ))}
-          </div>
+          <figure className="m-0 mt-4 max-w-[480px]">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/jury-albanian-skills-2024.jpg"
+                alt="Engjell Rraklli on the Albanian Skills entrepreneurship jury, December 2024"
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="meta mt-3">On the Albanian Skills entrepreneurship jury, 2024.</figcaption>
+          </figure>
         </div>
-      </section>
-
-      {/* Where a booker asks whether the person can hold an audience. Two
-          stage credits do not answer that; recorded conversations do, and
-          unlike a credit they can be checked before deciding. */}
-      <section className="sec-deep" aria-labelledby="proof">
-        <div className="wrap pad-y flex flex-wrap items-start gap-x-20 gap-y-10">
-          <div className="min-w-0 flex-[1_1_440px] lg:sticky lg:top-28">
-            <SectionLabel>Proof you can check</SectionLabel>
-            <p className="mt-4 font-bebas text-[clamp(110px,13vw,200px)] leading-[0.82] text-[var(--primary-mint)]">
-              {HOSTED_EPISODES}
-            </p>
-            <h2 id="proof" className="mt-3 text-[clamp(36px,3.4vw,50px)] leading-[0.98]">
-              Recorded long-form conversations
-            </h2>
-            <p className="mt-4 max-w-[36em] text-[17px] leading-relaxed text-[var(--text)]">
-              I host{' '}
-              <Link href="/podcast" className="text-link">
-                Scaling the Unscalable
-              </Link>
-              . If you want to see how I do with an hour and no script before you book me, watch an episode
-              or two.
-            </p>
-          </div>
-          <div className="min-w-0 flex-[1_1_380px]">
-            <p className="label">Stages</p>
-            <ul className="mt-3 border-b border-[var(--line)]">
-              {SPEAKING_CREDITS.map((c) => (
-                <li key={`${c.event}-${c.year}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-[var(--line)] py-4">
-                  <span>
+        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-10">
+          <div className="flex flex-col gap-3">
+            <SmallLabel>Where I’ve spoken</SmallLabel>
+            <ul className="ruled">
+              {credits.map((c) => (
+                <li key={`${c.event}-${c.year}`} className="flex items-baseline gap-5 py-4">
+                  <Num className="w-[52px] shrink-0 text-[26px] !text-forest">{c.year}</Num>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
                     {c.url ? (
-                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-[var(--ink)] hover:text-[var(--primary-mint)]">
-                        {c.event}
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[17px] font-medium text-ink hover:text-forest">
+                        {c.event} ↗
                       </a>
                     ) : (
-                      <span className="text-lg font-bold text-[var(--ink)]">{c.event}</span>
+                      <span className="text-[17px] font-medium text-ink">{c.event}</span>
                     )}
-                    <span className="meta ml-3 inline-flex items-center gap-1.5">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
-                      {c.location}
+                    <span className="text-[15px] leading-[1.5] text-warm-muted">
+                      {c.format}, {c.location}
+                      {c.topic ? ` · ${c.topic}` : ''}
                     </span>
-                    {c.topic && <span className="mt-1 block text-[15px] text-[var(--text)]">{c.topic}</span>}
-                  </span>
-                  <span className="meta">
-                    {c.format}, {c.year}
                   </span>
                 </li>
               ))}
             </ul>
-
-            <p className="label mt-10">Guest on</p>
-            <ul className="mt-3 border-b border-[var(--line)]">
+          </div>
+          <div className="flex flex-col gap-3">
+            <SmallLabel>Guest on</SmallLabel>
+            <ul className="ruled">
               {GUEST_APPEARANCES.map((g) => (
-                <li key={g.url} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-[var(--line)] py-4">
-                  <span>
-                    <a href={g.url} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-[var(--ink)] hover:text-[var(--primary-mint)]">
-                      {g.show}
-                    </a>
-                    <span className="mt-1 block text-[15px] text-[var(--text)]">{g.title}</span>
-                  </span>
-                  <span className="meta">
-                    {g.language}, {g.date.slice(0, 4)}
-                  </span>
-                </li>
+                <CreditRow key={g.url} name={g.show} url={g.url} detail={g.title} meta={`${g.language}, ${g.date.slice(0, 4)}`} />
               ))}
             </ul>
-
-            <p className="label mt-10">Juries, mentoring and community</p>
-            <ul className="mt-3 border-b border-[var(--line)]">
+          </div>
+          <div className="flex flex-col gap-3">
+            <SmallLabel>Juries, mentoring and community</SmallLabel>
+            <ul className="ruled">
               {JURY_AND_MENTORING.map((j) => (
-                <li key={j.event} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-[var(--line)] py-4">
-                  <span>
-                    {j.url ? (
-                      <a href={j.url} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-[var(--ink)] hover:text-[var(--primary-mint)]">
-                        {j.event}
-                      </a>
-                    ) : (
-                      <span className="text-lg font-bold text-[var(--ink)]">{j.event}</span>
-                    )}
-                    {j.detail && <span className="mt-1 block text-[15px] text-[var(--text)]">{j.detail}</span>}
-                  </span>
-                  <span className="meta">
-                    {j.role}, {j.years}
-                  </span>
-                </li>
+                <CreditRow key={j.event} name={j.event} url={j.url} detail={j.detail} meta={`${j.role}, ${j.years}`} />
               ))}
             </ul>
-            <figure className="m-0 mt-8">
-              <div className="relative aspect-[5/4] overflow-hidden bg-[var(--deep)]">
-                <Image
-                  src="/photos/jury-albanian-skills-2024.jpg"
-                  alt="Engjell Rraklli on the Albanian Skills entrepreneurship jury, December 2024"
-                  fill
-                  quality={85}
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="meta mt-3">On the Albanian Skills entrepreneurship jury, 2024</figcaption>
-            </figure>
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Producers copy-paste bios into show notes, so all three lengths are
           here, ready to lift without an email exchange. */}
-      <section id="bios" className="sec-light" aria-labelledby="bios-title">
-        <div className="wrap pad-y">
-          <SectionLabel>For podcast producers</SectionLabel>
-          <h2 id="bios-title" className="h-section mt-3.5">
-            Bios, ready to paste
-          </h2>
-          <p className="mt-5 max-w-[46em] text-[17px] leading-relaxed text-[var(--text)]">
-            I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t
-            pitch, and I’m happy to return the favour and have you on my show. Copy anything below, no
-            need to ask.
-          </p>
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {(
-              [
-                [`Short bio, ${wordCount(BIOS.short)} words`, BIOS.short],
-                [`Medium bio, ${wordCount(BIOS.medium)} words`, BIOS.medium],
-                [`Full bio, ${wordCount(BIOS.long)} words`, BIOS.long],
-              ] as const
-            ).map(([label, text]) => (
-              <div key={label} className="card">
-                <p className="label">{label}</p>
-                <p className="text-[15px] leading-relaxed text-[var(--ink)]">{text}</p>
+      <Section
+        id="bios"
+        band
+        label="For podcast producers"
+        title="Bios, ready to paste."
+        note="I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t pitch, and I’m happy to return the favour and have you on my show. Copy anything below, no need to ask."
+      >
+        <div className="grid gap-5 lg:grid-cols-3">
+          {BIO_LIST.map((b) => (
+            <article key={b.name} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="flex items-baseline gap-3 text-[19px] font-medium tracking-[-0.01em]">
+                  {b.name}
+                  <span className="text-[14px] font-normal text-warm-muted">{wordCount(b.text)} words</span>
+                </h3>
+                <CopyButton text={b.text} />
               </div>
-            ))}
+              <p className="text-[16px] leading-[1.65] text-ink-2">{b.text}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Refusing work is the most credible thing an offer page does. */}
+      <section id="declines" className="sec-paper scroll-mt-20" aria-labelledby="declines-title">
+        <div className="wrap py-[clamp(80px,9vw,112px)]">
+          <div className="flex flex-col gap-10">
+            <Head id="declines" label="What I turn down" title="Saying no saves us both a call." />
+            <ul className="grid gap-x-12 md:grid-cols-2">
+              {DECLINES.map((d) => (
+                <li key={d} className="border-t border-stone py-5 text-[17px] leading-[1.55] text-ink">
+                  {d}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Refusing work is the most credible thing an offer page does, and it
-          saves both sides a call. */}
-      <section className="sec-dark" aria-labelledby="declines">
-        <div className="wrap pad-y">
-          <SectionLabel>What I turn down</SectionLabel>
-          <h2 id="declines" className="h-section mt-3.5">
-            Saying no saves us both a call
-          </h2>
-          <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
-            {DECLINES.map((d) => (
-              <li key={d} className="flex gap-4 border-t border-[var(--line)] py-6">
-                <X size={22} className="mt-0.5 shrink-0 text-[var(--secondary-orange)]" aria-hidden="true" />
-                <span className="text-base leading-relaxed text-[var(--ink)]">{d}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="book" className="sec-mint" aria-labelledby="book-title">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(56px,6vw,96px)]">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <h2 id="book-title" className="text-[clamp(48px,5vw,80px)] leading-[0.92]">
-              Book me
-            </h2>
-            <p className="mt-4 max-w-[40em] text-[17px] font-medium leading-relaxed text-[var(--on-accent)]">
-              Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right
-              person for it. If I’m not, I usually know who is.
-            </p>
-            <p className="mt-3 text-[15px] font-medium text-[var(--on-accent)]">
-              Running a call for papers? My talks are also on{' '}
-              <a
-                href="https://sessionize.com/engjell-rraklli"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
-              >
-                my Sessionize profile
-              </a>
-              .
-            </p>
-          </div>
-          <Link href="/work#contact" className="btn btn-dark">
-            Get in touch
+      <ForestBand
+        id="book"
+        title="Book me"
+        action={
+          <Link href="/work?topic=speaking#contact" className="btn btn-primary">
+            Ask about a date
           </Link>
-        </div>
-      </section>
+        }
+      >
+        <p className="max-w-[40em] text-[18px] leading-[1.6]">
+          Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right person for it. If
+          I’m not, I usually know who is.
+        </p>
+        <p className="text-[15px]">
+          Running a call for papers? My talks are also on{' '}
+          <a href="https://sessionize.com/engjell-rraklli" target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">
+            my Sessionize profile ↗
+          </a>
+          .
+        </p>
+      </ForestBand>
     </main>
   );
 }

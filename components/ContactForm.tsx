@@ -29,6 +29,18 @@ export default function ContactForm({ defaultTopic = 'An engineering team' }: { 
   const [error, setError] = useState('');
   const [formStartTime] = useState(Date.now());
 
+  // /work?topic=speaking#contact (from other pages) picks the topic too.
+  useEffect(() => {
+    const fromUrl: Record<string, Topic> = {
+      team: 'An engineering team',
+      speaking: 'Speaking',
+      investing: 'Investing',
+      other: 'Something else',
+    };
+    const t = new URLSearchParams(window.location.search).get('topic');
+    if (t && fromUrl[t]) setTopic(fromUrl[t]);
+  }, []);
+
   useEffect(() => {
     const onTopic = (e: Event) => {
       const t = (e as CustomEvent<string>).detail;

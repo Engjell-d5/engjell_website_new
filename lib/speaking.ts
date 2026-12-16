@@ -21,6 +21,30 @@ export interface Talk {
 }
 
 export const TALKS: Talk[] = [
+  // Business first (his call, 15 Dec 2026): the services talk leads and the
+  // AI talk comes last. Order here is the order on /speaking.
+  {
+    title: 'Services don’t scale, and other things I believed for ten years',
+    abstract:
+      'For years I believed services can’t scale. The real problem was me, the founder. Which limits turned out to be ones I set myself, and how I got out of the way.',
+    audience: 'Founders, particularly bootstrapped and service-based',
+    takeaways: [
+      'Why depending on the founder is a stage you can grow out of',
+      'How to write down what your best people know, so losing one doesn’t stop the company',
+      'Why word of mouth only takes you so far, and three ways past it',
+    ],
+  },
+  {
+    title: 'Building a tech company outside Silicon Valley',
+    abstract:
+      'What it takes to build a lasting tech business from Albania without venture capital, where cash flow matters more than funding announcements.',
+    audience: 'Founders and ecosystem builders in emerging tech markets',
+    takeaways: [
+      'Why having no outside money forces better unit economics',
+      'Hiring and keeping senior engineers outside the big tech hubs',
+      'What ecosystems like ours need more of, and what they already have too much of',
+    ],
+  },
   {
     // First given in Albanian at BNA Tirana, 2026-11-14 ("Biznesi x10").
     // Replaced two talks on 2026-11-12 that told the same story: "We replaced
@@ -39,28 +63,6 @@ export const TALKS: Talk[] = [
       'The four steps behind every process change, and how AI cut each cycle from months to weeks',
       'The order that works: data in one place first, agents last',
       'Why it’s hard: keeping costs down, trusting an agent to act for you, and knowing when you have too much AI, or too little',
-    ],
-  },
-  {
-    title: "Services don't scale, and other things I believed for ten years",
-    abstract:
-      'For years I believed services can’t scale. The real problem was me, the founder. Eleven years of running a tech company, and which limits turned out to be ones I set myself.',
-    audience: 'Founders, particularly bootstrapped and service-based',
-    takeaways: [
-      'Why depending on the founder is a stage you can grow out of',
-      'How to write down what your best people know, so losing one doesn’t stop the company',
-      'Why word of mouth only takes you so far, and three ways past it',
-    ],
-  },
-  {
-    title: 'Building a tech company outside Silicon Valley',
-    abstract:
-      'What it takes to build a lasting tech business from Albania without venture capital, where cash flow matters more than funding announcements.',
-    audience: 'Founders and ecosystem builders in emerging tech markets',
-    takeaways: [
-      'Why having no outside money forces better unit economics',
-      'Hiring and keeping senior engineers outside the big tech hubs',
-      'What ecosystems like ours need more of, and what they already have too much of',
     ],
   },
 ];
