@@ -13,8 +13,8 @@ export interface JournalItem {
 }
 
 /**
- * Essays as ruled rows: the title on the left, the category muted on the
- * right. Shared by /journal and the topic pages so the two never drift apart.
+ * Essays as ruled rows: category and date on the left, the title and a
+ * one-line excerpt on the right (Notes draft, Edition 03). Shared by /journal and the topic pages so the two never drift apart.
  */
 export default function JournalList({
   items,
@@ -28,18 +28,19 @@ export default function JournalList({
   showImages?: boolean;
 }) {
   return (
-    <ul className="ruled">
+    <ul className="border-b border-stone">
       {items.map((b) => {
         const pinned = pinnedSlug && b.slug === pinnedSlug;
         return (
-          <li key={b.id}>
+          <li key={b.id} className="border-t border-stone">
             <Link
               href={`/journal/${b.slug}`}
-              className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1.5 py-5"
+              className="group grid grid-cols-1 gap-x-10 gap-y-2 py-7 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]"
             >
-              <span className="flex min-w-0 flex-[1_1_420px] flex-col gap-1">
-                <span className="text-[clamp(19px,1.7vw,22px)] font-medium leading-[1.3] tracking-[-0.01em] text-ink transition-colors group-hover:text-forest">
-                  {b.title}
+              <span className="flex flex-col gap-1">
+                <span className="eyebrow">
+                  {pinned ? 'Start here · ' : ''}
+                  {b.category || 'Essay'}
                 </span>
                 {b.publishedAt && (
                   <time dateTime={new Date(b.publishedAt).toISOString()} className="text-[14px] text-warm-muted">
@@ -47,9 +48,11 @@ export default function JournalList({
                   </time>
                 )}
               </span>
-              <span className="shrink-0 text-[15px] text-warm-muted">
-                {pinned ? <span className="text-forest">Start here · </span> : null}
-                {b.category || 'Essay'}
+              <span className="flex min-w-0 flex-col gap-2">
+                <span className="text-[clamp(22px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink transition-colors group-hover:text-forest">
+                  {b.title}
+                </span>
+                {b.excerpt && <span className="line-clamp-1 text-[16px] leading-[1.55] text-ink-2">{b.excerpt}</span>}
               </span>
             </Link>
           </li>

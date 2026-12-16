@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -7,7 +6,7 @@ import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import Pagination from '@/components/Pagination';
 import JournalList from '@/components/site/JournalList';
 import SubscribeForm from '@/components/SubscribeForm';
-import { Num, SectionHead } from '@/components/site/Blocks';
+import { Num } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { toCategorySlug } from '@/lib/category-slug';
@@ -225,25 +224,40 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
               happened at division5, including the mistakes.
             </p>
           </div>
-          <Link
-            href={`/journal/${START_HERE.slug}`}
-            className="group flex min-w-0 flex-[1_1_360px] flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(28px,3.4vw,44px)] transition-colors hover:border-ink"
-          >
-            <span className="eyebrow">Start here</span>
-            <span className="text-[clamp(30px,3.2vw,40px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink transition-colors group-hover:text-forest">
-              {START_HERE.title}
-            </span>
-            <span className="text-body text-ink-2">{START_HERE.text}</span>
-            <span className="link-rule mt-2">Read the essay →</span>
-          </Link>
         </div>
       </section>
 
       {page === 1 && (
         <>
+          {/* Start here: the pinned essay on a pine cover card. */}
+          <section id="start-here" className="sec-sand" aria-labelledby="start-here-title">
+            <div className="wrap grid items-center gap-x-16 gap-y-10 py-major lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <div
+                className="sec-forest flex aspect-[4/3] w-full min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-card p-[clamp(24px,3.4vw,48px)] sm:aspect-[16/10]"
+                aria-hidden="true"
+              >
+                <span className="eyebrow !text-paper">Start here</span>
+                <span className="text-[clamp(40px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper [overflow-wrap:anywhere]">
+                  {START_HERE.title}
+                </span>
+                <span className="eyebrow !text-paper">Engjell Rraklli · Notes</span>
+              </div>
+              <div className="flex min-w-0 flex-col gap-5">
+                <p className="eyebrow">Start here</p>
+                <h2 id="start-here-title" className="h-section">
+                  {START_HERE.title}
+                </h2>
+                <p className="text-body text-ink-2">{startHere?.excerpt || START_HERE.text}</p>
+                <Link href={`/journal/${START_HERE.slug}`} className="link-rule">
+                  Read the essay →
+                </Link>
+              </div>
+            </div>
+          </section>
+
           {/* Read by theme */}
           <section id="themes" className="sec-paper scroll-mt-20" aria-labelledby="themes-title">
-            <div className="wrap flex flex-col gap-10 pb-std">
+            <div className="wrap flex flex-col gap-10 py-std">
               <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
                 <p className="eyebrow">Read by theme</p>
                 <h2 id="themes-title" className="h-section">
@@ -320,11 +334,6 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/podcast" className="pill">
-                  Podcast
-                </Link>
-              </li>
             </ul>
           </nav>
           {shown.length === 0 ? (
@@ -336,56 +345,6 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
               <Pagination basePath="/journal" page={page} totalPages={totalPages} />
             </>
           )}
-        </div>
-      </section>
-
-      {/* The podcast */}
-      <section className="sec-sand" aria-labelledby="podcast">
-        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-12 py-std">
-          <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_420px] overflow-hidden rounded-card bg-stone">
-            <Image
-              src="/photos/podcast.jpg"
-              alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
-              fill
-              quality={85}
-              sizes="(min-width: 1120px) 560px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
-            <SectionHead
-              eyebrow="Podcast"
-              title="Scaling the Unscalable"
-              id="podcast"
-              lede="A podcast by Engjell Rraklli. Founders and CTOs of European service companies talk through what they changed: what they turned into a product, how their teams work now, and what it cost to get there. In English. New season from January 2027."
-            />
-            {latest && episode && (
-              <div className="flex flex-col gap-2 border-t border-ink pt-5">
-                <span className="eyebrow eyebrow-muted">Latest episode</span>
-                <span className="text-[21px] font-medium leading-[1.3] text-ink">{episode.title}</span>
-                {episode.guest && (
-                  <span className="text-[16px] text-warm-muted">
-                    {episode.guest.charAt(0).toUpperCase() + episode.guest.slice(1)}
-                  </span>
-                )}
-              </div>
-            )}
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              {latest && (
-                <a
-                  href={`https://www.youtube.com/watch?v=${latest.videoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-forest"
-                >
-                  Watch on YouTube ↗
-                </a>
-              )}
-              <Link href="/podcast" className="link-rule">
-                All episodes
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -402,6 +361,22 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
           <div className="min-w-0 flex-[1_1_420px]">
             <SubscribeForm variant="inline" />
           </div>
+        </div>
+      </section>
+
+      {/* The podcast: the show's tagline and one button. */}
+      <section className="sec-sand" aria-labelledby="podcast">
+        <div className="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-std">
+          <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+            <p className="eyebrow">Podcast · Scaling the Unscalable</p>
+            <h2 id="podcast" className="h-section">
+              Services were never meant to scale. Some companies are proving otherwise.
+            </h2>
+            {latest && episode && <p className="text-body text-ink-2">Latest episode: {episode.title}</p>}
+          </div>
+          <Link href="/podcast" className="btn btn-primary">
+            Explore the podcast
+          </Link>
         </div>
       </section>
     </main>
