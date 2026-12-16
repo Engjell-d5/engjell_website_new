@@ -239,7 +239,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                     <span className="meta-sep" aria-hidden="true"> · </span>
                     {relatedBlog.category}
                   </p>
-                  <h3 className="mt-1.5 text-[clamp(30px,2.6vw,38px)] font-medium leading-[1.12] tracking-[-0.02em] transition-colors group-hover:text-[var(--primary-mint)]">
+                  <h3 className="mt-1.5 text-[clamp(30px,2.6vw,38px)] font-semibold leading-[1.12] tracking-[-0.02em] transition-colors group-hover:text-[var(--primary-mint)]">
                     {relatedBlog.title}
                   </h3>
                 </Link>

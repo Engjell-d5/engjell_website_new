@@ -137,7 +137,7 @@ export default function BuildingInAlbania() {
               <li key={c.title} className="flex flex-wrap items-start gap-x-10 gap-y-3 py-8">
                 <Num className="w-[72px] shrink-0 text-[52px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
                 <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
-                  <h3 className="text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em]">{c.title}</h3>
+                  <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em]">{c.title}</h3>
                   <p className="max-w-[720px] text-[18px] leading-[1.65] text-ink-2">{c.body}</p>
                   <p className="text-[15px] text-warm-muted">
                     {c.start ? (
@@ -208,7 +208,7 @@ export default function BuildingInAlbania() {
         <div className="wrap flex flex-wrap gap-5 py-[clamp(80px,9vw,112px)]">
           <Link href="/work#investing" className="card group flex-[1_1_440px] !gap-4">
             <p className="eyebrow">Investing</p>
-            <h3 className="text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
+            <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
               Building in Albania or Kosovo, to sell abroad?
             </h3>
             <p className="text-[17px] leading-[1.6] text-ink-2">
@@ -218,7 +218,7 @@ export default function BuildingInAlbania() {
           </Link>
           <Link href="/work#contact" className="card group flex-[1_1_440px] !gap-4">
             <p className="eyebrow">Something else</p>
-            <h3 className="text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
+            <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
               Tell me what you’re working on.
             </h3>
             <p className="text-[17px] leading-[1.6] text-ink-2">

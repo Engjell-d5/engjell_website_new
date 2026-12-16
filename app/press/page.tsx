@@ -153,7 +153,7 @@ export default function PressPage() {
             {BIO_LIST.map((b) => (
               <article key={b.name} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(24px,3vw,36px)]">
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="flex items-baseline gap-3 text-[20px] font-medium tracking-[-0.01em]">
+                  <h3 className="flex items-baseline gap-3 text-[20px] font-semibold tracking-[-0.01em]">
                     {b.name}
                     <span className="text-[15px] font-normal text-warm-muted">{wordCount(b.text)} words</span>
                   </h3>

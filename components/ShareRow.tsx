@@ -33,7 +33,7 @@ export default function ShareRow({ url, title }: { url: string; title: string })
         LinkedIn
       </a>
       <a href={xHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label="Share on X">
-        <span aria-hidden="true" className="text-[13px] font-bold leading-none">X</span>
+        <span aria-hidden="true" className="text-[13px] font-semibold leading-none">X</span>
       </a>
       <button type="button" onClick={copy} className={btn} aria-label="Copy link">
         {copied ? <Check className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}

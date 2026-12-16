@@ -66,7 +66,7 @@ function ClosingCard({ label, title, text, href, link }: { label: string; title:
   return (
     <Link href={href} className="card group flex-[1_1_440px] !gap-4 hover:border-ink">
       <p className="eyebrow">{label}</p>
-      <h3 className="text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
+      <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
         {title}
       </h3>
       <p className="text-[17px] leading-[1.6] text-ink-2">{text}</p>

@@ -84,14 +84,14 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
           <Mic className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
           Scaling the Unscalable
         </p>
-        <h2 id="podcast-apply-title" className="mt-2 text-[40px] font-medium leading-[1.1] tracking-[-0.02em]">
+        <h2 id="podcast-apply-title" className="mt-2 text-[40px] font-semibold leading-[1.1] tracking-[-0.02em]">
           Apply to be a guest
         </h2>
       </div>
 
       {sent ? (
         <div role="status" className="space-y-3">
-          <p className="text-xl font-bold text-[var(--ink)]">Thank you, it&apos;s in.</p>
+          <p className="text-xl font-semibold text-[var(--ink)]">Thank you, it&apos;s in.</p>
           <p className="text-base leading-relaxed text-[var(--text)]">
             I read every application myself and reply within a week.
           </p>
@@ -169,7 +169,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
                         disabled={loading}
                         className="accent-[var(--forest)]"
                       />
-                      <span className="font-bold text-[var(--ink)]">{f.label}</span>
+                      <span className="font-semibold text-[var(--ink)]">{f.label}</span>
                     </span>
                     <span className="mt-1.5 block text-[14px] leading-snug text-[var(--text)]">{f.hint}</span>
                   </label>

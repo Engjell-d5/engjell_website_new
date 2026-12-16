@@ -2,7 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fonts are loaded via next/font in layout.tsx (Schibsted Grotesk, Bebas Neue). */
+/* Fonts are loaded via next/font in layout.tsx (Schibsted Grotesk, Bebas Neue).
+   Type system, locked 16 Dec 2026: headlines 600, name beside the ER 600,
+   navigation and buttons 500, small labels 500, body 400 (all Schibsted
+   Grotesk); large statistics Bebas Neue 400. */
 
 /* ── Brand: Forest & Paper ───────────────────────────────────────────────
    "Build what lasts." (docs/redesign-2026-12). Mostly warm paper and warm
@@ -98,6 +101,7 @@ body {
 }
 
 a { color: inherit; }
+strong, b { font-weight: 600; }
 
 ::selection { background-color: var(--forest); color: var(--paper); }
 
@@ -362,7 +366,7 @@ select.field option { background: var(--paper); color: var(--warm-black); }
   position: relative;
   color: var(--ink);
   font-size: 15px;
-  font-weight: 400;
+  font-weight: 500;
   padding: 10px 0;
   transition: color 0.2s ease;
 }

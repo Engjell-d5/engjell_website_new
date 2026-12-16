@@ -186,7 +186,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
     return (
       <div className="panel-inset flex flex-col items-center gap-4 p-8 text-center md:p-10">
         <CheckCircle2 className="h-10 w-10 text-[var(--accent-text)]" aria-hidden="true" />
-        <h3 className="text-[36px] font-medium leading-[1.1] tracking-[-0.02em]">{c.sentTitle}</h3>
+        <h3 className="text-[36px] font-semibold leading-[1.1] tracking-[-0.02em]">{c.sentTitle}</h3>
         <p className="max-w-md text-sm leading-relaxed text-[var(--text)]">{c.sentBody}</p>
         <button type="button" onClick={download} className="btn btn-secondary mt-2">
           <Download className="h-4 w-4" aria-hidden="true" />

@@ -216,7 +216,7 @@ export default async function Home() {
                     Founded {v.since}
                     {v === d5 ? ' · Tirana' : ''}
                   </p>
-                  <h3 className="text-[clamp(36px,3.4vw,44px)] font-medium leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
+                  <h3 className="text-[clamp(36px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
                   <p className="text-[19px] leading-normal text-ink-2">
                     {v.name === 'divisionAI' ? 'Our R&D company for AI.' : v.description}
                   </p>
@@ -257,7 +257,7 @@ export default async function Home() {
             </div>
             <div className="flex flex-col gap-4 px-[clamp(24px,3vw,36px)] pb-9 pt-8">
               <p className="eyebrow eyebrow-muted">Podcast · Scaling the Unscalable</p>
-              <h3 className="text-[clamp(24px,2.2vw,28px)] font-medium leading-[1.15] tracking-[-0.02em]">
+              <h3 className="text-[clamp(24px,2.2vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 {episode?.title ?? 'Conversations with founders about the parts of a business that don’t scale.'}
               </h3>
               {episode?.guest && <p className="text-[16px] text-ink-2">{episode.guest}</p>}

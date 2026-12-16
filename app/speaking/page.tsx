@@ -142,7 +142,7 @@ export default function Speaking() {
             <article key={talk.title} className="flex flex-wrap gap-x-16 gap-y-6 border-t border-ink pt-6">
               <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
                 <Num className="text-[44px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h3 className="text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.02em]">{talk.title}</h3>
+                <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{talk.title}</h3>
                 <p className="text-[17px] leading-[1.6] text-ink-2">{talk.abstract}</p>
                 <p className="text-[15px] text-warm-muted">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
               </div>
@@ -178,7 +178,7 @@ export default function Speaking() {
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
           <p className="eyebrow">Proof you can check</p>
           <Num className="text-[clamp(96px,11vw,160px)] !text-forest">{HOSTED_EPISODES}</Num>
-          <h2 id="proof-title" className="text-[clamp(28px,3vw,40px)] font-medium leading-[1.1] tracking-[-0.02em]">
+          <h2 id="proof-title" className="text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.02em]">
             Recorded long-form conversations.
           </h2>
           <p className="max-w-[36em] text-[17px] leading-[1.6] text-ink-2">
@@ -258,7 +258,7 @@ export default function Speaking() {
           {BIO_LIST.map((b) => (
             <article key={b.name} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="flex items-baseline gap-3 text-[19px] font-medium tracking-[-0.01em]">
+                <h3 className="flex items-baseline gap-3 text-[19px] font-semibold tracking-[-0.01em]">
                   {b.name}
                   <span className="text-[14px] font-normal text-warm-muted">{wordCount(b.text)} words</span>
                 </h3>

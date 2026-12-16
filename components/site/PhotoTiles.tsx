@@ -36,7 +36,7 @@ export default function PhotoTiles({ tiles, label = 'What I do' }: { tiles: Tile
           />
           <span
             aria-hidden="true"
-            className="absolute right-6 top-6 z-[2] flex h-11 w-11 items-center justify-center bg-[var(--primary-mint)] font-bold text-[var(--on-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="absolute right-6 top-6 z-[2] flex h-11 w-11 items-center justify-center bg-[var(--primary-mint)] font-semibold text-[var(--on-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           >
             ↗
           </span>

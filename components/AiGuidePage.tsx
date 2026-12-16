@@ -21,7 +21,7 @@ function GuideCover({ locale }: { locale: GuideLocale }) {
           {c.titleAfter}
         </p>
         <p className="mt-3 text-xs leading-relaxed text-[#CBD5E1]">{c.coverLine}</p>
-        <p className="mt-auto text-[10px] font-bold uppercase tracking-[0.16em] text-[#8FA5AE]">Engjell Rraklli</p>
+        <p className="mt-auto text-[10px] font-medium uppercase tracking-[0.16em] text-[#8FA5AE]">Engjell Rraklli</p>
       </div>
     </div>
   );
@@ -100,7 +100,7 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div>
-                  <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{title}</h3>
+                  <h3 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.02em]">{title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{note}</p>
                 </div>
               </li>
@@ -126,7 +126,7 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
           <div className="min-w-0 flex-[1_1_480px]">
             <SectionLabel>{c.serviceTitle}</SectionLabel>
             <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">{c.service}</p>
-            <p className="mt-4 text-[15px] font-bold">
+            <p className="mt-4 text-[15px] font-semibold">
               <Link href="/playbook" className="text-link" hrefLang="en">
                 {c.serviceLink}
               </Link>

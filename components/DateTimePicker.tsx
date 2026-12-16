@@ -132,7 +132,7 @@ export default function DateTimePicker({
         <div className="relative">
           <label 
             htmlFor="date-picker-input"
-            className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1 block"
+            className="text-[9px] text-gray-500 uppercase font-medium tracking-widest mb-1 block"
           >
             Date
           </label>
@@ -166,7 +166,7 @@ export default function DateTimePicker({
         <div className="relative">
           <label 
             htmlFor="time-picker-input"
-            className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1 block"
+            className="text-[9px] text-gray-500 uppercase font-medium tracking-widest mb-1 block"
           >
             Time
           </label>

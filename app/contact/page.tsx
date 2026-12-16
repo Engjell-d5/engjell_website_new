@@ -76,7 +76,7 @@ export default function Contact() {
               <li key={r.href}>
                 <Link href={r.href} className="group flex items-baseline justify-between gap-4 border-t border-[var(--line)] py-5">
                   <span className="text-[15px] text-[var(--text)]">{r.q}</span>
-                  <span className="text-right font-bold text-[var(--ink)] transition-colors group-hover:text-[var(--primary-mint)]">
+                  <span className="text-right font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--primary-mint)]">
                     {r.a} →
                   </span>
                 </Link>

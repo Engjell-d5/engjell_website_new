@@ -321,7 +321,7 @@ export default function WorkPage() {
         <div className="flex flex-col gap-8">
           {TALKS_HERE.map((t) => (
             <article key={t.title} className="flex flex-col gap-3 border-t border-ink pt-5">
-              <h3 className="text-[clamp(23px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em]">{t.title}</h3>
+              <h3 className="text-[clamp(23px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em]">{t.title}</h3>
               <p className="text-[17px] leading-[1.6] text-ink-2">{t.abstract}</p>
               <p className="text-[15px] text-warm-muted">{t.audience}</p>
             </article>

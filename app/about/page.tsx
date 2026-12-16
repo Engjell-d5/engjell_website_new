@@ -240,7 +240,7 @@ export default function About() {
                   <p className="eyebrow">
                     Chapter {String(i + 1).padStart(2, '0')} · {c.when}
                   </p>
-                  <h2 className="text-[clamp(34px,3.4vw,44px)] font-medium leading-[1.05] tracking-[-0.025em]">{c.title}</h2>
+                  <h2 className="text-[clamp(34px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">{c.title}</h2>
                   {c.body.map((p) => (
                     <p key={p.slice(0, 24)} className="text-[clamp(18px,1.6vw,20px)] leading-[1.75] text-ink-2">
                       {p}

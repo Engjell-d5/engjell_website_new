@@ -251,7 +251,7 @@ export default async function Podcast() {
             <li key={t.title} className="flex gap-5 border-t border-stone py-6">
               <Num className="w-[44px] shrink-0 text-[36px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
               <div className="flex flex-col gap-1.5">
-                <h3 className="text-[21px] font-medium leading-[1.25] tracking-[-0.015em]">{t.title}</h3>
+                <h3 className="text-[21px] font-semibold leading-[1.25] tracking-[-0.015em]">{t.title}</h3>
                 <p className="text-[16px] leading-[1.55] text-ink-2">{t.body}</p>
               </div>
             </li>

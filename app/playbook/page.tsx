@@ -87,7 +87,7 @@ export default function PlaybookPage() {
             <li key={title} className="flex gap-6 border-t border-stone py-6">
               <Num className="w-[48px] shrink-0 text-[40px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
               <div className="flex min-w-0 flex-col gap-2">
-                <h3 className="text-[clamp(20px,2vw,24px)] font-medium leading-[1.2] tracking-[-0.015em]">{title}</h3>
+                <h3 className="text-[clamp(20px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{title}</h3>
                 <p className="text-[16px] leading-[1.6] text-ink-2">{note}</p>
               </div>
             </li>

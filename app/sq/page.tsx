@@ -82,7 +82,7 @@ export default function AboutSq() {
             <li key={c.title} className="flex flex-wrap gap-x-12 gap-y-2 py-8 first:border-t-0 first:pt-0">
               <p className="mt-2 flex-[0_0_210px] text-[15px] text-forest">{c.when}</p>
               <div className="flex min-w-0 max-w-[720px] flex-[1_1_520px] flex-col gap-3">
-                <h3 className="text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.15] tracking-[-0.02em]">{c.title}</h3>
+                <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{c.title}</h3>
                 <p className="text-[17px] leading-[1.7] text-ink-2">{c.body}</p>
               </div>
             </li>
@@ -94,7 +94,7 @@ export default function AboutSq() {
         <div className="grid gap-x-12 sm:grid-cols-2">
           {SQ_EXPERTISE.map((e) => (
             <div key={e.name} className="flex flex-col gap-3 border-t border-stone py-6">
-              <h3 className="text-[clamp(21px,2vw,24px)] font-medium leading-[1.2] tracking-[-0.015em]">{e.name}</h3>
+              <h3 className="text-[clamp(21px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{e.name}</h3>
               <p className="text-[16px] leading-[1.65] text-ink-2">{e.body}</p>
               {e.link.href.startsWith('http') ? (
                 <a href={e.link.href} target="_blank" rel="noopener noreferrer" className="self-start text-[14px] text-ink underline underline-offset-4 hover:text-forest">
@@ -178,7 +178,7 @@ export default function AboutSq() {
         <div className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
           {SQ_VALUES.map((v) => (
             <div key={v.name} className="flex flex-col gap-3 border-t border-stone py-6">
-              <h3 className="text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">{v.name}</h3>
+              <h3 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.02em]">{v.name}</h3>
               <p className="text-[15px] leading-[1.6] text-ink-2">{v.description}</p>
             </div>
           ))}
@@ -196,7 +196,7 @@ export default function AboutSq() {
           ).map(([label, text]) => (
             <article key={label} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="flex items-baseline gap-3 text-[19px] font-medium tracking-[-0.01em]">
+                <h3 className="flex items-baseline gap-3 text-[19px] font-semibold tracking-[-0.01em]">
                   {label}
                   <span className="text-[14px] font-normal text-warm-muted">{wordCount(text)} fjalë</span>
                 </h3>

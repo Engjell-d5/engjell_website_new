@@ -102,7 +102,7 @@ export default function ImageResizer({ imageUrl, onUpdate, onClose }: ImageResiz
           {!fullWidth && (
             <>
               <div>
-                <label className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">
+                <label className="text-[9px] text-gray-500 uppercase font-medium tracking-widest mb-1 block">
                   Width
                 </label>
                 <input
@@ -115,7 +115,7 @@ export default function ImageResizer({ imageUrl, onUpdate, onClose }: ImageResiz
               </div>
 
               <div>
-                <label className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">
+                <label className="text-[9px] text-gray-500 uppercase font-medium tracking-widest mb-1 block">
                   Height
                 </label>
                 <input
@@ -128,7 +128,7 @@ export default function ImageResizer({ imageUrl, onUpdate, onClose }: ImageResiz
               </div>
 
               <div>
-                <label className="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">
+                <label className="text-[9px] text-gray-500 uppercase font-medium tracking-widest mb-1 block">
                   Alignment
                 </label>
                 <select
@@ -177,14 +177,14 @@ export default function ImageResizer({ imageUrl, onUpdate, onClose }: ImageResiz
             <button
               type="button"
               onClick={handleApply}
-              className="flex-1 bg-[var(--primary-mint)] text-black hover:bg-white font-bold py-3 uppercase tracking-widest text-xs transition-colors"
+              className="flex-1 bg-[var(--primary-mint)] text-black hover:bg-white font-medium py-3 uppercase tracking-widest text-xs transition-colors"
             >
               Apply
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-[var(--border-color)] text-white hover:bg-[var(--primary-mint)] hover:text-black font-bold py-3 uppercase tracking-widest text-xs transition-colors"
+              className="flex-1 border border-[var(--border-color)] text-white hover:bg-[var(--primary-mint)] hover:text-black font-medium py-3 uppercase tracking-widest text-xs transition-colors"
             >
               Cancel
             </button>

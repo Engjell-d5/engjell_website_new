@@ -253,7 +253,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
                 {THEMES.map((t, i) => (
                   <div key={t.title} className="flex flex-col gap-4">
                     <Num className="text-[56px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                    <h3 className="text-[clamp(24px,2.2vw,28px)] font-medium leading-[1.15] tracking-[-0.02em]">{t.title}</h3>
+                    <h3 className="text-[clamp(24px,2.2vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">{t.title}</h3>
                     <p className="text-[16px] leading-[1.55] text-warm-muted">{t.line}</p>
                     <ul className="ruled mt-2">
                       {t.essays.map((e) => (
