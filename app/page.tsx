@@ -118,7 +118,7 @@ export default async function Home() {
             {[
               { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
               { n: PROOF.clients, t: 'Clients served.' },
-              { n: `${yearsInBusiness()} years`, t: 'In business since May 2015.' },
+              { n: String(yearsInBusiness()), t: 'Years in business, since May 2015.' },
               { n: String(PROOF.longestClientSince), t: 'Our longest client, still with us.' },
             ].map((r) => (
               <div key={r.t} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-ink py-6">
