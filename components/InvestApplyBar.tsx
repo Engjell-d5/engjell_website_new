@@ -18,7 +18,7 @@ import { deadlineFor, type InvestLocale } from '@/lib/invest';
  */
 const COPY = {
   en: { lead: 'Angel investment, first batch. ', close: 'Applications close ', apply: 'Apply' },
-  sq: { lead: 'Investim angel, raundi i parë. ', close: 'Aplikimet mbyllen më ', apply: 'Apliko' },
+  sq: { lead: 'Investim në fazë të hershme, raundi i parë. ', close: 'Aplikimet mbyllen më ', apply: 'Apliko' },
 } as const;
 
 export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocale }) {

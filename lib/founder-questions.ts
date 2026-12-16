@@ -234,7 +234,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
             id: 'year',
             kind: 'choice',
             q: 'Si po e mbyllni këtë vit?',
-            options: ['Me fitim', 'Rreth zeros', 'Me humbje', 'Ende herët për ta thënë'],
+            options: ['Me fitim', 'Pa fitim dhe pa humbje', 'Me humbje', 'Ende herët për ta thënë'],
           },
         ],
       },
@@ -317,7 +317,7 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
       'Diçka shkoi keq nga ana jonë. Përgjigjet janë ende të ruajtura në këtë shfletues. Provoni përsëri, ose shkruani te info@engjellrraklli.com.',
     fileName: 'pyetje-per-themeluesit.txt',
     relatedBefore: 'Themeluesit i mbështes edhe përmes ',
-    investLink: 'investimit angel',
+    investLink: 'investimit në biznese në fazat e hershme',
     relatedAfter: '.',
     metaTitle: '23 pyetje për themeluesit',
     metaDescription:

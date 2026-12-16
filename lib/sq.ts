@@ -18,12 +18,12 @@ import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 // Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are Edition 05 of the
 // layout and copy master (16 Dec 2026), as written.
 export const SQ_ONE_LINE =
-  'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI dhe drejtues i podcastit Scaling the Unscalable.';
+  'Engjëll Rraklli është sipërmarrës nga Tirana, themelues i division5 dhe divisionAI dhe drejtues i podcastit Scaling the Unscalable.';
 
 export const SQ_BIOS = {
   short:
-    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5, një rrjet talentesh në Ballkan, dhe divisionAI, që ndërton sisteme biznesi me AI. Drejton podcastin Scaling the Unscalable.',
-  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Sot division5 është një rrjet talentesh në Ballkan, ndërsa divisionAI ndërton sisteme biznesi me AI. Ai mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
+    'Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI. Me bazë në Tiranë, ndërton biznese, mbështet themelues dhe drejton podcastin Scaling the Unscalable.',
+  medium: `Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI. E nisi division5 në Tiranë në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare, dhe e ndërtoi në një biznes fitimprurës që u ka shërbyer mbi 100 klientëve. Sot division5 është një rrjet talentesh në Ballkan, ndërsa divisionAI ndërton sisteme biznesi me AI. Mbështet themelues në Shqipëri dhe Kosovë dhe drejton podcastin Scaling the Unscalable.`,
 };
 
 /** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts (Edition 05). */
@@ -75,7 +75,7 @@ export const SQ_CHAPTERS = [
     when: 'Sot',
     title: 'Ku jemi sot',
     body: [
-      `division5 lidh inxhinierë nga i gjithë Ballkani me kompani në Evropë e më gjerë. Sot punëson mbi 50 njerëz dhe ka një rrjet me mbi ${PROOF.networkSq.replace('+', '')} profesionistë në Ballkan.`,
+      `division5 u ndihmon kompanive në Evropë e më gjerë të punësojnë zhvillues dhe specialistë nga i gjithë Ballkani. Sot punëson mbi 50 njerëz dhe ka një rrjet me mbi ${PROOF.networkSq.replace('+', '')} profesionistë në Ballkan.`,
       'Në 2025 nisa divisionAI për të ndërtuar software rreth mënyrës si punojmë. Sot division5 punon mbi një sistem të vetin.',
       'Koha ime shkon te tri gjëra: kompanitë, themeluesit që division5 planifikon të mbështesë nga 2027, dhe shkrimi i asaj që kam mësuar, që themeluesi i radhës këtu të nisë më përpara se unë.',
     ],
@@ -129,7 +129,7 @@ export const SQ_ESSAYS: SqEssay[] = [
   },
   {
     ...SQ_ESSAY_SLUGS[1],
-    title: 'Bëje rrugëtimin tënd me qëllim',
+    title: 'Jepi kuptim rrugës që ke zgjedhur',
     description:
       'Një biznes shërbimesh B2B nuk do të thotë kurrë se po ndryshon botën. Por të krijosh karriera që u lejojnë të rinjve shqiptarë ta ndërtojnë të ardhmen këtu është një qëllim që ia vlen.',
     html: [
@@ -197,7 +197,7 @@ export const SQ_VALUES = [
 /** Company lines for /sq, keyed by lib/ventures.ts names; mirror `line` and `pitch` there (Edition 05). */
 export const SQ_VENTURES: Record<string, { line: string; pitch: string }> = {
   division5: {
-    line: 'Ekipe të ndërtuara për të zgjatur.',
+    line: 'Ekipe që ndërtohen për afat të gjatë.',
     pitch:
       'Ndihmojmë kompanitë të punësojnë zhvillues, marketerë dhe specialistë të tjerë nga Ballkani, nga një person deri në një ekip të tërë. Profilet zakonisht vijnë brenda 24 orësh, secili me një intervistë të regjistruar.',
   },
