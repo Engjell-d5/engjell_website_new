@@ -51,7 +51,7 @@ export const FOUNDER_QUOTE =
  */
 export const TIMELINE = [
   { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
+  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana, as a game studio.' },
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   { when: 'At 27', what: 'Signed a partnership to turn division5 into a global brand.' },
   { when: '2025', what: 'Founded divisionAI.' },
@@ -64,7 +64,7 @@ export const TIMELINE = [
  */
 export const RING_MILESTONES = [
   { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { year: PROOF.founded, when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
+  { year: PROOF.founded, when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana, as a game studio.' },
   { year: PROOF.founded + PROOF.profitableWithinYears, when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   // His words, 16 Dec 2026 ("At 27 signed a partnership to turn division5 into a global brand"); 27 = 2019.
   { year: PROOF.founded + (27 - PROOF.foundedAt), when: 'At 27', what: 'Signed a partnership to turn division5 into a global brand.' },

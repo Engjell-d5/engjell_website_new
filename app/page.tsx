@@ -92,7 +92,9 @@ export default async function Home() {
       {/* Brand Reveal on the first visit in a session (components/site/BrandReveal.tsx). */}
       <BrandReveal />
 
-      {/* First screen: the line alone, with one way on. */}
+      {/* The opening, one composition: the conviction fills the first screen; scrolling on, the reason he
+          started, the portrait, then what he does now and what it is for (his copy, 16 Dec 2026). Each
+          piece comes in once as it is reached; nothing pins or scrubs. */}
       <section className="sec-paper" aria-labelledby="hero-title">
         <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
           <h1
@@ -121,41 +123,16 @@ export default async function Home() {
             </span>
           </a>
         </div>
-      </section>
 
-      {/* The story behind it: who, the hook and the first lines (6) beside the portrait (5). */}
-      <section id="story" className="sec-paper scroll-mt-20" aria-labelledby="story-title">
-        <div className="wrap grid gap-x-6 gap-y-10 pb-[clamp(64px,7vw,104px)] pt-[clamp(32px,3.5vw,48px)] lg:grid-cols-12 lg:items-center">
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="eyebrow">Engjell Rraklli</span>
-              <span aria-hidden="true" className="h-px w-10 bg-stone" />
-              <span className="text-[15px] text-warm-muted">Founder of division5 and divisionAI</span>
-            </p>
-            <Rule />
-            <h2
-              id="story-title"
-              data-m="lines"
-              className="-mt-2 max-w-[16ch] text-[clamp(34px,3.68vw,58px)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink"
-            >
-              It started as a game studio.
-            </h2>
-            <p className="max-w-[46ch] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
-              I founded division5 in Tirana at {PROOF.foundedAt} to make games. When the money ran out, we took on software
-              projects for other companies to keep going, and it was profitable within two years. Today division5 is a talent
-              network: we help companies hire developers and specialists from {PROOF.networkWords} professionals across the
-              Balkans.
-            </p>
-            <div className="flex flex-wrap items-center gap-6 pt-1">
-              <Link href="/about" className="btn btn-primary">
-                Read my story
-              </Link>
-              <a href="#companies" className="link-rule">
-                Explore my companies ↓
-              </a>
-            </div>
-          </div>
-          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-8">
+        <div id="story" className="wrap grid scroll-mt-20 gap-x-6 gap-y-[clamp(40px,5vw,72px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
+          <h2
+            data-m="lines"
+            className="max-w-[24ch] text-[clamp(32px,3.9vw,60px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-10"
+          >
+            I started building companies because I wanted the freedom to shape my own future.{' '}
+            <span className="text-forest">Today, I build them to help others do the same.</span>
+          </h2>
+          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-1 lg:row-start-2">
             <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/hero-portrait.jpg"
@@ -169,6 +146,23 @@ export default async function Home() {
             </div>
             <figcaption className="text-[13px] leading-normal text-warm-muted">In the studio where I record Scaling the Unscalable.</figcaption>
           </figure>
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end lg:pb-[clamp(40px,5vw,72px)]">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="eyebrow">Engjell Rraklli</span>
+              <span aria-hidden="true" className="h-px w-10 bg-stone" />
+              <span className="eyebrow eyebrow-muted">Founder, entrepreneur</span>
+            </p>
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+              Through <span className="whitespace-nowrap">division5</span> and divisionAI, I help businesses build teams and
+              systems they can keep improving. Through entrepreneurship and investment, I want to create more opportunities for
+              people to build their future in Albania.
+            </p>
+            <div className="pt-1">
+              <Link href="/about" className="btn btn-primary">
+                My story →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
