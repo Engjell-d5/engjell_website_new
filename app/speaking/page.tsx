@@ -3,8 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import CopyButton from '@/components/site/CopyButton';
-import { Num } from '@/components/site/Blocks';
-import { ForestBand, Head, Hero, Section, SmallLabel } from '@/components/site/Frame';
+import { Rule, Trail } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
 import { yearsOfBuilding } from '@/lib/site';
@@ -16,11 +15,16 @@ import {
   FIT,
   JURY_AND_MENTORING,
   GUEST_APPEARANCES,
+  stagesForHome,
 } from '@/lib/speaking';
 import { BIOS, wordCount } from '@/lib/bio';
 import Motion from '@/components/site/Motion';
+import './speaking.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
+
+// The opening note says "Next stage" or "Latest stage" by date, so the page refreshes daily.
+export const revalidate = 86400;
 
 // knowsAbout comes from lib/site so this page, /about and the sitewide schema
 // in layout can never disagree about what he is an expert in.
@@ -72,243 +76,301 @@ const BIO_LIST = [
 /** A ruled row: name (linked when there is a source), a muted detail, and a right-hand meta. */
 function CreditRow({ name, url, detail, meta }: { name: string; url?: string; detail?: string; meta: string }) {
   return (
-    <li className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-      <span className="flex min-w-0 flex-[1_1_260px] flex-col gap-1">
+    <li className="sp-credit">
+      <span className="sp-credit-main">
         {url ? (
-          <a href={url} target="_blank" rel="noopener noreferrer" className="text-[17px] font-medium text-ink hover:text-forest">
+          <a href={url} target="_blank" rel="noopener noreferrer" className="sp-credit-name">
             {name} ↗
           </a>
         ) : (
-          <span className="text-[17px] font-medium text-ink">{name}</span>
+          <span className="sp-credit-name">{name}</span>
         )}
-        {detail && <span className="text-[15px] leading-[1.5] text-warm-muted">{detail}</span>}
+        {detail && <span className="sp-credit-detail">{detail}</span>}
       </span>
-      <span className="shrink-0 text-[14px] text-warm-muted">{meta}</span>
+      <span className="sp-credit-meta">{meta}</span>
     </li>
   );
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const when = (date: string | undefined, year: number) => (date ? `${MONTHS[Number(date.slice(5, 7)) - 1]} ${year}` : String(year));
+
 export default function Speaking() {
   const credits = [...SPEAKING_CREDITS].sort((a, b) => (b.date ?? `${b.year}`).localeCompare(a.date ?? `${a.year}`));
+  const stages = stagesForHome(new Date().toISOString().slice(0, 10));
   return (
-    <main id="main-content">
+    <main id="main-content" className="sp sec-paper">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Speaking', url: '/speaking' }]} />
       <StructuredData type="ProfilePage" data={speakingPageData} />
 
-      <Hero
-        label="Speaking"
-        title="I talk about what we did, and what it cost."
-        aside={
-          <figure className="m-0">
-            <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
+      {/* Opening: the promise beside a stage photo, and a pine note for the latest stage. */}
+      <section className="sp-hero" aria-labelledby="speaking-title">
+        <div className="wrap sp-grid">
+          <div className="sp-hero-copy">
+            <Trail items={[{ name: 'Work with me', url: '/work#speaking' }, { name: 'Speaking' }]} />
+            <Rule />
+            <h1 id="speaking-title">I talk about what we did, and what it&nbsp;cost.</h1>
+            <p className="sp-hero-lead">
+              I’ve spent {yearsOfBuilding()} years building a company in Albania. There are enough people predicting what
+              will happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
+            </p>
+            <p className="sp-hero-body">
+              division5 became profitable within two years, has employed more than 500 people and has worked with more than
+              100 clients. We’ve also been automating our operations, while keeping people responsible for decisions. Ask me
+              about the parts that went badly too.
+            </p>
+            <div className="sp-actions">
+              <a href="#book" className="btn btn-primary">
+                Book me
+              </a>
+              <a href="#bios" className="sp-arrow">
+                Bios for producers <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+          <figure className="sp-hero-photo">
+            <div className="sp-photo" data-m="photo">
               <Image
-                src="/photos/stage-kosict-slide.jpg"
-                alt="Engjell Rraklli on stage beside his speaker slide"
-                fill
+                src="/photos/stage-adc-crowd.jpg"
+                alt="Engjell Rraklli speaking on stage, with the audience in front"
+                width={1600}
+                height={2000}
                 quality={85}
                 priority
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '30% 40%' }}
+                sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
+                style={{ objectPosition: '50% 35%' }}
               />
             </div>
+            <figcaption className="sp-caption">On stage at the Albanian Developers Conference.</figcaption>
           </figure>
-        }
-      >
-        <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
-          <p>
-            I’ve spent {yearsOfBuilding()} years building a tech company in Albania. There are enough people predicting what will
-            happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
-          </p>
-          <p>
-            division5 became profitable within two years, has employed more than 500 people and has worked with more than
-            100 clients. We’ve also been automating our operations, while keeping people responsible for decisions. Ask me
-            about the parts that went badly too.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-          <a href="#book" className="btn btn-forest">
-            Book me
-          </a>
-          <a href="#bios" className="link-rule">
-            Bios for producers
-          </a>
-        </div>
-      </Hero>
-
-      <Section id="talks" label="Talks" title="Three talks, one idea each.">
-        <div className="flex flex-col gap-12">
-          {TALKS.map((talk, i) => (
-            <article key={talk.title} className="flex flex-wrap gap-x-16 gap-y-6 border-t border-ink pt-6">
-              <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
-                <Num className="text-[clamp(64px,6vw,96px)] leading-[0.8] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h3 className="text-[clamp(30px,3.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em]">
-                  {talk.title}
-                </h3>
-                <p className="text-body text-ink-2">{talk.abstract}</p>
-                <p className="text-[15px] text-warm-muted">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
+          {stages && (
+            <div className="sp-hero-note">
+              <div>
+                <p className="eyebrow">{stages.kind === 'next' ? 'Next stage' : 'Latest stage'}</p>
+                <p>
+                  {stages.featured.event}, {stages.featured.location.split(',')[0]}, {when(stages.featured.date, stages.featured.year)}
+                </p>
               </div>
-              <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
-                <SmallLabel>What people leave with</SmallLabel>
-                <ul className="ruled">
+              <a href="#stages">
+                Where I’ve spoken <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Talks: one spread each, the takeaways on a sand panel. */}
+      <section id="talks" className="sp-talks" aria-labelledby="talks-title">
+        <div className="wrap">
+          <div className="sp-grid sp-head">
+            <div className="sp-heading">
+              <p className="eyebrow">Talks</p>
+              <h2 id="talks-title">Three talks, one idea each.</h2>
+            </div>
+          </div>
+          {TALKS.map((talk, i) => (
+            <article key={talk.title} className="sp-grid sp-talk">
+              <span className="num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="sp-talk-copy">
+                <h3>{talk.title}</h3>
+                <p>{talk.abstract}</p>
+                <p className="sp-audience">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
+              </div>
+              <div className="sp-takeaways">
+                <p className="eyebrow">What people leave with</p>
+                <ul>
                   {talk.takeaways.map((t) => (
-                    <li key={t} className="py-3 text-[16px] leading-[1.5] text-ink">
-                      {t}
-                    </li>
+                    <li key={t}>{t}</li>
                   ))}
                 </ul>
               </div>
             </article>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section id="formats" label="Formats" title="Stage, panel, room or microphone." note="In English or Albanian.">
-        <ul className="ruled">
-          {FORMATS.map((f) => (
-            <li key={f.name} className="flex flex-wrap items-baseline gap-x-10 gap-y-1 py-5">
-              <span className="flex-[0_0_220px] text-[20px] font-medium text-ink">{f.name}</span>
-              <span className="min-w-0 flex-[1_1_360px] text-[16px] leading-[1.55] text-ink-2">{f.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* Where a booker asks whether the person can hold an audience. Recorded
-          conversations answer that, and can be checked before deciding. */}
-      <Section id="proof" className="!flex-row flex-wrap !gap-x-16">
-        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-          <p className="eyebrow">Proof you can check</p>
-          <Num className="text-[clamp(96px,11vw,160px)] !text-forest">{HOSTED_EPISODES}</Num>
-          <h2 id="proof-title" className="text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.02em]">
-            Recorded long-form conversations.
-          </h2>
-          <p className="max-w-[36em] text-body text-ink-2">
-            I host{' '}
-            <Link href="/podcast" className="text-ink underline underline-offset-4 hover:text-forest">
-              Scaling the Unscalable
-            </Link>
-            . If you want to see how I do with an hour and no script before you book me, watch an episode or two.
-          </p>
-          <figure className="m-0 mt-4 max-w-[480px]">
-            <div data-m="photo" className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand">
-              <Image
-                src="/photos/jury-albanian-skills-2024.jpg"
-                alt="Engjell Rraklli on the Albanian Skills entrepreneurship jury, December 2024"
-                fill
-                quality={85}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="meta mt-3">On the Albanian Skills entrepreneurship jury, 2024.</figcaption>
-          </figure>
-        </div>
-        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-10">
-          <div className="flex flex-col gap-3">
-            <SmallLabel>Where I’ve spoken</SmallLabel>
-            <ul className="ruled">
+      {/* Formats beside the record of where he has spoken. */}
+      <section id="formats" className="sp-formats" aria-labelledby="formats-title">
+        <div className="wrap sp-grid">
+          <div className="sp-formats-copy">
+            <p className="eyebrow">Formats</p>
+            <h2 id="formats-title">Stage, panel, room or microphone.</h2>
+            <p>In English or Albanian.</p>
+            <dl>
+              {FORMATS.map((f) => (
+                <div key={f.name} className="sp-format">
+                  <dt>{f.name}</dt>
+                  <dd>{f.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <aside id="stages" className="sp-record" aria-label="Where I’ve spoken">
+            <p className="eyebrow">Where I’ve spoken</p>
+            <ol>
               {credits.map((c) => (
-                <li key={`${c.event}-${c.year}`} className="flex items-baseline gap-5 py-4">
-                  <Num className="w-[52px] shrink-0 text-[26px] !text-forest">{c.year}</Num>
-                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <li key={`${c.event}-${c.year}`} className="sp-stage">
+                  <span className="num">{c.year}</span>
+                  <span>
                     {c.url ? (
-                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[17px] font-medium text-ink hover:text-forest">
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="sp-stage-name">
                         {c.event} ↗
                       </a>
                     ) : (
-                      <span className="text-[17px] font-medium text-ink">{c.event}</span>
+                      <span className="sp-stage-name">{c.event}</span>
                     )}
-                    <span className="text-[15px] leading-[1.5] text-warm-muted">
+                    <span className="sp-stage-detail">
                       {c.format}, {c.location}
                       {c.topic ? ` · ${c.topic}` : ''}
                     </span>
                   </span>
                 </li>
               ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3">
-            <SmallLabel>Guest on</SmallLabel>
-            <ul className="ruled">
-              {GUEST_APPEARANCES.map((g) => (
-                <CreditRow key={g.url} name={g.show} url={g.url} detail={g.title} meta={`${g.language}, ${g.date.slice(0, 4)}`} />
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3">
-            <SmallLabel>Juries, mentoring and community</SmallLabel>
-            <ul className="ruled">
-              {JURY_AND_MENTORING.map((j) => (
-                <CreditRow key={j.event} name={j.event} url={j.url} detail={j.detail} meta={`${j.role}, ${j.years}`} />
-              ))}
-            </ul>
-          </div>
+            </ol>
+          </aside>
         </div>
-      </Section>
+      </section>
 
-      {/* Producers copy-paste bios into show notes, so all three lengths are
-          here, ready to lift without an email exchange. */}
-      <Section
-        id="bios"
-        band
-        label="For podcast producers"
-        title="Bios, ready to paste."
-        note="I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t pitch, and I’m happy to return the favour and have you on my show. Copy anything below, no need to ask."
-      >
-        <div className="grid gap-5 lg:grid-cols-3">
-          {BIO_LIST.map((b) => (
-            <article key={b.name} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="flex items-baseline gap-3 text-[19px] font-semibold tracking-[-0.01em]">
-                  {b.name}
-                  <span className="text-[14px] font-normal text-warm-muted">{wordCount(b.text)} words</span>
-                </h3>
-                <CopyButton text={b.text} />
+      {/* Where a booker asks whether the person can hold an audience. Recorded
+          conversations answer that, and can be checked before deciding. */}
+      <section id="proof" className="sp-proof" aria-labelledby="proof-title">
+        <div className="wrap">
+          <div className="sp-grid">
+            <figure className="sp-proof-photo">
+              <div className="sp-photo" data-m="photo">
+                <Image
+                  src="/photos/jury-albanian-skills-2024.jpg"
+                  alt="Engjell Rraklli on the Albanian Skills entrepreneurship jury, December 2024"
+                  width={1400}
+                  height={1131}
+                  quality={85}
+                  sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
+                />
               </div>
-              <p className="text-body text-ink-2">{b.text}</p>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      {/* Where a talk fits best (was "What I turn down"). */}
-      <section id="fit" className="sec-paper scroll-mt-20" aria-labelledby="fit-title">
-        <div className="wrap py-std">
-          <div className="flex flex-col gap-10">
-            <Head id="fit" label="Speaking fit" title="Where I can add the most value." />
-            <ul className="grid gap-x-12 md:grid-cols-2">
-              {FIT.map((d) => (
-                <li key={d} className="border-t border-stone py-5 text-body text-ink">
-                  {d}
-                </li>
-              ))}
-            </ul>
+              <figcaption className="sp-caption">On the Albanian Skills entrepreneurship jury, 2024.</figcaption>
+            </figure>
+            <div className="sp-proof-copy">
+              <p className="eyebrow">Proof you can check</p>
+              <span className="num sp-proof-num">{HOSTED_EPISODES}</span>
+              <h2 id="proof-title">Recorded long-form conversations.</h2>
+              <p>
+                I host <Link href="/podcast">Scaling the Unscalable</Link>. If you want to see how I do with an hour and no
+                script before you book me, watch an episode or two.
+              </p>
+            </div>
+          </div>
+          <div className="sp-grid sp-lists">
+            <div className="sp-list">
+              <p className="eyebrow">Guest on</p>
+              <ul>
+                {GUEST_APPEARANCES.map((g) => (
+                  <CreditRow key={g.url} name={g.show} url={g.url} detail={g.title} meta={`${g.language}, ${g.date.slice(0, 4)}`} />
+                ))}
+              </ul>
+            </div>
+            <div className="sp-list">
+              <p className="eyebrow">Juries, mentoring and community</p>
+              <ul>
+                {JURY_AND_MENTORING.map((j) => (
+                  <CreditRow key={j.event} name={j.event} url={j.url} detail={j.detail} meta={`${j.role}, ${j.years}`} />
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <ForestBand
-        id="book"
-        title="Book me"
-        action={
-          <Link href="/work?topic=speaking#contact" className="btn btn-primary">
-            Ask about a date
-          </Link>
-        }
-      >
-        <p className="max-w-[40em] text-body">
-          Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right person for it. If
-          I’m not, I usually know who is.
-        </p>
-        <p className="text-[15px]">
-          Running a call for papers? My talks are also on{' '}
-          <a href="https://sessionize.com/engjell-rraklli" target="_blank" rel="noopener noreferrer" className="text-paper underline underline-offset-4">
-            my Sessionize profile ↗
-          </a>
-          .
-        </p>
-      </ForestBand>
+      {/* Where a talk fits best (was "What I turn down"). */}
+      <section id="fit" className="sp-fit" aria-labelledby="fit-title">
+        <div className="wrap sp-grid">
+          <div className="sp-fit-head">
+            <p className="eyebrow">Speaking fit</p>
+            <h2 id="fit-title">Where I can add the most value.</h2>
+          </div>
+          <ul className="sp-fit-list">
+            {FIT.map((d, i) => (
+              <li key={d}>
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Producers copy-paste bios into show notes, so all three lengths are
+          here, ready to lift without an email exchange. */}
+      <section id="bios" className="sp-bios" aria-labelledby="bios-title">
+        <div className="wrap">
+          <div className="sp-grid sp-head">
+            <div className="sp-heading">
+              <p className="eyebrow">For podcast producers</p>
+              <h2 id="bios-title">Bios, ready to paste.</h2>
+            </div>
+            <p className="sp-summary">
+              I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t pitch, and I’m
+              happy to return the favour and have you on my show. Copy anything below, no need to ask.
+            </p>
+          </div>
+          <div className="sp-bio-cards">
+            {BIO_LIST.map((b) => (
+              <article key={b.name} className="sp-bio">
+                <div className="sp-bio-top">
+                  <h3>
+                    {b.name}
+                    <span>{wordCount(b.text)} words</span>
+                  </h3>
+                  <CopyButton text={b.text} />
+                </div>
+                <p>{b.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="book" className="sp-book" aria-labelledby="book-title">
+        <div className="wrap sp-grid">
+          <div className="sp-book-copy">
+            <Rule />
+            <h2 id="book-title">Book me.</h2>
+            <p>
+              Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right person for it.
+              If I’m not, I usually know who is.
+            </p>
+            <div className="sp-actions">
+              <Link href="/work?topic=speaking#contact" className="btn btn-primary">
+                Ask about a date
+              </Link>
+            </div>
+            <p className="sp-small" style={{ marginTop: 22 }}>
+              Running a call for papers? My talks are also on{' '}
+              <a href="https://sessionize.com/engjell-rraklli" target="_blank" rel="noopener noreferrer">
+                my Sessionize profile ↗
+              </a>
+              .
+            </p>
+          </div>
+          <figure className="sp-book-photo">
+            <div className="sp-photo" data-m="photo">
+              <Image
+                src="/photos/kosict-conversation.jpg"
+                alt="Engjell Rraklli talking with attendees between sessions at KosICT"
+                width={1600}
+                height={2000}
+                quality={85}
+                sizes="(min-width: 1440px) 480px, (min-width: 780px) 36vw, 100vw"
+                style={{ objectPosition: '40% 40%' }}
+              />
+            </div>
+            <figcaption className="sp-caption">Between sessions at KosICT, Pristina.</figcaption>
+          </figure>
+        </div>
+      </section>
       <Motion />
     </main>
   );
