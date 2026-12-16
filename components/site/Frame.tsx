@@ -1,4 +1,24 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
+
+/** Tangerine rule (Edition 03): marks a page opening or one major section per screen. */
+export function Rule() {
+  return <span className="rule-t" aria-hidden="true" />;
+}
+
+/** A small visible trail above a page opening, e.g. Notes / Podcast. The last item is the page itself. */
+export function Trail({ items }: { items: { name: string; url?: string }[] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="trail">
+      {items.map((it, i) => (
+        <span key={it.name}>
+          {i > 0 && <span className="sep" aria-hidden="true">/</span>}
+          {it.url && i < items.length - 1 ? <Link href={it.url}>{it.name}</Link> : <span aria-current={i === items.length - 1 ? 'page' : undefined}>{it.name}</span>}
+        </span>
+      ))}
+    </nav>
+  );
+}
 
 /*
  * The frame the rewritten pages share (/work is the reference): sections
@@ -14,6 +34,7 @@ export function Section({
   note,
   children,
   band = false,
+  rule = false,
   className = '',
 }: {
   id: string;
@@ -22,13 +43,14 @@ export function Section({
   note?: ReactNode;
   children?: ReactNode;
   band?: boolean;
+  rule?: boolean;
   className?: string;
 }) {
   return (
     <section id={id} aria-labelledby={title ? `${id}-title` : undefined} className={`${band ? 'sec-sand' : 'sec-paper'} scroll-mt-20`}>
-      <div className={`wrap ${band ? 'py-[clamp(80px,9vw,112px)]' : 'pb-[clamp(80px,9vw,112px)]'}`}>
+      <div className={`wrap ${band ? 'py-std' : 'pb-std'}`}>
         <div className={`flex flex-col gap-10 ${band ? '' : 'border-t border-ink pt-10'} ${className}`}>
-          {(label || title) && <Head id={id} label={label} title={title} note={note} />}
+          {(label || title) && <Head id={id} label={label} title={title} note={note} rule={rule} />}
           {children}
         </div>
       </div>
@@ -37,16 +59,21 @@ export function Section({
 }
 
 /** Label, headline and a muted line. */
-export function Head({ id, label, title, note }: { id?: string; label?: ReactNode; title?: ReactNode; note?: ReactNode }) {
+export function Head({ id, label, title, note, rule = false }: { id?: string; label?: ReactNode; title?: ReactNode; note?: ReactNode; rule?: boolean }) {
   return (
     <div className="flex max-w-[800px] flex-col gap-[18px]">
-      {label && <p className="eyebrow">{label}</p>}
+      {label && (
+        <div>
+          {rule && <Rule />}
+          <p className="eyebrow">{label}</p>
+        </div>
+      )}
       {title && (
         <h2 id={id ? `${id}-title` : undefined} className="h-section">
           {title}
         </h2>
       )}
-      {note && <div className="text-[17px] leading-[1.6] text-warm-muted">{note}</div>}
+      {note && <div className="text-body text-warm-muted">{note}</div>}
     </div>
   );
 }
@@ -62,17 +89,23 @@ export function Hero({
   title,
   children,
   aside,
+  trail,
 }: {
   label: ReactNode;
   title: ReactNode;
   children?: ReactNode;
   aside?: ReactNode;
+  trail?: { name: string; url?: string }[];
 }) {
   return (
     <section className="sec-paper">
-      <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+      <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
         <div className="flex min-w-0 flex-[1_1_560px] animate-slide-up flex-col gap-7">
-          <p className="eyebrow">{label}</p>
+          {trail && <Trail items={trail} />}
+          <div>
+            <Rule />
+            <p className="eyebrow">{label}</p>
+          </div>
           <h1 className="h-display font-semibold">{title}</h1>
           {children}
         </div>
@@ -86,7 +119,7 @@ export function Hero({
 export function ForestBand({ id, title, children, action }: { id: string; title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
     <section id={id} className="sec-forest scroll-mt-20" aria-labelledby={`${id}-title`}>
-      <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-8 py-[clamp(80px,9vw,112px)]">
+      <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-8 py-std">
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5">
           <h2 id={`${id}-title`} className="h-section">
             {title}

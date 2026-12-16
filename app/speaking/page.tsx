@@ -143,7 +143,7 @@ export default function Speaking() {
               <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
                 <Num className="text-[44px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
                 <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{talk.title}</h3>
-                <p className="text-[17px] leading-[1.6] text-ink-2">{talk.abstract}</p>
+                <p className="text-body text-ink-2">{talk.abstract}</p>
                 <p className="text-[15px] text-warm-muted">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
               </div>
               <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3">
@@ -181,7 +181,7 @@ export default function Speaking() {
           <h2 id="proof-title" className="text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.02em]">
             Recorded long-form conversations.
           </h2>
-          <p className="max-w-[36em] text-[17px] leading-[1.6] text-ink-2">
+          <p className="max-w-[36em] text-body text-ink-2">
             I host{' '}
             <Link href="/podcast" className="text-ink underline underline-offset-4 hover:text-forest">
               Scaling the Unscalable
@@ -264,7 +264,7 @@ export default function Speaking() {
                 </h3>
                 <CopyButton text={b.text} />
               </div>
-              <p className="text-[16px] leading-[1.65] text-ink-2">{b.text}</p>
+              <p className="text-body text-ink-2">{b.text}</p>
             </article>
           ))}
         </div>
@@ -272,12 +272,12 @@ export default function Speaking() {
 
       {/* Refusing work is the most credible thing an offer page does. */}
       <section id="declines" className="sec-paper scroll-mt-20" aria-labelledby="declines-title">
-        <div className="wrap py-[clamp(80px,9vw,112px)]">
+        <div className="wrap py-std">
           <div className="flex flex-col gap-10">
             <Head id="declines" label="What I turn down" title="Saying no saves us both a call." />
             <ul className="grid gap-x-12 md:grid-cols-2">
               {DECLINES.map((d) => (
-                <li key={d} className="border-t border-stone py-5 text-[17px] leading-[1.55] text-ink">
+                <li key={d} className="border-t border-stone py-5 text-body text-ink">
                   {d}
                 </li>
               ))}
@@ -295,7 +295,7 @@ export default function Speaking() {
           </Link>
         }
       >
-        <p className="max-w-[40em] text-[18px] leading-[1.6]">
+        <p className="max-w-[40em] text-body">
           Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right person for it. If
           I’m not, I usually know who is.
         </p>

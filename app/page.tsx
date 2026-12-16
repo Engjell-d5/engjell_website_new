@@ -88,7 +88,7 @@ export default async function Home() {
 
       {/* Second screen: the portrait beside the origin line */}
       <section id="intro" className="sec-paper scroll-mt-20" aria-label="Introduction">
-        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-10 pb-[clamp(72px,9vw,112px)] pt-[clamp(32px,4vw,56px)]">
+        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-10 pb-std pt-[clamp(32px,4vw,56px)]">
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_360px] flex-col gap-3.5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-card">
               <Image
@@ -123,7 +123,7 @@ export default async function Home() {
 
       {/* Proof. The 2016 client lives here and nowhere else (a small row since 16 Dec 2026). */}
       <section aria-label="Proof" className="sec-paper">
-        <div className="wrap flex flex-wrap gap-x-16 gap-y-12 pb-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-wrap gap-x-16 gap-y-12 pb-major">
           <div className="flex min-w-0 flex-[5_1_400px] flex-col gap-4 border-t border-ink pt-7">
             <p className="eyebrow">Track record</p>
             <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.employedAlongTheWay}</Num>
@@ -151,7 +151,7 @@ export default async function Home() {
 
       {/* The story in rings */}
       <section id="story" className="sec-sand" aria-labelledby="story-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-[clamp(80px,10vw,120px)]">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_380px] flex-col gap-5">
             <Rings className="mx-auto max-w-[560px]" />
             <figcaption className="max-w-[440px] text-[14px] leading-normal text-warm-muted">
@@ -194,7 +194,7 @@ export default async function Home() {
 
       {/* Companies */}
       <section id="companies" className="sec-paper" aria-labelledby="companies-title">
-        <div className="wrap flex flex-col gap-12 py-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-col gap-12 py-major">
           <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">What I’ve built</p>
@@ -242,7 +242,7 @@ export default async function Home() {
 
       {/* Notes: the podcast and the latest essays */}
       <section id="notes" className="sec-paper border-t border-stone" aria-labelledby="notes-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
           <article className="flex min-w-0 flex-[5_1_380px] flex-col overflow-hidden rounded-card bg-sand">
             <div className="relative aspect-[4/3]">
               <Image
@@ -294,7 +294,7 @@ export default async function Home() {
 
       {/* Work with me: the three ways from /work */}
       <section id="work" className="sec-paper" aria-labelledby="work-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 pb-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 pb-major">
           <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10 border-t border-ink pt-10">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Work with me</p>

@@ -83,7 +83,7 @@ export default function AboutSq() {
               <p className="mt-2 flex-[0_0_210px] text-[15px] text-forest">{c.when}</p>
               <div className="flex min-w-0 max-w-[720px] flex-[1_1_520px] flex-col gap-3">
                 <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{c.title}</h3>
-                <p className="text-[17px] leading-[1.7] text-ink-2">{c.body}</p>
+                <p className="text-body text-ink-2">{c.body}</p>
               </div>
             </li>
           ))}
@@ -95,7 +95,7 @@ export default function AboutSq() {
           {SQ_EXPERTISE.map((e) => (
             <div key={e.name} className="flex flex-col gap-3 border-t border-stone py-6">
               <h3 className="text-[clamp(21px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{e.name}</h3>
-              <p className="text-[16px] leading-[1.65] text-ink-2">{e.body}</p>
+              <p className="text-body text-ink-2">{e.body}</p>
               {e.link.href.startsWith('http') ? (
                 <a href={e.link.href} target="_blank" rel="noopener noreferrer" className="self-start text-[14px] text-ink underline underline-offset-4 hover:text-forest">
                   {e.link.label} ↗
@@ -111,7 +111,7 @@ export default function AboutSq() {
       </Section>
 
       <section className="sec-sand" aria-labelledby="shqiperia-title">
-        <div className="wrap flex flex-col gap-12 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-12 py-std">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-card bg-stone md:aspect-[21/8]">
             <Image
               src="/photos/stage-adc-room.jpg"
@@ -128,7 +128,7 @@ export default function AboutSq() {
               <h2 id="shqiperia-title" className="h-section">
                 Shqipëria eksporton njerëzit e saj më të mirë. Gjithçka që ndërtoj është një bast se nuk ka pse ta bëjë.
               </h2>
-              <p className="max-w-[36em] text-[17px] leading-[1.65] text-ink-2">
+              <p className="max-w-[36em] text-body text-ink-2">
                 Një inxhinier i ri këtu nuk duhet të zgjedhë mes karrierës që do dhe vendit nga vjen. Ndërto këtu kompani që
                 plotësojnë standardin botëror, dhe nuk ka më pse të zgjedhë. Kjo do të thotë projekte reale, njerëz me përvojë
                 nga të cilët mëson, dhe strukturë për t’u rritur në punë të nivelit të lartë pa hipur në avion.
@@ -152,7 +152,7 @@ export default function AboutSq() {
       </section>
 
       <section id="shkrime" className="sec-paper scroll-mt-20" aria-labelledby="shkrime-title">
-        <div className="wrap flex flex-col gap-8 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 py-std">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <Head id="shkrime" label="Shkrime" title="Në shqip." />
             <Link href="/journal" className="link-rule" hrefLang="en">
@@ -202,7 +202,7 @@ export default function AboutSq() {
                 </h3>
                 <CopyButton text={text} label="Kopjo" />
               </div>
-              <p className="text-[16px] leading-[1.65] text-ink-2">{text}</p>
+              <p className="text-body text-ink-2">{text}</p>
             </article>
           ))}
         </div>
@@ -244,7 +244,7 @@ export default function AboutSq() {
           </a>
         }
       >
-        <p className="max-w-[40em] text-[18px] leading-[1.6]">I lexoj vetë të gjitha mesazhet.</p>
+        <p className="max-w-[40em] text-body">I lexoj vetë të gjitha mesazhet.</p>
       </ForestBand>
     </main>
   );

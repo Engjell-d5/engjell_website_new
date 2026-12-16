@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rule } from '@/components/site/Frame';
 import type { ReactNode } from 'react';
 import { CLIENT_LOGOS, FOUNDER_QUOTE } from '@/lib/proof';
 
@@ -35,9 +36,9 @@ export function SectionHead({
 export function PageIntro({ eyebrow, title, lede, children }: { eyebrow: ReactNode; title: ReactNode; lede?: ReactNode; children?: ReactNode }) {
   return (
     <section className="sec-paper">
-      <div className="wrap pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+      <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
         <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
-          <p className="eyebrow">{eyebrow}</p>
+          <div><Rule /><p className="eyebrow">{eyebrow}</p></div>
           <h1 className="h-display">{title}</h1>
           {lede && <p className="lede max-w-[640px]">{lede}</p>}
           {children}
@@ -87,7 +88,7 @@ export function FounderQuote({
   if (!photo) {
     return (
       <section aria-label="Founder quote" className="sec-forest">
-        <div className="wrap py-[clamp(80px,9vw,112px)]">
+        <div className="wrap py-std">
           <blockquote className="flex flex-col gap-8">
             <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-normal leading-[1.25] tracking-[-0.015em] text-white">
               “{quote}”
@@ -100,7 +101,7 @@ export function FounderQuote({
   }
   return (
     <section aria-label="Founder quote" className="sec-forest flex flex-wrap">
-      <div className="flex min-w-0 flex-[1_1_560px] flex-col justify-center px-[clamp(20px,4vw,48px)] py-[clamp(72px,9vw,104px)] lg:pl-[max(48px,calc(50%-592px))] lg:pr-16">
+      <div className="flex min-w-0 flex-[1_1_560px] flex-col justify-center px-[clamp(20px,4vw,48px)] py-std lg:pl-[max(48px,calc(50%-592px))] lg:pr-16">
         <blockquote className="flex max-w-[560px] flex-col gap-9">
           <p className="text-[clamp(28px,3vw,40px)] font-normal leading-[1.2] tracking-[-0.02em] text-white">“{quote}”</p>
           {signature}

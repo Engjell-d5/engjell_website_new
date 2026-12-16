@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import SectionLabel from '@/components/site/SectionLabel';
+import { Rule } from '@/components/site/Frame';
 
 /**
  * The opening of the older inner pages: label, headline, a short lede,
@@ -37,6 +38,7 @@ export default function PageHero({
       <div className="wrap pb-[clamp(56px,6vw,96px)] pt-[clamp(40px,6vw,96px)]">
         <div className="flex flex-wrap-reverse items-center gap-[clamp(36px,5.5vw,88px)]">
           <div className="min-w-0 flex-[1_1_560px] animate-slide-up">
+            <Rule />
             {label && <SectionLabel>{label}</SectionLabel>}
             <h1 className={`mt-5 text-balance font-semibold tracking-[-0.025em] ${titleSize}`}>{title}</h1>
             {lede && <div className="lede mt-7 max-w-[34em]">{lede}</div>}

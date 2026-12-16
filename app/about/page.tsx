@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
@@ -155,7 +156,7 @@ export default function About() {
       {/* Answer first */}
       <section className="sec-paper">
         <div className="wrap pb-[clamp(56px,6vw,72px)] pt-[clamp(24px,4vw,48px)]">
-          <p className="eyebrow">The story · Albanian entrepreneur</p>
+          <div><Rule /><p className="eyebrow">The story · Albanian entrepreneur</p></div>
           <h1 className="mt-7 max-w-[1120px] text-[clamp(52px,8.4vw,124px)] font-semibold leading-[0.94] tracking-[-0.03em]">
             No money, no network, no&nbsp;plan&nbsp;B.
           </h1>
@@ -213,7 +214,7 @@ export default function About() {
 
       {/* Four chapters */}
       <section id="chapters" className="sec-paper" aria-label="The story in four chapters">
-        <div className="wrap flex flex-wrap items-start gap-x-24 gap-y-14 py-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-wrap items-start gap-x-24 gap-y-14 py-major">
           <aside className="flex w-full flex-col gap-[18px] lg:sticky lg:top-28 lg:w-[300px] lg:flex-[0_0_300px]">
             <p className="eyebrow">In four chapters</p>
             <p className="text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
@@ -281,7 +282,7 @@ export default function About() {
 
       {/* Rings timeline */}
       <section className="sec-sand" aria-labelledby="timeline">
-        <div className="wrap flex flex-wrap items-center gap-x-24 gap-y-14 py-[clamp(80px,10vw,120px)]">
+        <div className="wrap flex flex-wrap items-center gap-x-24 gap-y-14 py-major">
           <figure className="m-0 flex w-full min-w-0 max-w-[540px] flex-[1_1_440px] flex-col gap-4">
             <Rings />
             <figcaption className="text-[13px] leading-normal text-warm-muted">
@@ -306,7 +307,7 @@ export default function About() {
 
       {/* Stages and press */}
       <section className="sec-paper">
-        <div className="wrap flex flex-wrap gap-x-20 gap-y-16 py-[clamp(80px,10vw,128px)]">
+        <div className="wrap flex flex-wrap gap-x-20 gap-y-16 py-major">
           <div className="flex min-w-0 flex-[1.1_1_480px] flex-col gap-7">
             <SectionHead eyebrow="On stage" title="Where I’ve spoken." />
             <ul className="ruled">
@@ -368,7 +369,7 @@ export default function About() {
 
       {/* FAQ */}
       <section className="sec-sand" aria-labelledby="faq">
-        <div className="wrap flex flex-wrap gap-x-24 gap-y-10 py-[clamp(80px,10vw,120px)]">
+        <div className="wrap flex flex-wrap gap-x-24 gap-y-10 py-major">
           <div className="flex-[0_1_340px]">
             <SectionHead eyebrow="Questions" title="What people ask." id="faq" />
           </div>
@@ -382,7 +383,7 @@ export default function About() {
                     <span className="hidden group-open:inline">−</span>
                   </span>
                 </summary>
-                <p className="mt-3.5 max-w-[820px] text-[18px] leading-[1.65] text-ink-2">{f.a}</p>
+                <p className="mt-3.5 max-w-[820px] text-body text-ink-2">{f.a}</p>
               </details>
             ))}
           </div>
@@ -391,7 +392,7 @@ export default function About() {
 
       {/* Follow along */}
       <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-[clamp(64px,7vw,88px)]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-std">
           <p className="text-[28px] font-medium tracking-[-0.015em] text-ink">Follow along.</p>
           <div className="flex flex-wrap gap-3">
             {FOLLOW.map((f) =>

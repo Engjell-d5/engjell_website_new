@@ -193,7 +193,7 @@ export default async function Podcast() {
         <p className="max-w-[640px] text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
           {TAGLINE}
         </p>
-        <p className="max-w-[640px] text-[17px] leading-[1.6] text-warm-muted">
+        <p className="max-w-[640px] text-body text-warm-muted">
           How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their
           teams when they do. Founder and CTO guests, in English. <strong className="font-medium text-ink">New season from January 2027.</strong>
         </p>
@@ -214,7 +214,7 @@ export default async function Podcast() {
           <h2 id="about-title" className="h-section">
             Service companies sell time. That’s starting to change.
           </h2>
-          <div className="flex flex-col gap-4 text-[17px] leading-[1.65] text-ink-2">
+          <div className="flex flex-col gap-4 text-body text-ink-2">
             <p>
               Agencies, consultancies and dev shops have always sold time. More clients meant more people, and the margins
               stayed where they were. That’s finally changing, and most of the companies figuring it out are doing it
@@ -295,20 +295,20 @@ export default async function Podcast() {
       </Section>
 
       <section id="guest" className="sec-sand scroll-mt-20" aria-labelledby="guest-title">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
             <p className="eyebrow">Be a guest</p>
             <h2 id="guest-title" className="h-section">
               Changed how your company works?
             </h2>
-            <p className="max-w-[40em] text-[17px] leading-[1.65] text-ink-2">
+            <p className="max-w-[40em] text-body text-ink-2">
               The new season is for founders and CTOs of European service companies (agencies, consultancies, dev shops)
               who have turned what they sell into a product, or changed how their team works. Come on for a{' '}
               <strong className="font-medium text-ink">Conversation</strong> about what you changed and how, or a{' '}
               <strong className="font-medium text-ink">Teardown</strong>, where you bring the part you’re stuck on and we
               work through it on camera.
             </p>
-            <p className="max-w-[40em] text-[17px] leading-[1.65] text-ink-2">
+            <p className="max-w-[40em] text-body text-ink-2">
               You get the full episode, short clips for your own channels, and a link to your company in the episode
               description. It takes two minutes to apply, and I reply to every application within a week.
             </p>
@@ -329,7 +329,7 @@ export default async function Podcast() {
           </a>
         }
       >
-        <p className="max-w-[40em] text-[18px] leading-[1.6]">
+        <p className="max-w-[40em] text-body">
           Subscribe on YouTube and you’ll see the first one as soon as it’s out.
         </p>
       </ForestBand>

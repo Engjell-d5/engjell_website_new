@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -78,7 +79,7 @@ function Head({ id, label, title, note }: { id: string; label: string; title: st
       <h2 id={`${id}-title`} className="h-section">
         {title}
       </h2>
-      {note && <p className="text-[17px] leading-[1.6] text-warm-muted">{note}</p>}
+      {note && <p className="text-body text-warm-muted">{note}</p>}
     </div>
   );
 }
@@ -90,9 +91,9 @@ export default function PressPage() {
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap flex flex-col gap-[clamp(40px,5vw,64px)] pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+        <div className="wrap flex flex-col gap-[clamp(40px,5vw,64px)] pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
-            <p className="eyebrow">Press kit</p>
+            <div><Rule /><p className="eyebrow">Press kit</p></div>
             <h1 className="h-display font-semibold">Introducing Engjell Rraklli.</h1>
             <p className="lede max-w-[680px]">
               For journalists, event hosts and anyone introducing me. Copy what you need.
@@ -123,7 +124,7 @@ export default function PressPage() {
 
       {/* Fact sheet */}
       <section id="facts" className="sec-paper scroll-mt-20" aria-labelledby="facts-title">
-        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 pb-std">
           <div className="border-t border-ink pt-10">
             <Head id="facts" label="Fact sheet" title="The facts, in one place." />
           </div>
@@ -140,7 +141,7 @@ export default function PressPage() {
 
       {/* Bios */}
       <section id="bios" className="sec-paper scroll-mt-20" aria-labelledby="bios-title">
-        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 pb-std">
           <div className="border-t border-ink pt-10">
             <Head
               id="bios"
@@ -159,7 +160,7 @@ export default function PressPage() {
                   </h3>
                   <CopyButton text={b.text} />
                 </div>
-                <p className="max-w-[900px] text-[18px] leading-[1.65] text-ink-2">{b.text}</p>
+                <p className="max-w-[900px] text-body text-ink-2">{b.text}</p>
               </article>
             ))}
           </div>
@@ -168,7 +169,7 @@ export default function PressPage() {
 
       {/* Photos */}
       <section id="photos" className="sec-sand scroll-mt-20" aria-labelledby="photos-title">
-        <div className="wrap flex flex-col gap-8 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 py-std">
           <Head id="photos" label="Photos" title="High resolution, ready to use." />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PHOTOS.map((p) => (
@@ -197,7 +198,7 @@ export default function PressPage() {
 
       {/* Logo */}
       <section id="logo" className="sec-paper scroll-mt-20" aria-labelledby="logo-title">
-        <div className="wrap flex flex-col gap-8 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 py-std">
           <Head
             id="logo"
             label="Logo"
@@ -224,7 +225,7 @@ export default function PressPage() {
 
       {/* Coverage */}
       <section id="coverage" className="sec-paper scroll-mt-20" aria-labelledby="coverage-title">
-        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 pb-std">
           <div className="border-t border-ink pt-10">
             <Head id="coverage" label="Coverage" title="Written about elsewhere." />
           </div>
@@ -253,7 +254,7 @@ export default function PressPage() {
 
       {/* Contact */}
       <section id="press-contact" className="sec-forest scroll-mt-20" aria-labelledby="press-contact-title">
-        <div className="wrap flex flex-col gap-6 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-6 py-std">
           <p className="eyebrow">Interviews and press</p>
           <h2 id="press-contact-title" className="h-section max-w-[860px]">
             Writing a piece, or booking a guest?

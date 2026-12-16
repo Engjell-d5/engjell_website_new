@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -215,9 +216,9 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex min-w-0 flex-[1_1_560px] animate-slide-up flex-col gap-7">
-            <p className="eyebrow">Notes</p>
+            <div><Rule /><p className="eyebrow">Notes</p></div>
             <h1 className="h-display font-semibold">Notes on building what lasts.</h1>
             <p className="lede max-w-[640px]">
               Essays on running a service business, leading people and building a company in Albania. Written from what
@@ -232,7 +233,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
             <span className="text-[clamp(30px,3.2vw,40px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink transition-colors group-hover:text-forest">
               {START_HERE.title}
             </span>
-            <span className="text-[17px] leading-[1.6] text-ink-2">{START_HERE.text}</span>
+            <span className="text-body text-ink-2">{START_HERE.text}</span>
             <span className="link-rule mt-2">Read the essay →</span>
           </Link>
         </div>
@@ -242,7 +243,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
         <>
           {/* Read by theme */}
           <section id="themes" className="sec-paper scroll-mt-20" aria-labelledby="themes-title">
-            <div className="wrap flex flex-col gap-10 pb-[clamp(72px,9vw,112px)]">
+            <div className="wrap flex flex-col gap-10 pb-std">
               <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
                 <p className="eyebrow">Read by theme</p>
                 <h2 id="themes-title" className="h-section">
@@ -275,7 +276,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
 
           {/* The guide */}
           <section className="sec-paper" aria-labelledby="guide-title">
-            <div className="wrap pb-[clamp(72px,9vw,112px)]">
+            <div className="wrap pb-std">
               <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card border border-stone bg-card p-[clamp(28px,4.5vw,56px)]">
                 <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
                   <p className="eyebrow">The guide · Being written</p>
@@ -298,7 +299,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
 
       {/* Every essay */}
       <section id="all" className="sec-paper scroll-mt-20" aria-labelledby="all-title">
-        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 pb-std">
           <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
             <p className="eyebrow">Every essay</p>
             <h2 id="all-title" className="h-section">
@@ -340,7 +341,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
 
       {/* The podcast */}
       <section className="sec-sand" aria-labelledby="podcast">
-        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-12 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-12 py-std">
           <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_420px] overflow-hidden rounded-card bg-stone">
             <Image
               src="/photos/podcast.jpg"
@@ -390,7 +391,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
 
       {/* Subscribe */}
       <section className="sec-paper" aria-labelledby="subscribe-title">
-        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
             <p className="eyebrow">By email</p>
             <h2 id="subscribe-title" className="h-section">

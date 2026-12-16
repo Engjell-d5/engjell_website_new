@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Rule } from '@/components/site/Frame';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
@@ -69,7 +70,7 @@ function ClosingCard({ label, title, text, href, link }: { label: string; title:
       <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
         {title}
       </h3>
-      <p className="text-[17px] leading-[1.6] text-ink-2">{text}</p>
+      <p className="text-body text-ink-2">{text}</p>
       <span className="link-rule mt-auto">{link}</span>
     </Link>
   );
@@ -97,9 +98,9 @@ export default function Ventures() {
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+        <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
-            <p className="eyebrow">Companies</p>
+            <div><Rule /><p className="eyebrow">Companies</p></div>
             <h1 className="h-display font-semibold">The people, and the systems.</h1>
             <p className="lede max-w-[720px]">
               Two companies, both started in Tirana. division5 is the people: engineers from across the Balkans, working with
@@ -131,7 +132,7 @@ export default function Ventures() {
 
       {/* division5 */}
       <section id="division5" className="sec-paper scroll-mt-20" aria-labelledby="division5-title">
-        <div className="wrap pb-[clamp(80px,9vw,120px)]">
+        <div className="wrap pb-std">
           <div className="flex flex-col gap-10 border-t border-ink pt-10">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Founded May 2015 · Tirana</p>
@@ -150,11 +151,11 @@ export default function Ventures() {
             </div>
             <div className="flex max-w-[760px] flex-col gap-4">
               <SmallLabel>How it started</SmallLabel>
-              <p className="text-[18px] leading-[1.7] text-ink-2">
+              <p className="text-body text-ink-2">
                 I started division5 at 23 with no money and no network. It began as a game development company. When the money
                 ran out, we sold software development services to keep it alive, and that became the company.
               </p>
-              <p className="text-[18px] leading-[1.7] text-ink-2">
+              <p className="text-body text-ink-2">
                 It became profitable within two years, and grew from there one happy client at a time.
               </p>
             </div>
@@ -180,7 +181,7 @@ export default function Ventures() {
 
       {/* divisionAI */}
       <section id="divisionai" className="sec-sand scroll-mt-20" aria-labelledby="divisionai-title">
-        <div className="wrap flex flex-col gap-10 py-[clamp(80px,9vw,120px)]">
+        <div className="wrap flex flex-col gap-10 py-std">
           <div className="flex flex-col gap-5">
             <p className="eyebrow">Founded 2025 · Tirana</p>
             <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
@@ -198,7 +199,7 @@ export default function Ventures() {
           <div className="flex flex-wrap gap-x-16 gap-y-10">
             <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
               <SmallLabel>What it does</SmallLabel>
-              <p className="text-[18px] leading-[1.7] text-ink-2">
+              <p className="text-body text-ink-2">
                 We build software around the way a company already works, with AI built in from the start. Agents do most of the
                 legwork, and a person still signs off on every decision that goes out.
               </p>
@@ -221,7 +222,7 @@ export default function Ventures() {
 
       {/* Closing row */}
       <section className="sec-paper" aria-label="More">
-        <div className="wrap flex flex-wrap gap-5 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap gap-5 py-std">
           <ClosingCard
             label="Investing"
             title="In 2027, division5 will back three companies."

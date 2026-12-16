@@ -96,7 +96,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
             />
           </div>
         </div>
-        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 text-[17px] leading-[1.65] text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
           {c.whereBody.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -118,7 +118,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         <div className="flex flex-wrap items-end gap-x-16 gap-y-8">
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
             <Head id="brings" label={c.bringsLabel} title={c.bringsTitle} />
-            <p className="max-w-[46em] text-[17px] leading-[1.65] text-ink-2">{c.bringsIntro}</p>
+            <p className="max-w-[46em] text-body text-ink-2">{c.bringsIntro}</p>
           </div>
           <div className="relative aspect-[4/3] w-full min-w-0 max-w-[440px] flex-[1_1_300px] overflow-hidden rounded-card bg-sand">
             <Image
@@ -140,11 +140,11 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
       </Section>
 
       <section id="apply" className="sec-sand scroll-mt-20" aria-labelledby="apply-title">
-        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-std">
           <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
             <Head id="apply" label={c.applyLabel} title={c.applyTitle} />
             {c.applyBody.map((p, i) => (
-              <p key={i} className="max-w-[34em] text-[17px] leading-[1.65] text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
+              <p key={i} className="max-w-[34em] text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
                 {p}
               </p>
             ))}
@@ -181,7 +181,7 @@ function RuledColumns({ items }: { items: string[] }) {
   return (
     <ul className="grid gap-x-12 md:grid-cols-2">
       {items.map((item) => (
-        <li key={item} className="border-t border-stone py-5 text-[17px] leading-[1.55] text-ink">
+        <li key={item} className="border-t border-stone py-5 text-body text-ink">
           {item}
         </li>
       ))}

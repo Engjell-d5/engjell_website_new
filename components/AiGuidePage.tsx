@@ -111,7 +111,7 @@ export default function AiGuidePage({ locale }: { locale: GuideLocale }) {
       </section>
 
       <section className="sec-deep" aria-labelledby="help">
-        <div className="wrap flex flex-wrap gap-x-20 gap-y-10 py-[clamp(56px,6vw,96px)]">
+        <div className="wrap flex flex-wrap gap-x-20 gap-y-10 py-std">
           <div className="min-w-0 flex-[1_1_480px]">
             <SectionLabel>{c.helpLabel}</SectionLabel>
             <h2 id="help" className="mt-3.5 text-[clamp(36px,3.4vw,50px)] leading-[0.98]">

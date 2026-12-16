@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Rule } from '@/components/site/Frame';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import QuestionsReveal from '@/components/site/QuestionsReveal';
@@ -99,9 +100,9 @@ export default function BuildingInAlbania() {
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap pb-[clamp(64px,8vw,104px)] pt-[clamp(24px,3vw,40px)]">
+        <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex max-w-[1100px] animate-slide-up flex-col gap-7">
-            <p className="eyebrow">The guide · Building in Albania</p>
+            <div><Rule /><p className="eyebrow">The guide · Building in Albania</p></div>
             <h1 className="h-display font-semibold">How to build a profitable company in Albania.</h1>
           </div>
           <div className="mt-[clamp(32px,4vw,48px)] flex flex-wrap items-start gap-x-16 gap-y-10">
@@ -125,7 +126,7 @@ export default function BuildingInAlbania() {
 
       {/* Chapters */}
       <section id="chapters" className="sec-paper scroll-mt-20" aria-labelledby="chapters-title">
-        <div className="wrap flex flex-col gap-8 pb-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-8 pb-std">
           <div className="flex flex-col gap-[18px] border-t border-ink pt-10 [&>*]:max-w-[760px]">
             <p className="eyebrow">Six chapters</p>
             <h2 id="chapters-title" className="h-section">
@@ -138,7 +139,7 @@ export default function BuildingInAlbania() {
                 <Num className="w-[72px] shrink-0 text-[52px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
                 <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
                   <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em]">{c.title}</h3>
-                  <p className="max-w-[720px] text-[18px] leading-[1.65] text-ink-2">{c.body}</p>
+                  <p className="max-w-[720px] text-body text-ink-2">{c.body}</p>
                   <p className="text-[15px] text-warm-muted">
                     {c.start ? (
                       <>
@@ -161,7 +162,7 @@ export default function BuildingInAlbania() {
 
       {/* Quote */}
       <section aria-label="Quote" className="sec-forest">
-        <div className="wrap py-[clamp(80px,9vw,112px)]">
+        <div className="wrap py-std">
           <blockquote className="m-0 flex flex-col gap-8">
             <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.2] tracking-[-0.02em] text-white">
               “The only way to keep the company alive was to sell software development services, so that’s what we did.”
@@ -176,13 +177,13 @@ export default function BuildingInAlbania() {
 
       {/* Questions */}
       <section id="questions" className="sec-paper scroll-mt-20" aria-labelledby="questions-title">
-        <div className="wrap flex flex-col gap-10 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-col gap-10 py-std">
           <div className="flex max-w-[760px] flex-col gap-[18px]">
             <p className="eyebrow">Before you start</p>
             <h2 id="questions-title" className="h-section">
               {QUESTION_COUNT} questions I ask every founder.
             </h2>
-            <p className="text-[18px] leading-[1.65] text-ink-2">
+            <p className="text-body text-ink-2">
               Answer them for yourself first. You often find the answer while you’re writing it down. Every question is
               optional. If you want my honest opinion, send me your answers. Sending them doesn’t commit either of us to
               anything.
@@ -205,13 +206,13 @@ export default function BuildingInAlbania() {
 
       {/* Closing row */}
       <section className="sec-sand" aria-label="Next steps">
-        <div className="wrap flex flex-wrap gap-5 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap gap-5 py-std">
           <Link href="/work#investing" className="card group flex-[1_1_440px] !gap-4">
             <p className="eyebrow">Investing</p>
             <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
               Building in Albania or Kosovo, to sell abroad?
             </h3>
-            <p className="text-[17px] leading-[1.6] text-ink-2">
+            <p className="text-body text-ink-2">
               In 2027, division5 will back three companies. The first batch closes on 31 January 2027.
             </p>
             <span className="link-rule mt-auto">How to apply →</span>
@@ -221,7 +222,7 @@ export default function BuildingInAlbania() {
             <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
               Tell me what you’re working on.
             </h3>
-            <p className="text-[17px] leading-[1.6] text-ink-2">
+            <p className="text-body text-ink-2">
               I read every message myself.
             </p>
             <span className="link-rule mt-auto">Write to me →</span>

@@ -96,10 +96,10 @@ export default function PlaybookPage() {
       </Section>
 
       <section className="sec-sand" aria-label="More">
-        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-[clamp(80px,9vw,112px)]">
+        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-std">
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
             <p className="eyebrow">Where it came from</p>
-            <p className="text-[17px] leading-[1.65] text-ink-2">
+            <p className="text-body text-ink-2">
               The playbook came out of{' '}
               <Link href="/journal/how-to-scale-a-service-business-in-the-ai-era" className="text-ink underline underline-offset-4 hover:text-forest">
                 this essay
@@ -107,7 +107,7 @@ export default function PlaybookPage() {
               , which tells the story behind it. Read that first if you want to know whether this is worth an hour of your
               time.
             </p>
-            <p className="text-[17px] leading-[1.65] text-ink-2">
+            <p className="text-body text-ink-2">
               Building in Albania or Kosovo?{' '}
               <Link href="/building-in-albania" className="text-ink underline underline-offset-4 hover:text-forest">
                 How to build a profitable company in Albania
@@ -117,7 +117,7 @@ export default function PlaybookPage() {
           </div>
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
             <p className="eyebrow">Rather not do it alone?</p>
-            <p className="text-[17px] leading-[1.65] text-ink-2">
+            <p className="text-body text-ink-2">
               For plenty of people the playbook is enough. If you want to talk it through,{' '}
               <Link href="/work#contact" className="text-ink underline underline-offset-4 hover:text-forest">
                 write to me

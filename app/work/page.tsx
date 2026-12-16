@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -149,7 +150,7 @@ function Way({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`${band ? 'sec-sand' : 'sec-paper'} scroll-mt-20`}>
-      <div className={`wrap ${band ? 'py-[clamp(72px,9vw,112px)]' : 'pb-[clamp(72px,9vw,112px)]'}`}>
+      <div className={`wrap ${band ? 'py-std' : 'pb-std'}`}>
         {top}
         <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-stone pt-10">
           <div className="flex min-w-0 flex-[0_1_400px] flex-col gap-4">
@@ -191,9 +192,9 @@ export default function WorkPage() {
 
       {/* Hero */}
       <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-[clamp(72px,9vw,120px)] pt-[clamp(24px,3vw,40px)]">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
           <div className="flex min-w-0 flex-[7_1_520px] animate-slide-up flex-col gap-8">
-            <p className="eyebrow">Work with me</p>
+            <div><Rule /><p className="eyebrow">Work with me</p></div>
             <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.03em] text-ink">
               Three ways to work together.
             </h1>
@@ -322,7 +323,7 @@ export default function WorkPage() {
           {TALKS_HERE.map((t) => (
             <article key={t.title} className="flex flex-col gap-3 border-t border-ink pt-5">
               <h3 className="text-[clamp(23px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em]">{t.title}</h3>
-              <p className="text-[17px] leading-[1.6] text-ink-2">{t.abstract}</p>
+              <p className="text-body text-ink-2">{t.abstract}</p>
               <p className="text-[15px] text-warm-muted">{t.audience}</p>
             </article>
           ))}
@@ -369,7 +370,7 @@ export default function WorkPage() {
             “You don’t invest in ideas. You invest in people.”
           </p>
         </blockquote>
-        <p className="text-[18px] leading-[1.65] text-ink-2">
+        <p className="text-body text-ink-2">
           In 2027 division5 will back three companies built in Albania or Kosovo to sell abroad. Early-stage founders can
           apply too. I’m not a fund and there’s no committee: the money comes from me directly or through my companies.
         </p>
