@@ -11,6 +11,8 @@ export type ThemeKey = 'services' | 'ai' | 'people' | 'albania';
 
 export const NOTE_THEMES: {
   key: ThemeKey;
+  /** Its page: /journal/category/[slug]. */
+  slug: string;
   title: string;
   label: string;
   line: string;
@@ -18,6 +20,7 @@ export const NOTE_THEMES: {
 }[] = [
   {
     key: 'services',
+    slug: 'running-a-service-business',
     title: 'Running a service business',
     label: 'Service business',
     line: 'What eleven years of selling services taught me about scaling them.',
@@ -34,9 +37,10 @@ export const NOTE_THEMES: {
   },
   {
     key: 'ai',
+    slug: 'ai',
     title: 'AI & systems',
     label: 'AI & systems',
-    line: 'What changes when intelligence is available inside the business itself.',
+    line: 'How AI changes the way we run a business.',
     essays: [
       {
         slug: 'how-to-scale-a-service-business-in-the-ai-era',
@@ -58,6 +62,7 @@ export const NOTE_THEMES: {
   },
   {
     key: 'people',
+    slug: 'leading-people',
     title: 'Leading people',
     label: 'Leading people',
     line: 'Culture, kindness and staying steady while the company grows.',
@@ -73,6 +78,7 @@ export const NOTE_THEMES: {
   },
   {
     key: 'albania',
+    slug: 'building-in-albania',
     title: 'Building in Albania',
     label: 'Building in Albania',
     line: 'Why the Silicon Valley playbook doesn’t fit here, and what does.',
@@ -124,3 +130,14 @@ export const FURTHER_READING = {
 
 /** The event a theme card's "All ... essays" link sends to the archive. */
 export const NOTES_THEME_EVENT = 'notes-theme';
+
+/** The theme an essay is filed under, if any. */
+export function themeOf(essaySlug: string) {
+  const key = ESSAY_THEME[essaySlug];
+  return key ? NOTE_THEMES.find((t) => t.key === key) : undefined;
+}
+
+/** The theme whose page lives at /journal/category/[slug], if any. */
+export function themeBySlug(slug: string) {
+  return NOTE_THEMES.find((t) => t.slug === slug);
+}

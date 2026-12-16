@@ -1,0 +1,90 @@
+/*
+ * Essay reading page (components/site/EssayLayout.tsx), English and Albanian.
+ * Open spread style: wide headline, byline beside the summary, a rail beside
+ * the text, then the next read on stone. Every class starts with es-.
+ */
+
+.es { --es-gap: clamp(18px, 1.7vw, 26px); --es-line: #D4D5CE; --es-soft: #C6DAD2; }
+.es .es-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--es-gap); }
+.es h1, .es h2 { font-weight: 600; letter-spacing: -0.045em; color: var(--ink); }
+
+/* ── Opening ─────────────────────────────────────────────────────────── */
+.es-head { padding: clamp(36px, 4.4vw, 64px) 0 clamp(36px, 3.6vw, 52px); }
+.es-trail { grid-column: 1 / 13; }
+.es-title { grid-column: 1 / 11; font-size: clamp(42px, 5.6vw, 84px); line-height: 1.0; letter-spacing: -0.05em; max-width: 17ch; margin: 18px 0 clamp(26px, 3vw, 44px); text-wrap: balance; }
+.es-byline { grid-column: 1 / 4; align-self: start; }
+.es-byline .rule-t { margin-bottom: 18px; }
+.es-author { display: flex; align-items: center; gap: 13px; }
+.es-avatar { position: relative; display: block; width: 48px; height: 48px; flex: none; overflow: hidden; border-radius: 50%; background: var(--sand); }
+.es-name { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.es-when { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.es-lede { grid-column: 4 / 11; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.36; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); max-width: 40ch; }
+
+/* ── Picture ─────────────────────────────────────────────────────────── */
+.es-figure { margin-top: 0; margin-bottom: clamp(36px, 4vw, 60px); }
+.es-photo { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 4px; background: var(--sand); }
+
+/* ── Reading ─────────────────────────────────────────────────────────── */
+.es-body { padding-bottom: clamp(56px, 6vw, 92px); align-items: start; }
+.es-rail { grid-column: 1 / 4; position: sticky; top: 104px; padding-right: 12px; }
+.es-rail dl { margin: 0; }
+.es-rail-row { border-top: 1px solid var(--es-line); padding: 13px 0 14px; }
+.es-rail-row .eyebrow { color: var(--muted); margin-bottom: 5px; }
+.es-rail-row dd { margin: 0; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.es-rail-row dd a { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.es-rail-row dd a:hover { text-decoration-thickness: 2px; }
+.es-rail-share { border-top: 1px solid var(--es-line); padding-top: 13px; }
+.es-rail-share .eyebrow { color: var(--muted); margin-bottom: 10px; }
+.es-article { grid-column: 4 / 11; min-width: 0; max-width: 44rem; }
+.es-hook { font-size: clamp(25px, 2.35vw, 34px); line-height: 1.22; font-weight: 500; letter-spacing: -0.028em; color: var(--ink); margin-bottom: 1.4em; text-wrap: pretty; }
+.es .blog-content { font-size: 19px; }
+.es .blog-content > :first-child, .es .blog-content > div:first-child > :first-child { margin-top: 0; }
+.es-end { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--es-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.es-end .eyebrow { color: var(--muted); }
+
+/* ── Next ────────────────────────────────────────────────────────────── */
+.es-next { background: var(--sand); padding: clamp(52px, 5.4vw, 76px) 0 clamp(56px, 5.8vw, 82px); }
+.es-next .es-grid { align-items: stretch; }
+.es-cta { grid-column: 1 / 7; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 3.6vw, 50px); display: flex; flex-direction: column; gap: 14px; }
+.es-cta .eyebrow { color: var(--es-soft); }
+.es .es-cta h2 { color: var(--paper); font-size: clamp(38px, 4.4vw, 64px); line-height: 0.99; letter-spacing: -0.055em; max-width: 11ch; margin: 6px 0 4px; }
+.es-cta-text { font-size: 18px; line-height: 1.48; max-width: 44ch; color: var(--paper); }
+.es-cta-action { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.es-cta a:focus-visible { outline-color: var(--tangerine); }
+.es-related { grid-column: 8 / 13; display: flex; flex-direction: column; }
+.es-related-wide { grid-column: 1 / 13; }
+.es-related > .eyebrow { color: var(--muted); margin-bottom: 14px; font-weight: 500; }
+.es-related ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #C1C8BF; }
+.es-related li { border-bottom: 1px solid #C1C8BF; }
+.es-related li a { display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 14px; padding: 17px 0; min-height: 76px; }
+.es-rel-meta { grid-column: 1; font-size: 13px; color: var(--forest); font-weight: 500; }
+.es-rel-title { grid-column: 1; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
+.es-rel-arrow { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; color: var(--forest); font-size: 20px; }
+.es-related li a:hover .es-rel-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.es-arrow { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.es-arrow:hover { text-decoration-thickness: 2px; }
+
+/* ── Smaller screens ─────────────────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .es-title { grid-column: 1 / 13; }
+  .es-byline { grid-column: 1 / 5; }
+  .es-lede { grid-column: 5 / 13; }
+  .es-rail { grid-column: 1 / 13; position: static; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; align-items: flex-end; border-bottom: 1px solid var(--es-line); padding-bottom: 14px; margin-bottom: 14px; }
+  .es-rail dl { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .es-rail-row { border-top: 0; padding: 0 0 6px; }
+  .es-rail-share { border-top: 0; padding-top: 0; }
+  .es-rail-share { display: none; }
+  .es-article { grid-column: 1 / 13; margin: 0 auto; width: 100%; }
+  .es-cta { grid-column: 1 / 13; }
+  .es-related { grid-column: 1 / 13; margin-top: 18px; }
+}
+@media (max-width: 780px) {
+  .es-byline, .es-lede { grid-column: 1 / 13; }
+  .es-lede { margin-top: 4px; }
+  .es-photo { aspect-ratio: 3 / 2; }
+  .es .blog-content { font-size: 18px; }
+}
+@media (max-width: 540px) {
+  .es-rail dl { gap: 0 20px; }
+  .es-cta { padding: 26px 22px; }
+}

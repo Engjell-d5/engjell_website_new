@@ -2,79 +2,83 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import JournalList from '@/components/site/JournalList';
-import SectionLabel from '@/components/site/SectionLabel';
+import SubscribeForm from '@/components/SubscribeForm';
+import { Trail } from '@/components/site/Frame';
+import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs } from '@/lib/data';
 import { toCategorySlug, titleFromCategorySlug } from '@/lib/category-slug';
+import { readingTimeMinutes } from '@/lib/reading-time';
+import { formatDateShort } from '@/lib/format';
+import { ESSAY_THEME, NOTE_THEMES, themeBySlug } from '@/lib/notes-themes';
+import '../../notes.css';
+
+/*
+ * A theme of the Notes page (/journal/category/running-a-service-business,
+ * /ai, /leading-people, /building-in-albania): every essay filed under it,
+ * newest first, in the Notes open spread style. Any other slug is an older
+ * category URL and lists that category's essays the same way.
+ */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
 export const dynamic = 'force-dynamic';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
-async function getCategoryPosts(slug: string) {
-  if (!process.env.DATABASE_URL) {
-    return { posts: [], displayName: titleFromCategorySlug(slug) };
-  }
-  let all: Awaited<ReturnType<typeof getBlogs>>;
+async function getThemePosts(slug: string) {
+  const theme = themeBySlug(slug);
+  let all: Awaited<ReturnType<typeof getBlogs>> = [];
   try {
     all = await getBlogs();
   } catch (err) {
     console.error('[journal/category] getBlogs failed:', err);
-    return { posts: [], displayName: titleFromCategorySlug(slug) };
   }
   const published = all
     .filter((b) => b.published)
-    .sort((a, b) => {
-      const dateA = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
-      const dateB = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
-      return dateB - dateA;
-    });
-  const matching = published.filter((b) => toCategorySlug(b.category) === slug);
-  // Resolve display name: use the actual category string from a matching post if found,
-  // otherwise fall back to a prettified slug.
-  const displayName = matching[0]?.category ?? titleFromCategorySlug(slug);
-  return { posts: matching, displayName };
+    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+  const posts = theme
+    ? published.filter((b) => {
+        const key = ESSAY_THEME[b.slug];
+        return key ? key === theme.key : toCategorySlug(b.category) === slug;
+      })
+    : published.filter((b) => toCategorySlug(b.category) === slug);
+  const title = theme?.title ?? posts[0]?.category ?? titleFromCategorySlug(slug);
+  return { theme, posts, title };
 }
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> | { slug: string } }
 ): Promise<Metadata> {
-  const resolved = await Promise.resolve(params);
-  const { posts, displayName } = await getCategoryPosts(resolved.slug);
-
-  if (posts.length === 0) {
-    // This branch 404s below, so it must not advertise itself as indexable.
-    return createMetadata({
-      title: `${displayName}: Field Notes`,
-      description: `Articles in the ${displayName} category. Tech entrepreneurship and software development insights by Engjell Rraklli.`,
-      path: `/journal/category/${resolved.slug}`,
-      noindex: true,
-    });
-  }
-
+  const { slug } = await Promise.resolve(params);
+  const { theme, posts, title } = await getThemePosts(slug);
+  const description = theme
+    ? `${theme.line} ${posts.length} essay${posts.length === 1 ? '' : 's'} by Engjell Rraklli.`
+    : `${posts.length} essay${posts.length === 1 ? '' : 's'} on ${title} by Engjell Rraklli.`;
   return createMetadata({
-    title: `${displayName}: Articles by Engjell Rraklli`,
-    description: `${posts.length} article${posts.length === 1 ? '' : 's'} on ${displayName}. Field notes on building and scaling a service business in Albania.`,
-    path: `/journal/category/${resolved.slug}`,
+    title: `${title}: Notes`,
+    description,
+    path: `/journal/category/${slug}`,
+    // An empty theme 404s below, so it must not advertise itself as indexable.
+    noindex: posts.length === 0,
   });
 }
 
-export default async function CategoryPage(
+export default async function ThemePage(
   { params }: { params: Promise<{ slug: string }> | { slug: string } }
 ) {
-  const resolved = await Promise.resolve(params);
-  const { posts, displayName } = await getCategoryPosts(resolved.slug);
+  const { slug } = await Promise.resolve(params);
+  const { theme, posts, title } = await getThemePosts(slug);
 
   if (posts.length === 0) {
     notFound();
   }
 
+  const others = NOTE_THEMES.filter((t) => t.key !== theme?.key);
+
   const collectionData = {
-    name: `${displayName}: Field Notes`,
-    description: `Articles in the ${displayName} category by Engjell Rraklli.`,
-    url: `${siteUrl}/journal/category/${resolved.slug}`,
+    name: `${title}: Notes`,
+    description: theme?.line ?? `Essays on ${title} by Engjell Rraklli.`,
+    url: `${siteUrl}/journal/category/${slug}`,
     inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', url: siteUrl, name: 'Engjell Rraklli' },
     mainEntity: {
@@ -89,41 +93,100 @@ export default async function CategoryPage(
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="nt">
       <Breadcrumbs
         items={[
           { name: 'Home', url: '/' },
-          { name: 'Journal', url: '/journal' },
-          { name: displayName, url: `/journal/category/${resolved.slug}` },
+          { name: 'Notes', url: '/journal' },
+          { name: title, url: `/journal/category/${slug}` },
         ]}
       />
       <StructuredData type="CollectionPage" data={collectionData} />
 
-      <section className="sec-dark">
-        <div className="wrap pb-[clamp(48px,5vw,80px)] pt-[clamp(40px,6vw,96px)]">
-          <p className="label">
-            <span className="slash" aria-hidden="true">/</span>
-            <Link href="/journal" className="hover:text-[var(--primary-mint)]">
-              Journal
-            </Link>
-            <span aria-hidden="true"> · </span>Topic
-          </p>
-          <h1 className="mt-5 text-[clamp(56px,6.4vw,100px)] leading-[0.92]">{displayName}</h1>
-          <p className="lede mt-5">
-            {posts.length} essay{posts.length === 1 ? '' : 's'}.{' '}
-            <Link href="/journal" className="text-link">
-              See every topic
-            </Link>
-          </p>
+      <header className="nt-mast">
+        <div className="wrap nt-grid">
+          <div className="nt-mast-title">
+            <Trail items={[{ name: 'Notes', url: '/journal' }, { name: title }]} />
+            <h1>{title}</h1>
+          </div>
+          <div className="nt-note">
+            {theme && <p>{theme.line}</p>}
+            <p className="nt-theme-count">
+              {posts.length} essay{posts.length === 1 ? '' : 's'}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section className="nt-archive" aria-label={`${title} essays`}>
+        <div className="wrap">
+          <ul className="nt-list nt-list-plain">
+            {posts.map((b) => (
+              <li key={b.slug} className="nt-item">
+                <Link href={`/journal/${b.slug}`}>
+                  {b.publishedAt ? (
+                    <time dateTime={new Date(b.publishedAt).toISOString()}>{formatDateShort(b.publishedAt)}</time>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="nt-item-main">
+                    <span className="nt-item-title">{b.title}</span>
+                    {b.excerpt && <span className="nt-a-line">{b.excerpt}</span>}
+                  </span>
+                  <span className="nt-item-read">{readingTimeMinutes(b.content || '')} min read</span>
+                  <span className="nt-item-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="sec-light" aria-label={`${displayName} essays`}>
-        <div className="wrap pad-y">
-          <JournalList items={posts} priorityFirst />
+      <section className="nt-others" aria-labelledby="other-themes">
+        <div className="wrap nt-grid">
+          <div className="nt-others-head">
+            <h2 id="other-themes" className="eyebrow nt-muted">
+              {theme ? 'Other themes' : 'Themes'}
+            </h2>
+          </div>
+          <ul className="nt-others-list">
+            {others.map((t) => (
+              <li key={t.key}>
+                <Link href={`/journal/category/${t.slug}`}>
+                  <span className="nt-a-title">{t.title}</span>
+                  <span className="nt-a-line">{t.line}</span>
+                  <span className="nt-a-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="nt-others-all">
+            <Link href="/journal#archive" className="nt-arrow">
+              All notes <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
+      <section className="nt-news" aria-labelledby="subscribe-title">
+        <div className="wrap nt-grid">
+          <div className="nt-news-copy">
+            <p className="eyebrow nt-muted">By email</p>
+            <h2 id="subscribe-title" data-m="lines">
+              New notes, when I have something worth sharing.
+            </h2>
+            <p>No fixed schedule. Unsubscribe anytime.</p>
+          </div>
+          <div className="nt-news-action">
+            <SubscribeForm variant="inline" />
+          </div>
+        </div>
+      </section>
+      <Motion />
     </main>
   );
 }

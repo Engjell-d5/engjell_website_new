@@ -1,20 +1,18 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import ShareRow from '@/components/ShareRow';
 import SubscribeForm from '@/components/SubscribeForm';
-import PlaybookCta from '@/components/PlaybookCta';
-import AiGuideCta from '@/components/AiGuideCta';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import SectionLabel from '@/components/site/SectionLabel';
+import EssayLayout from '@/components/site/EssayLayout';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogBySlug, getRelatedBlogs } from '@/lib/data';
 import { toCategorySlug } from '@/lib/category-slug';
 import { readingTimeMinutes } from '@/lib/reading-time';
 import { formatDateLong, formatDateShort } from '@/lib/format';
 import { SQ_ESSAYS } from '@/lib/sq';
+import { AI_GUIDE_PDFS } from '@/lib/ai-guide';
+import { themeOf } from '@/lib/notes-themes';
 
 /** Posts filed under the AI category (/journal/category/ai). */
 function isAiPost(blog: { category?: string | null }): boolean {
@@ -71,7 +69,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   // Same-category posts first, and only the columns the cards render, this
   // previously loaded every blog row (content included) to pick two.
-  const relatedBlogs = await getRelatedBlogs(slug, blog.category, 2);
+  const relatedBlogs = await getRelatedBlogs(slug, blog.category, 3);
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
@@ -107,148 +105,86 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     timeRequired: `PT${readingTime}M`,
   };
 
+  const theme = themeOf(blog.slug);
+  const categorySlug = blog.category ? toCategorySlug(blog.category) : '';
+  const themeName = theme?.label ?? blog.category ?? '';
+  const themeHref = theme ? `/journal/category/${theme.slug}` : categorySlug ? `/journal/category/${categorySlug}` : '';
+  const isAi = theme ? theme.key === 'ai' : isAiPost(blog);
+  const sq = SQ_ESSAYS.find((e) => e.enSlug === blog.slug);
+  const dateIso = blog.publishedAt ? new Date(blog.publishedAt).toISOString() : null;
+  const dateText = blog.publishedAt ? formatDateLong(blog.publishedAt) : null;
+
+  const rail = [
+    ...(themeName ? [{ label: 'Theme', value: themeHref ? <Link href={themeHref}>{themeName}</Link> : themeName }] : []),
+    ...(dateText && dateIso ? [{ label: 'Published', value: <time dateTime={dateIso}>{dateText}</time> }] : []),
+    { label: 'Reading time', value: `${readingTime} min` },
+    ...(sq ? [{ label: 'Also in', value: <Link href={`/sq/shkrime/${sq.slug}`} hrefLang="sq">Shqip</Link> }] : []),
+  ];
+
+  // At the end is where a reader who finished the piece is ready for it.
+  // AI essays get the AI guide; the rest the service-founder playbook.
+  const cta = isAi
+    ? {
+        eyebrow: 'Free guide · 10 pages',
+        title: 'Will AI 10x your business?',
+        text: 'Five steps to bring AI into any business, in the order that works, and the three things that make it hard. Each step ends with something you write down about your own company.',
+        action: (
+          <a href={AI_GUIDE_PDFS.en} download className="btn btn-primary">
+            Download the PDF
+          </a>
+        ),
+      }
+    : {
+        eyebrow: 'Free playbook · 11 pages',
+        title: 'Productize and Scale.',
+        text: 'Eight steps to turn the work you redo for every client into something that runs without you. Each step ends with something you write down.',
+        action: (
+          <Link href="/playbook" className="btn btn-primary">
+            Get the playbook
+          </Link>
+        ),
+      };
+
+  const next = relatedBlogs.map((r) => {
+    const t = themeOf(r.slug);
+    const label = t?.label ?? r.category;
+    const date = r.publishedAt ? formatDateShort(r.publishedAt) : '';
+    return { href: `/journal/${r.slug}`, title: r.title, meta: [label, date].filter(Boolean).join(' · ') };
+  });
+
   return (
-    <main id="main-content">
+    <>
       <StructuredData type="BlogPosting" data={articleData} />
       <Breadcrumbs
         items={[
           { name: 'Home', url: '/' },
-          { name: 'Journal', url: '/journal' },
+          { name: 'Notes', url: '/journal' },
           { name: blog.title, url: `/journal/${blog.slug}` },
         ]}
       />
-
-      {/* Header on the dark ground, the reading below on light. */}
-      <section className="sec-dark">
-        <div className="wrap pb-[clamp(40px,4vw,64px)] pt-[clamp(40px,6vw,88px)]">
-          <div className="mx-auto max-w-[56rem]">
-            <p className="label">
-              <span className="slash" aria-hidden="true">/</span>
-              <Link href="/journal" className="hover:text-[var(--primary-mint)]">
-                Journal
-              </Link>
-              {blog.category && (
-                <>
-                  <span aria-hidden="true"> · </span>
-                  <Link href={`/journal/category/${toCategorySlug(blog.category)}`} className="hover:text-[var(--primary-mint)]">
-                    {blog.category}
-                  </Link>
-                </>
-              )}
-            </p>
-            <h1 className="mt-5 text-balance text-[clamp(46px,5.4vw,84px)] leading-[0.94]">{blog.title}</h1>
-            {blog.excerpt && <p className="lede mt-6 max-w-[40em] !text-[18px]">{blog.excerpt}</p>}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-[var(--line)] pt-6">
-              <div className="flex items-center gap-3.5">
-                <span className="relative block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[var(--deep)]">
-                  <Image src="/IMG_0466.JPG" alt="" fill quality={85} sizes="48px" className="origin-[50%_33%] scale-[2.4] object-cover" style={{ objectPosition: "50% 24%" }} />
-                </span>
-                <div>
-                  <p className="text-[15px] font-semibold text-[var(--ink)]">Engjell Rraklli</p>
-                  <p className="meta">
-                    {blog.publishedAt && (
-                      <time dateTime={new Date(blog.publishedAt).toISOString()}>{formatDateLong(blog.publishedAt)}</time>
-                    )}
-                    <span className="meta-sep" aria-hidden="true"> · </span>
-                    {readingTime} min read
-                  </p>
-                </div>
-              </div>
-              <ShareRow url={`${siteUrl}/journal/${blog.slug}`} title={blog.title} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The featured image straddles the two surfaces. */}
-      {blog.imageUrl && (
-        <div className="bg-[linear-gradient(to_bottom,var(--rich-black)_50%,var(--platinum)_50%)]">
-          <div className="wrap">
-            <div className="relative mx-auto aspect-video max-w-[64rem] overflow-hidden bg-[var(--deep)]">
-              <Image
-                src={blog.imageUrl}
-                alt={`${blog.title}, featured image`}
-                fill
-                quality={85}
-                priority
-                sizes="(min-width: 1024px) 64rem, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      <section className="sec-light">
-        <div className="wrap pb-[clamp(56px,6vw,96px)] pt-[clamp(48px,5vw,80px)]">
-          <article className="mx-auto max-w-[44rem]">
-            {blog.hook && (
-              <p className="mb-10 text-balance text-[clamp(32px,3vw,44px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
-                {blog.hook}
-              </p>
-            )}
-
-            <BlogContentWithSubscribe content={blog.content || ''} />
-
-            {/* At the end is where a reader who finished the piece is actually
-                ready for it. The playbook rather than a bare subscribe box: it
-                lands the same subscriber, but gives a reason to hand over an
-                address. */}
-            {/* AI posts get the AI guide (his core offer since 2026-11-12);
-                everything else keeps the service-founder playbook. */}
-            {isAiPost(blog) ? <AiGuideCta /> : <PlaybookCta />}
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-6">
-              <p className="meta">Found it useful? Send it to someone running a service business.</p>
-              <ShareRow url={`${siteUrl}/journal/${blog.slug}`} title={blog.title} />
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {relatedBlogs.length > 0 && (
-        <section className="sec-dark" aria-labelledby="keep-reading">
-          <div className="wrap pad-y">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionLabel as="h2" id="keep-reading">
-                Keep reading
-              </SectionLabel>
-              <Link href="/journal" className="link-rule">
-                All essays
-              </Link>
-            </div>
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              {relatedBlogs.map((relatedBlog) => (
-                <Link key={relatedBlog.id} href={`/journal/${relatedBlog.slug}`} className="group block">
-                  <div className="relative mb-5 aspect-[2/1] overflow-hidden bg-[var(--deep)]">
-                    {relatedBlog.imageUrl && (
-                      <Image
-                        src={relatedBlog.imageUrl}
-                        alt=""
-                        fill
-                        quality={85}
-                        sizes="(min-width: 768px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    )}
-                  </div>
-                  <p className="meta">
-                    {relatedBlog.publishedAt && (
-                      <time dateTime={new Date(relatedBlog.publishedAt).toISOString()}>{formatDateShort(relatedBlog.publishedAt)}</time>
-                    )}
-                    <span className="meta-sep" aria-hidden="true"> · </span>
-                    {relatedBlog.category}
-                  </p>
-                  <h3 className="mt-1.5 text-[clamp(30px,2.6vw,38px)] font-semibold leading-[1.12] tracking-[-0.02em] transition-colors group-hover:text-[var(--primary-mint)]">
-                    {relatedBlog.title}
-                  </h3>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-    </main>
+      <EssayLayout
+        trail={[{ name: 'Notes', url: '/journal' }, ...(themeName ? [{ name: themeName, url: themeHref || undefined }] : []), { name: 'Essay' }]}
+        title={blog.title}
+        lede={blog.excerpt}
+        author="Engjell Rraklli"
+        dateIso={dateIso}
+        dateText={dateText}
+        readText={`${readingTime} min read`}
+        imageUrl={blog.imageUrl || null}
+        imageAlt=""
+        rail={rail}
+        shareUrl={`${siteUrl}/journal/${blog.slug}`}
+        shareLabel="Share this essay"
+        hook={blog.hook}
+        cta={cta}
+        nextLabel="Keep reading"
+        next={next}
+        allHref="/journal"
+        allText="All notes"
+      >
+        <BlogContentWithSubscribe content={blog.content || ''} />
+      </EssayLayout>
+    </>
   );
 }
 
@@ -257,11 +193,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 function BlogContentWithSubscribe({ content }: { content: string }) {
   if (!content || typeof content !== 'string') {
     return (
-      <div 
-        className="blog-content" 
-        dangerouslySetInnerHTML={{ __html: content || '' }}
-        style={{ background: 'transparent', color: 'var(--text-secondary)' }}
-      />
+      <div className="blog-content" dangerouslySetInnerHTML={{ __html: content || '' }} />
     );
   }
 
@@ -393,14 +325,11 @@ function BlogContentWithSubscribe({ content }: { content: string }) {
 
   // Render segments
   return (
-    <div className="blog-content" style={{ background: 'transparent', color: 'var(--text-secondary)' }}>
+    <div className="blog-content">
       {segments.map((segment, index) => (
         <React.Fragment key={index}>
           {segment.type === 'content' && (
-            <div 
-              dangerouslySetInnerHTML={{ __html: segment.content }}
-              style={{ background: 'transparent', color: 'inherit' }}
-            />
+            <div dangerouslySetInnerHTML={{ __html: segment.content }} />
           )}
           {segment.type === 'inline' && <SubscribeForm variant="inline" />}
           {segment.type === 'full' && <SubscribeForm />}
