@@ -159,6 +159,8 @@ export default function BrandReveal() {
       const tl = gsap.timeline({ paused: true, onComplete: finish });
       gsap.set(mark, { ...markFrom, y: markSoloY, transformOrigin: '0 0', opacity: 0 });
       gsap.set(parts, { opacity: 0 });
+      // Placed and its pieces hidden: now it may show.
+      gsap.set(build.current, { visibility: 'visible' });
       gsap.set(paths, { fill: PAPER });
       gsap.set(lines, { transformOrigin: '0 0' });
       gsap.set(lines[0], { ...lineFrom[0], y: lineFrom[0].y + 16 });
@@ -178,7 +180,8 @@ export default function BrandReveal() {
           0.1 + i * 0.12,
         );
       });
-      tl.set(mark, { opacity: 1 }, 0.95).set(build.current, { opacity: 0 }, 0.95)
+      // Hand over once the R has fully landed (it ends at 0.1 + 4 x 0.12 + 0.45 = 1.03 s), so nothing snaps.
+      tl.set(mark, { opacity: 1 }, 1.05).set(build.current, { opacity: 0 }, 1.05)
         // 2. The ER fades to 40% and lifts a little, making room; then the
         // statement and the rule come in under it, so the statement leads.
         .to(mark, { y: markFrom.y, opacity: 0.4, duration: 0.5, ease: 'power2.inOut' }, 0.7 + d)

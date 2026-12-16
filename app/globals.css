@@ -616,7 +616,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .er-overlay, .er-skip { display: none; }
 html.er-reveal .er-overlay { display: block; position: fixed; inset: 0; z-index: 99; background: var(--forest); }
 .er-overlay-rule { position: absolute; width: 48px; height: 3px; background: var(--tangerine); opacity: 0; }
-.er-overlay-build { position: absolute; display: block; overflow: visible; }
+/* Hidden and sizeless until BrandReveal places it, so it never paints full screen before the script runs. */
+.er-overlay-build { position: absolute; display: block; overflow: visible; left: 0; top: 0; width: 0; height: 0; visibility: hidden; }
 html.er-reveal .er-skip {
   display: inline-flex; align-items: center; position: fixed; top: 16px; right: 16px; z-index: 102;
   min-height: 44px; padding: 0 18px; border: 1px solid rgba(252, 251, 249, 0.6); border-radius: 999px;
