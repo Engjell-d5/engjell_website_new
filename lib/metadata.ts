@@ -56,7 +56,10 @@ export function createMetadata({
       pageImage = `${siteUrl}/${image}`;
     }
   } else {
-    pageImage = `${siteUrl}/og-image-2026.jpg`;
+    // Pine share card with "Build what lasts." (16 Dec 2026; source in
+    // docs/redesign-2026-12/brand-book/social/share-image*.html). The
+    // Albanian pages get the same card with the role in Albanian.
+    pageImage = `${siteUrl}/${locale === 'sq_AL' ? 'og-image-2027-sq.png' : 'og-image-2027.png'}`;
   }
 
   return {
