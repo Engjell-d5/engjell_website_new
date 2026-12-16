@@ -1,0 +1,73 @@
+/*
+ * Playbook (/playbook), in the Open Spread language of the other pages
+ * (16 Dec 2026): the opening and the form beside the cover on a sand panel,
+ * the eight steps with the heading held beside them, one line from step
+ * seven on pine, and where it came from. Every class starts with pb-.
+ */
+
+.pb { --pb-gap: clamp(18px, 1.7vw, 26px); --pb-line: var(--stone); }
+.pb .pb-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pb-gap); }
+.pb h1, .pb h2, .pb h3 { font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--ink); }
+.pb h2 { font-size: clamp(36px, 4vw, 56px); }
+.pb section[id] { scroll-margin-top: 80px; }
+.pb .pb-link { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.pb .pb-link:hover { color: var(--forest); }
+
+/* ── Opening ─────────────────────────────────────────────────────────── */
+.pb-hero { padding: clamp(32px, 4.5vw, 62px) 0 clamp(60px, 6vw, 86px); }
+.pb-hero .pb-grid { align-items: stretch; }
+.pb-hero-copy { grid-column: 1 / 7; padding: 18px 20px 0 0; }
+.pb-hero-copy .trail { margin-bottom: 26px; }
+.pb-hero-copy .eyebrow { margin-bottom: 14px; }
+.pb-hero h1 { font-size: clamp(50px, 6vw, 92px); max-width: 9ch; margin: 0 0 26px; line-height: 0.95; }
+.pb-hero-lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.48; max-width: 42ch; color: var(--ink-2); }
+.pb-form { max-width: 540px; margin-top: 30px; }
+.pb-cover { grid-column: 8 / 13; background: var(--sand); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: clamp(36px, 5vw, 72px) clamp(24px, 3vw, 48px); }
+.pb-cover-meta { font-size: 14px; color: var(--muted); }
+
+/* ── Eight steps ─────────────────────────────────────────────────────── */
+.pb-inside { padding: 0 0 84px; }
+.pb-inside > .wrap > .pb-grid { border-top: 1px solid var(--pb-line); padding-top: 30px; }
+.pb-side { grid-column: 1 / 5; align-self: start; position: sticky; top: 96px; }
+.pb-side .eyebrow { color: var(--muted); margin-bottom: 13px; }
+.pb-side h2 { max-width: 12ch; }
+.pb-side p:not(.eyebrow) { font-size: 17px; line-height: 1.5; color: var(--ink-2); margin-top: 18px; max-width: 32ch; }
+.pb-steps { grid-column: 6 / 13; list-style: none; margin: 0; padding: 0; }
+.pb-step { display: grid; grid-template-columns: 64px 1fr; gap: 6px 20px; border-top: 1px solid var(--pb-line); padding: 22px 0 24px; }
+.pb-step:first-child { border-top: 0; padding-top: 4px; }
+.pb-step .num { grid-row: 1 / 3; font-size: 46px; line-height: 0.9; color: var(--forest); }
+.pb-step h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -0.035em; }
+.pb-step p { font-size: 17px; line-height: 1.52; max-width: 52ch; color: var(--ink-2); }
+
+/* ── One line from step seven (pine) ─────────────────────────────────── */
+.pb-line { background: var(--forest); color: var(--paper); padding: 72px 0 78px; }
+.pb-line figure { grid-column: 1 / 11; margin: 0; }
+.pb-line .eyebrow { color: #C6DAD2; margin-bottom: 18px; }
+.pb-line blockquote { margin: 0; font-size: clamp(36px, 4.8vw, 70px); font-weight: 600; line-height: 1.02; letter-spacing: -0.048em; max-width: 18ch; color: var(--paper); }
+
+/* ── Where it came from ──────────────────────────────────────────────── */
+.pb-more { padding: 72px 0 84px; }
+.pb-more-col { grid-column: span 6; border-top: 1px solid var(--pb-line); padding-top: 22px; }
+.pb-more-col .eyebrow { color: var(--muted); margin-bottom: 14px; }
+.pb-more-col p:not(.eyebrow) { font-size: 18px; line-height: 1.55; color: var(--ink-2); margin-bottom: 14px; max-width: 46ch; }
+
+@media (max-width: 1080px) {
+  .pb-hero-copy { grid-column: 1 / 8; }
+  .pb-cover { grid-column: 8 / 13; }
+  .pb-side { grid-column: 1 / 13; position: static; margin-bottom: 26px; }
+  .pb-steps { grid-column: 1 / 13; }
+}
+
+@media (max-width: 780px) {
+  .pb-hero { padding: 28px 0 52px; }
+  .pb-hero-copy { grid-column: 1 / 13; padding: 0; }
+  .pb-hero h1 { font-size: clamp(46px, 12vw, 64px); }
+  .pb-cover { grid-column: 1 / 13; margin-top: 26px; padding: 40px 24px; }
+  .pb-inside { padding-bottom: 56px; }
+  .pb-step { grid-template-columns: 48px 1fr; }
+  .pb-step .num { font-size: 38px; }
+  .pb-line { padding: 50px 0 56px; }
+  .pb-line figure { grid-column: 1 / 13; }
+  .pb-more { padding: 50px 0 60px; }
+  .pb-more-col { grid-column: 1 / 13; }
+}

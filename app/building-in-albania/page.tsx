@@ -1,12 +1,13 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Rule } from '@/components/site/Frame';
+import { Rule, Trail } from '@/components/site/Frame';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import QuestionsReveal from '@/components/site/QuestionsReveal';
-import { Num } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
 import { FOUNDER_QUESTIONS_COPY, QUESTION_COUNT } from '@/lib/founder-questions';
 import Motion from '@/components/site/Motion';
+import './building.css';
 
 /*
  * The pillar guide. Outline only: the chapter text is still to be written
@@ -89,7 +90,7 @@ export default function BuildingInAlbania() {
   };
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="ba sec-paper">
       <Breadcrumbs
         items={[
           { name: 'Home', url: '/' },
@@ -99,137 +100,143 @@ export default function BuildingInAlbania() {
       />
       <StructuredData type="Article" data={articleData} />
 
-      {/* Hero */}
-      <section className="sec-paper">
-        <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex max-w-[1100px] animate-slide-up flex-col gap-7">
-            <div><Rule /><p className="eyebrow">The guide · Building in Albania</p></div>
-            <h1 className="h-display font-semibold">How to build a profitable company in Albania.</h1>
-          </div>
-          <div className="mt-[clamp(32px,4vw,48px)] flex max-w-[760px] flex-col gap-6">
-            <p className="lede">
-              A practical guide from eleven years of building division5 in Tirana. Written for founders in Albania, Kosovo
-              and the diaspora who want to build companies with lasting value.
+      {/* Opening beside a stage photo, with the guide in one sentence on a pine card. */}
+      <section className="ba-hero" aria-labelledby="guide-title">
+        <div className="wrap ba-grid">
+          <div className="ba-hero-copy">
+            <Trail items={[{ name: 'Notes', url: '/journal' }, { name: 'Building in Albania' }]} />
+            <Rule />
+            <p className="eyebrow">The guide</p>
+            <h1 id="guide-title">How to build a profitable company in Albania.</h1>
+            <p className="ba-hero-lead">
+              A practical guide from eleven years of building division5 in Tirana. Written for founders in Albania, Kosovo and
+              the diaspora who want to build companies with lasting value.
             </p>
-            <p className="text-[15px] text-warm-muted">By Engjell Rraklli · Being written, one chapter at a time</p>
+            <p className="ba-byline">By Engjell Rraklli · Being written, one chapter at a time</p>
+          </div>
+          <figure className="ba-hero-photo">
+            <div className="ba-photo" data-m="photo">
+              <Image
+                src="/photos/stage-adc-wide.jpg"
+                alt="Engjell Rraklli on stage at the Albanian Developers Conference, the audience in front"
+                width={2000}
+                height={1500}
+                quality={85}
+                priority
+                sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
+                style={{ objectPosition: '80% 50%' }}
+              />
+            </div>
+            <figcaption className="ba-caption">Albanian Developers Conference, Tirana.</figcaption>
+          </figure>
+          <div className="ba-short">
+            <p className="eyebrow">In short</p>
+            <p>
+              Sell a service people pay for, to clients who can pay, and stay profitable while you learn. Everything else can
+              wait.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* In short: the whole guide in one sentence, on the pine signature band */}
-      <section aria-labelledby="in-short" className="sec-forest">
-        <div className="wrap flex flex-col gap-6 py-std">
-          <div><Rule /><p id="in-short" className="eyebrow">In short</p></div>
-          <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.2] tracking-[-0.03em] text-paper">
-            Sell a service people pay for, to clients who can pay, and stay profitable while you learn. Everything else
-            can wait.
-          </p>
-        </div>
-      </section>
-
-      {/* Chapters */}
-      <section id="chapters" className="sec-paper scroll-mt-20" aria-labelledby="chapters-title">
-        <div className="wrap flex flex-col gap-8 pb-std">
-          <div className="flex flex-col gap-[18px] border-t border-ink pt-10 [&>*]:max-w-[760px]">
-            <p className="eyebrow">Six chapters</p>
-            <h2 id="chapters-title" className="h-section">
-              In the order I had to learn them.
-            </h2>
-          </div>
-          <ol className="ruled">
-            {CHAPTERS.map((c, i) => (
-              <li key={c.title} className="flex flex-wrap items-start gap-x-10 gap-y-3 py-8">
-                <Num className="w-[72px] shrink-0 text-[52px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
-                  <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em]">{c.title}</h3>
-                  <p className="max-w-[720px] text-body text-ink-2">{c.body}</p>
-                  <p className="text-[15px] text-warm-muted">
+      {/* Chapters, with the heading held beside them. */}
+      <section id="chapters" className="ba-chapters" aria-labelledby="chapters-title">
+        <div className="wrap">
+          <div className="ba-grid">
+            <div className="ba-side">
+              <p className="eyebrow">Six chapters</p>
+              <h2 id="chapters-title">In the order I had to learn them.</h2>
+            </div>
+            <ol className="ba-list">
+              {CHAPTERS.map((c, i) => (
+                <li key={c.title} className="ba-chapter">
+                  <span className="num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="ba-chapter-top">
+                    <h3>{c.title}</h3>
+                    <span className="ba-tag">Being written</span>
+                  </div>
+                  <p>{c.body}</p>
+                  <p className="ba-start">
                     {c.start ? (
                       <>
-                        Until it’s written, start with:{' '}
-                        <Link href={c.start.href} className="text-ink underline underline-offset-4 hover:text-forest">
-                          {c.start.label}
-                        </Link>
+                        Until it’s written, start with: <Link href={c.start.href}>{c.start.label}</Link>
                       </>
                     ) : (
                       'Coming later.'
                     )}
                   </p>
-                </div>
-                <span className="shrink-0 rounded-full bg-sand px-3.5 py-1.5 text-[13px] text-warm-muted">Being written</span>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* Quote */}
-      <section aria-label="Quote" className="sec-forest">
-        <div className="wrap py-std">
-          <blockquote className="m-0 flex flex-col gap-8">
-            <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-medium leading-[1.2] tracking-[-0.02em] text-white">
+      <section className="ba-quote" aria-label="Quote">
+        <div className="wrap ba-grid">
+          <figure>
+            <blockquote>
               “The only way to keep the company alive was to sell software development services, so that’s what we did.”
-            </p>
-            <footer className="flex flex-col gap-1">
-              <span className="text-[17px] font-semibold text-white">Engjell Rraklli</span>
-              <span className="text-[15px] text-forest-mint">Founder of division5</span>
-            </footer>
-          </blockquote>
+            </blockquote>
+            <figcaption>
+              <strong>Engjell Rraklli</strong>
+              Founder of division5
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       {/* Questions */}
-      <section id="questions" className="sec-paper scroll-mt-20" aria-labelledby="questions-title">
-        <div className="wrap flex flex-col gap-10 py-std">
-          <div className="flex max-w-[760px] flex-col gap-[18px]">
+      <section id="questions" className="ba-questions" aria-labelledby="questions-title">
+        <div className="wrap ba-grid">
+          <div className="ba-q-copy">
             <p className="eyebrow">Before you start</p>
-            <h2 id="questions-title" className="h-section">
-              {QUESTION_COUNT} questions I ask every founder.
-            </h2>
-            <p className="text-body text-ink-2">
+            <h2 id="questions-title">{QUESTION_COUNT} questions I ask every founder.</h2>
+            <p>
               Answer them for yourself first. You often find the answer while you’re writing it down. Every question is
               optional. If you want my honest opinion, send me your answers. Sending them doesn’t commit either of us to
               anything.
             </p>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <ul className="ba-groups">
             {GROUPS.map((g) => (
-              <li key={g.title} className="flex flex-col gap-3 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
-                <p className="flex items-baseline justify-between gap-4">
-                  <span className="text-[19px] font-medium leading-[1.3] text-ink">{g.title}</span>
-                  <span className="shrink-0 text-[14px] text-warm-muted">{g.count} questions</span>
+              <li key={g.title} className="ba-group">
+                <p className="ba-group-top">
+                  <span>{g.title}</span>
+                  <span>{g.count} questions</span>
                 </p>
-                <p className="text-[16px] leading-[1.55] text-ink-2">“{g.sample}”</p>
+                <p>“{g.sample}”</p>
               </li>
             ))}
           </ul>
-          <QuestionsReveal />
+          <div className="ba-reveal">
+            <QuestionsReveal />
+          </div>
         </div>
       </section>
 
-      {/* Closing row */}
-      <section className="sec-sand" aria-label="Next steps">
-        <div className="wrap flex flex-wrap gap-5 py-std">
-          <Link href="/work#investing" className="card group flex-[1_1_440px] !gap-4">
+      {/* Where to go next */}
+      <section className="ba-next" aria-label="Next steps">
+        <div className="wrap ba-grid">
+          <div className="ba-next-col">
             <p className="eyebrow">Investing</p>
-            <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
-              Building in Albania or Kosovo, to sell abroad?
-            </h3>
-            <p className="text-body text-ink-2">
-              In 2027, division5 plans to back three companies. The first batch closes on 31 January 2027.
-            </p>
-            <span className="link-rule mt-auto">How to apply →</span>
-          </Link>
-          <Link href="/work#contact" className="card group flex-[1_1_440px] !gap-4">
+            <h3>Building in Albania or Kosovo, to sell abroad?</h3>
+            <p>In 2027, division5 plans to back three companies. The first batch closes on 31 January 2027.</p>
+            <Link href="/invest" className="ba-arrow">
+              How to apply <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="ba-next-col">
             <p className="eyebrow">Something else</p>
-            <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
-              Tell me what you’re working on.
-            </h3>
-            <p className="text-body text-ink-2">
-              I read every message myself.
-            </p>
-            <span className="link-rule mt-auto">Write to me →</span>
-          </Link>
+            <h3>Tell me what you’re working on.</h3>
+            <p>I read every message myself.</p>
+            <Link href="/work#contact" className="ba-arrow">
+              Write to me <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
       <Motion />
