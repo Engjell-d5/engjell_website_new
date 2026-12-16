@@ -92,56 +92,76 @@ export default async function Home() {
       {/* Brand Reveal on the first visit in a session (components/site/BrandReveal.tsx). */}
       <BrandReveal />
 
-      {/* First screen, one spread: the line, the hook and the story's first lines (7) beside the portrait (5). */}
+      {/* First screen: the line alone, with one way on. */}
       <section className="sec-paper" aria-labelledby="hero-title">
-        <div className="wrap grid gap-x-6 gap-y-10 pb-[clamp(48px,6vw,96px)] pt-[clamp(28px,4vw,56px)] lg:min-h-[calc(100svh-89px)] lg:grid-cols-12 lg:items-center">
-          <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
-            <p data-er-rest className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
+          <h1
+            id="hero-title"
+            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
+          >
+            <span data-er-line className="inline-block">
+              Build what
+            </span>
+            <br />{' '}
+            <span data-er-line className="inline-block">
+              lasts.
+            </span>
+          </h1>
+          <a
+            data-er-rest
+            href="#story"
+            className="group absolute bottom-[clamp(28px,3vw,40px)] right-[var(--margin)] flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
+          >
+            <span className="underline underline-offset-[5px] group-hover:no-underline">The story behind it</span>
+            <span
+              aria-hidden="true"
+              className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+            >
+              ↓
+            </span>
+          </a>
+        </div>
+      </section>
+
+      {/* The story behind it: who, the hook and the first lines (6) beside the portrait (5). */}
+      <section id="story" className="sec-paper scroll-mt-20" aria-labelledby="story-title">
+        <div className="wrap grid gap-x-6 gap-y-10 pb-[clamp(64px,7vw,104px)] pt-[clamp(32px,3.5vw,48px)] lg:grid-cols-12 lg:items-center">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-6">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="eyebrow">Engjell Rraklli</span>
               <span aria-hidden="true" className="h-px w-10 bg-stone" />
               <span className="text-[15px] text-warm-muted">Founder of division5 and divisionAI</span>
             </p>
-            <h1
-              id="hero-title"
-              className="max-w-none animate-slide-up text-[clamp(64px,10.6vw,168px)] font-semibold leading-[0.88] tracking-[-0.035em] text-forest"
+            <Rule />
+            <h2
+              id="story-title"
+              data-m="lines"
+              className="-mt-2 max-w-[19ch] text-[clamp(34px,3.68vw,58px)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink"
             >
-              <span data-er-line className="inline-block">
-                Build what
-              </span>
-              <br />{' '}
-              <span data-er-line className="inline-block">
-                lasts.
-              </span>
-            </h1>
-            <div data-er-rest className="flex flex-col gap-6">
-              <Rule />
-              <h2 className="-mt-3 max-w-[560px] text-[clamp(28px,2.7vw,40px)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink">
-                I started a game studio. The company it became is still here.
-              </h2>
-              <p className="max-w-[540px] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
-                At {PROOF.foundedAt}, I founded division5 in Tirana. When the money ran out, software development kept it alive.
-                Today, my companies build software, engineering teams and AI systems our
-                clients can keep improving.
-              </p>
-              <div className="flex flex-wrap items-center gap-6 pt-1">
-                <Link href="/about" className="btn btn-primary">
-                  Read my story
-                </Link>
-                <a href="#companies" className="link-rule">
-                  Explore my companies ↓
-                </a>
-              </div>
+              I started a game studio. The company it became is still here.
+            </h2>
+            <p className="max-w-[46ch] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
+              At {PROOF.foundedAt}, I founded division5 in Tirana. When the money ran out, software development kept it alive.
+              Today, my companies build software, engineering teams and AI systems our
+              clients can keep improving.
+            </p>
+            <div className="flex flex-wrap items-center gap-6 pt-1">
+              <Link href="/about" className="btn btn-primary">
+                Read my story
+              </Link>
+              <a href="#companies" className="link-rule">
+                Explore my companies ↓
+              </a>
             </div>
           </div>
-          <figure data-er-rest className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-8">
+            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/hero-portrait.jpg"
                 alt="Engjell Rraklli smiling in the podcast studio"
                 fill
                 quality={85}
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
+                sizes="(min-width: 1024px) 520px, 100vw"
                 className="object-cover"
                 style={{ objectPosition: '50% 30%' }}
               />
@@ -247,7 +267,7 @@ export default async function Home() {
 
       {/* The story in rings, at the reader's pace: pick a year, see the trunk as it was. */}
       <RingPicker
-        id="story"
+        id="milestones"
         label="My story, year by year"
         title="One ring at a time."
         intro={`Each ring marks a year since ${PROOF.founded - (PROOF.foundedAt - PROOF.startedAt)}. Every year had to be earned: I started testing business ideas at ${PROOF.startedAt}, and learned how to keep a company going by delivering work people would pay for.`}
