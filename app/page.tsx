@@ -103,21 +103,22 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Proof. The 2016 client lives here and nowhere else. */}
+      {/* Proof. The 2016 client lives here and nowhere else (a small row since 16 Dec 2026). */}
       <section aria-label="Proof" className="sec-paper">
         <div className="wrap flex flex-wrap gap-x-16 gap-y-12 pb-[clamp(80px,10vw,128px)]">
           <div className="flex min-w-0 flex-[5_1_400px] flex-col gap-4 border-t border-ink pt-7">
             <p className="eyebrow">Track record</p>
-            <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.longestClientSince}</Num>
+            <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.employedAlongTheWay}</Num>
             <p className="max-w-[420px] text-[20px] leading-[1.45] text-ink-2">
-              The year our longest client started working with us. They still do.
+              People employed along the way. {PROOF.peopleToday} today.
             </p>
           </div>
           <dl className="flex min-w-0 flex-[7_1_460px] flex-col border-b border-ink">
             {[
-              { n: PROOF.employedAlongTheWay, t: `People employed along the way. ${PROOF.peopleToday} today.` },
+              { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
               { n: PROOF.clients, t: 'Clients served.' },
               { n: `${PROOF.profitableWithinYears} years`, t: 'From founding to profitable.' },
+              { n: String(PROOF.longestClientSince), t: 'Our longest client, still with us.' },
             ].map((r) => (
               <div key={r.t} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-ink py-6">
                 <dt className="flex-[0_0_170px]">
