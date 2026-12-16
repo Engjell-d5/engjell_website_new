@@ -153,12 +153,10 @@ export default async function Home() {
               <span className="eyebrow eyebrow-muted">Founder, entrepreneur</span>
             </p>
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
-              At {PROOF.foundedAt}, I founded <span className="whitespace-nowrap">division5</span> in Tirana. Building it taught me
-              that independence comes from creating something of real value, earning people’s trust and doing the work consistently
-              over time.
-            </p>
-            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
-              I want to build businesses that give more people the opportunity to shape their own future, here in Albania.
+              At {PROOF.startedAt}, I started exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
+              <span className="whitespace-nowrap">division5</span> in Tirana. What began as a pursuit of independence has grown
+              into a broader ambition: to build businesses that can stand on their own, create opportunities for people here and
+              develop technology others can keep building on.
             </p>
             <div className="pt-1">
               <Link href="/about" className="btn btn-primary">
