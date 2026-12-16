@@ -5,10 +5,11 @@ import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { ONE_LINE } from '@/lib/bio';
 import { VENTURES } from '@/lib/ventures';
-import { ORIGIN_LINE, PROOF, TIMELINE } from '@/lib/proof';
+import { FOUNDER_QUOTE, ORIGIN_LINE, PROOF, TIMELINE } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
 import Rings from '@/components/site/Rings';
-import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
+import { ClientLogos, Num } from '@/components/site/Blocks';
+import { Rule } from '@/components/site/Frame';
 import { yearsInBusiness } from '@/lib/site';
 
 /*
@@ -149,77 +150,69 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* The story in rings */}
-      <section id="story" className="sec-sand" aria-labelledby="story-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
-          <figure className="m-0 flex w-full min-w-0 flex-[5_1_380px] flex-col gap-5">
-            <Rings variant="understatedLight" className="mx-auto max-w-[560px]" />
-            <figcaption className="max-w-[440px] text-[14px] leading-normal text-warm-muted">
-              One ring for every year since I was {PROOF.startedAt}.
-            </figcaption>
-          </figure>
-          <div className="flex min-w-0 flex-[7_1_460px] flex-col gap-10">
+      {/* The story in rings: the signature pine band (Edition 03). The founder
+          quote closes the band, so two pine bands never sit back to back. */}
+      <section id="story" className="sec-forest overflow-hidden" aria-labelledby="story-title">
+        <div className="wrap relative py-major">
+          <div className="relative z-10 flex max-w-[640px] flex-col gap-10">
             <div className="flex flex-col gap-5">
-              <p className="eyebrow">The story</p>
-              <h2 id="story-title" className="h-big">
+              <div>
+                <Rule />
+                <p className="eyebrow">The story</p>
+              </div>
+              <h2 id="story-title" className="h-big !text-paper">
                 One ring at a time.
               </h2>
-              <p className="max-w-[560px] text-[19px] leading-[1.5] text-ink-2">
+              <p className="max-w-[560px] text-[19px] leading-[1.5] text-forest-mint">
                 With no money and no connections, the only way to stay in business was to deliver. Every year had to be
                 earned.
               </p>
             </div>
-            <ol className="ruled-strong">
+            <ol className="border-b border-[rgba(252,251,249,0.22)]">
               {TIMELINE.map((t) => (
-                <li key={t.when} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 py-[22px]">
-                  <p className="eyebrow flex-[0_0_140px] !tracking-[0.12em]">{t.when}</p>
-                  <p className="min-w-0 flex-[1_1_240px] text-[19px] leading-[1.45] text-ink">{t.what}</p>
+                <li key={t.when} className="flex flex-wrap items-baseline gap-x-8 gap-y-1 border-t border-[rgba(252,251,249,0.22)] py-[22px]">
+                  <Num className="flex-[0_0_150px] text-[30px] leading-none !text-paper">{t.when}</Num>
+                  <p className="min-w-0 flex-[1_1_240px] text-[19px] leading-[1.45] text-paper">{t.what}</p>
                 </li>
               ))}
             </ol>
-            <Link href="/about" className="link-rule">
+            <Link href="/about" className="link-rule !text-paper">
               Read the full story →
             </Link>
           </div>
+          {/* Desktop: cropped off the right edge. Phone: below the text, cropped at the bottom. */}
+          <div className="pointer-events-none relative -mb-[var(--space-major)] mt-14 h-[360px] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:mt-0 lg:h-auto lg:w-[46%]">
+            <Rings variant="signature" className="absolute left-1/2 top-0 w-[560px] max-w-none -translate-x-1/2 lg:left-auto lg:right-[-22%] lg:top-1/2 lg:w-[min(820px,62vw)] lg:-translate-y-1/2 lg:translate-x-0" />
+          </div>
+        </div>
+        <div className="wrap">
+          <blockquote className="flex flex-col gap-8 border-t border-[rgba(252,251,249,0.22)] py-std">
+            <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-normal leading-[1.25] tracking-[-0.015em] text-white">
+              “{FOUNDER_QUOTE}”
+            </p>
+            <footer className="flex flex-col gap-1">
+              <span className="text-[17px] font-semibold text-white">Engjell Rraklli</span>
+              <span className="text-[15px] text-forest-mint">Founder of division5</span>
+            </footer>
+          </blockquote>
         </div>
       </section>
 
-      <FounderQuote
-        photo={{
-          src: '/photos/quote-conversation.jpg',
-          alt: 'Engjell Rraklli laughing in conversation at a tech event',
-          position: '38% 35%',
-        }}
-      />
-
-      {/* Companies */}
+      {/* Companies: ruled rows, the founding year in Bebas. */}
       <section id="companies" className="sec-paper" aria-labelledby="companies-title">
         <div className="wrap flex flex-col gap-12 py-major">
-          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
-            <div className="flex flex-col gap-5">
-              <p className="eyebrow">What I’ve built</p>
-              <h2 id="companies-title" className="h-big">
-                Companies built to last.
-              </h2>
-            </div>
+          <div className="flex flex-col gap-5">
+            <p className="eyebrow">What I’ve built</p>
+            <h2 id="companies-title" className="h-big">
+              Companies built to last.
+            </h2>
           </div>
-          <div className="flex flex-wrap items-stretch gap-6">
+          <ul className="border-b border-stone">
             {VENTURES.map((v) => (
-              <article
-                key={v.name}
-                className={`flex min-w-0 flex-[1_1_440px] flex-wrap items-start justify-between gap-x-8 gap-y-6 rounded-card border border-stone p-[clamp(28px,3.5vw,40px)] ${
-                  v === d5 ? 'bg-card' : 'bg-sand'
-                }`}
-              >
-                <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-4">
-                  <p className="eyebrow eyebrow-muted">
-                    Founded {v.since}
-                    {v === d5 ? ' · Tirana' : ''}
-                  </p>
-                  <h3 className="text-[clamp(36px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
-                  <p className="text-[19px] leading-normal text-ink-2">
-                    {v.name === 'divisionAI' ? 'Our R&D company for AI.' : v.description}
-                  </p>
+              <li key={v.name} className="grid grid-cols-1 items-baseline gap-x-10 gap-y-3 border-t border-stone py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto]">
+                <h3 className="text-[clamp(28px,2.6vw,36px)] font-semibold leading-[1.1] tracking-[-0.02em]">{v.name}</h3>
+                <div className="flex flex-col gap-3">
+                  <p className="text-body text-ink-2">{v.name === 'divisionAI' ? 'Our R&D company for AI.' : v.description}</p>
                   {v === d5 && (
                     <p className="text-[15px] leading-normal text-ink">
                       {PROOF.peopleToday} people today · {PROOF.clients} clients · profitable within {PROOF.profitableWithinYears} years
@@ -229,34 +222,62 @@ export default async function Home() {
                     Visit {v.name} ↗
                   </Arrow>
                 </div>
-              </article>
+                <p className="flex flex-col md:items-end">
+                  <Num className="text-[44px] leading-none !text-forest">{v.since}</Num>
+                  <span className="mt-1 text-[13px] text-warm-muted">Founded{v === d5 ? ' · Tirana' : ''}</span>
+                </p>
+              </li>
             ))}
-          </div>
-          <div className="flex flex-col gap-5 border-t border-stone pt-8">
+          </ul>
+          <div className="flex flex-col gap-5 pt-2">
             <p className="eyebrow eyebrow-muted">Clients include</p>
             <ClientLogos />
           </div>
         </div>
       </section>
 
-      {/* Notes: the podcast and the latest essays */}
+      {/* Notes: the latest three essays in ruled columns, then the podcast. */}
       <section id="notes" className="sec-paper border-t border-stone" aria-labelledby="notes-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
-          <article className="flex min-w-0 flex-[5_1_380px] flex-col overflow-hidden rounded-card bg-sand">
-            <div className="relative aspect-[4/3]">
+        <div className="wrap flex flex-col gap-12 py-major">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="flex flex-col gap-5">
+              <p className="eyebrow">Notes</p>
+              <h2 id="notes-title" className="h-big">
+                Notes on building what lasts.
+              </h2>
+            </div>
+            <Arrow href="/journal">All essays →</Arrow>
+          </div>
+          {latest.length > 0 && (
+            <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+              {latest.map((b) => (
+                <li key={b.id} className="flex flex-col gap-3 border-t border-stone pt-6">
+                  <p className="eyebrow eyebrow-muted">{b.category || 'Essay'}</p>
+                  <h3 className="text-[clamp(22px,2vw,26px)] font-semibold leading-[1.18] tracking-[-0.015em]">
+                    <Link href={`/journal/${b.slug}`} className="transition-colors hover:text-forest">
+                      {b.title}
+                    </Link>
+                  </h3>
+                  {b.excerpt && <p className="line-clamp-2 text-[16px] leading-[1.55] text-ink-2">{b.excerpt}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+          <article className="flex flex-wrap overflow-hidden rounded-card bg-sand">
+            <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_320px] md:max-w-[420px]">
               <Image
                 src="/photos/podcast.jpg"
                 alt="Engjell Rraklli laughing at the microphone in the podcast studio"
                 fill
                 quality={85}
-                sizes="(min-width: 1120px) 480px, 100vw"
+                sizes="(min-width: 768px) 420px, 100vw"
                 className="object-cover"
                 style={{ objectPosition: '50% 30%' }}
               />
             </div>
-            <div className="flex flex-col gap-4 px-[clamp(24px,3vw,36px)] pb-9 pt-8">
+            <div className="flex min-w-0 flex-[1_1_360px] flex-col justify-center gap-4 px-[clamp(24px,3vw,48px)] py-9">
               <p className="eyebrow eyebrow-muted">Podcast · Scaling the Unscalable</p>
-              <h3 className="text-[clamp(24px,2.2vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+              <h3 className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 {episode?.title ?? 'Conversations with founders about the parts of a business that don’t scale.'}
               </h3>
               {episode?.guest && <p className="text-[16px] text-ink-2">{episode.guest}</p>}
@@ -269,25 +290,6 @@ export default async function Home() {
               )}
             </div>
           </article>
-          <div className="flex min-w-0 flex-[7_1_460px] flex-col gap-7">
-            <p className="eyebrow">Notes</p>
-            <h2 id="notes-title" className="h-big">
-              Notes on building what lasts.
-            </h2>
-            {latest.length > 0 && (
-              <ul className="ruled">
-                {latest.map((b) => (
-                  <li key={b.id} className="flex items-baseline justify-between gap-4 py-[22px]">
-                    <Link href={`/journal/${b.slug}`} className="text-[clamp(19px,1.8vw,22px)] tracking-[-0.01em] text-ink transition-colors hover:text-forest">
-                      {b.title}
-                    </Link>
-                    <span className="shrink-0 text-[13px] text-warm-muted">{b.category || 'Essay'}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Arrow href="/journal">All essays →</Arrow>
-          </div>
         </div>
       </section>
 
