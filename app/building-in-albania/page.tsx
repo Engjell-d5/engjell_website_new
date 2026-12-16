@@ -131,9 +131,6 @@ export default function BuildingInAlbania() {
             <h2 id="chapters-title" className="h-section">
               In the order I had to learn them.
             </h2>
-            <p className="text-[17px] leading-[1.6] text-warm-muted">
-              Each chapter goes up when it’s written. Until then, each one points to the essay it grows out of.
-            </p>
           </div>
           <ol className="ruled">
             {CHAPTERS.map((c, i) => (
@@ -151,7 +148,7 @@ export default function BuildingInAlbania() {
                         </Link>
                       </>
                     ) : (
-                      'Coming later, with links to official sources.'
+                      'Coming later.'
                     )}
                   </p>
                 </div>
@@ -225,7 +222,7 @@ export default function BuildingInAlbania() {
               Tell me what you’re working on.
             </h3>
             <p className="text-[17px] leading-[1.6] text-ink-2">
-              A few lines are enough. I read every message myself.
+              I read every message myself.
             </p>
             <span className="link-rule mt-auto">Write to me →</span>
           </Link>

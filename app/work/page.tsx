@@ -417,9 +417,6 @@ export default function WorkPage() {
         band
         aside={
           <div className="mt-2 flex flex-col gap-4">
-            <p className="text-[17px] leading-[1.6] text-ink-2">
-              A few lines are enough. I read every message myself and usually reply within two business days.
-            </p>
             <p className="text-[15px] text-warm-muted">
               Or email{' '}
               <a href="mailto:info@engjellrraklli.com" className="text-ink underline underline-offset-4 hover:text-forest">

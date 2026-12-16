@@ -95,8 +95,7 @@ export default function PressPage() {
             <p className="eyebrow">Press kit</p>
             <h1 className="h-display font-semibold">Introducing Engjell Rraklli.</h1>
             <p className="lede max-w-[680px]">
-              For journalists, event hosts and anyone introducing me. Copy what you need. Every bio starts with the same
-              sentence, so the facts read the same wherever they appear.
+              For journalists, event hosts and anyone introducing me. Copy what you need.
             </p>
             <nav aria-label="On this page">
               <ul className="flex flex-wrap gap-2.5">
@@ -117,9 +116,6 @@ export default function PressPage() {
             </div>
             <p className="max-w-[1000px] text-[clamp(22px,2.6vw,32px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
               {ONE_LINE}
-            </p>
-            <p className="text-[15px] text-warm-muted">
-              The same sentence opens every bio on this page, on LinkedIn and in speaker profiles.
             </p>
           </div>
         </div>
@@ -149,7 +145,7 @@ export default function PressPage() {
             <Head
               id="bios"
               label="Bios"
-              title="Three lengths, one first sentence."
+              title="Short, medium and long."
               note="Short for a programme, medium for an introduction, long for a profile or an article."
             />
           </div>

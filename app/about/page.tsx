@@ -285,8 +285,7 @@ export default function About() {
           <figure className="m-0 flex w-full min-w-0 max-w-[540px] flex-[1_1_440px] flex-col gap-4">
             <Rings />
             <figcaption className="text-[13px] leading-normal text-warm-muted">
-              One ring for every year since I was {PROOF.startedAt}. The green rings are the milestones; the outer one is
-              this year.
+              One ring for every year since I was {PROOF.startedAt}.
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">

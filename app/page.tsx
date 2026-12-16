@@ -31,8 +31,6 @@ const WAYS = [
   { n: '03', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '/work#investing' },
 ];
 
-/** Small English number words for the ring count ("twelve"). */
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
 
 async function loadContent() {
   if (!process.env.DATABASE_URL) return { blogs: [], videos: [] };
@@ -63,7 +61,6 @@ export default async function Home() {
   const episode = featured ? splitEpisodeTitle(featured.title) : null;
 
   const d5 = VENTURES.find((v) => v.name === 'division5');
-  const ringsD5 = new Date().getFullYear() - PROOF.founded + 1;
 
   return (
     <main id="main-content">
@@ -139,8 +136,7 @@ export default async function Home() {
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_380px] flex-col gap-5">
             <Rings className="mx-auto max-w-[560px]" />
             <figcaption className="max-w-[440px] text-[14px] leading-normal text-warm-muted">
-              One ring for every year of building since I was {PROOF.startedAt}. The green rings are the milestones on
-              the right; the outer one is this year.
+              One ring for every year since I was {PROOF.startedAt}.
             </figcaption>
           </figure>
           <div className="flex min-w-0 flex-[7_1_460px] flex-col gap-10">
@@ -187,10 +183,6 @@ export default async function Home() {
                 Companies built to last.
               </h2>
             </div>
-            <p className="flex-[0_1_380px] text-[16px] leading-normal text-warm-muted">
-              Each ring is a year in business. One company has {WORDS[ringsD5] ?? ringsD5}. The other is just getting
-              started.
-            </p>
           </div>
           <div className="flex flex-wrap items-stretch gap-6">
             {VENTURES.map((v) => (
