@@ -21,7 +21,7 @@ const FOUNDER = {
 export const metadata: Metadata = createMetadata({
   title: 'Companies',
   description:
-    'division5 and divisionAI, the two companies Engjell Rraklli built in Tirana for clients abroad.',
+    'Engjell Rraklli founded division5 and divisionAI in Tirana: software engineering teams for international companies and business systems built with AI.',
   path: '/ventures',
 });
 
@@ -63,9 +63,23 @@ function SmallLabel({ children }: { children: ReactNode }) {
   return <p className="eyebrow eyebrow-muted">{children}</p>;
 }
 
-function ClosingCard({ label, title, text, href, link }: { label: string; title: string; text: string; href: string; link: string }) {
+function ClosingCard({
+  label,
+  title,
+  text,
+  href,
+  link,
+  tone,
+}: {
+  label: string;
+  title: string;
+  text: string;
+  href: string;
+  link: string;
+  tone?: 'stone';
+}) {
   return (
-    <Link href={href} className="card group flex-[1_1_440px] !gap-4 hover:border-ink">
+    <Link href={href} className={`card group flex-[1_1_440px] !gap-4 hover:border-ink ${tone === 'stone' ? '!bg-sand' : ''}`}>
       <p className="eyebrow">{label}</p>
       <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
         {title}
@@ -103,7 +117,7 @@ export default function Ventures() {
             <div><Rule /><p className="eyebrow">Companies</p></div>
             <h1 className="h-display font-semibold">Companies built to last.</h1>
             <p className="lede max-w-[720px]">
-              Two companies, both built in Tirana for clients abroad. division5 connects engineers from across the Balkans
+              Two companies, both started in Tirana for international markets. division5 connects engineers across the Balkans
               with companies in Europe and beyond. divisionAI is our R&amp;D company for AI.
             </p>
           </div>
@@ -134,7 +148,8 @@ export default function Ventures() {
       <section id="division5" className="sec-paper scroll-mt-20" aria-labelledby="division5-title">
         <div className="wrap pb-std">
           <div className="flex flex-col gap-10 border-t border-ink pt-10">
-            <div className="flex flex-col gap-5">
+            <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+            <div className="flex flex-col gap-5 lg:col-span-7">
               <p className="eyebrow">Founded May 2015 · Tirana</p>
               <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
                 <h2 id="division5-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
@@ -149,15 +164,16 @@ export default function Ventures() {
                 working in the client’s tools and on the client’s hours.
               </p>
             </div>
-            <div className="flex max-w-[760px] flex-col gap-4">
+            <div className="flex flex-col gap-4 lg:col-span-5 lg:pt-12">
               <SmallLabel>How it started</SmallLabel>
               <p className="text-body text-ink-2">
-                I started division5 at 23. It began as a game development company. When the little money I had ran out, we
-                sold software development services to keep it alive, and that became the company.
+                I started division5 at 23 as a game development company. When the money ran out, we sold software development
+                services to keep it alive, and that became the company.
               </p>
               <p className="text-body text-ink-2">
                 It became profitable within two years, and grew from there one happy client at a time.
               </p>
+            </div>
             </div>
             <Stats items={D5_STATS} cols="grid-cols-2 md:grid-cols-3 lg:grid-cols-5" />
             <div className="flex flex-col gap-5">
@@ -182,7 +198,8 @@ export default function Ventures() {
       {/* divisionAI */}
       <section id="divisionai" className="sec-sand scroll-mt-20" aria-labelledby="divisionai-title">
         <div className="wrap flex flex-col gap-10 py-std">
-          <div className="flex flex-col gap-5">
+          <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-7">
             <p className="eyebrow">Founded 2025 · Tirana</p>
             <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
               <h2 id="divisionai-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
@@ -195,16 +212,15 @@ export default function Ventures() {
             <p className="lede max-w-[760px]">
               Our R&amp;D company for AI. It builds business systems with AI agents inside them.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-x-16 gap-y-10">
-            <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+            <div className="flex flex-col gap-4 pt-4">
               <SmallLabel>What it does</SmallLabel>
-              <p className="text-body text-ink-2">
-                We build software around the way a company already works, with AI built in from the start. Agents do most of the
-                legwork, and a person still signs off on every decision that goes out.
+              <p className="max-w-[640px] text-body text-ink-2">
+                We build software around how a company already works, with AI built in from the start. Agents handle much of the
+                routine work; people keep responsibility for decisions.
               </p>
             </div>
-            <blockquote className="m-0 min-w-0 flex-[1_1_480px] border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)]">
+          </div>
+            <blockquote className="m-0 min-w-0 self-center border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)] lg:col-span-5">
               <p className="text-[clamp(24px,2.6vw,34px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
                 “The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.”
               </p>
@@ -224,15 +240,16 @@ export default function Ventures() {
       <section className="sec-paper" aria-label="More">
         <div className="wrap flex flex-wrap gap-5 py-std">
           <ClosingCard
+            tone="stone"
             label="Investing"
-            title="In 2027, division5 will back three companies."
+            title="In 2027, division5 plans to back three companies."
             text="Built in Albania or Kosovo, to sell abroad. Office space, introductions, sales help and mentoring come with the money."
-            href="/work#investing"
+            href="/invest"
             link="How to apply →"
           />
           <ClosingCard
             label="The story"
-            title="How both started, including the years I spent trying to pivot away from division5."
+            title="How both companies started."
             text="The money running out, the products that went nowhere, and learning to get out of the way."
             href="/about"
             link="Read the story →"

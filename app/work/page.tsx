@@ -45,7 +45,7 @@ const STEPS = [
 
 const TEAM_FACTS = [
   `A network of ${PROOF.networkWords} professionals across the Balkans`,
-  'Central European Time, so their hours overlap fully with teams in Europe',
+  'Engineers working on Central European time, with substantial overlap for European clients',
   'Offices in Tirana and Cologne',
   'More than 100 clients since 2015',
 ];
@@ -103,10 +103,11 @@ const WITH_THE_MONEY = [
 // "31 January 2027" from lib/invest.ts, shortened for the stat.
 const deadlineShort = FIRST_BATCH_DEADLINE.replace(/^(\d+) (\w{3})\w* (\d{4})$/, '$1 $2 $3');
 
+// No question count or response time promised (layout and copy master, 16 Dec 2026).
 const INVEST_STATS = [
-  { n: deadlineShort, t: 'The first batch closes' },
-  { n: '8', t: 'Questions, most of them one line' },
-  { n: '1 week', t: 'To hear back if it’s a fit' },
+  { n: deadlineShort, t: 'First application round closes' },
+  { n: 'Application', t: 'Short questions about your business' },
+  { n: 'Response', t: 'I’ll let you know if there’s a fit' },
 ];
 
 /** Small uppercase label used inside a section. */
@@ -199,7 +200,7 @@ export default function WorkPage() {
               Three ways to work together.
             </h1>
             <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">
-              <p>I read every message myself and usually reply within two business days.</p>
+              <p>I read every message myself.</p>
             </div>
             <nav aria-label="On this page" className="max-w-[620px]">
               <ol className="ruled">
@@ -371,8 +372,8 @@ export default function WorkPage() {
           </p>
         </blockquote>
         <p className="text-body text-ink-2">
-          In 2027 division5 will back three companies built in Albania or Kosovo to sell abroad. Early-stage founders can
-          apply too. I’m not a fund and there’s no committee: the money comes from me directly or through my companies.
+          In 2027 division5 plans to back three companies built in Albania or Kosovo to sell abroad. Early-stage founders can
+          apply too. I’m not a fund; investments come from me directly or through my companies.
         </p>
         <div className="flex flex-col gap-4">
           <Label>What I invest in</Label>

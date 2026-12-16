@@ -20,8 +20,9 @@ import { FIRST_BATCH_DEADLINE, FIRST_BATCH_DEADLINE_SQ, INVEST_PATHS, type Inves
  *   name is spelled Engjëll.
  * - Links to pages that exist only in English say so in Albanian.
  *
- * The English was rewritten 2026-12-14 to sound like his LinkedIn posts: plain,
- * first person, contractions, no one-liners. Same facts. The Albanian is unchanged.
+ * The English was rewritten 2026-12-14 to sound like his LinkedIn posts, and
+ * both languages were brought in line with the layout and copy master on
+ * 16 Dec 2026: "plans to back", no question count, no response time.
  */
 
 const strong = (t: ReactNode) => <strong className="text-[var(--ink)]">{t}</strong>;
@@ -74,7 +75,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     metaTitle: 'Angel Investing in Albania and Kosovo',
     // Under 160 characters so Google shows the whole sentence.
     metaDescription:
-      'Investment, office space and mentoring from Engjell Rraklli and division5 for B2B companies built in Albania or Kosovo for markets abroad. Three in 2027.',
+      'Backing and active support for B2B founders in Albania and Kosovo building for markets abroad. Apply for the 2027 programme.',
     crumbs: [
       { name: 'Home', url: '/' },
       { name: 'Invest', url: INVEST_PATHS.en },
@@ -96,7 +97,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         , depending on what the business needs.
       </>,
       <>
-        In 2027 division5 will back {strong('three companies')}. Early-stage founders are welcome too. If the idea is
+        In 2027 division5 plans to back {strong('three companies')}. Early-stage founders are welcome too. If the idea is
         promising, apply even if you don’t tick every box below.
       </>,
       <>Applications for the {strong(`first batch close on ${FIRST_BATCH_DEADLINE}`)}.</>,
@@ -109,15 +110,15 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     categories: [
       {
         title: 'B2B productized digital services',
-        body: 'A service sold like a product: fixed scope, fixed price, delivered the same way every time. Here’s a simple test. If your second client costs you a lot less to serve than your first, you’re productized. If every project starts from a blank page, you’re not, and that’s the first thing to fix.',
+        body: 'A service sold like a product: defined scope, defined price and a repeatable way to deliver it. If serving the second client takes much less work than serving the first, you’re moving in the right direction. If every project starts from a blank page, that’s where I’d start.',
       },
       {
         title: 'Services as software',
-        body: 'Work that used to be sold by the hour, now done mostly by software. AI does the work and people make the decisions. The customer pays for the result instead of a team, and serving the next customer costs you almost nothing. If you’re partway there, I’d like to hear from you.',
+        body: 'Work that used to be sold by the hour, now delivered mostly by software. AI handles the work and people keep the judgment. The customer pays for the result instead of a team, and serving each additional customer takes fewer resources. If you’re partway there, I’d like to hear from you.',
       },
       {
         title: 'High-ticket B2B products',
-        body: 'A product sold to other businesses at a price high enough to need a real sales conversation. The high price makes up for a small market. You don’t need a million users in a country of three million people. You need a few hundred customers who are better off because of you.',
+        body: 'A product sold to other businesses at a price high enough to need a real sales conversation. Higher-value products can support a sustainable business without mass-market adoption. You need customers who are genuinely better off because of you.',
       },
     ],
     categoriesNote:
@@ -132,24 +133,23 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         the plan.
       </>,
       <>
-        A company that sells only at home can’t grow bigger than an economy of a few million people. Customers
-        already paying abroad count a lot in your favour, because landing the first one in Berlin or Chicago is
-        the hardest step. But it’s not a condition. If you’re early and the plan makes sense, let’s talk. Getting
-        from the first customer abroad to the tenth is exactly where I can help.
+        Customers already paying abroad count in your favour. Winning that first customer can be difficult, but
+        it’s not a requirement. If you’re early and the plan makes sense, let’s talk. Getting from the first
+        customer abroad to the tenth is where I can help.
       </>,
       <>
-        Too many of Albania’s best people leave. Everything I’ve built here is meant to give them a reason to
-        stay, and investing in founders is one more way to do that.
+        I want people in Albania and Kosovo to have more choices about where they build their future. Backing
+        founders is another way I can contribute to that.
       </>,
     ],
     whyLabel: 'Why I invest',
     whyTitle: 'Backing people who build.',
     whyBody: [
       <>
-        I know what it’s like to start with little behind you. Today I can give founders some of what I had to
-        figure out on my own: experience, introductions, an office and capital.
+        I know how much there is to figure out when you start a business. Today I can offer other founders
+        experience, introductions, infrastructure and capital. I want to work with people who care about what they
+        build and how they build it.
       </>,
-      <>I want to work with ambitious people who care about what they build and how they build it.</>,
     ],
     lookLabel: 'What I look for',
     lookTitle: 'Five things that count in your favour',
@@ -157,11 +157,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
       'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
       'A founder who knows exactly what the business is stuck on',
-      'A founder who does what they say, and treats customers and their team fairly',
-      'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count a lot, and a realistic plan to reach them counts too',
+      'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count, and a realistic plan to reach them counts too',
+      'A founder who treats people fairly, takes responsibility and is honest about what isn’t working',
     ],
     lookCta: 'That’s my business. Apply',
-    lookNote: `None of these are must-haves. The application is eight questions, most of them one line. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
+    lookNote: `These are considerations, not automatic exclusions. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
     bringsTitle: 'Six things that come with the money',
     bringsIntro: (
@@ -180,7 +180,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     brings: [
       {
         title: 'Office space and infrastructure',
-        body: 'Space in our office, with everything you need to work, so your team has a proper place to build from on day one instead of kitchen tables and cafés.',
+        body: 'A place for your team to work in our office, with the infrastructure you need from day one.',
       },
       {
         title: 'Customers and the network around them',
@@ -210,7 +210,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         <Link href="/playbook" className="text-link">
           playbook
         </Link>{' '}
-        is free, and it’s the same material.
+        is free, and it covers the same approach.
       </>
     ),
     notForLabel: 'Where I’m least useful',
@@ -219,20 +219,19 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'The call is open, so none of these rules you out. But I’d rather tell you now than after you’ve spent time on an application.',
     notFor: [
       'Consumer apps. I don’t know that market well enough to help',
-      'Agencies that only bill by the hour, with no plan to productize. I’m most useful once delivery can be made repeatable',
-      'Businesses with no plan to sell beyond Albania and Kosovo. They can be good businesses, but they can only grow as big as the local market, and I can’t change that',
-      'Founders who want capital without a partner. The help is the most useful part of what I bring',
+      'Agencies that only bill by the hour, without a repeatable offer. I’m most useful when there’s an opportunity to make delivery repeatable',
+      'Businesses focused entirely on their local market. They can be excellent businesses, but helping companies sell abroad is where my experience is most relevant',
+      'Founders looking only for capital rather than an active partnership',
     ],
     applyLabel: 'Apply',
-    applyTitle: 'Eight questions, most of them one line',
+    applyTitle: 'Tell me about your business.',
     applyBody: [
       <>
         {strong(`The first batch closes on ${FIRST_BATCH_DEADLINE}.`)} I’ll still read applications that come in
         after that, and they’ll go into the next batch.
       </>,
       <>
-        I read every application myself. If it’s a fit, you’ll hear from me within a week. If it’s not, I’ll tell
-        you, so you’re not left waiting.
+        I read applications myself. I’ll let you know whether there’s a fit, rather than leave you waiting.
       </>,
       <>
         Want to go deeper first? The{' '}
@@ -248,7 +247,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
   sq: {
     metaTitle: 'Investime në sipërmarrje në Shqipëri dhe Kosovë',
     metaDescription:
-      'Investim, zyrë dhe mentorim nga Engjëll Rraklli dhe division5 për kompani B2B të ndërtuara në Shqipëri ose Kosovë për tregjet e huaja. Tri në 2027.',
+      'Investim dhe mbështetje për themeluesit e bizneseve B2B në Shqipëri dhe Kosovë që synojnë tregjet ndërkombëtare.',
     crumbs: [
       { name: 'Home', url: '/' },
       { name: 'Shqip', url: '/sq' },
@@ -260,8 +259,8 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     heroTitle: 'Mbështetje për themeluesit në Shqipëri dhe Kosovë.',
     heroLede: [
       <>
-        Investoj në shërbime B2B të standardizuara që shiten si produkte, në produkte B2B me vlerë të lartë dhe në shërbime të
-        shndërruara në softuer, të ndërtuara në {strong('Shqipëri dhe Kosovë')}.
+        Investoj në biznese B2B të ndërtuara në {strong('Shqipëri ose Kosovë')}: shërbime digjitale të standardizuara që
+        shiten si produkte, produkte B2B me vlerë të lartë dhe shërbime të shndërruara në softuer.
       </>,
       <>
         Nuk jam fond dhe nuk ka komision që vendos. Investimi vjen drejtpërdrejt nga unë ose përmes kompanive të
@@ -272,8 +271,8 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         , dhe cila prej tyre varet nga ajo që i duhet vërtet biznesit.
       </>,
       <>
-        Gjatë vitit 2027, division5 do të mbështesë {strong('tri sipërmarrje')}. Themeluesit në fazë të hershme janë
-        të mirëpritur: nëse ideja është premtuese, aplikoni edhe nëse nuk i plotësoni të gjitha kriteret më poshtë.
+        Në vitin 2027, division5 synon të mbështesë {strong('tri sipërmarrje')}. Edhe themeluesit në fillimet e tyre
+        janë të mirëpritur të aplikojnë, pavarësisht nëse i plotësojnë të gjitha kriteret më poshtë.
       </>,
       <>Aplikimet për {strong(`raundin e parë mbyllen më ${FIRST_BATCH_DEADLINE_SQ}`)}.</>,
     ],
@@ -284,16 +283,16 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     whatTitle: 'Tri lloje biznesesh',
     categories: [
       {
-        title: 'Shërbime B2B të standardizuara, që shiten si produkte',
-        body: 'Një shërbim që shitet si produkt: fushë e përcaktuar, çmim i përcaktuar, i ofruar në të njëjtën mënyrë çdo herë. Testi është i thjeshtë: nëse klienti i dytë ju kushton dukshëm më pak për t’i shërbyer se i pari, jeni të produktizuar. Nëse çdo projekt nis nga faqja e bardhë, nuk jeni, dhe kjo është gjëja e parë që ia vlen të rregullohet.',
+        title: 'Shërbime digjitale B2B të standardizuara',
+        body: 'Një shërbim që shitet si produkt: me fushë pune dhe çmim të përcaktuar, që ofrohet në mënyrë të përsëritshme. Nëse klienti i dytë kërkon shumë më pak punë se i pari, jeni në rrugën e duhur. Nëse çdo projekt nis nga e para, aty do të filloja.',
       },
       {
         title: 'Shërbime si softuer',
-        body: 'Punë që dikur shitej me orë dhe që tani e ofron kryesisht softueri: AI bën punën, njerëzit mbajnë gjykimin. Klienti blen rezultatin, jo një ekip, dhe kostoja për t’i shërbyer klientit të radhës është afër zeros. Nëse jeni diku në mes të kësaj rruge, aty ia vlen të takohemi.',
+        body: 'Punë që dikur shitej me orë dhe tani kryhet kryesisht nga softueri. AI kryen punën, ndërsa njerëzit mbajnë përgjegjësinë për vendimet. Klienti paguan për rezultatin dhe kostoja e shërbimit për klientët e radhës ulet. Nëse jeni duke bërë këtë kalim, do të doja të dëgjoja nga ju.',
       },
       {
         title: 'Produkte B2B me vlerë të lartë',
-        body: 'Diçka që u shitet bizneseve të tjera me një çmim që justifikon një bisedë të vërtetë shitjeje, jo një buton blerjeje. Çmimi i lartë ka rëndësi sepse e kompenson tregun e vogël. Nuk ju duhen një milion përdorues në një vend me tre milionë banorë; ju duhen disa qindra klientë që janë vërtet më mirë falë jush.',
+        body: 'Një produkt që u shitet bizneseve të tjera me një çmim që kërkon një bisedë të mirëfilltë shitjeje. Një produkt me vlerë të lartë mund të ndërtojë një biznes të qëndrueshëm pa pasur nevojë për një treg masiv. Ju duhen klientë që përfitojnë realisht nga ajo që ofroni.',
       },
     ],
     categoriesNote:
@@ -308,36 +307,35 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
         ende plan.
       </>,
       <>
-        Një kompani që shet vetëm brenda vendit kufizohet nga një ekonomi me disa milionë banorë. Klientët që
-        paguajnë tashmë jashtë vendit peshojnë shumë në favorin tuaj, sepse klienti i parë në Berlin apo Çikago
-        është hapi më i vështirë. Por nuk është kusht. Nëse jeni në fillim dhe plani është i besueshëm, ia vlen
-        një bisedë, dhe ta bëjmë këtë të përsëritshëm është pikërisht aty ku jam i dobishëm.
+        Klientët që paguajnë tashmë jashtë vendit janë një avantazh. Të fitosh klientin e parë jashtë mund të jetë e
+        vështirë, por nuk është kusht. Nëse jeni në fillim dhe plani është i besueshëm, ia vlen të flasim. Kalimi nga
+        klienti i parë te i dhjeti është pikërisht aty ku mund të ndihmoj.
       </>,
       <>
-        Shumë njerëz të talentuar largohen nga Shqipëria. Gjithçka që kam ndërtuar këtu synon t’u japë një arsye
-        për të qëndruar, dhe investimi te themeluesit është një mënyrë më shumë.
+        Dua që njerëzit në Shqipëri dhe Kosovë të kenë më shumë mundësi për të zgjedhur se ku e ndërtojnë të
+        ardhmen e tyre. Mbështetja e themeluesve është një mënyrë tjetër për të kontribuar.
       </>,
     ],
     whyLabel: 'Pse investoj',
     whyTitle: 'Mbështes njerëzit që ndërtojnë.',
     whyBody: [
       <>
-        E di si është të nisësh pa shumë pas krahëve. Sot mund t’u jap themeluesve disa nga gjërat që m’u desh t’i
-        zbuloja vetë: përvojë, njohje, zyrë dhe kapital.
+        E di sa shumë gjëra duhet të mësosh kur nis një biznes. Sot mund t’u ofroj themeluesve të tjerë përvojë,
+        njohje, infrastrukturë dhe kapital. Dua të punoj me njerëz që kujdesen për atë që ndërtojnë dhe mënyrën se
+        si e ndërtojnë.
       </>,
-      <>Dua të punoj me njerëz ambiciozë, që u intereson çfarë ndërtojnë dhe si e ndërtojnë.</>,
     ],
     lookLabel: 'Çfarë kërkoj',
-    lookTitle: 'Pesë gjëra që peshojnë në favorin tuaj',
+    lookTitle: 'Pesë gjëra që vlerësoj',
     lookingFor: [
       'Të ardhura, sado të vogla, ose një blerës që ka thënë po. Faza e hershme është në rregull; ajo që vlen është prova se dikush do të paguajë, jo hamendja se mund të paguajë',
       'Një shërbim që ofrohet njësoj çdo herë, ose një plan i qartë për ta arritur këtë. E njëjta gjë e shitur dy herë është gjithmonë më mirë se një projekt me porosi i shitur një herë',
       'Një themelues që e thotë ku ka ngecur biznesi pa pasur nevojë ta përgatisë përgjigjen',
-      'Një themelues që bën atë që thotë, dhe që i trajton drejt klientët dhe ekipin',
-      'Një treg përtej Shqipërisë dhe Kosovës. Klientët që paguajnë tashmë në Evropë ose SHBA peshojnë shumë në favorin tuaj, por vlen edhe një plan i besueshëm për t’i arritur',
+      'Një treg përtej Shqipërisë dhe Kosovës. Klientët që paguajnë në Evropë ose SHBA janë avantazh, por vlen edhe një plan i besueshëm për t’i arritur',
+      'Një themelues që sillet me drejtësi, merr përgjegjësi dhe flet hapur për atë që nuk funksionon',
     ],
     lookCta: 'Ky është biznesi im. Apliko',
-    lookNote: `Asnjë prej tyre nuk është kusht i detyrueshëm. Tetë pyetje, shumica me një rresht. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
+    lookNote: `Këto janë kritere orientuese, jo kushte përjashtuese. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
     bringsLabel: 'Çfarë sjell përveç parave',
     bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë',
     bringsIntro: (
@@ -354,7 +352,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     brings: [
       {
         title: 'Zyrë dhe infrastrukturë',
-        body: 'Një vend pune në zyrën tonë, me infrastrukturën përreth, që ekipi të ketë ku të ndërtojë që ditën e parë, jo nëpër kuzhina e kafene.',
+        body: 'Një vend pune në zyrën tonë, me infrastrukturën që i duhet ekipit që nga dita e parë.',
       },
       {
         title: 'Klientë dhe rrjeti përreth tyre',
@@ -392,20 +390,19 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Thirrja është e hapur, ndaj asnjë prej këtyre nuk ju përjashton. Janë rastet ku ka gjasa të ndihmoj më pak, dhe më mirë ta them tani sesa pasi të keni harxhuar kohë me aplikimin.',
     notFor: [
       'Aplikacione për konsumatorë. Do të hamendësoja, dhe ju meritoni më shumë se hamendjen time',
-      'Agjenci që faturojnë vetëm me orë, pa plan për ta standardizuar punën. Jam më i dobishëm kur ofrimi i punës mund të bëhet i përsëritshëm',
-      'Biznese pa plan për të shitur përtej Shqipërisë dhe Kosovës. Biznese të mira, por tavani është ekonomia vendase dhe unë nuk mund ta ngre për ju',
-      'Themelues që kërkojnë vetëm kapital, pa një partner. Ndihma është pjesa më e vlefshme e asaj që sjell',
+      'Agjenci që faturojnë vetëm me orë, pa një ofertë të përsëritshme. Jam më i dobishëm kur ka mundësi për të standardizuar mënyrën e ofrimit të shërbimit',
+      'Biznese që synojnë vetëm tregun vendas. Mund të jenë biznese shumë të mira, por përvoja ime lidhet kryesisht me shitjen në tregje ndërkombëtare',
+      'Themelues që kërkojnë vetëm kapital, jo një partneritet aktiv',
     ],
     applyLabel: 'Apliko',
-    applyTitle: 'Tetë pyetje, shumica me një rresht',
+    applyTitle: 'Na tregoni për biznesin tuaj.',
     applyBody: [
       <>
         {strong(`Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`)} Aplikimet që vijnë pas kësaj date lexohen
         gjithsesi dhe kalojnë në raundin e radhës.
       </>,
       <>
-        I lexoj vetë. Nëse përshtatet, do t’ju shkruaj brenda një jave, dhe nëse jo, do t’jua them, në vend që t’ju
-        lë në pritje.
+        I lexoj vetë aplikimet dhe do t’ju njoftoj nëse ka përshtatje, në vend që t’ju lë në pritje.
       </>,
       <>
         Doni të shkoni më thellë fillimisht?{' '}

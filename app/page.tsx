@@ -3,27 +3,30 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
-import { ONE_LINE } from '@/lib/bio';
 import { VENTURES } from '@/lib/ventures';
 import { INTRO_LINE, PROOF } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
 import RingsBand from '@/components/site/RingsBand';
 import BrandReveal from '@/components/site/BrandReveal';
 import { ClientLogos, Num } from '@/components/site/Blocks';
-import { yearsInBusiness } from '@/lib/site';
+import WhyBand from '@/components/site/WhyBand';
 
 /*
- * Homepage, "Build what lasts." (docs/redesign-2026-12/pages/home.html).
- * Hero, proof row, the story in rings, the founder quote, the companies,
- * notes, and the three ways to work together from /work.
+ * Homepage, "Build what lasts." Section order and copy from the layout and
+ * copy master (16 Dec 2026): signature line, portrait and introduction,
+ * evidence, the journey in rings, why I build, companies, notes, podcast,
+ * founder resources, and the three ways to work together.
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = createMetadata({
-  description: ONE_LINE,
+  title: 'Engjell Rraklli: Albanian entrepreneur and investor',
+  description:
+    'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI, building international businesses from Tirana.',
   path: '/',
+  languages: { en: '/', sq: '/sq' },
 });
 
 // The three ways to work together, as on /work.
@@ -89,35 +92,27 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Second screen: the portrait beside who he is (brand review, 16 Dec 2026). */}
+      {/* Second screen: the portrait (7) beside the introduction (5), layout and copy master 16 Dec 2026. */}
       <section id="intro" className="sec-paper scroll-mt-20" aria-label="Introduction">
-        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-10 pb-std pt-[clamp(32px,4vw,56px)]">
-          <figure className="m-0 flex w-full min-w-0 flex-[5_1_360px] flex-col gap-3.5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card">
+        <div className="wrap grid items-end gap-x-6 gap-y-10 pb-std pt-[clamp(32px,4vw,56px)] lg:grid-cols-12">
+          <figure className="m-0 flex min-w-0 flex-col gap-3.5 lg:col-span-7">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card sm:aspect-[6/5]">
               <Image
                 src="/photos/hero-portrait.jpg"
                 alt="Engjell Rraklli smiling in the podcast studio"
                 fill
                 quality={85}
-                sizes="(min-width: 1120px) 500px, 100vw"
+                sizes="(min-width: 1024px) 760px, 100vw"
                 className="object-cover"
-                style={{ objectPosition: '50% 35%' }}
+                style={{ objectPosition: '50% 30%' }}
               />
             </div>
             <figcaption className="text-[13px] leading-normal text-warm-muted">
               In the studio where I record Scaling the Unscalable.
             </figcaption>
           </figure>
-          <div className="flex min-w-0 flex-[7_1_480px] flex-col gap-8">
-            <div className="flex flex-col gap-4">
-              <p className="eyebrow">Engjell Rraklli</p>
-              <p className="text-[clamp(34px,4vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink">
-                Entrepreneur and builder.
-              </p>
-            </div>
-            <p className="max-w-[640px] text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.35] tracking-[-0.015em] text-ink-2">
-              {INTRO_LINE}
-            </p>
+          <div className="flex min-w-0 flex-col gap-8 pb-9 lg:col-span-5 lg:pl-6">
+            <p className="text-[clamp(24px,2.3vw,32px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">{INTRO_LINE}</p>
             <div className="flex flex-wrap items-center gap-6">
               <Link href="/about" className="btn btn-primary">
                 Read my story
@@ -130,71 +125,45 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Proof. The 2016 client lives here and nowhere else (a small row since 16 Dec 2026). */}
-      <section aria-label="Proof" className="sec-paper">
-        <div className="wrap flex flex-wrap gap-x-16 gap-y-12 pb-major">
-          <div className="flex min-w-0 flex-[5_1_400px] flex-col gap-4 border-t border-ink pt-7">
-            <p className="eyebrow">Track record</p>
-            <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.employedAlongTheWay}</Num>
-            <p className="max-w-[420px] text-[20px] leading-[1.45] text-ink-2">
-              People division5 has employed since 2015. {PROOF.peopleToday} work there today.
-            </p>
-          </div>
-          <dl className="flex min-w-0 flex-[7_1_460px] flex-col border-b border-ink">
+      {/* Evidence: five figures, all division5's. The 2016 client lives here and nowhere else. */}
+      <section aria-labelledby="evidence-title" className="sec-sand">
+        <div className="wrap flex flex-col gap-10 py-std">
+          <h2 id="evidence-title" className="eyebrow">
+            <span className="normal-case tracking-normal">division5</span> track record
+          </h2>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
             {[
+              { n: PROOF.employedAlongTheWay, t: `People employed by division5 since founding; ${PROOF.peopleToday} today.` },
               { n: PROOF.network, t: 'Professionals in division5’s network across the Balkans.' },
-              { n: PROOF.clients, t: 'Clients division5 has served.' },
-              { n: String(yearsInBusiness()), t: 'Years in business, since May 2015.' },
-              { n: String(PROOF.longestClientSince), t: 'Our longest client relationship began that year. It’s still going.' },
+              { n: PROOF.clients, t: `Clients served since ${PROOF.founded}.` },
+              { n: String(PROOF.founded), t: `Founded in May ${PROOF.founded}.` },
+              { n: `Since ${PROOF.longestClientSince}`, t: 'Our longest-standing client relationship.' },
             ].map((r) => (
-              <div key={r.t} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-ink py-6">
-                <dt className="flex-[0_0_170px]">
-                  <Num className="text-[clamp(52px,5vw,64px)]">{r.n}</Num>
+              <div key={r.t} className="flex min-w-0 flex-col gap-3 border-t border-ink pt-5">
+                <dt>
+                  <Num className="text-[clamp(52px,5.2vw,76px)] leading-[0.9]">{r.n}</Num>
                 </dt>
-                <dd className="min-w-0 flex-[1_1_220px] text-[18px] leading-[1.45] text-ink-2">{r.t}</dd>
+                <dd className="text-[16px] leading-[1.5] text-ink-2">{r.t}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* The story in rings, closed by the founder quote. */}
+      {/* Personal journey on warm white: the timeline beside the master rings, closed by the founder quote. */}
       <RingsBand
         id="story"
+        tone="light"
         label="The story"
         title="One ring at a time."
-        intro="From the first year, the only way to stay in business was to deliver. Every year had to be earned."
+        intro={`Every year had to be earned. I started testing business ideas at ${PROOF.startedAt}, and learned how to keep a company going by delivering work people would pay for.`}
         link={{ href: '/about', label: 'Read the full story →' }}
       />
 
-      {/* Why I build: the purpose, between the story and the companies (brand review, 16 Dec 2026). */}
-      <section id="why" className="sec-sand" aria-labelledby="why-title">
-        <div className="wrap grid gap-x-16 gap-y-8 py-major md:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
-          <div className="flex flex-col gap-5">
-            <p className="eyebrow">Why I build</p>
-            <h2 id="why-title" className="h-big">
-              You shouldn’t have to leave to build something great.
-            </h2>
-          </div>
-          <div className="flex flex-col gap-6 text-body text-ink-2 md:pt-12">
-            <p>
-              Too many talented people leave Albania because the career or the company they want seems possible only
-              somewhere else. I want more people here to have the choice to build the work and the life they want without
-              leaving home.
-            </p>
-            <p>
-              A lot of people here believe success is given, through the right connections. Everything I build is meant to
-              show that it can be earned.
-            </p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2">
-              <Arrow href="/building-in-albania">How to build a profitable company in Albania →</Arrow>
-              <Arrow href="/invest">How I back founders →</Arrow>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Purpose: the pine statement (layout and copy master). */}
+      <WhyBand link={{ href: '/building-in-albania', label: 'Read the guide →' }} />
 
-      {/* Companies: ruled rows, the founding year in Bebas. */}
+      {/* Companies: two equal panels, then the client logos. */}
       <section id="companies" className="sec-paper" aria-labelledby="companies-title">
         <div className="wrap flex flex-col gap-12 py-major">
           <div className="flex flex-col gap-5">
@@ -203,11 +172,11 @@ export default async function Home() {
               Companies built to last.
             </h2>
           </div>
-          <ul className="border-b border-stone">
+          <ul className="grid gap-6 md:grid-cols-2">
             {VENTURES.map((v) => (
-              <li key={v.name} className="grid grid-cols-1 items-baseline gap-x-10 gap-y-3 border-t border-stone py-8 md:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto]">
-                <h3 className="text-[clamp(28px,2.6vw,36px)] font-semibold leading-[1.1] tracking-[-0.02em]">{v.name}</h3>
-                <div className="flex flex-col gap-3">
+              <li key={v.name} className="flex flex-col justify-between gap-10 rounded-card border border-stone bg-card p-[clamp(24px,3vw,40px)]">
+                <div className="flex flex-col gap-4">
+                  <h3 className="text-[clamp(28px,2.6vw,36px)] font-semibold leading-[1.1] tracking-[-0.02em]">{v.name}</h3>
                   <p className="text-body text-ink-2">{v.name === 'divisionAI' ? 'Our R&D company for AI.' : v.description}</p>
                   {v === d5 && (
                     <p className="text-[15px] leading-normal text-ink">
@@ -218,9 +187,9 @@ export default async function Home() {
                     Visit {v.name} ↗
                   </Arrow>
                 </div>
-                <p className="flex flex-col md:items-end">
+                <p className="flex items-baseline gap-3 border-t border-stone pt-5">
                   <Num className="text-[44px] leading-none !text-forest">{v.since}</Num>
-                  <span className="mt-1 text-[13px] text-warm-muted">Founded{v === d5 ? ' · Tirana' : ''}</span>
+                  <span className="text-[13px] text-warm-muted">Founded{v === d5 ? ' · Tirana' : ''}</span>
                 </p>
               </li>
             ))}
@@ -232,7 +201,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Notes: the latest three essays in ruled columns, then the podcast. */}
+      {/* Latest writing: the three newest essays, text first. */}
       <section id="notes" className="sec-paper border-t border-stone" aria-labelledby="notes-title">
         <div className="wrap flex flex-col gap-12 py-major">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -245,7 +214,7 @@ export default async function Home() {
             <Arrow href="/journal">All essays →</Arrow>
           </div>
           {latest.length > 0 && (
-            <ul className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+            <ul className="grid gap-x-6 gap-y-10 md:grid-cols-3">
               {latest.map((b) => (
                 <li key={b.id} className="flex flex-col gap-3 border-t border-stone pt-6">
                   <p className="eyebrow eyebrow-muted">{b.category || 'Essay'}</p>
@@ -259,40 +228,73 @@ export default async function Home() {
               ))}
             </ul>
           )}
-          <article className="flex flex-wrap overflow-hidden rounded-card bg-sand">
-            <div className="relative aspect-[4/3] w-full min-w-0 flex-[1_1_320px] md:max-w-[420px]">
-              <Image
-                src="/photos/podcast.jpg"
-                alt="Engjell Rraklli laughing at the microphone in the podcast studio"
-                fill
-                quality={85}
-                sizes="(min-width: 768px) 420px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '50% 30%' }}
-              />
+        </div>
+      </section>
+
+      {/* Podcast: 5:7, the recording photo beside the show. */}
+      <section id="podcast" className="sec-paper" aria-labelledby="podcast-title">
+        <div className="wrap grid items-center gap-x-6 gap-y-8 pb-major lg:grid-cols-12">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card lg:col-span-5">
+            <Image
+              src="/photos/podcast.jpg"
+              alt="Engjell Rraklli laughing at the microphone in the podcast studio"
+              fill
+              quality={85}
+              sizes="(min-width: 1024px) 540px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: '50% 30%' }}
+            />
+          </div>
+          <div className="flex flex-col gap-5 lg:col-span-7 lg:pl-10">
+            <p className="eyebrow">Podcast · Scaling the Unscalable</p>
+            <h2 id="podcast-title" className="max-w-[640px] text-[clamp(28px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.02em]">
+              Conversations with European service-company founders and CTOs about turning services into products.
+            </h2>
+            {episode && featured && (
+              <p className="text-[16px] text-ink-2">
+                Latest:{' '}
+                <a
+                  href={`https://www.youtube.com/watch?v=${featured.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-forest"
+                >
+                  {episode.title}
+                  {episode.guest ? `, with ${episode.guest}` : ''} ↗
+                </a>
+              </p>
+            )}
+            <Arrow href="/podcast">All episodes →</Arrow>
+          </div>
+        </div>
+      </section>
+
+      {/* Practical founder resources: the guide and the playbook. */}
+      <section id="founders" className="sec-sand" aria-labelledby="founders-title">
+        <div className="wrap grid gap-x-6 gap-y-8 py-std lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <p className="eyebrow">For founders</p>
+            <h2 id="founders-title" className="h-section">
+              Practical help for building a business.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-6 lg:col-span-6 lg:pt-10">
+            <p className="text-body text-ink-2">
+              I’m writing a guide to building a profitable company in Albania, and a free playbook for founders who want to make
+              their services easier to scale.
+            </p>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <Arrow href="/building-in-albania">Read the guide →</Arrow>
+              <Arrow href="/playbook">Get the playbook →</Arrow>
             </div>
-            <div className="flex min-w-0 flex-[1_1_360px] flex-col justify-center gap-4 px-[clamp(24px,3vw,48px)] py-9">
-              <p className="eyebrow eyebrow-muted">Podcast · Scaling the Unscalable</p>
-              <h3 className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">
-                {episode?.title ?? 'Conversations with founders about the parts of a business that don’t scale.'}
-              </h3>
-              {episode?.guest && <p className="text-[16px] text-ink-2">{episode.guest}</p>}
-              {featured ? (
-                <Arrow href={`https://www.youtube.com/watch?v=${featured.videoId}`} external>
-                  Listen to the episode →
-                </Arrow>
-              ) : (
-                <Arrow href="/podcast">All episodes →</Arrow>
-              )}
-            </div>
-          </article>
+          </div>
         </div>
       </section>
 
       {/* Work with me: the three ways from /work */}
       <section id="work" className="sec-paper" aria-labelledby="work-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 pb-major">
-          <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10 border-t border-ink pt-10">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-major">
+          <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Work with me</p>
               <h2 id="work-title" className="h-big">

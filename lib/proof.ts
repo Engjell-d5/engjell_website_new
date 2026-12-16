@@ -34,25 +34,27 @@ export const PROOF = {
  * /about, the homepage introduces the whole person.
  */
 export const INTRO_LINE =
-  'I build companies from Albania, back founders who want to build their own, and share what I learn along the way.';
+  'I build businesses from Albania, back founders and share what I learn along the way. I started division5 in Tirana in 2015, one client at a time.';
 
 /** The origin line, for the story page and long bios only. */
 export const ORIGIN_LINE =
-  'I started in Tirana with no outside money and no connections, and built division5 one happy client at a time.';
+  'I started in Tirana with no connections, and built division5 one happy client at a time.';
 
 /** The founder quote, signed. Homepage and story page. */
 export const FOUNDER_QUOTE =
   'One happy client at a time started as the only way I could build. Eleven years later, it’s the only way I want to.';
 
-/** Timeline from 21 to today (homepage). The story page adds divisionAI. */
+/**
+ * Timeline from 21 to today (homepage and story page, layout and copy master
+ * 16 Dec 2026). The numbers live in the proof row above it, so "Today" says
+ * what the work is now.
+ */
 export const TIMELINE = [
   { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
   { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
-  {
-    when: 'Today',
-    what: `${PROOF.peopleToday} people today, a network of ${PROOF.network} professionals in the Balkans, ${PROOF.clients} clients served and ${PROOF.employedAlongTheWay} people employed along the way.`,
-  },
+  { when: '2025', what: 'Founded divisionAI.' },
+  { when: 'Today', what: 'Building companies, sharing lessons and preparing to back other founders.' },
 ];
 
 /** Some of the companies division5 works with (logos from division5.co). */

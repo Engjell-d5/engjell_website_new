@@ -47,7 +47,7 @@ const THEMES = [
       {
         slug: 'challenges-running-a-service-based-business',
         title: 'Challenges running a service-based business',
-        line: 'Starting at 23 with no money, no connections and no experience.',
+        line: 'Starting at 23 without a network or experience.',
       },
     ],
   },
@@ -128,7 +128,7 @@ export async function generateMetadata(
   return createMetadata({
     title: page > 1 ? `Notes, Page ${page}` : 'Notes',
     description:
-      'Essays by Engjell Rraklli on running a service business, leading people and building a company in Albania, written from what happened at division5.',
+      'Notes by Engjell Rraklli on building service businesses, leading people, principles and creating opportunities from Albania.',
     path: page > 1 ? `/journal?page=${page}` : '/journal',
   });
 }
@@ -220,8 +220,8 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
             <div><Rule /><p className="eyebrow">Notes</p></div>
             <h1 className="h-display font-semibold">Notes on building what lasts.</h1>
             <p className="lede max-w-[640px]">
-              Essays on running a service business, leading people and building a company in Albania. Written from what
-              happened at division5, including the mistakes.
+              Essays on building businesses, leading people and building from Albania. I write from experience, including the
+              things I got wrong, and about the principles behind the decisions.
             </p>
           </div>
         </div>
@@ -291,7 +291,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
           {/* The guide */}
           <section className="sec-paper" aria-labelledby="guide-title">
             <div className="wrap pb-std">
-              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card border border-stone bg-card p-[clamp(28px,4.5vw,56px)]">
+              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card bg-sand p-[clamp(28px,4.5vw,56px)]">
                 <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
                   <p className="eyebrow">The guide · Being written</p>
                   <h2 id="guide-title" className="h-section">
@@ -349,7 +349,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
       </section>
 
       {/* Subscribe */}
-      <section className="sec-paper" aria-labelledby="subscribe-title">
+      <section className="sec-sand" aria-labelledby="subscribe-title">
         <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
             <p className="eyebrow">By email</p>
@@ -364,15 +364,15 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
         </div>
       </section>
 
-      {/* The podcast: the show's tagline and one button. */}
-      <section className="sec-sand" aria-labelledby="podcast">
+      {/* The podcast: the show's tagline and one button, on pine after the stone newsletter. */}
+      <section className="sec-forest" aria-labelledby="podcast">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
             <p className="eyebrow">Podcast · Scaling the Unscalable</p>
-            <h2 id="podcast" className="h-section">
+            <h2 id="podcast" className="h-section !text-paper">
               Services don’t scale. Or so we’ve been told.
             </h2>
-            {latest && episode && <p className="text-body text-ink-2">Latest episode: {episode.title}</p>}
+            {latest && episode && <p className="text-body text-forest-mint">Latest episode: {episode.title}</p>}
           </div>
           <Link href="/podcast" className="btn btn-primary">
             Explore the podcast

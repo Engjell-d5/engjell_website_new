@@ -72,6 +72,8 @@ export function ringPaths(years: number[]): { year: number; d: string }[] {
 const VARIANTS = {
   /** For pine fields: hairlines, a lighter outer ring and 2015 in tangerine. */
   signature: { stroke: '#8EAFA7', outer: '#CBD9D5', highlight: '#FF924F', pith: '#CBD9D5' },
+  /** Signature on warm white: pine hairlines, 2015 in pine (tangerine stays on pine fields). */
+  signatureLight: { stroke: '#AFC6C0', outer: '#7FA39A', highlight: '#075143', pith: '#AFC6C0' },
   /** For warm white. */
   understatedLight: { stroke: '#D5E0DC', outer: null, highlight: null, pith: '#D5E0DC' },
   /** For pine fields, quieter than the signature. */
@@ -115,7 +117,7 @@ export default function Rings({
   const aria =
     label ??
     (v.highlight
-      ? `Growth rings, one for every year since ${FIRST_YEAR}; ${FOUNDED}, the year division5 was founded, in tangerine.`
+      ? `Growth rings, one for every year since ${FIRST_YEAR}; ${FOUNDED}, the year division5 was founded, highlighted.`
       : `Growth rings, one for every year since ${FIRST_YEAR}.`);
 
   return (

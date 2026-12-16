@@ -45,9 +45,10 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
 // Three destinations and one action (docs/redesign-2026-12/pages/*.html).
 // `match` keeps the right item lit on the pages that sit under it.
 // `sq` is the label on the Albanian pages (/sq/...), where Story points to
-// the Albanian story, /sq. The other items have no Albanian page yet.
+// the journey on the Albanian home, /sq#historia. The other items have no
+// Albanian page yet.
 const NAV: { href: string; label: string; sq: string; sqHref?: string; match: string[] }[] = [
-  { href: '/about', label: 'Story', sq: 'Historia', sqHref: '/sq', match: ['/about', '/sq'] },
+  { href: '/about', label: 'Story', sq: 'Historia', sqHref: '/sq#historia', match: ['/about'] },
   { href: '/ventures', label: 'Companies', sq: 'Kompanitë', match: ['/ventures'] },
   { href: '/journal', label: 'Notes', sq: 'Shkrime', match: ['/journal', '/podcast', '/building-in-albania', '/playbook'] },
 ];

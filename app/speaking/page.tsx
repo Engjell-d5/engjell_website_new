@@ -13,7 +13,7 @@ import {
   SPEAKING_CREDITS,
   FORMATS,
   HOSTED_EPISODES,
-  DECLINES,
+  FIT,
   JURY_AND_MENTORING,
   GUEST_APPEARANCES,
 } from '@/lib/speaking';
@@ -116,13 +116,13 @@ export default function Speaking() {
       >
         <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
           <p>
-            I’ve spent {yearsOfBuilding()} years building a tech company in Albania. There are enough people predicting what will happen. I’d rather tell you what happened at
-            division5, what it cost us, and what went wrong.
+            I’ve spent {yearsOfBuilding()} years building a tech company in Albania. There are enough people predicting what will
+            happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
           </p>
           <p>
             division5 became profitable within two years, has employed more than 500 people and has worked with more than
-            100 clients. In the last year we also automated more than 85% of how it runs, and a person still signs off on
-            the work. Ask me about the parts that went badly too.
+            100 clients. We’ve also been automating our operations, while keeping people responsible for decisions. Ask me
+            about the parts that went badly too.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
@@ -269,13 +269,13 @@ export default function Speaking() {
         </div>
       </Section>
 
-      {/* Refusing work is the most credible thing an offer page does. */}
-      <section id="declines" className="sec-paper scroll-mt-20" aria-labelledby="declines-title">
+      {/* Where a talk fits best (was "What I turn down"). */}
+      <section id="fit" className="sec-paper scroll-mt-20" aria-labelledby="fit-title">
         <div className="wrap py-std">
           <div className="flex flex-col gap-10">
-            <Head id="declines" label="What I turn down" title="Saying no saves us both a call." />
+            <Head id="fit" label="Speaking fit" title="Where I can add the most value." />
             <ul className="grid gap-x-12 md:grid-cols-2">
-              {DECLINES.map((d) => (
+              {FIT.map((d) => (
                 <li key={d} className="border-t border-stone py-5 text-body text-ink">
                   {d}
                 </li>

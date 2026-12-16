@@ -40,7 +40,7 @@ export const TALKS: Talk[] = [
       'What it takes to build a lasting tech business from Albania without venture capital, where cash flow matters more than funding announcements.',
     audience: 'Founders and ecosystem builders in emerging tech markets',
     takeaways: [
-      'Why having no outside money forces better unit economics',
+      'What building without outside funding taught me about unit economics',
       'Hiring and keeping senior engineers outside the big tech hubs',
       'What ecosystems like ours need more of, and what they already have too much of',
     ],
@@ -53,14 +53,15 @@ export const TALKS: Talk[] = [
     // put AI agents into a real business".
     // The deck's closing slide, asked as a question on purpose: no 10x figure
     // has been confirmed, so this must not become a "we 10x'd" claim.
-    title: 'Will AI 10x your business?',
-    // Abstracts and takeaways rewritten 2026-12-14 in his LinkedIn voice. The
-    // titles are unchanged: they may also be on Sessionize and in programmes.
+    // Booking title from the layout and copy master (16 Dec 2026). The BNA
+    // stage credit below keeps the title he gave it, "Will AI 10x your
+    // business?", and so may Sessionize.
+    title: 'What it actually takes to automate a business',
     abstract:
-      'How division5 went from people running every process to more than 85% automated in a year. Plus the four steps any business can follow: list your processes, put the data in one place, build software on it, then add agents and automated workflows.',
+      'How division5 went from people running every process to introducing agents and automated workflows. We cover the order that worked: map processes, consolidate data, build the software, then introduce agents and workflows.',
     audience: 'Business owners and managers, technical or not',
     takeaways: [
-      'The four steps behind every process change, and how AI cut each cycle from months to weeks',
+      'How we changed processes and what AI helped us do faster',
       'The order that works: data in one place first, agents last',
       'Why it’s hard: keeping costs down, trusting an agent to act for you, and knowing when you have too much AI, or too little',
     ],
@@ -294,7 +295,7 @@ export const FORMATS = [
   },
   {
     name: 'Panel',
-    detail: 'I’ll say what I think, even when the rest of the panel doesn’t agree.',
+    detail: 'I enjoy conversations where different perspectives are genuinely explored.',
   },
   {
     name: 'Workshop',
@@ -311,9 +312,10 @@ export const FORMATS = [
  * their own programme, site and show notes. Making somebody ask for a shorter
  * version is a small piece of friction that costs bookings.
  */
-export const DECLINES = [
-  'Predictions. I talk about what I’ve done myself',
-  'Tool roundups and vendor comparisons. I’m not a good judge, and I have a conflict of interest',
-  'Panels where everyone agrees. I’d rather we disagree on stage',
-  'Anything where I’d have to pretend a project went smoothly',
+/** Where a talk fits best, framed positively (layout and copy master, 16 Dec 2026; was "What I turn down"). */
+export const FIT = [
+  'Firsthand experience rather than predictions: I prefer talking about things I’ve actually done.',
+  'Business decisions rather than vendor rankings; I have a conflict of interest when comparing tools.',
+  'Conversations where people genuinely explore different perspectives.',
+  'Honest accounts of the work, including mistakes.',
 ];

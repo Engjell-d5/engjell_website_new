@@ -105,22 +105,24 @@ export default function BuildingInAlbania() {
             <div><Rule /><p className="eyebrow">The guide · Building in Albania</p></div>
             <h1 className="h-display font-semibold">How to build a profitable company in Albania.</h1>
           </div>
-          <div className="mt-[clamp(32px,4vw,48px)] flex flex-wrap items-start gap-x-16 gap-y-10">
-            <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-              <p className="lede max-w-[680px]">
-                A practical guide from eleven years of building division5 in Tirana, starting with no connections. Written for
-                founders in Albania, Kosovo and the diaspora.
-              </p>
-              <p className="text-[15px] text-warm-muted">By Engjell Rraklli · Being written, one chapter at a time</p>
-            </div>
-            <aside className="min-w-0 flex-[1_1_340px] border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)]">
-              <p className="eyebrow eyebrow-muted">In short</p>
-              <p className="mt-4 text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
-                Sell a service people pay for, to clients who can pay, and stay profitable while you learn. Everything else
-                can wait.
-              </p>
-            </aside>
+          <div className="mt-[clamp(32px,4vw,48px)] flex max-w-[760px] flex-col gap-6">
+            <p className="lede">
+              A practical guide from eleven years of building division5 in Tirana. Written for founders in Albania, Kosovo
+              and the diaspora.
+            </p>
+            <p className="text-[15px] text-warm-muted">By Engjell Rraklli · Being written, one chapter at a time</p>
           </div>
+        </div>
+      </section>
+
+      {/* In short: the whole guide in one sentence, on the pine signature band */}
+      <section aria-labelledby="in-short" className="sec-forest">
+        <div className="wrap flex flex-col gap-6 py-std">
+          <div><Rule /><p id="in-short" className="eyebrow">In short</p></div>
+          <p className="max-w-[1000px] text-[clamp(28px,3.4vw,46px)] font-semibold leading-[1.2] tracking-[-0.03em] text-paper">
+            Sell a service people pay for, to clients who can pay, and stay profitable while you learn. Everything else
+            can wait.
+          </p>
         </div>
       </section>
 
@@ -189,7 +191,7 @@ export default function BuildingInAlbania() {
               anything.
             </p>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2">
             {GROUPS.map((g) => (
               <li key={g.title} className="flex flex-col gap-3 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
                 <p className="flex items-baseline justify-between gap-4">
@@ -213,7 +215,7 @@ export default function BuildingInAlbania() {
               Building in Albania or Kosovo, to sell abroad?
             </h3>
             <p className="text-body text-ink-2">
-              In 2027, division5 will back three companies. The first batch closes on 31 January 2027.
+              In 2027, division5 plans to back three companies. The first batch closes on 31 January 2027.
             </p>
             <span className="link-rule mt-auto">How to apply →</span>
           </Link>

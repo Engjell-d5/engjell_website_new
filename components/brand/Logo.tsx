@@ -24,6 +24,8 @@ export const MONOGRAM_RATIO = 113 / 100;
 
 const TONES = {
   ink: '#242424',
+  /** Brand book Ink, for single-colour print and stamps only (press kit download). */
+  printInk: '#111110',
   forest: '#075143',
   paper: '#FCFBF9',
   current: 'currentColor',

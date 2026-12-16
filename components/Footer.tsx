@@ -23,7 +23,7 @@ const COLUMNS_SQ: Column[] = [
   {
     title: 'Faqja',
     links: [
-      { href: '/sq', label: 'Historia' },
+      { href: '/sq#historia', label: 'Historia' },
       { href: '/ventures', label: 'Kompanitë' },
       { href: '/journal', label: 'Shkrime' },
       { href: '/podcast', label: 'Podcast' },

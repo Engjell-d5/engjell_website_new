@@ -21,36 +21,34 @@ export type PersonalValue = {
   description: string;
 };
 
-// Rewritten 16 Dec 2026 after the brand review: his principles (fair,
-// independent, persistent, good to people) rather than business lessons.
-// The words come from his own brand-brief answers ("doing what's right is
-// not negotiable, even if it backfires", "I don't owe anyone anything",
-// "business must be just to its people"). Discipline and patience now live
-// in the essays.
+// Rewritten 16 Dec 2026 from the layout and copy master: four principles
+// with one-word names. The words are his own from the brand brief where we
+// have them ("doing what's right is not negotiable, even if it backfires",
+// "free and in control, I don't owe anyone anything").
 export const VALUES: readonly PersonalValue[] = [
   {
-    name: 'Do what’s right.',
+    name: 'Fairness',
     icon: 'ShieldCheck',
     description:
-      'Doing what’s right is not negotiable, even when it backfires. Success means little if I have to give up what I believe in to get it.',
+      'Doing what’s right is not negotiable, even when it backfires. I don’t want success to come at the expense of the way I treat people.',
   },
   {
-    name: 'Stay independent.',
+    name: 'Independence',
     icon: 'Mountain',
     description:
-      'division5 grew without outside money, and I don’t owe anyone anything. I want the people around me to have more of that freedom too.',
+      'For me, independence is the freedom to choose what to build, how to build it and who to build it with. I don’t owe anyone anything.',
   },
   {
-    name: 'Stay persistent.',
+    name: 'Persistence',
     icon: 'Hourglass',
     description:
-      'I’ve failed more often than I’ve succeeded. Nine businesses didn’t make it, and I tried game development more than once. What lasted was what I kept working on.',
+      'Nine other businesses failed along the way. I learned to stay with the work long enough to understand what actually needed to change.',
   },
   {
-    name: 'Treat people well.',
+    name: 'Kindness',
     icon: 'Heart',
     description:
-      'A business has to be fair to the people who build it. How we treat them says more about us than anything we achieve.',
+      'Treat people well because it’s the right thing to do. Trust is something you earn over time.',
   },
 ] as const;
 

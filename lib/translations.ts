@@ -11,7 +11,8 @@ export const SQ_ESSAY_SLUGS = [
 ] as const;
 
 const PAIRS: { en: string; sq: string }[] = [
-  { en: '/about', sq: '/sq' },
+  // /sq is the Albanian home (layout and copy master, 16 Dec 2026).
+  { en: '/', sq: '/sq' },
   // The English founder questions live on the guide now (/founder-questions
   // redirects there), so the switch pairs the guide with the Albanian
   // questions and never lands on a redirect. The AI guides are retired.

@@ -76,7 +76,7 @@ export async function GET() {
     '## Shqip (Albanian)',
     `> ${SQ_ONE_LINE}`,
     '',
-    line('Rreth meje', '/sq', 'historia, ekspertiza dhe biografitë në shqip.'),
+    line('Faqja kryesore', '/sq', 'historia, kompanitë, parimet dhe biografitë në shqip.'),
     line('Investim angel', '/sq/investim', 'thirrja e division5 për tri sipërmarrje B2B nga Shqipëria dhe Kosova në 2027, me investim, zyrë, mentorim dhe ndihmë në marketing e shitje; edhe për themelues në fazë të hershme.'),
     ...SQ_ESSAYS.map((e) => line(e.title, `/sq/shkrime/${e.slug}`, e.description)),
     '',

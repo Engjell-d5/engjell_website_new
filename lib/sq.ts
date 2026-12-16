@@ -15,24 +15,37 @@
 import { PROOF } from '@/lib/proof';
 import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 
-// Mirrors ONE_LINE and BIOS in lib/bio.ts (rewritten after the brand review,
-// 16 Dec 2026): the whole person first, no AI positioning.
+// Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are the layout and copy
+// master's Albanian text (16 Dec 2026), shared with the press kit.
 export const SQ_ONE_LINE =
-  'Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI, dy kompani të ndërtuara në Tiranë për klientë jashtë vendit.';
+  'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI dhe drejtues i podcastit Scaling the Unscalable.';
 
 export const SQ_BIOS = {
-  short: `${SQ_ONE_LINE} Mbështet themelues në Shqipëri dhe Kosovë dhe drejton podcastin Scaling the Unscalable.`,
-  medium: `${SQ_ONE_LINE} Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare, dhe e bëri fitimprurëse brenda dy vjetësh. Që atëherë kompania ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve, dhe sot punëson mbi 50 njerëz. Puna e tij synon kompani që zgjasin, mbështetjen e themeluesve dhe më shumë mundësi për njerëzit në Shqipëri që ta ndërtojnë karrierën në vendin e tyre. Drejton podcastin Scaling the Unscalable.`,
+  short:
+    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5 dhe divisionAI dhe drejton podcastin Scaling the Unscalable.',
+  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Ai ndërton biznese për tregjet ndërkombëtare, mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
 };
 
-// The same chapters as /about. The fifth English chapter, why Albania, is the
-// "Pse ndërtoj këtu" section further down /sq.
+/** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts. */
+export const SQ_INTRO_LINE = `Ndërtoj biznese nga Shqipëria, mbështes themelues të tjerë dhe ndaj atë që mësoj gjatë rrugës. E nisa division5 në Tiranë në vitin ${PROOF.founded}, klient pas klienti.`;
+
+/** The /sq journey; mirrors TIMELINE in lib/proof.ts, with the game studio from the master. */
+export const SQ_TIMELINE = [
+  { when: `${PROOF.startedAt} vjeç`, what: 'Nisa të provoja ide biznesi.' },
+  { when: `${PROOF.foundedAt} vjeç · ${PROOF.founded}`, what: 'Themelova division5 në Tiranë, fillimisht si studio lojërash.' },
+  { when: `${PROOF.profitableAt} vjeç`, what: 'Kur mbaruan paratë, kaluam te shërbimet e zhvillimit të softuerit, dhe kompania u bë fitimprurëse.' },
+  { when: '2025', what: 'Themelova divisionAI për të ndërtuar sisteme rreth mënyrës si punojmë.' },
+  { when: 'Sot', what: 'Ndërtoj kompani, ndaj atë që mësoj dhe përgatitem të mbështes themelues të tjerë.' },
+];
+
+// The /about chapters in Albanian. /sq became the Albanian home in the layout
+// and copy master and no longer shows them; kept for an Albanian story page.
 export const SQ_CHAPTERS = [
   {
     when: `${PROOF.founded} · në moshën ${PROOF.foundedAt}`,
-    title: 'Pa para, pa rrjet, pa plan B',
+    title: 'Kur mbaruan paratë',
     body: [
-      'Themelova division5 në moshën 23 vjeç, si kompani që zhvillonte lojëra. Nuk kisha lidhje, referenca, përvojë, dhe kisha shumë pak para.',
+      'Themelova division5 në moshën 23 vjeç, si kompani që zhvillonte lojëra. Nuk kisha lidhje, referenca as përvojë.',
       'Plani zgjati derisa mbaruan ato para, gjë që nuk vonoi shumë. E vetmja mënyrë për ta mbajtur kompaninë gjallë ishte të shisnim shërbime zhvillimi software-i, ndaj këtë bëmë.',
     ],
   },
@@ -58,7 +71,7 @@ export const SQ_CHAPTERS = [
     body: [
       `division5 lidh inxhinierë nga i gjithë Ballkani me kompani në Evropë e më gjerë. Sot punëson mbi 50 njerëz dhe ka një rrjet me mbi ${PROOF.networkSq.replace('+', '')} profesionistë në Ballkan.`,
       'Në 2025 nisa divisionAI për të ndërtuar software rreth mënyrës si punojmë. Sot division5 punon mbi një sistem të vetin.',
-      'Koha ime shkon te tri gjëra: kompanitë, themeluesit që division5 do të mbështesë nga 2027, dhe shkrimi i asaj që kam mësuar, që themeluesi i radhës këtu të nisë më përpara se unë.',
+      'Koha ime shkon te tri gjëra: kompanitë, themeluesit që division5 planifikon të mbështesë nga 2027, dhe shkrimi i asaj që kam mësuar, që themeluesi i radhës këtu të nisë më përpara se unë.',
     ],
   },
 ];
@@ -152,7 +165,7 @@ export const SQ_EXPERTISE = [
   },
   {
     name: 'Mbështetja e themeluesve',
-    body: 'Nga 2027, division5 do të mbështesë tri kompani të ndërtuara në Shqipëri ose Kosovë që shesin jashtë vendit, me zyrë, marketing dhe shitje, mentorim dhe financim.',
+    body: 'Në 2027, division5 planifikon të mbështesë tri kompani të ndërtuara në Shqipëri ose Kosovë që shesin jashtë vendit, me zyrë, marketing dhe shitje, mentorim dhe financim.',
     link: { href: '/sq/investim', label: 'Investime në sipërmarrje' },
   },
   {
@@ -167,23 +180,23 @@ export const SQ_EXPERTISE = [
   },
 ];
 
-/** Same order and meaning as lib/values.ts (rewritten 16 Dec 2026 after the brand review). */
+/** Same order and meaning as lib/values.ts, under the master's Albanian names (16 Dec 2026). */
 export const SQ_VALUES = [
   {
-    name: 'Bëj atë që është e drejtë.',
-    description: 'Të bësh atë që është e drejtë nuk negociohet, edhe kur të kthehet kundër. Suksesi vlen pak nëse duhet të heq dorë nga ajo që besoj për ta arritur.',
+    name: 'Drejtësia',
+    description: 'Të bësh atë që është e drejtë nuk negociohet, edhe kur të kthehet kundër. Nuk dua që suksesi të vijë në kurriz të mënyrës si i trajtoj njerëzit.',
   },
   {
-    name: 'Mbetu i pavarur.',
-    description: 'division5 u rrit pa para nga jashtë, dhe nuk i detyrohem askujt asgjë. Dua që edhe njerëzit përreth meje ta kenë më shumë këtë liri.',
+    name: 'Pavarësia',
+    description: 'Për mua, pavarësia është liria të zgjedh çfarë ndërtoj, si e ndërtoj dhe me kë. Nuk i detyrohem askujt asgjë.',
   },
   {
-    name: 'Mos u dorëzo.',
-    description: 'Kam dështuar më shpesh sesa ia kam dalë. Nëntë biznese nuk ecën, dhe lojërat i provova më shumë se një herë. Ajo që zgjati ishte ajo mbi të cilën vazhdova të punoja.',
+    name: 'Këmbëngulja',
+    description: 'Nëntë biznese të tjera dështuan gjatë rrugës. Mësova të qëndroj me punën mjaftueshëm gjatë për të kuptuar çfarë duhej ndryshuar vërtet.',
   },
   {
-    name: 'Trajtoji mirë njerëzit.',
-    description: 'Një biznes duhet të jetë i drejtë me njerëzit që e ndërtojnë. Si i trajtojmë ata thotë më shumë për ne se çdo gjë që arrijmë.',
+    name: 'Mirësia',
+    description: 'Trajtoji mirë njerëzit, sepse kjo është e drejtë. Besimi fitohet me kohë.',
   },
 ];
 

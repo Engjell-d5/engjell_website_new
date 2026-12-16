@@ -18,7 +18,7 @@ import { PROOF } from '@/lib/proof';
 export const metadata: Metadata = createMetadata({
   title: 'Press kit',
   description:
-    'Press kit for Engjell Rraklli, Albanian entrepreneur and founder of division5: one-line introduction, fact sheet, bios in three lengths, photos and the ER monogram.',
+    'Press kit for Engjell Rraklli, Albanian entrepreneur, investor and founder of division5 and divisionAI: biographies, high-resolution photography and the ER mark.',
   path: '/press',
 });
 
@@ -68,9 +68,9 @@ const PHOTOS = [
 
 const MARKS: { tone: LogoTone; bg: string; caption: string; file: string }[] = [
   // Captions use the locked colour names (pine, warm white, graphite), brand book Edition 04.
-  { tone: 'forest', bg: 'bg-paper border border-stone', caption: 'Pine on warm white · Default', file: '/brand/er-monogram-forest.svg' },
-  { tone: 'paper', bg: 'bg-forest', caption: 'White on pine · Covers and avatars', file: '/brand/er-monogram-paper.svg' },
-  { tone: 'ink', bg: 'bg-paper border border-stone', caption: 'Graphite · Single-colour print', file: '/brand/er-monogram-black.svg' },
+  { tone: 'forest', bg: 'bg-paper border border-stone', caption: 'Pine #075143 on warm white #FCFBF9 · Default', file: '/brand/er-monogram-forest.svg' },
+  { tone: 'paper', bg: 'bg-forest', caption: 'Warm white on pine · Reversed', file: '/brand/er-monogram-paper.svg' },
+  { tone: 'printInk', bg: 'bg-paper border border-stone', caption: 'Ink #111110 · Single-colour print and stamps only', file: '/brand/er-monogram-black.svg' },
 ];
 
 function Head({ id, label, title, note }: { id: string; label: string; title: string; note?: string }) {
@@ -204,7 +204,7 @@ export default function PressPage() {
             id="logo"
             label="Logo"
             title="The ER monogram."
-            note="Three versions and nothing else. Don’t stretch it, outline it, recolour it or put it on a busy photo."
+            note="Use only the approved ER artwork. Keep the straight gap and proportions intact. Never stretch it, outline it, add effects or put it on a busy photo."
           />
           <div className="grid gap-5 sm:grid-cols-3">
             {MARKS.map((m) => (

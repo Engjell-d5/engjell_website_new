@@ -46,7 +46,7 @@ const FOR = [
   'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',
   'CTOs and technical leads changing how their teams build and deliver',
   'Operators whose delivery still depends on a handful of senior people',
-  'Anyone selling their expertise by the hour who thinks that model won’t last much longer',
+  'Anyone selling expertise by the hour who is looking for more repeatable ways to deliver',
 ];
 
 const TAKEAWAYS = [
@@ -219,9 +219,8 @@ export default async function Podcast() {
           </h2>
           <div className="flex flex-col gap-4 text-body text-ink-2">
             <p>
-              Agencies, consultancies and dev shops have always sold time. More clients meant more people, and the margins
-              stayed where they were. That’s finally changing, and most of the companies figuring it out are doing it
-              quietly, on their own.
+              Agencies, consultancies and dev shops have traditionally sold time. More clients often meant more people. Some
+              companies are changing that relationship, and many of them are doing it quietly.
             </p>
             <p>
               Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder or CTO of a
@@ -229,9 +228,9 @@ export default async function Podcast() {
               automated, how their team works now, and what it cost to get there.
             </p>
             <p>
-              I run division5, a service company I started in Tirana in 2015. We went through the same change: more than 85%
-              of our processes now run on agents and workflows, and a person still makes the calls that matter. I’d be
-              having these conversations anyway. Episodes are in English, and long enough to get into the details.
+              I run division5, a service company I started in Tirana in 2015. We’ve been working through the same transition,
+              putting processes into one system and introducing agents and workflows. I’d be having these conversations
+              anyway. Episodes are in English, and long enough to get into the details.
             </p>
           </div>
         </div>
@@ -334,8 +333,8 @@ export default async function Podcast() {
               work through it on camera.
             </p>
             <p className="max-w-[40em] text-body text-ink-2">
-              You get the full episode, short clips for your own channels, and a link to your company in the episode
-              description. It takes two minutes to apply, and I reply to every application within a week.
+              You get the full episode, short clips for your own channels and a link to your company in the episode
+              description. I read guest applications myself.
             </p>
           </div>
           <div className="w-full max-w-[340px]">

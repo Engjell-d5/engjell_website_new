@@ -3,7 +3,7 @@ import InvestForm from '@/components/InvestForm';
 import InvestApplyBar from '@/components/InvestApplyBar';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import { Num } from '@/components/site/Blocks';
-import { Head, Hero, Section } from '@/components/site/Frame';
+import { Head, Hero, Rule, Section } from '@/components/site/Frame';
 import RingTile from '@/components/site/RingTile';
 import { VENTURES } from '@/lib/ventures';
 import { INVEST_PATHS, type InvestLocale } from '@/lib/invest';
@@ -39,7 +39,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
       { '@type': 'Country', name: 'Kosovo' },
     ],
     description:
-      'Investment and support for B2B productized digital services, services delivered as software and high-ticket B2B products, built in Albania or Kosovo for international markets. division5 will select three companies in 2027, early-stage founders included. Invested by Engjell Rraklli directly or through his ventures, division5 and divisionAI, and coming with office space, marketing and sales support, mentoring on strategy and running the company, customer introductions, and help streamlining and automating delivery.',
+      'Investment and support for B2B productized digital services, services delivered as software and high-ticket B2B products, built in Albania or Kosovo for international markets. division5 plans to select three companies in 2027, early-stage founders included. Invested by Engjell Rraklli directly or through his ventures, division5 and divisionAI, and coming with office space, marketing and sales support, mentoring on strategy and running the company, customer introductions, and help streamlining and automating delivery.',
   };
 
   return (
@@ -67,38 +67,60 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         </div>
       </Hero>
 
-      <Section id="what" label={c.whatLabel} title={c.whatTitle} note={c.categoriesNote}>
-        <NumberedColumns items={c.categories} />
-      </Section>
-
-      {/* The one pine statement band. */}
-      <section id="where" className="sec-forest scroll-mt-20" aria-labelledby="where-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-10 py-major">
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
-            <p className="eyebrow">{c.whereLabel}</p>
-            <h2 id="where-title" className="text-[clamp(40px,5.4vw,76px)] font-semibold leading-[1.02] tracking-[-0.03em] !text-paper">
-              {c.whereTitle}
+      {/* Why I invest: the pine statement right after the hero (layout and copy master, 16 Dec 2026). */}
+      <section id="why" className="sec-forest scroll-mt-20" aria-labelledby="why-title">
+        <div className="wrap py-major">
+          <div className="flex max-w-[760px] flex-col gap-6">
+            <div>
+              <Rule />
+              <p className="eyebrow">{c.whyLabel}</p>
+            </div>
+            <h2 id="why-title" className="h-big !text-paper">
+              {c.whyTitle}
             </h2>
-          </div>
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 text-body text-paper [&_strong]:font-medium [&_strong]:!text-paper">
-            {c.whereBody.map((p, i) => (
-              <p key={i}>{p}</p>
+            {c.whyBody.map((p, i) => (
+              <p key={i} className="text-[clamp(19px,1.6vw,22px)] leading-[1.55] text-paper">
+                {p}
+              </p>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why he invests: the personal reason, right after the pine band (brand review, 16 Dec 2026). */}
-      <Section id="why" afterBand label={c.whyLabel} title={c.whyTitle}>
-        <div className="flex max-w-[760px] flex-col gap-4 text-body text-ink-2">
-          {c.whyBody.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+      <Section id="what" afterBand label={c.whatLabel} title={c.whatTitle} note={c.categoriesNote}>
+        <NumberedColumns items={c.categories} />
+      </Section>
+
+      {/* Where: 7:5 editorial split with the Albania and Kosovo context photo. */}
+      <Section id="where" label={c.whereLabel} title={c.whereTitle}>
+        <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 text-body text-ink-2 lg:col-span-7 lg:pr-10 [&_strong]:font-medium [&_strong]:text-ink">
+            {c.whereBody.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-5">
+            <Image
+              src="/photos/adc-audience.jpg"
+              alt={c.whereImageAlt}
+              fill
+              quality={85}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </Section>
 
       <Section id="look-for" label={c.lookLabel} title={c.lookTitle}>
-        <NumberedColumns items={c.lookingFor.map((body) => ({ body }))} />
+        <ol className="border-b border-stone">
+          {c.lookingFor.map((body, i) => (
+            <li key={body} className="flex gap-6 border-t border-stone py-5">
+              <Num className="w-[48px] shrink-0 text-[36px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+              <p className="max-w-[52em] text-body text-ink">{body}</p>
+            </li>
+          ))}
+        </ol>
         {/* The point where a fitting founder decides; the way in should be right there. */}
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href="#apply" className="btn btn-forest">
@@ -129,7 +151,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         <p className="max-w-[46em] text-[16px] leading-[1.6] text-warm-muted">{c.playbook}</p>
       </Section>
 
-      <Section id="not-for" className="!flex-row flex-wrap !gap-x-16">
+      <Section id="not-for" band className="!flex-row flex-wrap !gap-x-16">
         <div className="min-w-0 flex-[1_1_380px]">
           <Head id="not-for" label={c.notForLabel} title={c.notForTitle} note={c.notForIntro} />
         </div>
@@ -142,7 +164,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         </ul>
       </Section>
 
-      <section id="apply" className="sec-sand scroll-mt-20" aria-labelledby="apply-title">
+      <section id="apply" className="sec-paper scroll-mt-20" aria-labelledby="apply-title">
         <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-std">
           <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
             <Head id="apply" label={c.applyLabel} title={c.applyTitle} />
