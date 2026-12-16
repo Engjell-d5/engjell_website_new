@@ -635,26 +635,8 @@ html.er-revealed #hero-title { animation: none; }
 
 /* Ring story (components/site/RingStory.tsx): the plain timeline until the
    script switches the section to story mode. */
-.ring-story [data-live] { display: none; }
-.ring-story.is-live [data-live] { display: flex; }
-.ring-story.is-live [data-static] { display: none; }
 .ring-story .ring-stage { min-height: 0; }
-.ring-story.is-live .ring-stage { min-height: calc(100svh - 72px); align-content: center; padding-top: 32px; padding-bottom: 32px; }
-@media (min-width: 768px) { .ring-story.is-live .ring-stage { min-height: calc(100svh - 88px); } }
-.ring-tick { background: rgba(252, 251, 249, 0.2); transition: background-color 0.25s ease, transform 0.25s ease; transform-origin: bottom; transform: scaleY(0.55); }
-.ring-tick.is-on { background: #FCFBF9; transform: scaleY(1); }
-.ring-tick.is-founded.is-on { background: var(--tangerine); }
 
-/* Client logos as a slow moving line (division5's evidence zone). */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { -webkit-mask-image: none; mask-image: none; }
-  .marquee-track { animation: none; flex-wrap: wrap; width: auto; row-gap: 24px; }
-  .marquee-track [data-copy] { display: none; }
-}
 
 /* Ways to work together: the row fills with pine from below on hover. */
 .way-row { position: relative; isolation: isolate; }

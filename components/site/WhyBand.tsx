@@ -37,7 +37,7 @@ export default function WhyBand({
           </h2>
         </div>
         <div className="flex max-w-[680px] flex-col gap-6 lg:ml-[calc(41.666%+12px)]">
-          <p data-m="words" className="text-[clamp(21px,1.9vw,27px)] leading-[1.45] text-paper">
+          <p className="text-[clamp(21px,1.9vw,27px)] leading-[1.45] text-paper">
             {body}
           </p>
           {line && <p className="text-[clamp(19px,1.6vw,22px)] leading-[1.55] text-forest-mint">{line}</p>}

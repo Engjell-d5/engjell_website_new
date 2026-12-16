@@ -5,8 +5,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /**
- * The ER 01 mark, set large at the foot of every page, assembling itself as
- * you reach the bottom: the E's stem rises, its three arms slide in one by
+ * The ER 01 mark, set large at the foot of every page, assembling itself once
+ * when the footer comes into view, in about 1.2 seconds: the E's stem rises, its three arms slide in one by
  * one, the R swings in last. "Built, piece by piece" (Edition 05 character
  * pass). Same geometry as components/brand/Logo.tsx, with the E cut into the
  * four blocks it is drawn from. Decorative: the footer already names him.
@@ -29,14 +29,17 @@ export default function BuildMark({ className = '', color = '#0E5E4F' }: { class
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
       const parts = Array.from(svg.querySelectorAll<SVGElement>('[data-part]'));
+      // Once, when the footer comes into view, in about 1.2 s; not tied to
+      // the scroll, so it never moves while you read.
       const tl = gsap.timeline({
+        paused: true,
         defaults: { ease: 'power2.out' },
-        scrollTrigger: { trigger: svg, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+        scrollTrigger: { trigger: svg, start: 'top 90%', once: true, onEnter: () => tl.play() },
       });
       parts.forEach((p, i) => {
         const fx = Number(p.dataset.fx || 0);
         const fy = Number(p.dataset.fy || 0);
-        tl.from(p, { x: fx, y: fy, opacity: 0, duration: 1 }, i * 0.45);
+        tl.from(p, { x: fx, y: fy, opacity: 0, duration: 0.5 }, i * 0.17);
       });
     }, svg);
     return () => ctx.revert();

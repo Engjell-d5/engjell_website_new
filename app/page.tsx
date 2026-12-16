@@ -20,10 +20,12 @@ import WhyBand from '@/components/site/WhyBand';
  * rings, the founder quote, why I build, notes, podcast, founder resources,
  * and the four ways to work together.
  *
- * Character pass (his "too linear, nothing original", 16 Dec 2026): the rings
- * grow year by year as you scroll (RingStory), figures count up, headlines
- * rise line by line, photos uncover, the purpose lights up as it is read and
- * the ways to work together fill with pine (Motion.tsx, globals.css).
+ * Character pass (his "too linear, nothing original", 16 Dec 2026), then
+ * calmed the same evening ("hard to follow"): motion only at key points. The
+ * rings draw once when they come into view (RingStory), section headlines
+ * rise, photos uncover, the ways to work together fill with pine on hover
+ * (Motion.tsx, globals.css). Figures, statements and the client logos stand
+ * still, so everything reads at the reader's pace.
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
@@ -87,13 +89,9 @@ export default async function Home() {
             id="hero-title"
             className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.03em] text-forest sm:text-[min(15.5vw,224px)]"
           >
-            <span data-drift="-7" className="inline-block">
-              <span data-er-line className="inline-block">Build what</span>
-            </span>
+            <span data-er-line className="inline-block">Build what</span>
             <br />{' '}
-            <span data-drift="9" className="inline-block">
-              <span data-er-line className="inline-block">lasts.</span>
-            </span>
+            <span data-er-line className="inline-block">lasts.</span>
           </h1>
           <a
             href="#intro"
@@ -188,16 +186,14 @@ export default async function Home() {
             <p className="eyebrow eyebrow-muted">
               Clients include · <span className="normal-case tracking-normal">division5</span>
             </p>
-            <div className="marquee">
-              <ul className="marquee-track items-center gap-x-[clamp(48px,6vw,96px)] pr-[clamp(48px,6vw,96px)]">
-                {[0, 1].map((copy) =>
-                  CLIENT_LOGOS.map((l) => (
-                    <li key={`${copy}-${l.src}`} className="flex h-[64px] shrink-0 items-center" {...(copy ? { 'data-copy': '', 'aria-hidden': true } : {})}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={l.src} alt={copy ? '' : l.alt} loading="lazy" className="block h-auto w-auto opacity-[0.82]" style={{ maxHeight: l.h }} />
-                    </li>
-                  )),
-                )}
+            <div>
+              <ul className="flex flex-wrap items-center gap-x-[clamp(48px,6vw,96px)] gap-y-6">
+                {CLIENT_LOGOS.map((l) => (
+                  <li key={l.src} className="flex h-[64px] shrink-0 items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={l.src} alt={l.alt} loading="lazy" className="block h-auto w-auto opacity-[0.82]" style={{ maxHeight: l.h }} />
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -218,7 +214,7 @@ export default async function Home() {
               <div key={r.t} className="flex min-w-0 flex-col gap-4 border-t border-ink pt-6">
                 <dt>
                   <Num className="text-[clamp(120px,17vw,260px)] leading-[0.82] !text-forest">
-                    <span data-count={r.n}>{r.n}</span>
+                    {r.n}
                   </Num>
                 </dt>
                 <dd className="max-w-[440px] text-[19px] leading-[1.45] text-ink">{r.t}</dd>
@@ -234,7 +230,7 @@ export default async function Home() {
               <div key={r.t} className="flex min-w-0 flex-col gap-3 border-t border-ink pt-5">
                 <dt>
                   <Num className="text-[clamp(56px,6vw,92px)] leading-[0.88]">
-                    {r.count ? <span data-count={r.n}>{r.n}</span> : r.n}
+                    {r.n}
                   </Num>
                 </dt>
                 <dd className="text-[16px] leading-[1.5] text-ink-2">{r.t}</dd>
