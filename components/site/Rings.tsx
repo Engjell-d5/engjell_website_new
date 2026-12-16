@@ -87,6 +87,26 @@ const OUTER = 2;
 const HIGHLIGHT = 3.5;
 const FOUNDED = 2015;
 
+/** The rings and their viewBox for every year from 2013 to `year` (RingStory). */
+export function ringsGeometry(year = new Date().getFullYear()) {
+  const years: number[] = [];
+  for (let y = FIRST_YEAR; y <= Math.max(year, FIRST_YEAR); y++) years.push(y);
+  const rings = ringPaths(years);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const rg of rings) {
+    const n = rg.d.match(/-?\d+\.?\d*/g)!.map(Number);
+    for (let i = 0; i + 1 < n.length; i += 2) {
+      x0 = Math.min(x0, n[i]); x1 = Math.max(x1, n[i]);
+      y0 = Math.min(y0, n[i + 1]); y1 = Math.max(y1, n[i + 1]);
+    }
+  }
+  // Square, centred on the rings, with room for the thick 2015 stroke.
+  const side = Math.max(x1 - x0, y1 - y0) + 24;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const viewBox = `${(cx - side / 2).toFixed(1)} ${(cy - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}`;
+  return { rings, viewBox };
+}
+
 export default function Rings({
   variant = 'signature',
   className = '',

@@ -34,7 +34,7 @@ export const PROOF = {
  * /about, the homepage introduces the whole person.
  */
 export const INTRO_LINE =
-  'I build businesses from Albania, back founders and share what I learn along the way. I started division5 in Tirana in 2015, one client at a time.';
+  'I build companies from Albania that help other companies build what lasts. Through division5 and divisionAI, we develop software, engineering teams and AI-powered business systems. I also back founders and share what I learn along the way.';
 
 /** The origin line, for the story page and long bios only. */
 export const ORIGIN_LINE =
@@ -46,7 +46,7 @@ export const FOUNDER_QUOTE =
 
 /**
  * Timeline from 21 to today (homepage and story page, layout and copy master
- * 16 Dec 2026). The numbers live in the proof row above it, so "Today" says
+ * Edition 05, 16 Dec 2026). The numbers live in the proof row above it, so "Today" says
  * what the work is now.
  */
 export const TIMELINE = [
@@ -54,7 +54,19 @@ export const TIMELINE = [
   { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
   { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
   { when: '2025', what: 'Founded divisionAI.' },
-  { when: 'Today', what: 'Building companies, sharing lessons and preparing to back other founders.' },
+  { when: 'Today', what: 'Still building, still learning.' },
+];
+
+/**
+ * The same timeline with years, for the ring story (components/site/RingStory.tsx):
+ * the milestone shows when its ring is reached.
+ */
+export const RING_MILESTONES = [
+  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
+  { year: PROOF.founded, when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
+  { year: PROOF.founded + PROOF.profitableWithinYears, when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
+  { year: 2025, when: '2025', what: 'Founded divisionAI.' },
+  { year: new Date().getFullYear(), when: 'Today', what: 'Still building, still learning.' },
 ];
 
 /** Some of the companies division5 works with (logos from division5.co). */

@@ -7,28 +7,36 @@ import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import TopicLink from '@/components/site/TopicLink';
 import { ClientLogos, Num } from '@/components/site/Blocks';
+import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
 import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 import { PROOF } from '@/lib/proof';
 
 /*
- * Work with me: three ways to work together, and a direct line for
- * anything else. /contact redirects to #contact here.
+ * Work with me: four ways to work together, and a direct line for anything
+ * else (layout and copy master Edition 05, with divisionAI added). /contact
+ * redirects to #contact here.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Work with me',
   description:
-    'Hire an engineering team through division5, invite Engjell to speak, or get backing for your company. Three ways to work together, and a direct line for anything else.',
+    'Build an engineering team through division5, build AI-powered business systems through divisionAI, invite Engjell to speak, or explore backing for your company.',
   path: '/work',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
 const ROUTER = [
-  { n: '01', title: 'Build your team with division5', line: 'For CTOs and engineering leads', href: '#team' },
-  { n: '02', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '#speaking' },
-  { n: '03', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
-  { n: '04', title: 'Or just write to me', line: 'About anything else', href: '#contact' },
+  { n: '01', title: 'Build your engineering team with division5', line: 'For CTOs and engineering leads', href: '#team' },
+  { n: '02', title: 'Build AI into your business with divisionAI', line: 'For founders and operations leaders', href: '#ai' },
+  { n: '03', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '#speaking' },
+  { n: '04', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
+];
+
+const AI_HELP = [
+  'Turn repeatable work into software-supported workflows.',
+  'Build AI agents into the systems your teams use.',
+  'Keep human judgment and accountability where they matter.',
 ];
 
 const STEPS = [
@@ -156,7 +164,7 @@ function Way({
         <div className="flex flex-wrap gap-x-16 gap-y-10 border-t border-stone pt-10">
           <div className="flex min-w-0 flex-[0_1_400px] flex-col gap-4">
             <p className="eyebrow">{label}</p>
-            <h2 id={`${id}-title`} className="text-[clamp(32px,3.6vw,48px)] font-semibold leading-[1.05] tracking-[-0.025em]">
+            <h2 id={`${id}-title`} data-m="lines" className="text-[clamp(36px,4.4vw,64px)] font-semibold leading-[1.0] tracking-[-0.03em]">
               {title}
             </h2>
             {aside}
@@ -191,30 +199,34 @@ export default function WorkPage() {
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Work with me', url: '/work' }]} />
       <StructuredData type="ContactPage" data={contactPageData} />
 
-      {/* Hero */}
+      {/* First screen as a decision: headline and note at left, the four ways at right, the photo under them. */}
       <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex min-w-0 flex-[7_1_520px] animate-slide-up flex-col gap-8">
-            <div><Rule /><p className="eyebrow">Work with me</p></div>
-            <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.03em] text-ink">
-              Three ways to work together.
-            </h1>
-            <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">
-              <p>I read every message myself.</p>
+        <div className="wrap grid gap-x-6 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
+          <div className="flex flex-col gap-8 lg:col-span-5">
+            <div>
+              <Rule />
+              <p className="eyebrow">Work with me</p>
             </div>
-            <nav aria-label="On this page" className="max-w-[620px]">
-              <ol className="ruled">
+            <h1 className="text-[clamp(52px,7.4vw,112px)] font-semibold leading-[0.94] tracking-[-0.035em] text-ink">
+              Four ways to work together.
+            </h1>
+            <p className="max-w-[440px] text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-ink-2">
+              If you’re building something that needs to last, there may be a way we can work together. I read every message
+              myself.
+            </p>
+          </div>
+          <div className="flex flex-col gap-8 lg:col-span-7 lg:pt-[clamp(40px,6vw,96px)]">
+            <nav aria-label="On this page">
+              <ol className="border-b border-ink">
                 {ROUTER.map((r) => (
-                  <li key={r.href}>
-                    <a href={r.href} className="group flex items-center gap-5 py-4">
-                      <Num className="w-[44px] shrink-0 text-[34px] !text-forest">{r.n}</Num>
-                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="text-[19px] font-medium leading-[1.25] text-ink transition-colors group-hover:text-forest">
-                          {r.title}
-                        </span>
-                        <span className="text-[15px] text-warm-muted">{r.line}</span>
+                  <li key={r.href} className="border-t border-ink">
+                    <a href={r.href} className="way-row flex items-center gap-5 py-6 pr-2">
+                      <Num className="way-n w-[64px] shrink-0 text-[clamp(40px,4vw,56px)] !text-forest">{r.n}</Num>
+                      <span className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="text-[clamp(21px,2.1vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">{r.title}</span>
+                        <span className="way-line text-[15px] text-warm-muted">{r.line}</span>
                       </span>
-                      <span aria-hidden="true" className="text-[20px] text-ink transition-transform group-hover:translate-y-0.5">
+                      <span aria-hidden="true" className="way-arrow text-[26px] text-ink">
                         ↓
                       </span>
                     </a>
@@ -222,27 +234,35 @@ export default function WorkPage() {
                 ))}
               </ol>
             </nav>
+            <a href="#contact" className="link-rule">
+              Or just write to me, about anything else ↓
+            </a>
           </div>
-          <figure className="m-0 min-w-0 flex-[5_1_340px]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
-              <Image
-                src="/photos/kosict-conversation.jpg"
-                alt="Engjell Rraklli talking with another attendee at KosICT in Pristina"
-                fill
-                priority
-                quality={85}
-                sizes="(min-width: 1024px) 460px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '30% 40%' }}
-              />
-            </div>
-            <figcaption className="meta mt-3">KosICT, Pristina.</figcaption>
-          </figure>
         </div>
       </section>
 
+      <section className="sec-paper" aria-label="KosICT, Pristina">
+        <figure className="wrap m-0 pb-std">
+          <div data-m="photo" className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand sm:aspect-[21/8]">
+            <Image
+              src="/photos/kosict-conversation.jpg"
+              alt="Engjell Rraklli talking with another attendee at KosICT in Pristina"
+              fill
+              quality={85}
+              sizes="(min-width: 1280px) 1312px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: '30% 40%' }}
+            />
+          </div>
+          <figcaption className="meta mt-3">KosICT, Pristina.</figcaption>
+        </figure>
+      </section>
+
       {/* Build your team */}
-      <Way id="team" label="For CTOs and engineering leads" title="Build your team with division5.">
+      <Way id="team" label="For CTOs and engineering leads" title="Build technology that lasts with division5.">
+        <p className="text-[clamp(22px,2.2vw,30px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
+          We help you build the software and engineering capacity your business needs to grow.
+        </p>
         <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
           division5 is the company I started in Tirana in 2015. It adds engineers from Albania, Kosovo and the rest of the
           Balkans to teams in Europe and beyond. One engineer or a whole team. They work in your tools, your sprints and your
@@ -274,7 +294,41 @@ export default function WorkPage() {
           >
             Request engineer profiles ↗
           </a>
-          <TopicLink topic="An engineering team" className="link-rule">
+          <TopicLink topic="An engineering team (division5)" className="link-rule">
+            Or tell me about it first
+          </TopicLink>
+        </div>
+      </Way>
+
+      {/* Build AI into your business (Edition 05): the stone counterpart to division5. */}
+      <Way id="ai" label="For founders and operations leaders" title="Build AI into your business with divisionAI." band>
+        <p className="text-[clamp(22px,2.2vw,30px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
+          AI is useful when it changes how work gets done.
+        </p>
+        <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
+          divisionAI builds software around real business processes, with agents supporting routine tasks and people retaining
+          responsibility for decisions.
+        </p>
+        <div className="flex flex-col gap-5">
+          <Label>Where we can help</Label>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {AI_HELP.map((line, i) => (
+              <li key={line} className="flex flex-col gap-2.5 border-t border-ink pt-4">
+                <Num className="text-[40px] !text-forest">{i + 1}</Num>
+                <p className="text-[18px] font-medium leading-[1.3] text-ink">{line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="text-body text-ink-2">
+          We started by applying these ideas inside division5. If you’re looking beyond a proof of concept, let’s talk about the
+          work you want to improve.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="btn btn-forest">
+            Explore divisionAI ↗
+          </a>
+          <TopicLink topic="AI-powered business systems (divisionAI)" className="link-rule">
             Or tell me about it first
           </TopicLink>
         </div>
@@ -288,7 +342,7 @@ export default function WorkPage() {
         title="Invite me to speak."
         top={
           <figure className="m-0 mb-[clamp(48px,6vw,72px)]">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand sm:aspect-[21/9]">
+            <div data-m="photo" className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand sm:aspect-[21/9]">
               <Image
                 src="/photos/stage-adc-room.jpg"
                 alt="Engjell Rraklli on stage at the Albanian Developers Conference 2023, in front of a full audience"
@@ -430,6 +484,7 @@ export default function WorkPage() {
       >
         <ContactForm />
       </Way>
+      <Motion />
     </main>
   );
 }

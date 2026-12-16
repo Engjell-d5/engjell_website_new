@@ -17,6 +17,10 @@ export interface Venture {
   role: string;
   /** Year founded, shown beside the role. */
   since: number;
+  /** Edition 05 descriptor line on Home and /ventures ("Technology built to last."). */
+  line: string;
+  /** Edition 05 one-paragraph pitch on Home. */
+  pitch: string;
 }
 
 export const VENTURES: Venture[] = [
@@ -30,6 +34,9 @@ export const VENTURES: Venture[] = [
     image: '/ventures-division5.jpg',
     role: 'Founder',
     since: 2015,
+    line: 'Technology built to last.',
+    pitch:
+      'We help companies build software and engineering teams that grow with their business. Engineers from across the Balkans work alongside clients in Europe and beyond.',
   },
   {
     name: 'divisionAI',
@@ -44,6 +51,9 @@ export const VENTURES: Venture[] = [
     // 2025, confirmed by him 2026-11-12 (was 2022, which contradicted the AI
     // timeline: one system Nov 2025, first agents Apr 2026).
     since: 2025,
+    line: 'Intelligence built to last.',
+    pitch:
+      'We help companies turn AI into practical business systems. Software and agents work around real processes, with people retaining responsibility for decisions.',
   },
 ];
 

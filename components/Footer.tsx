@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Monogram } from '@/components/brand/Logo';
+import BuildMark from '@/components/site/BuildMark';
 import { isAlbanianPath } from '@/lib/translations';
 
 // The dark forest base every page closes on (docs/redesign-2026-12). The
@@ -69,7 +70,7 @@ export default function Footer() {
   const sq = isAlbanianPath(usePathname() || '/');
   const columns = sq ? COLUMNS_SQ : COLUMNS;
   return (
-    <footer className="sec-footer">
+    <footer className="sec-footer overflow-hidden">
       <div className="wrap flex flex-col gap-16 pb-12 pt-[clamp(72px,8vw,96px)]">
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="flex flex-col gap-6">
@@ -109,6 +110,10 @@ export default function Footer() {
             info@engjellrraklli.com
           </a>
         </div>
+      </div>
+      {/* The ER, built piece by piece as the page ends; cropped by the bottom edge. */}
+      <div className="wrap -mb-[min(9vw,110px)] pt-2">
+        <BuildMark className="ml-auto w-[min(100%,64vw,720px)]" />
       </div>
     </footer>
   );

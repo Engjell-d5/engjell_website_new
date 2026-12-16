@@ -2,8 +2,14 @@
 
 import { useEffect, useState } from 'react';
 
-// The four reasons people write (docs/redesign-2026-12/pages/work.html).
-const TOPICS = ['An engineering team', 'Speaking', 'Investing', 'Something else'] as const;
+// The reasons people write (layout and copy master Edition 05: divisionAI added).
+const TOPICS = [
+  'An engineering team (division5)',
+  'AI-powered business systems (divisionAI)',
+  'Speaking',
+  'Investing',
+  'Something else',
+] as const;
 export type Topic = (typeof TOPICS)[number];
 
 /** Fired by components/site/TopicLink so a link to #contact can pick the topic. */
@@ -15,7 +21,7 @@ export const CONTACT_TOPIC_EVENT = 'contact-topic';
  * travel in the message body so they reach the inbox without a schema
  * change; company is also sent on its own, which the D5 forward reads.
  */
-export default function ContactForm({ defaultTopic = 'An engineering team' }: { defaultTopic?: Topic } = {}) {
+export default function ContactForm({ defaultTopic = 'An engineering team (division5)' }: { defaultTopic?: Topic } = {}) {
   const [topic, setTopic] = useState<Topic>(defaultTopic);
   const [formData, setFormData] = useState({
     name: '',
@@ -32,7 +38,8 @@ export default function ContactForm({ defaultTopic = 'An engineering team' }: { 
   // /work?topic=speaking#contact (from other pages) picks the topic too.
   useEffect(() => {
     const fromUrl: Record<string, Topic> = {
-      team: 'An engineering team',
+      team: 'An engineering team (division5)',
+      ai: 'AI-powered business systems (divisionAI)',
       speaking: 'Speaking',
       investing: 'Investing',
       other: 'Something else',
