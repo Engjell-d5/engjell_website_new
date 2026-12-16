@@ -30,7 +30,7 @@ Authority is a point of view plus proof. These facts are repeated everywhere (si
 | Fact | Number | Where it goes |
 | --- | --- | --- |
 | Longest client relationship | Since 2016 (10 years) | Hero proof line, proof row |
-| People employed | 500+ over 11 years, 45 today | Hero proof line, proof row |
+| People employed | 500+ over 11 years, 50+ today | Hero proof line, proof row |
 | Clients served | 100+ | Proof row, with the client logos from the division5 site |
 | Time to profit | Within 2 years of founding | Hero proof line, timeline |
 | Building since | 21 (first ideas); division5 founded at 23, in 2015 | Hero sub-line, timeline |
@@ -52,7 +52,7 @@ This is the brand's version of Kalemi's pen quote: one line that turns the origi
 
 | When | What happened |
 | --- | --- |
-| Today | 45 people, 100+ clients served, 500+ people employed along the way |
+| Today | 50+ people, 100+ clients served, 500+ people employed along the way |
 | Age 25 | division5 profitable, within 2 years of founding |
 | Age 23, 2015 | Founded division5 in Tirana with no money and no connections |
 | Age 21 | Started testing business ideas |

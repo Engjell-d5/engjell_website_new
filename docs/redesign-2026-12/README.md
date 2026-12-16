@@ -33,7 +33,7 @@ Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `
 ## Copy rules
 
 - One H1 per page, real numbers instead of adjectives, first sentence answers the page's search.
-- Proof: founded division5 in 2015 at 23, profitable within 2 years, 500+ people employed along the way, 45 today, 100+ clients. The longest client since 2016 appears only in the homepage proof row, not in any timeline list.
+- Proof: founded division5 in 2015 at 23, profitable within 2 years, 500+ people employed along the way, 50+ today, a network of 4,000+ professionals in the Balkans, 100+ clients. The longest client since 2016 appears only in the homepage proof row, not in any timeline list.
 - BLOconomy 40 under 40: he was a candidate only. Never say listed or named.
 - No AI-integration positioning, no AI Integration Sprint.
 - Yellow highlighted text in the references marks placeholders to confirm (press email, guide reading time and date).
