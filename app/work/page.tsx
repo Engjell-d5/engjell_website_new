@@ -198,7 +198,6 @@ export default function WorkPage() {
               Three ways to work together.
             </h1>
             <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">
-              <p>Whether you need engineers, a speaker or backing for your company, it starts the same way: a conversation.</p>
               <p>I read every message myself and usually reply within two business days, in English or Albanian.</p>
             </div>
             <nav aria-label="On this page" className="max-w-[620px]">
