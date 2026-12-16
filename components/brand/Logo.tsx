@@ -16,8 +16,10 @@
  * into the gap, and the E's bottom arm runs on under the R. Same path as
  * public/brand/er-monogram-*.svg.
  */
-export const MONOGRAM_PATH =
-  'M0 0H47V20H22V40H47V60H22V80H59V100H0Z M56 0H71C91 0 104 11 104 30Q104 46 90 53Q99 57 103 70L113 100H89L80 72Q76 60 65 60H56V40H70C86 40 86 20 70 20H56Z';
+export const MONOGRAM_E = 'M0 0H47V20H22V40H47V60H22V80H59V100H0Z';
+export const MONOGRAM_R =
+  'M56 0H71C91 0 104 11 104 30Q104 46 90 53Q99 57 103 70L113 100H89L80 72Q76 60 65 60H56V40H70C86 40 86 20 70 20H56Z';
+export const MONOGRAM_PATH = `${MONOGRAM_E} ${MONOGRAM_R}`;
 export const MONOGRAM_RATIO = 113 / 100;
 
 const TONES = {
@@ -52,7 +54,9 @@ export function Monogram({
       aria-hidden={title ? undefined : true}
       focusable="false"
     >
-      <path d={MONOGRAM_PATH} fill={TONES[tone]} />
+      {/* Two paths, E then R, so the Brand Reveal can move the letters apart. */}
+      <path d={MONOGRAM_E} fill={TONES[tone]} className="er-e" />
+      <path d={MONOGRAM_R} fill={TONES[tone]} className="er-r" />
     </svg>
   );
 }

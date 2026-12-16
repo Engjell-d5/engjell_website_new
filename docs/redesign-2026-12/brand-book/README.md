@@ -25,17 +25,20 @@ Notes:
 
 ### Brand Reveal: "The brand becomes the website"
 
-Home only, on the first visit in a session (Edition 04, p29). The opening is the brand: the white ER and "Build what lasts." centred on pine, with the tangerine rule beneath. Then the mark and the statement travel to their places in the header and the first screen, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER and the real headline, so the finished frame is the homepage itself.
+Home only, on the first visit in a session (Edition 04, p29; the opening redrawn on 16 Dec 2026 at Engjell's request). The opening is the brand pulled apart: on pine, the white E on the left, the white R on the right and "Build what lasts." between them, E [statement] R. The statement steps down out of the line, the E and R slide together into the ER, and then the mark goes to its place in the header while the statement becomes the headline, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER (drawn as two paths, `.er-e` and `.er-r`, in `components/brand/Logo.tsx`) and the real headline, so the finished frame is the homepage itself.
+
+Opening composition: E and R stand 1.3 times the capital height of the statement and are centred on its capitals; each gap is one E wide. The row fills at most 80% of the width (88% on a phone). If that would make the statement smaller than 28 px, it keeps its two lines ("Build what" / "lasts."), centred, with E and R either side of the block. No tangerine in the reveal.
 
 | Time | What happens | Easing |
 |---|---|---|
-| 0–450 ms | ER fades in | power2.out |
-| 300–750 ms | Statement and rule fade in | power2.out |
-| to 1200 ms | Hold (the rule leaves at 1000–1200 ms, before anything moves) | |
-| 1200–2200 ms | ER moves to the header; the statement expands into the headline | power3.inOut |
-| 1300–2100 ms | Pine ground turns warm white; ER and statement turn from white to pine (1600–1850 ms) | power1.inOut |
-| 1900–2500 ms | Navigation fades in | power2.out |
-| 2100–2800 ms | The rest of the first screen | power2.out |
+| 0–400 ms | E and R fade in, drifting in a few px from the outside; the statement fades in between them | power2.out |
+| 400–1100 ms | Hold | |
+| 1100–1750 ms | The statement steps down out of the line (about 1.2 line heights) | power2.inOut |
+| 1180–1750 ms | E and R slide together and meet in the ER, starting after the statement so they never cross it | power3.inOut |
+| 1750–1950 ms | A 2% settle on the finished mark | power1 |
+| 1950–2800 ms | ER moves to the header; the statement moves up into the headline | power3.inOut |
+| 1950–2550 ms | Pine ground turns warm white; ER and statement turn from white to pine (2150–2350 ms) | power1.inOut |
+| 2300–2800 ms | Navigation and the rest of the first screen fade in | power2.out |
 
 Rules:
 - Not shown with reduced motion, without JavaScript, on any other page, or again in the same session. Internal navigation never replays it.

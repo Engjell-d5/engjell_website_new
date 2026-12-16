@@ -12,10 +12,10 @@ import { useEffect, useRef } from 'react';
  * hides the header items, the H1 and the Scroll link, so the server HTML is
  * always the finished homepage and nothing hides without the class.
  *
- * This animates the real header ER and the real H1: they are moved into the
- * opening (centred, warm white, the statement on one line) with transforms,
- * then travel back to where the page put them. Uniform scale only, so type
- * is never stretched. Any click, tap, key, wheel or scroll, or the Skip
+ * This animates the real header ER and the real H1. The opening is E and R
+ * apart on pine with the statement between them; the statement steps down,
+ * the letters meet in the ER, and both travel to where the page put them.
+ * Uniform scale only, so type is never stretched. Any click, tap, key, wheel or scroll, or the Skip
  * button, jumps to the end. At the end every inline style is cleared and
  * `er-reveal-seen` is stored, so internal navigation never replays it.
  */
@@ -67,7 +67,8 @@ export default function BrandReveal() {
 
       const markLink = document.querySelector<HTMLElement>('[data-er-mark]');
       const mark = markLink?.querySelector<SVGSVGElement>('svg');
-      const path = mark?.querySelector<SVGPathElement>('path');
+      const letterE = mark?.querySelector<SVGPathElement>('.er-e');
+      const letterR = mark?.querySelector<SVGPathElement>('.er-r');
       const h1 = document.getElementById('hero-title');
       const lines = Array.from(h1?.querySelectorAll<HTMLElement>('[data-er-line]') ?? []);
       const nav = Array.from(
@@ -75,10 +76,20 @@ export default function BrandReveal() {
       );
       const skipBtn = document.querySelector<HTMLElement>('.er-skip');
       const rest = Array.from(document.querySelectorAll<HTMLElement>('[data-er-rest]'));
-      if (!mark || !path || !h1 || lines.length !== 2 || !overlay.current || !rule.current || !skipBtn) {
+      if (
+        !mark ||
+        !letterE ||
+        !letterR ||
+        !h1 ||
+        lines.length !== 2 ||
+        !overlay.current ||
+        !rule.current ||
+        !skipBtn
+      ) {
         finish();
         return;
       }
+      const letters = [letterE, letterR];
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -104,64 +115,128 @@ export default function BrandReveal() {
       const oneLine = probe.getBoundingClientRect().width;
       probe.remove();
 
-      // Opening composition: ER above, the statement, the tangerine rule.
-      const s = Math.min((vw * (vw < 768 ? 0.84 : 0.62)) / oneLine, 1);
-      const sMark = (vw < 768 ? 64 : 88) / m.height;
-      const markH = m.height * sMark;
-      const lineH = r[0].height * s;
-      const gapA = vw < 768 ? 28 : 40;
-      const gapB = vw < 768 ? 22 : 30;
-      const total = markH + gapA + lineH + gapB + 3;
-      const top = Math.max(16, (vh - total) / 2);
-      const textTop = top + markH + gapA;
-      const left = (vw - oneLine * s) / 2;
+      // Where the capitals sit inside a line box (unscaled px), so the E and
+      // R can be sized and centred on the capitals of the statement.
+      const fs = parseFloat(cs.fontSize);
+      const lh0 = r[0].height;
+      let capH0 = 0.72 * fs;
+      let capTop0 = (lh0 - capH0) / 2;
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx) {
+        ctx.font = cs.font;
+        const mt = ctx.measureText('B');
+        if (mt.fontBoundingBoxAscent && mt.actualBoundingBoxAscent) {
+          const base =
+            (lh0 - (mt.fontBoundingBoxAscent + mt.fontBoundingBoxDescent)) / 2 + mt.fontBoundingBoxAscent;
+          capH0 = mt.actualBoundingBoxAscent;
+          capTop0 = base - capH0;
+        }
+      }
 
-      const markFrom = { x: (vw - m.width * sMark) / 2 - m.left, y: top - m.top, scale: sMark };
-      const lineFrom = [
-        { x: left - r[0].left, y: textTop - r[0].top, scale: s },
-        { x: left + (oneLine - r[1].width) * s - r[1].left, y: textTop - r[1].top, scale: s },
-      ];
-      Object.assign(rule.current.style, { left: `${(vw - 48) / 2}px`, top: `${textTop + lineH + gapB}px` });
+      // Opening composition: E [statement] R. The letters stand 1.3 times the
+      // capital height; each gap is one E wide (47 of the mark's 100 units of
+      // height). E plus R are 104 units wide, so the row is the statement plus
+      // 198 units.
+      const LETTER = 1.3;
+      const rowUnits = (198 * LETTER * capH0) / 100;
+      const fit = vw * (vw < 768 ? 0.88 : 0.8);
+      let s = Math.min(fit / (oneLine + rowUnits), 1);
+      // On a narrow phone one line would make the statement too small: keep
+      // the H1's own two lines, centred, with the E and R beside the block.
+      const twoLines = fs * s < 28;
+      const blockW0 = twoLines ? Math.max(r[0].width, r[1].width) : oneLine;
+      if (twoLines) s = Math.min(fit / (blockW0 + rowUnits), 1);
+
+      const markH = LETTER * capH0 * s;
+      const u = markH / 100; // px per unit of the mark's viewBox
+      const sMark = markH / m.height;
+      const W = blockW0 * s;
+      const lineH = lh0 * s;
+      const cx = vw / 2;
+      const blockH = twoLines ? lineH * 2 : lineH;
+      const blockTop = (vh - blockH) / 2;
+      // Middle of the capitals: first cap top to last baseline.
+      const capMid = blockTop + (capTop0 * s + (blockH - lineH) + (capTop0 + capH0) * s) / 2;
+      const markTop = capMid - markH / 2;
+
+      const markFrom = { x: cx - 56.5 * u - m.left, y: markTop - m.top, scale: sMark };
+      // The letters part to either side of the statement (viewBox units).
+      const gap = 47 * u;
+      const apartE = -(W / 2 + gap) / u + 9.5;
+      const apartR = (W / 2 + gap) / u + 0.5;
+      const lineFrom = twoLines
+        ? r.map((ri, i) => ({ x: cx - (ri.width * s) / 2 - ri.left, y: blockTop + i * lineH - ri.top, scale: s }))
+        : [
+            { x: cx - W / 2 - r[0].left, y: blockTop - r[0].top, scale: s },
+            { x: cx - W / 2 + (oneLine - r[1].width) * s - r[1].left, y: blockTop - r[1].top, scale: s },
+          ];
+      // The statement steps down out of the row, clear of the closed mark.
+      const capTopNow = blockTop + capTop0 * s;
+      const drop = Math.max(1.2 * lineH, markTop + markH - capTopNow + 0.3 * lineH);
+      // A 2% settle on the closed mark, about its centre.
+      const grow = 0.02;
+      const settle = {
+        x: markFrom.x - (grow * 113 * u) / 2,
+        y: markFrom.y - (grow * markH) / 2,
+        scale: sMark * (1 + grow),
+      };
 
       const end = 2.8;
       const tl = gsap.timeline({ paused: true, onComplete: finish });
-      gsap.set(mark, { ...markFrom, transformOrigin: '0 0', opacity: 0 });
-      gsap.set(path, { fill: PAPER });
+      gsap.set(mark, { ...markFrom, transformOrigin: '0 0', opacity: 0, overflow: 'visible' });
+      gsap.set(letters, { fill: PAPER });
+      gsap.set(letterE, { x: apartE - 8 });
+      gsap.set(letterR, { x: apartR + 8 });
       gsap.set(lines, { transformOrigin: '0 0' });
-      gsap.set(lines[0], { ...lineFrom[0], y: lineFrom[0].y + 16 });
-      gsap.set(lines[1], { ...lineFrom[1], y: lineFrom[1].y + 16 });
+      lines.forEach((l, i) => gsap.set(l, { ...lineFrom[i], y: lineFrom[i].y + 12 }));
       gsap.set(h1, { color: PAPER, opacity: 0 });
       gsap.set(nav, { opacity: 0 });
       gsap.set(rest, { opacity: 0, y: 12 });
       gsap.set(rule.current, { opacity: 0 });
 
-      tl.to(mark, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
-        .to(h1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.3)
-        .to(lines[0], { y: lineFrom[0].y, duration: 0.45, ease: 'power2.out' }, 0.3)
-        .to(lines[1], { y: lineFrom[1].y, duration: 0.45, ease: 'power2.out' }, 0.3)
-        .to(rule.current, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.3)
-        // The rule leaves before anything moves, so it never meets the mark.
-        .to(rule.current, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 1.0)
-        .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 1.2)
-        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 1.2)
+      tl
+        // 1. E and R apart, the statement between them.
+        .to(mark, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0)
+        .to(letterE, { x: apartE, duration: 0.4, ease: 'power2.out' }, 0)
+        .to(letterR, { x: apartR, duration: 0.4, ease: 'power2.out' }, 0)
+        .to(h1, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 0.05)
+        .to(lines[0], { y: lineFrom[0].y, duration: 0.35, ease: 'power2.out' }, 0.05)
+        .to(lines[1], { y: lineFrom[1].y, duration: 0.35, ease: 'power2.out' }, 0.05)
+        // 2. The statement steps down first; the letters then meet in the ER.
+        .to(lines[0], { y: lineFrom[0].y + drop, duration: 0.65, ease: 'power2.inOut' }, 1.1)
+        .to(lines[1], { y: lineFrom[1].y + drop, duration: 0.65, ease: 'power2.inOut' }, 1.1)
+        .to(letters, { x: 0, duration: 0.57, ease: 'power3.inOut' }, 1.18)
+        // 3. A short settle on the finished mark.
+        .to(mark, { ...settle, duration: 0.1, ease: 'power1.out' }, 1.75)
+        .to(mark, { x: markFrom.x, y: markFrom.y, scale: sMark, duration: 0.1, ease: 'power1.in' }, 1.85)
+        // 4. The ER goes to the header, the statement becomes the headline.
+        .to(mark, { x: 0, y: 0, scale: 1, duration: 0.85, ease: 'power3.inOut' }, 1.95)
+        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 0.85, ease: 'power3.inOut' }, 1.95)
+        .to(lines[1], { scale: 1, duration: 0.85, ease: 'power3.inOut' }, 1.95);
+      if (twoLines) {
+        tl.to(lines[1], { x: 0, y: 0, duration: 0.85, ease: 'power3.inOut' }, 1.95);
+      } else {
         // The second line drops first and slides after, so it passes under
         // the first instead of through it.
-        .to(lines[1], { scale: 1, duration: 1.0, ease: 'power3.inOut' }, 1.2)
-        .to(lines[1], { y: 0, duration: 0.85, ease: 'power3.inOut' }, 1.2)
-        .to(lines[1], { x: 0, duration: 0.85, ease: 'power3.inOut' }, 1.35)
-        .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 1.3)
+        tl.to(lines[1], { y: 0, duration: 0.72, ease: 'power3.inOut' }, 1.95).to(
+          lines[1],
+          { x: 0, duration: 0.72, ease: 'power3.inOut' },
+          2.08
+        );
+      }
+      tl.to(overlay.current, { backgroundColor: PAPER, duration: 0.6, ease: 'power1.inOut' }, 1.95)
         // Both turn pine quickly as the ground passes the middle, so the two
         // colours never meet at the same tone for long.
-        .to(path, { fill: PINE, duration: 0.25, ease: 'power1.inOut' }, 1.6)
-        .to(h1, { color: PINE, duration: 0.25, ease: 'power1.inOut' }, 1.6)
+        .to(letters, { fill: PINE, duration: 0.2, ease: 'power1.inOut' }, 2.15)
+        .to(h1, { color: PINE, duration: 0.2, ease: 'power1.inOut' }, 2.15)
         // The ground is warm white now: lift it so the page shows through.
-        .set(overlay.current, { visibility: 'hidden' }, 2.1)
-        .to(skipBtn, { opacity: 0, duration: 0.4, ease: 'power1.in' }, 1.3)
-        .to(nav, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.9)
-        .to(rest, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.1)
+        .set(overlay.current, { visibility: 'hidden' }, 2.55)
+        .to(skipBtn, { opacity: 0, duration: 0.3, ease: 'power1.in' }, 1.95)
+        .to(nav, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 2.3)
+        .to(rest, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 2.4)
         .set({}, {}, end);
 
-      const targets = [mark, path, h1, ...lines, ...nav, ...rest, overlay.current, rule.current, skipBtn];
+      const targets = [mark, h1, ...lines, ...nav, ...rest, overlay.current, rule.current, skipBtn];
       const jump = () => tl.progress(1);
       const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
 
@@ -169,8 +244,12 @@ export default function BrandReveal() {
         events.forEach((e) => window.removeEventListener(e, jump));
         tl.kill();
         gsap.set(targets, { clearProps: 'all' });
-        // GSAP leaves a transform-origin on the SVG path; the page never had one.
-        path.removeAttribute('style');
+        // The letters carry SVG transforms and fills from GSAP; the page never had them.
+        letters.forEach((l) => {
+          l.removeAttribute('style');
+          l.removeAttribute('transform');
+          l.removeAttribute('data-svg-origin');
+        });
       };
       events.forEach((e) => window.addEventListener(e, jump, { passive: true }));
       tl.play();
