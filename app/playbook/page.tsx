@@ -2,8 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PlaybookCta, { PlaybookCover } from '@/components/PlaybookCta';
-import PageHero from '@/components/site/PageHero';
-import SectionLabel from '@/components/site/SectionLabel';
+import { Num } from '@/components/site/Blocks';
+import { Hero, Section } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -31,7 +31,7 @@ const playbookData = {
 export const metadata: Metadata = createMetadata({
   title: 'Productize and Scale',
   description:
-    'A free playbook for service business founders: eight steps to productize what you sell, see where your work comes from, and add AI in the right order.',
+    'A free playbook for service business founders: eight steps to productize what you sell, see where your work comes from, and automate in the right order.',
   path: '/playbook',
 });
 
@@ -57,87 +57,69 @@ export default function PlaybookPage() {
       <StructuredData type="DigitalDocument" data={playbookData} />
       <Breadcrumbs items={[{ name: 'Home', url: siteUrl }, { name: 'Playbook', url: `${siteUrl}/playbook` }]} />
 
-      <PageHero
+      <Hero
         label="Free playbook · 11 pages"
-        title={
-          <>
-            Productize <span className="text-[var(--primary-mint)]">and Scale</span>
-          </>
-        }
-        lede={
-          <>
-            <p>
-              I founded division5 in Albania in May 2015, when I was 23. Since then I’ve learned that
-              whatever is holding a company back is usually something that only exists in the founder’s
-              head. This playbook helps you get it out of yours and onto paper.
-            </p>
-            <div className="mt-8">
-              <PlaybookCta variant="form" />
-            </div>
-          </>
-        }
+        title="Productize and Scale"
         aside={
-          <div className="flex justify-center py-4">
+          <div className="flex justify-center py-6">
             <PlaybookCover />
           </div>
         }
-      />
-
-      <section className="sec-light" aria-labelledby="inside">
-        <div className="wrap pad-y">
-          <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-            <div>
-              <SectionLabel>What is inside</SectionLabel>
-              <h2 id="inside" className="h-section mt-3.5">
-                Eight steps, each ending in something you write down
-              </h2>
-            </div>
-            <p className="max-w-[30em] text-[15px] leading-relaxed text-[var(--text)]">
-              Writing the answers down keeps you honest. You finish with your own document, ready to work
-              from.
-            </p>
-          </div>
-          <ol className="mt-12 grid gap-x-12 sm:grid-cols-2">
-            {CONTENTS.map(([title, note], i) => (
-              <li key={title} className="flex gap-6 border-t border-[var(--line)] py-7">
-                <span className="font-bebas text-[44px] leading-none text-[var(--accent-text)]" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="text-[30px] font-medium leading-[1.12] tracking-[-0.02em]">{title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      >
+        <p className="max-w-[620px] text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
+          I founded division5 in Albania in May 2015, when I was 23. Since then I’ve learned that whatever is holding a
+          company back is usually something that only exists in the founder’s head. This playbook helps you get it out of
+          yours and onto paper.
+        </p>
+        <div className="max-w-[560px] pt-2">
+          <PlaybookCta variant="form" />
         </div>
-      </section>
+      </Hero>
 
-      <section className="sec-deep">
-        <div className="wrap flex flex-wrap gap-x-20 gap-y-8 py-[clamp(56px,6vw,96px)]">
-          <div className="min-w-0 flex-[1_1_480px]">
-            <SectionLabel>Where it came from</SectionLabel>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
+      <Section
+        id="inside"
+        label="What is inside"
+        title="Eight steps, each ending in something you write down."
+        note="Writing the answers down keeps you honest. You finish with your own document, ready to work from."
+      >
+        <ol className="grid gap-x-12 sm:grid-cols-2">
+          {CONTENTS.map(([title, note], i) => (
+            <li key={title} className="flex gap-6 border-t border-stone py-6">
+              <Num className="w-[48px] shrink-0 text-[40px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+              <div className="flex min-w-0 flex-col gap-2">
+                <h3 className="text-[clamp(20px,2vw,24px)] font-medium leading-[1.2] tracking-[-0.015em]">{title}</h3>
+                <p className="text-[16px] leading-[1.6] text-ink-2">{note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <section className="sec-sand" aria-label="More">
+        <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-[clamp(80px,9vw,112px)]">
+          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
+            <p className="eyebrow">Where it came from</p>
+            <p className="text-[17px] leading-[1.65] text-ink-2">
               The playbook came out of{' '}
-              <Link href="/journal/how-to-scale-a-service-business-in-the-ai-era" className="text-link">
+              <Link href="/journal/how-to-scale-a-service-business-in-the-ai-era" className="text-ink underline underline-offset-4 hover:text-forest">
                 this essay
               </Link>
-              , which tells the story behind it. Read that first if you want to know whether this is worth
-              an hour of your time.
+              , which tells the story behind it. Read that first if you want to know whether this is worth an hour of your
+              time.
             </p>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
-              Not a service business?{' '}
-              <Link href="/ai-guide" className="text-link">
-                Will AI 10x your business?
+            <p className="text-[17px] leading-[1.65] text-ink-2">
+              Building in Albania or Kosovo?{' '}
+              <Link href="/building-in-albania" className="text-ink underline underline-offset-4 hover:text-forest">
+                How to build a profitable company in Albania
               </Link>{' '}
-              is the free guide for any kind of company.
+              is the guide I’m writing, one chapter at a time.
             </p>
           </div>
-          <div className="min-w-0 flex-[1_1_480px]">
-            <SectionLabel>Rather not do it alone?</SectionLabel>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--text)]">
+          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4">
+            <p className="eyebrow">Rather not do it alone?</p>
+            <p className="text-[17px] leading-[1.65] text-ink-2">
               For plenty of people the playbook is enough. If you want to talk it through,{' '}
-              <Link href="/work#contact" className="text-link">
+              <Link href="/work#contact" className="text-ink underline underline-offset-4 hover:text-forest">
                 write to me
               </Link>
               .

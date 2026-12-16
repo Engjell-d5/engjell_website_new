@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 import { ArrowRight, Download } from 'lucide-react';
 import SectionLabel from '@/components/site/SectionLabel';
+import { Monogram } from '@/components/brand/Logo';
 
 /**
  * Email gate for the scaling playbook.
@@ -76,7 +77,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
     return (
       <div>
         <p className="text-[var(--text)]">Here it is. A copy is also on its way to your inbox.</p>
-        <a href={PLAYBOOK_PDF} download className={`btn mt-4 ${dark ? 'btn-primary' : 'btn-dark'}`}>
+        <a href={PLAYBOOK_PDF} download className={`btn mt-4 ${dark ? 'btn-forest' : 'btn-dark'}`}>
           <Download size={18} aria-hidden="true" />
           Download the PDF
         </a>
@@ -123,7 +124,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
         <button
           type="submit"
           disabled={state === 'sending'}
-          className={`btn min-h-[54px] ${dark ? 'btn-primary' : 'btn-dark'}`}
+          className={`btn min-h-[54px] ${dark ? 'btn-forest' : 'btn-dark'}`}
         >
           {state === 'sending' ? 'Sending' : 'Send it to me'}
           {state !== 'sending' && <ArrowRight size={17} aria-hidden="true" />}
@@ -141,20 +142,18 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** The document, drawn: rich black cover on a mint offset. Decorative. */
+/** The document, drawn: a warm black cover on a forest offset, paper type and the ER monogram. Decorative. */
 export function PlaybookCover({ className = 'w-full max-w-[280px]' }: { className?: string }) {
   return (
     <div className={`relative aspect-[3/4] ${className}`} aria-hidden="true">
-      <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] bg-[var(--primary-mint)]" />
-      <div className="absolute inset-0 flex flex-col border border-[rgba(229,229,229,0.12)] bg-[var(--rich-black)] p-[26px] text-[#E5E5E5]">
-        <img src="/Engjell_Rraklli_White_Logo_Mark.svg" alt="" className="h-[34px] w-[34px]" />
-        <p className="mt-5 text-[42px] font-medium leading-[1.05] tracking-[-0.02em] text-white">
-          Productize <span className="text-[var(--primary-mint)]">and</span> Scale
-        </p>
-        <p className="mt-3 text-xs leading-relaxed text-[#CBD5E1]">
+      <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] rounded-card bg-forest" />
+      <div className="absolute inset-0 flex flex-col rounded-card bg-ink p-[26px] text-paper">
+        <Monogram height={28} tone="paper" />
+        <p className="mt-6 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-paper">Productize and Scale</p>
+        <p className="mt-3 text-xs leading-relaxed text-paper/75">
           Eight steps to turn a service business into something that runs without you.
         </p>
-        <p className="mt-auto text-[10px] font-bold uppercase tracking-[0.16em] text-[#8FA5AE]">Engjell Rraklli</p>
+        <p className="mt-auto text-[11px] font-medium text-paper/70">Engjell Rraklli</p>
       </div>
     </div>
   );
@@ -188,7 +187,7 @@ export default function PlaybookCta({ variant = 'inline' }: { variant?: 'inline'
   // Inline: the end of an article. Dark card, so it stands apart from the
   // light reading surface it sits on.
   return (
-    <aside className="sec-deep my-12 border-t-[3px] border-[var(--primary-mint)] p-7 md:p-10" aria-labelledby="playbook-inline">
+    <aside className="sec-deep my-12 border-t-[3px] border-[var(--forest)] p-7 md:p-10" aria-labelledby="playbook-inline">
       <div className="flex flex-wrap items-center gap-x-10 gap-y-8">
         <div className="min-w-0 flex-[1_1_340px]">
           <SectionLabel>Free playbook · 11 pages</SectionLabel>
