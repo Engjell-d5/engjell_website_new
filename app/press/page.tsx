@@ -267,7 +267,7 @@ export default function PressPage() {
             <a href="mailto:info@engjellrraklli.com" className="text-paper underline underline-offset-4 hover:text-white">
               info@engjellrraklli.com
             </a>
-            . I read every message myself, in English or Albanian.
+            . I read every message myself.
           </p>
           <Link href="/work#speaking" className="link-rule">
             Booking a talk? Work with me

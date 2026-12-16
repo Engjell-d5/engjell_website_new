@@ -198,7 +198,7 @@ export default function WorkPage() {
               Three ways to work together.
             </h1>
             <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">
-              <p>I read every message myself and usually reply within two business days, in English or Albanian.</p>
+              <p>I read every message myself and usually reply within two business days.</p>
             </div>
             <nav aria-label="On this page" className="max-w-[620px]">
               <ol className="ruled">
@@ -418,8 +418,7 @@ export default function WorkPage() {
         aside={
           <div className="mt-2 flex flex-col gap-4">
             <p className="text-[17px] leading-[1.6] text-ink-2">
-              A few lines are enough. I read every message myself and usually reply within two business days, in English or
-              Albanian.
+              A few lines are enough. I read every message myself and usually reply within two business days.
             </p>
             <p className="text-[15px] text-warm-muted">
               Or email{' '}

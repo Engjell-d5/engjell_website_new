@@ -244,7 +244,7 @@ export default function AboutSq() {
           </a>
         }
       >
-        <p className="max-w-[40em] text-[18px] leading-[1.6]">Më shkruaj në shqip ose në anglisht.</p>
+        <p className="max-w-[40em] text-[18px] leading-[1.6]">I lexoj vetë të gjitha mesazhet.</p>
       </ForestBand>
     </main>
   );

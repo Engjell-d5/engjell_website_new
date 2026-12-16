@@ -225,7 +225,7 @@ export default function BuildingInAlbania() {
               Tell me what you’re working on.
             </h3>
             <p className="text-[17px] leading-[1.6] text-ink-2">
-              A few lines are enough. I read every message myself, in English or Albanian.
+              A few lines are enough. I read every message myself.
             </p>
             <span className="link-rule mt-auto">Write to me →</span>
           </Link>
