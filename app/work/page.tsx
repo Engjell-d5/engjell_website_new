@@ -352,16 +352,16 @@ export default function WorkPage() {
           <figure className="m-0 mt-6 max-w-[400px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
               <Image
-                src="/photos/kosict-smile.jpg"
-                alt="Engjell Rraklli in conversation with an attendee at KosICT in Pristina"
+                src="/photos/jury-albanian-skills-2024.jpg"
+                alt="Engjell Rraklli on the entrepreneurship jury at Albanian Skills 2024"
                 fill
                 quality={85}
                 sizes="(min-width: 1024px) 400px, 100vw"
                 className="object-cover"
-                style={{ objectPosition: '50% 35%' }}
+                style={{ objectPosition: '55% 40%' }}
               />
             </div>
-            <figcaption className="meta mt-3">KosICT, Pristina, 2023.</figcaption>
+            <figcaption className="meta mt-3">On the jury, Albanian Skills, 2024.</figcaption>
           </figure>
         }
       >
