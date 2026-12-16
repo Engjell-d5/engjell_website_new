@@ -9,6 +9,7 @@ import { ORIGIN_LINE, PROOF, TIMELINE } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
 import Rings, { CompanyRings } from '@/components/site/Rings';
 import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
+import { yearsInBusiness } from '@/lib/site';
 
 /*
  * Homepage, "Build what lasts." (docs/redesign-2026-12/pages/home.html).
@@ -117,7 +118,7 @@ export default async function Home() {
             {[
               { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
               { n: PROOF.clients, t: 'Clients served.' },
-              { n: `${PROOF.profitableWithinYears} years`, t: 'From founding to profitable.' },
+              { n: `${yearsInBusiness()} years`, t: 'In business since May 2015.' },
               { n: String(PROOF.longestClientSince), t: 'Our longest client, still with us.' },
             ].map((r) => (
               <div key={r.t} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-ink py-6">

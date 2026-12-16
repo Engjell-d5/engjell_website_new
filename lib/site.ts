@@ -15,6 +15,12 @@ export function yearsOfBuilding(): number {
 // yearsOfBuilding(): 11 years of jobs, 12+ years of building.
 export const HIRING_SINCE_YEAR = 2015;
 
+/** Full years since division5 was founded in May 2015: 11 until May 2027, then 12. */
+export function yearsInBusiness(now: Date = new Date()): number {
+  const years = now.getFullYear() - FOUNDING_YEAR;
+  return now.getMonth() < 4 ? years - 1 : years; // May is month 4
+}
+
 export function yearsOfHiring(): number {
   return new Date().getFullYear() - HIRING_SINCE_YEAR;
 }
