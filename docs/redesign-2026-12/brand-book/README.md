@@ -25,20 +25,21 @@ Notes:
 
 ### Brand Reveal: "The brand becomes the website"
 
-Home only, on the first visit in a session (Edition 04, p29; the opening redrawn on 16 Dec 2026 at Engjell's request). The opening is the brand pulled apart: on pine, the white E on the left, the white R on the right and "Build what lasts." between them, E [statement] R. The statement steps down out of the line, the E and R slide together into the ER, and then the mark goes to its place in the header while the statement becomes the headline, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER (drawn as two paths, `.er-e` and `.er-r`, in `components/brand/Logo.tsx`) and the real headline, so the finished frame is the homepage itself.
+Home only, on the first visit in a session (Edition 04, p29). The first reveal, with the logo first (Engjell, 16 Dec 2026; the E-and-R opening of 450b164 was dropped). On pine, the white ER appears alone in the middle; it lifts to make room and "Build what lasts." comes in under it on one line, with the tangerine rule; then the ER goes to its place in the header and the statement becomes the headline, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER (two paths, `.er-e` and `.er-r`, in `components/brand/Logo.tsx`) and the real headline, so the finished frame is the homepage itself.
 
-Opening composition: E and R stand 1.3 times the capital height of the statement and are centred on its capitals; each gap is one E wide. The row fills at most 80% of the width (88% on a phone). If that would make the statement smaller than 28 px, it keeps its two lines ("Build what" / "lasts."), centred, with E and R either side of the block. No tangerine in the reveal.
+Opening composition: ER 88 px high (64 px on a phone), then the statement on one line at up to 62% of the width (84% on a phone), then the 48 x 3 tangerine rule, centred as a block.
 
 | Time | What happens | Easing |
 |---|---|---|
-| 0–400 ms | E and R fade in, drifting in a few px from the outside; the statement fades in between them | power2.out |
-| 400–1100 ms | Hold | |
-| 1100–1750 ms | The statement steps down out of the line (about 1.2 line heights) | power2.inOut |
-| 1180–1750 ms | E and R slide together and meet in the ER, starting after the statement so they never cross it | power3.inOut |
-| 1750–1950 ms | A 2% settle on the finished mark | power1 |
-| 1950–2800 ms | ER moves to the header; the statement moves up into the headline | power3.inOut |
-| 1950–2550 ms | Pine ground turns warm white; ER and statement turn from white to pine (2150–2350 ms) | power1.inOut |
-| 2300–2800 ms | Navigation and the rest of the first screen fade in | power2.out |
+| 0–450 ms | The ER fades in alone, centred, rising 10 px | power2.out |
+| 450–700 ms | Hold on the ER | |
+| 700–1150 ms | The ER lifts to its place in the opening | power2.inOut |
+| 1100–1550 ms | The statement fades up under it; the tangerine rule fades in | power2.out |
+| 1550–1800 ms | Hold | |
+| 1800–2000 ms | The rule fades out, before anything moves | power1.in |
+| 2000–3000 ms | ER moves to the header; the statement moves into the headline (the second line drops, then slides) | power3.inOut |
+| 2100–2900 ms | Pine ground turns warm white; ER and statement turn from white to pine (2400–2650 ms) | power1.inOut |
+| 2700–3600 ms | Navigation and the rest of the first screen fade in | power2.out |
 
 Rules:
 - Not shown with reduced motion, without JavaScript, on any other page, or again in the same session. Internal navigation never replays it.
