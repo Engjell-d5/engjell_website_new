@@ -65,33 +65,37 @@ export default async function Home() {
 
   return (
     <main id="main-content">
-      {/* Hero */}
-      <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-[clamp(72px,9vw,112px)] pt-[clamp(16px,3vw,40px)]">
-          <div className="flex min-w-0 flex-[7_1_540px] animate-slide-up flex-col gap-8 lg:pb-10">
-            <p className="eyebrow">Albanian entrepreneur and founder</p>
-            <h1 className="h-hero">
-              Build what <br className="hidden sm:block" />
-              lasts.
-            </h1>
-            <p className="max-w-[520px] text-[clamp(19px,1.8vw,22px)] leading-[1.45] text-ink-2">{ORIGIN_LINE}</p>
-            <div className="flex flex-wrap items-center gap-6 pt-2">
-              <Link href="/about" className="btn btn-primary">
-                Read my story
-              </Link>
-              <Link href="/work" className="link-rule">
-                Work with me →
-              </Link>
-            </div>
-          </div>
+      {/* First screen: the line alone (his call, 16 Dec 2026). Full viewport
+          height minus the sticky header (73px, 89px from md). */}
+      <section className="sec-paper" aria-labelledby="hero-title">
+        <div className="wrap flex min-h-[calc(100svh-73px)] flex-col justify-end pb-[clamp(28px,4vw,48px)] md:min-h-[calc(100svh-89px)]">
+          <h1
+            id="hero-title"
+            className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.045em] text-ink sm:text-[min(15.5vw,224px)]"
+          >
+            Build what
+            <br />
+            lasts.
+          </h1>
+          <a
+            href="#intro"
+            className="mt-[clamp(40px,7vh,88px)] inline-flex items-center gap-2 self-start text-[14px] text-warm-muted transition-colors hover:text-ink"
+          >
+            Scroll <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      {/* Second screen: the portrait beside the origin line */}
+      <section id="intro" className="sec-paper scroll-mt-20" aria-label="Introduction">
+        <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-10 pb-[clamp(72px,9vw,112px)] pt-[clamp(32px,4vw,56px)]">
           <figure className="m-0 flex w-full min-w-0 flex-[5_1_360px] flex-col gap-3.5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card">
               <Image
                 src="/photos/hero-portrait.jpg"
                 alt="Engjell Rraklli smiling in the podcast studio"
                 fill
                 quality={85}
-                priority
                 sizes="(min-width: 1120px) 500px, 100vw"
                 className="object-cover"
                 style={{ objectPosition: '50% 35%' }}
@@ -101,6 +105,19 @@ export default async function Home() {
               In the studio where I record Scaling the Unscalable.
             </figcaption>
           </figure>
+          <div className="flex min-w-0 flex-[7_1_480px] flex-col gap-8">
+            <p className="max-w-[640px] text-[clamp(26px,3vw,40px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
+              {ORIGIN_LINE}
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link href="/about" className="btn btn-primary">
+                Read my story
+              </Link>
+              <Link href="/work" className="link-rule">
+                Work with me →
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
