@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { VENTURES } from '@/lib/ventures';
-import { CLIENT_LOGOS, PROOF, RING_MILESTONES } from '@/lib/proof';
+import { PROOF, RING_MILESTONES } from '@/lib/proof';
+import { ClientCarousel } from '@/components/site/ClientCarousel';
 import { yearsInBusiness } from '@/lib/site';
 import { splitEpisodeTitle } from '@/lib/format';
 import RingPicker from '@/components/site/RingPicker';
@@ -235,19 +236,12 @@ export default async function Home() {
           </aside>
         </div>
 
-        {/* Some of the clients, a still row. */}
-        <div className="wrap flex flex-col gap-6 pb-major">
-          <p className="eyebrow eyebrow-muted border-t border-stone pt-8">
-            Clients include · <span className="normal-case tracking-normal">division5</span>
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-[clamp(40px,5vw,80px)] gap-y-6">
-            {CLIENT_LOGOS.map((l) => (
-              <li key={l.src} className="flex h-[56px] shrink-0 items-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={l.src} alt={l.alt} loading="lazy" className="block h-auto w-auto opacity-[0.82]" style={{ maxHeight: l.h }} />
-              </li>
-            ))}
-          </ul>
+        {/* Some of the clients, a slow carousel. */}
+        <div className="wrap pb-major">
+          <ClientCarousel
+            className="border-t border-stone pt-8"
+            label={<>Clients include · <span className="normal-case tracking-normal">division5</span></>}
+          />
         </div>
       </section>
 

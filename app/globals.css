@@ -638,6 +638,17 @@ html.er-revealed #hero-title { animation: none; }
 .ring-story .ring-stage { min-height: 0; }
 
 
+/* Client logos: a slow carousel. Pauses on hover, focus or the Pause button; still with reduced motion. */
+.carousel { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.carousel-track { display: flex; width: max-content; animation: carousel 60s linear infinite; }
+.carousel:hover .carousel-track, .carousel:focus-within .carousel-track, .carousel.is-paused .carousel-track { animation-play-state: paused; }
+@keyframes carousel { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .carousel { -webkit-mask-image: none; mask-image: none; }
+  .carousel-track { animation: none; flex-wrap: wrap; width: auto; row-gap: 24px; }
+  .carousel-track [data-copy], .carousel-toggle { display: none; }
+}
+
 /* Ways to work together: the row fills with pine from below on hover. */
 .way-row { position: relative; isolation: isolate; }
 .way-row::before {

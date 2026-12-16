@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Rule } from '@/components/site/Frame';
 import type { ReactNode } from 'react';
-import { CLIENT_LOGOS, FOUNDER_QUOTE } from '@/lib/proof';
+import { FOUNDER_QUOTE } from '@/lib/proof';
 
 /** Eyebrow + headline + optional lede: how every section opens. */
 export function SectionHead({
@@ -51,24 +51,6 @@ export function PageIntro({ eyebrow, title, lede, children }: { eyebrow: ReactNo
 /** A big Bebas number. */
 export function Num({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <span className={`num block leading-[0.88] text-[var(--ink)] ${className}`}>{children}</span>;
-}
-
-/** Client logos on paper tiles. */
-export function ClientLogos({ tile = 'paper' }: { tile?: 'paper' | 'card' }) {
-  return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))]">
-      {CLIENT_LOGOS.map((l) => (
-        <li
-          key={l.src}
-          className={`flex h-[76px] items-center justify-center rounded-card px-[18px] ${tile === 'paper' ? 'bg-paper' : 'bg-card'}`}
-        >
-          {/* Plain img: small PNG logos with fixed heights, nothing to optimise. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={l.src} alt={l.alt} loading="lazy" className="block h-auto w-auto max-w-full opacity-[0.82]" style={{ maxHeight: l.h }} />
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 /** The signed founder quote on forest, with an optional photo beside it. */

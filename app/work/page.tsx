@@ -6,7 +6,8 @@ import type { ReactNode } from 'react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import ContactForm from '@/components/ContactForm';
 import TopicLink from '@/components/site/TopicLink';
-import { ClientLogos, Num } from '@/components/site/Blocks';
+import { Num } from '@/components/site/Blocks';
+import { ClientCarousel } from '@/components/site/ClientCarousel';
 import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
 import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
@@ -280,10 +281,7 @@ export default function WorkPage() {
             ))}
           </ol>
         </div>
-        <div className="flex flex-col gap-5">
-          <Label>Clients include</Label>
-          <ClientLogos tile="card" />
-        </div>
+        <ClientCarousel label="Clients include" />
         <Ruled items={TEAM_FACTS} />
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <a

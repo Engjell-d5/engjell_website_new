@@ -6,7 +6,8 @@ import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import { createMetadata } from '@/lib/metadata';
 import { VENTURES } from '@/lib/ventures';
 import { PROOF } from '@/lib/proof';
-import { ClientLogos, Num } from '@/components/site/Blocks';
+import { Num } from '@/components/site/Blocks';
+import { ClientCarousel } from '@/components/site/ClientCarousel';
 import Motion from '@/components/site/Motion';
 
 /*
@@ -164,10 +165,7 @@ export default function Ventures() {
             </div>
             </div>
             <Stats items={D5_STATS} cols="grid-cols-2 md:grid-cols-3 lg:grid-cols-5" />
-            <div className="flex flex-col gap-5">
-              <SmallLabel>Clients include</SmallLabel>
-              <ClientLogos tile="card" />
-            </div>
+            <ClientCarousel label="Clients include" />
             <p className="max-w-[760px] text-[16px] leading-[1.6] text-warm-muted">
               Offices in Tirana and Cologne. Case studies with KPMG Advisory, Esprinet and Rausgegangen are on division5.co.
             </p>
