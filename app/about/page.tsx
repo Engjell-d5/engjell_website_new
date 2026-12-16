@@ -8,8 +8,9 @@ import { PERSON } from '@/lib/person';
 import { PRESS } from '@/lib/press';
 import { JURY_AND_MENTORING, SPEAKING_CREDITS } from '@/lib/speaking';
 import { PROOF } from '@/lib/proof';
-import Rings from '@/components/site/Rings';
-import { FounderQuote, Num, SectionHead } from '@/components/site/Blocks';
+import RingsBand from '@/components/site/RingsBand';
+import { VALUES } from '@/lib/values';
+import { Num, SectionHead } from '@/components/site/Blocks';
 
 /*
  * The entity page (docs/redesign-2026-12/pages/story.html): an answer-first
@@ -280,30 +281,64 @@ export default function About() {
         </div>
       </section>
 
-      {/* Rings timeline */}
-      <section className="sec-sand" aria-labelledby="timeline">
-        <div className="wrap flex flex-wrap items-center gap-x-24 gap-y-14 py-major">
-          <figure className="m-0 flex w-full min-w-0 max-w-[540px] flex-[1_1_440px] flex-col gap-4">
-            <Rings variant="understatedLight" />
-            <figcaption className="text-[13px] leading-normal text-warm-muted">
-              One ring for every year since I was {PROOF.startedAt}.
-            </figcaption>
-          </figure>
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
-            <SectionHead eyebrow="Timeline" title="Every year had to be earned." id="timeline" />
-            <ol className="ruled-strong">
-              {TIMELINE.map((t) => (
-                <li key={t.when} className="flex flex-wrap items-baseline gap-x-8 gap-y-2 py-[22px]">
-                  <p className="eyebrow flex-[0_0_150px]">{t.when}</p>
-                  <p className="min-w-0 flex-[1_1_240px] text-[19px] leading-[1.45] text-ink">{t.what}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+      {/* Rings timeline: the signature band, closed by the founder quote. */}
+      <RingsBand id="timeline" label="Timeline" title="Every year had to be earned." items={TIMELINE} />
+
+      {/* Beliefs: the four values from lib/values.ts. */}
+      <section className="sec-paper" aria-labelledby="beliefs-title">
+        <div className="wrap flex flex-col gap-12 py-major">
+          <SectionHead eyebrow="Values" title="What I believe." id="beliefs-title" />
+          <ol className="grid gap-x-12 md:grid-cols-2">
+            {VALUES.map((v, i) => (
+              <li key={v.name} className="flex flex-col gap-3 border-t border-stone py-8">
+                <Num className="text-[44px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h3 className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">{v.name}</h3>
+                <p className="max-w-[36em] text-body text-ink-2">{v.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <FounderQuote />
+      {/* Beyond division5: only facts already on the site (lib/speaking.ts, the podcast). */}
+      <section className="sec-sand" aria-labelledby="beyond-title">
+        <div className="wrap flex flex-wrap items-center gap-x-20 gap-y-12 py-major">
+          <figure className="m-0 flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-stone">
+              <Image
+                src="/photos/jury-albanian-skills-2024.jpg"
+                alt="Engjell Rraklli on the jury at Albanian Skills 2024"
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="text-[13px] leading-normal text-warm-muted">On the jury, Albanian Skills, 2024.</figcaption>
+          </figure>
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
+            <SectionHead eyebrow="Beyond division5" title="Time I give back." id="beyond-title" />
+            <ul className="ruled">
+              {JURY.map((j) => (
+                <li key={j.event} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4">
+                  <span className="text-body text-ink">
+                    {j.event === 'Pirate Summit' ? 'Pirate Summit, Cologne' : j.event} <span className="text-warm-muted">· {j.role}</span>
+                  </span>
+                  <span className="text-[14px] text-warm-muted">{j.years}</span>
+                </li>
+              ))}
+              <li className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4">
+                <span className="text-body text-ink">Talks across Albania and Kosovo</span>
+                <Link href="/speaking" className="link-rule text-[15px]">Speaking →</Link>
+              </li>
+              <li className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-4">
+                <span className="text-body text-ink">Scaling the Unscalable <span className="text-warm-muted">· Podcast host</span></span>
+                <Link href="/podcast" className="link-rule text-[15px]">Podcast →</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Stages and press */}
       <section className="sec-paper">
@@ -345,20 +380,6 @@ export default function About() {
                     <span className="link-rule text-[15px]">Read the article ↗</span>
                   </a>
                 ))}
-            </div>
-            <div className="mt-3 flex flex-col gap-3">
-              <p className="eyebrow eyebrow-muted">Jury and mentoring</p>
-              <ul className="ruled">
-                {JURY.map((j) => (
-                  <li key={j.event} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3.5">
-                    <span className="text-[17px] text-ink">
-                      {j.event === 'Pirate Summit' ? 'Pirate Summit, Cologne' : j.event}{' '}
-                      <span className="text-warm-muted">· {j.role}</span>
-                    </span>
-                    <span className="text-[14px] text-warm-muted">{j.years}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
             <Link href="/press" className="link-rule">
               Press kit and bios →
@@ -406,6 +427,21 @@ export default function About() {
                 </Link>
               ),
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Close: the line, and where to go next. */}
+      <section className="sec-paper" aria-label="Build what lasts">
+        <div className="wrap flex flex-col gap-10 border-t border-stone py-major">
+          <p className="text-[clamp(56px,9vw,128px)] font-semibold leading-[0.92] tracking-[-0.03em] text-forest">Build what lasts.</p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/ventures" className="btn btn-primary">
+              Explore my companies
+            </Link>
+            <Link href="/journal" className="link-rule">
+              Read my notes →
+            </Link>
           </div>
         </div>
       </section>
