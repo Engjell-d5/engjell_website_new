@@ -25,7 +25,6 @@ import { FIRST_BATCH_DEADLINE, FIRST_BATCH_DEADLINE_SQ, INVEST_PATHS, type Inves
  */
 
 const strong = (t: ReactNode) => <strong className="text-[var(--ink)]">{t}</strong>;
-const mint = (t: ReactNode) => <span className="text-[var(--primary-mint)]">{t}</span>;
 const enOnly = <span className="text-[var(--muted)]"> (në anglisht)</span>;
 
 export interface InvestCopy {
@@ -76,10 +75,10 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       { name: 'Home', url: '/' },
       { name: 'Invest', url: INVEST_PATHS.en },
     ],
-    heroLabel: 'Angel investing · Albania and Kosovo',
-    // engjëll is the Albanian word for angel. The headline states it and
-    // nothing after it comments on it; explaining the joke kills it.
-    heroTitle: <>Engjëll means {mint('angel.')}</>,
+    heroLabel: 'Investing · Albania and Kosovo',
+    // No angel pun (his call, 15 Dec 2026). The meta title keeps "Angel
+    // Investing" because that is what founders search for.
+    heroTitle: 'Backing for founders in Albania and Kosovo.',
     heroLede: [
       <>
         I invest in B2B companies built in {strong('Albania and Kosovo')}: productized digital services,
@@ -120,7 +119,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     categoriesNote:
       'This is where I can help the most, but it’s not a closed list. If your business is something else and you think it fits, apply anyway.',
     whereLabel: 'Where',
-    whereTitle: <>Built here, {mint('sold abroad')}</>,
+    whereTitle: 'Built here, sold abroad.',
     whereImageAlt: 'Developers in the audience at the Albanian Developers Conference 2023',
     whereBody: [
       <>
@@ -223,7 +222,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
       <>
         Want to go deeper first? The{' '}
-        <Link href="/founder-questions" className="text-link">
+        <Link href="/building-in-albania#questions" className="text-link">
           23 founder questions
         </Link>{' '}
         are the ones I ask every founder before we work together. Answer them for yourself, and send them to me if
@@ -241,11 +240,10 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       { name: 'Shqip', url: '/sq' },
       { name: 'Investim', url: INVEST_PATHS.sq },
     ],
-    heroLabel: 'Investim angel · Shqipëri dhe Kosovë',
-    // The English pun does not survive translation ("Engjëll means angel"
-    // is no news in Albanian), so the Albanian headline keeps the name and
-    // lets the reader make the connection.
-    heroTitle: <>Engjëll, {mint('edhe si investitor.')}</>,
+    heroLabel: 'Investime · Shqipëri dhe Kosovë',
+    // The old headline ("Engjëll, edhe si investitor.") leaned on the same
+    // angel pun, which he ruled out on 15 Dec 2026.
+    heroTitle: 'Mbështetje për themeluesit në Shqipëri dhe Kosovë.',
     heroLede: [
       <>
         Investoj në shërbime dixhitale B2B të produktizuara, në produkte B2B me vlerë të lartë dhe në shërbime të
@@ -287,7 +285,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     categoriesNote:
       'Këto janë fushat ku jam më i dobishëm, jo një listë e mbyllur. Nëse biznesi juaj është diçka tjetër dhe mendoni se përshtatet, aplikoni gjithsesi.',
     whereLabel: 'Ku',
-    whereTitle: <>Ndërtuar këtu, {mint('shitur jashtë')}</>,
+    whereTitle: 'Ndërtuar këtu, shitur jashtë.',
     whereImageAlt: 'Zhvillues në publikun e Albanian Developers Conference 2023',
     whereBody: [
       <>

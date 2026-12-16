@@ -217,7 +217,7 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
 
   return (
     <div className="panel-inset flex flex-col p-7 md:p-10">
-      <p className="mb-6 border-l-2 border-[var(--primary-mint)] pl-3 text-sm text-[var(--text)]">
+      <p className="mb-6 border-l-2 border-[var(--forest)] pl-3 text-sm text-[var(--text)]">
         {t.banner[0]}
         <strong className="text-[var(--ink)]">{deadlineFor(locale)}</strong>
         {t.banner[1]}
@@ -283,7 +283,7 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
 
         {error && <p role="alert" className="text-sm text-[var(--secondary-orange)]">{error}</p>}
 
-        <button type="submit" disabled={loading} className="btn btn-primary w-full">
+        <button type="submit" disabled={loading} className="btn btn-forest w-full">
           <Send className="h-4 w-4" aria-hidden="true" />
           {loading ? t.sending : t.send}
         </button>

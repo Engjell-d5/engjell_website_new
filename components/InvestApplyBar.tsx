@@ -54,7 +54,7 @@ export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocal
           {t.close}
           <strong className="text-[var(--ink)]">{deadlineFor(locale)}</strong>
         </p>
-        <a href="#apply" className="btn btn-primary shrink-0" tabIndex={visible ? 0 : -1}>
+        <a href="#apply" className="btn btn-forest shrink-0" tabIndex={visible ? 0 : -1}>
           {t.apply}
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </a>
