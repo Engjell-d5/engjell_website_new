@@ -110,10 +110,10 @@ export default async function Home() {
       <section aria-label="Proof" className="sec-paper">
         <div className="wrap flex flex-wrap gap-x-16 gap-y-12 pb-[clamp(80px,10vw,128px)]">
           <div className="flex min-w-0 flex-[5_1_400px] flex-col gap-4 border-t border-ink pt-7">
-            <p className="eyebrow">In numbers</p>
+            <p className="eyebrow">Track record</p>
             <Num className="text-[clamp(112px,15vw,216px)] leading-[0.82]">{PROOF.longestClientSince}</Num>
             <p className="max-w-[420px] text-[20px] leading-[1.45] text-ink-2">
-              The year our longest client started working with us. We still work together.
+              The year our longest client started working with us. They still do.
             </p>
           </div>
           <dl className="flex min-w-0 flex-[7_1_460px] flex-col border-b border-ink">
