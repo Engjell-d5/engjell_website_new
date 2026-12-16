@@ -34,7 +34,7 @@ export const PROOF = {
  * /about, the homepage introduces the whole person.
  */
 export const INTRO_LINE =
-  'I build companies from Albania that help other companies build what lasts. Through division5 and divisionAI, we develop software, engineering teams and AI-powered business systems. I also back founders and share what I learn along the way.';
+  'I build companies from Albania that help other companies build what lasts. Through division5 and divisionAI, we help them find the people they need and build AI-powered business systems. I also back founders and share what I learn along the way.';
 
 /** The origin line, for the story page and long bios only. */
 export const ORIGIN_LINE =

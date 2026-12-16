@@ -52,7 +52,7 @@ export async function GET() {
     // Ordered by what matters most to him; investing is deliberately last.
     '## Work with him',
     line('Speaking', '/speaking', 'book him for a conference talk, panel, workshop or podcast: building a service business that lasts, growing without outside money, the Albanian and Balkan tech ecosystem, and what automating most of division5 taught him.'),
-    `- [An engineering team through division5](https://division5.co/en/staff-augmentation): vetted engineers from Albania, Kosovo and the Balkans, one engineer or a whole team.`,
+    `- [Hiring through division5](https://division5.co/en): a talent network of vetted developers, marketers and other specialists from Albania, Kosovo and the Balkans, one person or a whole team.`,
     line('Productize and Scale playbook', '/playbook', 'free working playbook for service founders: eight steps to productize a service and find where it is stuck.'),
     line('Podcast: Scaling the Unscalable', '/podcast', 'how European service companies (agencies, consultancies, dev shops) turn what they sell into products, and what changes in their teams when they do; founder and CTO guests, in English, new season from January 2027.'),
     line('About', '/about', 'his story, from founding division5 in May 2015 at 23 to today.'),

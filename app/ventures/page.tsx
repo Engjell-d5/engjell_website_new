@@ -27,12 +27,12 @@ const FOUNDER = {
 export const metadata: Metadata = createMetadata({
   title: 'Companies',
   description:
-    'division5 and divisionAI are two companies founded by Engjell Rraklli in Tirana, helping businesses build software, engineering teams and AI-powered systems that create lasting value.',
+    'division5 and divisionAI are two companies founded by Engjell Rraklli in Tirana: a talent network across the Balkans, and a company that builds AI-powered business systems.',
   path: '/ventures',
 });
 
 const JUMP = [
-  { href: '#division5', name: 'division5', meta: 'Founded 2015 · Tirana', cue: 'Software engineering ↓' },
+  { href: '#division5', name: 'division5', meta: 'Founded 2015 · Tirana', cue: 'Talent network ↓' },
   { href: '#divisionai', name: 'divisionAI', meta: 'Founded 2025 · Tirana', cue: 'AI-powered business systems ↓' },
 ];
 
@@ -103,7 +103,7 @@ export default function Ventures() {
               I build companies that help other companies build what lasts.
             </p>
             <p className="lede max-w-[720px]">
-              Both started in Tirana for international markets. division5 helps companies build software and engineering teams.
+              Both started in Tirana for international markets. division5 helps companies hire developers and specialists from across the Balkans.
               divisionAI helps companies build AI into the systems they use to run their business. Different services, the same
               commitment to creating value that lasts beyond the initial engagement.
             </p>
@@ -146,21 +146,23 @@ export default function Ventures() {
                   division5.co ↗
                 </a>
               </div>
-              <p className="text-[clamp(26px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.02em] text-forest">Technology built to last.</p>
+              <p className="text-[clamp(26px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.02em] text-forest">Teams built to last.</p>
               <p className="lede max-w-[760px]">
-                We help companies build software and engineering teams with the foundations to grow. From one engineer to a whole
-                team, engineers from across the Balkans work in the client’s tools, codebase and working hours. The aim is to build
-                useful technology and strengthen the client’s capacity to keep building.
+                division5 is a talent network of {PROOF.networkWords} professionals across the Balkans. Companies in Europe and
+                beyond hire developers, marketers and other specialists through it, from one person to a dedicated team. Profiles
+                usually arrive within 24 hours, each with a recorded interview, and we can also employ someone a client has already
+                found in Albania or Kosovo.
               </p>
             </div>
             <div className="flex flex-col gap-4 lg:col-span-6 lg:col-start-7">
               <SmallLabel>How it started</SmallLabel>
               <p className="text-body text-ink-2">
                 I started division5 at 23 as a game development company. When the money ran out, we sold software development
-                services to keep it alive, and that became the company.
+                services to keep it alive.
               </p>
               <p className="text-body text-ink-2">
-                It became profitable within two years, and grew from there one happy client at a time.
+                It became profitable within two years, and grew from there one happy client at a time. Over the years we moved
+                from building software to staff augmentation, and division5 became the talent network it is today.
               </p>
             </div>
             </div>
@@ -174,7 +176,7 @@ export default function Ventures() {
                 Visit division5.co ↗
               </a>
               <Link href="/work#team" className="link-rule">
-                Hire an engineering team
+                Hire through division5
               </Link>
             </div>
           </div>

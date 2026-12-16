@@ -28,15 +28,16 @@ export const VENTURES: Venture[] = [
     name: 'division5',
     url: 'https://division5.co',
     entityId: 'https://division5.co/#organization',
+    // A talent network (his words, 16 Dec 2026: no longer a software company).
     // Brand platform wording, 15 Dec 2026. Was "A staffing marketplace
     // connecting vetted AI-native engineers...", AI-integration positioning.
-    description: 'Engineers from across the Balkans, working with companies in Europe and beyond.',
+    description: 'A talent network of developers, marketers and other specialists from across the Balkans, working with companies in Europe and beyond.',
     image: '/ventures-division5.jpg',
     role: 'Founder',
     since: 2015,
-    line: 'Technology built to last.',
+    line: 'Teams built to last.',
     pitch:
-      'We build software and engineering teams that grow with your business. Engineers from across the Balkans work alongside your people, in your tools and codebase.',
+      'We help companies hire developers, marketers and other specialists from across the Balkans, from one person to a whole team. Profiles usually arrive within 24 hours, each with a recorded interview.',
   },
   {
     name: 'divisionAI',

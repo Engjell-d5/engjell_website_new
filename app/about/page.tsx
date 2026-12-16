@@ -35,7 +35,7 @@ export const metadata: Metadata = createMetadata({
 
 /** The first FAQ answer (layout and copy master, 16 Dec 2026). */
 const SUMMARY =
-  'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI. Based in Tirana, he builds companies that help clients develop software, engineering teams and AI-powered business systems, and shares lessons from his entrepreneurial journey.';
+  'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI. Based in Tirana, he builds companies that help clients find the people they need and build AI-powered business systems, and shares lessons from his entrepreneurial journey.';
 
 /** The first-person lead under the H1. */
 const LEAD = `I started testing business ideas at ${PROOF.startedAt} and founded division5 at ${PROOF.foundedAt}. I’ve learned what it takes to keep a business alive, why independence matters to me and why how we succeed matters as much as success itself. Today I build companies that help others build something lasting.`;
@@ -90,7 +90,7 @@ const CHAPTERS = [
     when: 'Today',
     title: 'Building beyond the first company',
     body: [
-      'division5 helps companies build software and engineering teams through people across the Balkans.',
+      'division5 is now a talent network: companies hire developers and specialists from across the Balkans through it.',
       'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own. That experience reinforced something I learned the hard way: lasting value comes from the way a business operates, not the latest tool.',
       'Through both companies, we now help other businesses build capabilities they can keep improving. I’m also sharing what I’ve learned through writing, speaking and conversations with founders.',
     ],
@@ -107,7 +107,7 @@ const FAQ = [
   { q: 'Who is Engjell Rraklli?', a: SUMMARY },
   {
     q: 'What does division5 do?',
-    a: 'division5 is a software engineering company based in Tirana. It connects engineers across the Balkans with companies in Europe and beyond, and has served more than 100 clients since 2015.',
+    a: 'division5 is a talent network based in Tirana. Companies in Europe and beyond hire developers, marketers and other specialists from across the Balkans through it. It has served more than 100 clients since 2015.',
   },
   {
     q: 'How did he start?',

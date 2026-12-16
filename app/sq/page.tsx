@@ -36,7 +36,7 @@ export const metadata: Metadata = createMetadata({
   // stops createMetadata appending it a second time.
   title: 'Engjëll Rraklli (Engjell Rraklli), sipërmarrës dhe investitor',
   description:
-    'Engjëll Rraklli, sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI, ndihmon kompani të ndërtojnë softuer dhe sisteme biznesi me vlerë afatgjatë.',
+    'Engjëll Rraklli, sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI, ndihmon kompani të gjejnë njerëzit që u duhen dhe të ndërtojnë sisteme biznesi me AI.',
   path: '/sq',
   locale: 'sq_AL',
   languages: { en: '/', sq: '/sq' },
@@ -45,7 +45,7 @@ export const metadata: Metadata = createMetadata({
 // The four ways to work with me, as on the English home. Three open the
 // English /work page; backing has its Albanian page.
 const MENYRAT = [
-  { n: '01', title: 'Ndërto ekipin tënd inxhinierik me division5', line: 'Për CTO dhe drejtues ekipesh teknike', href: '/work#team' },
+  { n: '01', title: 'Ndërto ekipin tënd me division5', line: 'Për themelues, CTO dhe drejtues që punësojnë', href: '/work#team' },
   { n: '02', title: 'Integro AI-në në proceset e biznesit tënd me divisionAI', line: 'Për themelues dhe drejtues operacionesh', href: '/work#ai' },
   { n: '03', title: 'Më fto të flas', line: 'Për organizatorë eventesh dhe podcastesh', href: '/work#speaking' },
   { n: '04', title: 'Merr mbështetje për sipërmarrjen tënde', line: 'Për themelues në Shqipëri dhe Kosovë', href: '/sq/investim' },
@@ -202,7 +202,7 @@ export default function HomeSq() {
         id="historia"
         label="Historia"
         title="Një unazë në çdo hap."
-        intro="Në moshën 21-vjeçare nisa të provoja ide biznesi. Në moshën 23-vjeçare themelova division5 në Tiranë, fillimisht si studio lojërash. Kur mbaruan paratë, nisëm të ofronim shërbime zhvillimi softueri. Brenda dy vitesh kompania u bë fitimprurëse. Në vitin 2025 themelova divisionAI për të ndërtuar sisteme rreth mënyrës se si punojmë."
+        intro="Në moshën 21-vjeçare nisa të provoja ide biznesi. Në moshën 23-vjeçare themelova division5 në Tiranë, fillimisht si studio lojërash. Kur mbaruan paratë, nisëm të ofronim shërbime zhvillimi softueri. Brenda dy vitesh kompania u bë fitimprurëse. Me kalimin e kohës kaluam te shtimi i stafit, dhe sot division5 është një rrjet talentesh në Ballkan. Në vitin 2025 themelova divisionAI për të ndërtuar sisteme rreth mënyrës se si punojmë."
         milestones={SQ_RING_MILESTONES}
         link={{ href: '/about', label: 'Lexo historinë e plotë (në anglisht) →' }}
         pickLabel="Zgjidh një vit"

@@ -22,13 +22,13 @@ export const SQ_ONE_LINE =
 
 export const SQ_BIOS = {
   short:
-    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5 dhe divisionAI, që ndihmojnë kompanitë të ndërtojnë softuer dhe sisteme biznesi me AI. Drejton podcastin Scaling the Unscalable.',
-  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Kompanitë e tij ndihmojnë klientët të zhvillojnë softuer, ekipe inxhinierike dhe sisteme biznesi me vlerë afatgjatë. Ai mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
+    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5, një rrjet talentesh në Ballkan, dhe divisionAI, që ndërton sisteme biznesi me AI. Drejton podcastin Scaling the Unscalable.',
+  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Sot division5 është një rrjet talentesh në Ballkan, ndërsa divisionAI ndërton sisteme biznesi me AI. Ai mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
 };
 
 /** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts (Edition 05). */
 export const SQ_INTRO_LINE =
-  'Ndërtoj kompani nga Shqipëria që ndihmojnë biznese të tjera të krijojnë vlerë afatgjatë. Përmes division5 dhe divisionAI, i ndihmojmë të zhvillojnë softuer, ekipe inxhinierike dhe sisteme biznesi me AI që mund të rriten me ta. Mbështes edhe themelues të tjerë dhe ndaj mësimet nga përvoja ime.';
+  'Ndërtoj kompani nga Shqipëria që ndihmojnë biznese të tjera të krijojnë vlerë afatgjatë. Përmes division5 dhe divisionAI, i ndihmojmë të gjejnë njerëzit që u duhen dhe të ndërtojnë sisteme biznesi me AI. Mbështes edhe themelues të tjerë dhe ndaj mësimet nga përvoja ime.';
 
 /** The /sq journey, told by the growing rings; mirrors RING_MILESTONES in lib/proof.ts (Edition 05 words). */
 export const SQ_RING_MILESTONES = [
@@ -197,9 +197,9 @@ export const SQ_VALUES = [
 /** Company lines for /sq, keyed by lib/ventures.ts names; mirror `line` and `pitch` there (Edition 05). */
 export const SQ_VENTURES: Record<string, { line: string; pitch: string }> = {
   division5: {
-    line: 'Teknologji e ndërtuar për të zgjatur.',
+    line: 'Ekipe të ndërtuara për të zgjatur.',
     pitch:
-      'Ndihmojmë kompanitë të zhvillojnë softuer dhe ekipe inxhinierike që rriten bashkë me biznesin e tyre. Inxhinierë nga Ballkani punojnë me klientë në Evropë e më gjerë.',
+      'Ndihmojmë kompanitë të punësojnë zhvillues, marketerë dhe specialistë të tjerë nga Ballkani, nga një person deri në një ekip të tërë. Profilet zakonisht vijnë brenda 24 orësh, secili me një intervistë të regjistruar.',
   },
   divisionAI: {
     line: 'Inteligjencë artificiale me vlerë afatgjatë.',

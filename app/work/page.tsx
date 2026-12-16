@@ -21,14 +21,14 @@ import { PROOF } from '@/lib/proof';
 export const metadata: Metadata = createMetadata({
   title: 'Work with me',
   description:
-    'Build an engineering team through division5, build AI-powered business systems through divisionAI, invite Engjell to speak, or explore backing for your company.',
+    'Build your team through division5, build AI-powered business systems through divisionAI, invite Engjell to speak, or explore backing for your company.',
   path: '/work',
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
 const ROUTER = [
-  { n: '01', title: 'Build your engineering team with division5', line: 'For CTOs and engineering leads', href: '#team' },
+  { n: '01', title: 'Build your team with division5', line: 'For founders, CTOs and hiring managers', href: '#team' },
   { n: '02', title: 'Build AI into your business with divisionAI', line: 'For founders and operations leaders', href: '#ai' },
   { n: '03', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '#speaking' },
   { n: '04', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '#investing' },
@@ -41,7 +41,7 @@ const AI_HELP = [
 ];
 
 const STEPS = [
-  { title: 'Send the brief.', line: 'The role, the stack, the seniority and when you need them.' },
+  { title: 'Send the brief.', line: 'The role, the skills, the seniority and when you need them.' },
   {
     title: 'See profiles, usually within 24 hours.',
     line: 'Each with project history, availability and a recorded technical interview you can watch first.',
@@ -54,7 +54,8 @@ const STEPS = [
 
 const TEAM_FACTS = [
   `A network of ${PROOF.networkWords} professionals across the Balkans`,
-  'Engineers working on Central European time, with substantial overlap for European clients',
+  'People working on Central European time, with substantial overlap for European clients',
+  'Employer of record in Albania and Kosovo, for someone you have already found',
   'Offices in Tirana and Cologne',
   'More than 100 clients since 2015',
 ];
@@ -260,14 +261,14 @@ export default function WorkPage() {
       </section>
 
       {/* Build your team */}
-      <Way id="team" label="For CTOs and engineering leads" title="Build technology that lasts with division5.">
+      <Way id="team" label="For founders, CTOs and hiring managers" title="Build a team that lasts with division5.">
         <p className="text-[clamp(22px,2.2vw,30px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
-          We help you build the software and engineering capacity your business needs to grow.
+          We help you find the people your business needs to grow.
         </p>
         <p className="text-[clamp(19px,1.8vw,22px)] leading-[1.5] text-warm-muted">
-          division5 is the company I started in Tirana in 2015. It adds engineers from Albania, Kosovo and the rest of the
-          Balkans to teams in Europe and beyond. One engineer or a whole team. They work in your tools, your sprints and your
-          codebase, and you direct the work.
+          division5 is the company I started in Tirana in 2015. Today it’s a talent network: developers, marketers and other
+          specialists from Albania, Kosovo and the rest of the Balkans join teams in Europe and beyond. One person or a whole
+          team. They work in your tools and your hours, and you direct the work.
         </p>
         <div className="flex flex-col gap-5">
           <Label>How it works</Label>
@@ -285,14 +286,14 @@ export default function WorkPage() {
         <Ruled items={TEAM_FACTS} />
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <a
-            href="https://division5.co/en/staff-augmentation"
+            href="https://division5.co/en"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-forest"
           >
-            Request engineer profiles ↗
+            Request profiles ↗
           </a>
-          <TopicLink topic="An engineering team (division5)" className="link-rule">
+          <TopicLink topic="Hiring through division5" className="link-rule">
             Or tell me about it first
           </TopicLink>
         </div>

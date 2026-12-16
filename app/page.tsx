@@ -36,14 +36,14 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = createMetadata({
   title: 'Engjell Rraklli: Albanian entrepreneur and investor',
   description:
-    'Engjell Rraklli is an Albanian entrepreneur and investor. His companies, division5 and divisionAI, help businesses build lasting software and AI capabilities from Albania.',
+    'Engjell Rraklli is an Albanian entrepreneur and investor. He founded division5, a talent network across the Balkans, and divisionAI, which builds AI-powered business systems.',
   path: '/',
   languages: { en: '/', sq: '/sq' },
 });
 
 // The four ways to work together, as on /work (Edition 05), as plain lines.
 const WAYS = [
-  { title: 'Build your engineering team.', who: 'division5', line: 'CTOs and engineering leaders', href: '/work#team' },
+  { title: 'Build your team.', who: 'division5', line: 'Founders, CTOs and hiring managers', href: '/work#team' },
   { title: 'Bring AI into your business.', who: 'divisionAI', line: 'Founders and operations leaders', href: '/work#ai' },
   { title: 'Discuss an investment.', who: 'Investments', line: 'Founders building for the long term in Albania and Kosovo', href: '/work#investing' },
   { title: 'Invite me to speak.', who: 'Speaking', line: 'Events, teams and podcast hosts', href: '/work#speaking' },
@@ -142,8 +142,9 @@ export default async function Home() {
             </h2>
             <p className="max-w-[46ch] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
               I founded division5 in Tirana at {PROOF.foundedAt} to make games. When the money ran out, we took on software
-              projects for other companies to keep going. That work became the company. It was profitable within two years,
-              and today we’re {PROOF.peopleTodayWords} people.
+              projects for other companies to keep going, and it was profitable within two years. Today division5 is a talent
+              network: we help companies hire developers and specialists from {PROOF.networkWords} professionals across the
+              Balkans.
             </p>
             <div className="flex flex-wrap items-center gap-6 pt-1">
               <Link href="/about" className="btn btn-primary">
@@ -185,8 +186,8 @@ export default async function Home() {
               </div>
               <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
                 <strong className="block pb-2 font-semibold text-ink">I build companies that help other companies build what lasts.</strong>
-                From Tirana, we help businesses around the world build software that can evolve, engineering teams that grow and
-                intelligent systems that improve how people work.
+                From Tirana, we help businesses around the world find the people they need and build AI systems that improve how
+                they work.
               </p>
             </div>
             {VENTURES.map((v) =>
