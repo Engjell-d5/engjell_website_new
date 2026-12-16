@@ -1,6 +1,7 @@
 /**
- * The ER monogram and the "Engjell Rraklli" wordmark (locked 15 Dec 2026,
- * docs/redesign-2026-12). Every place on the site that shows the mark renders
+ * The ER 01 monogram and the "Engjell Rraklli" wordmark (docs/redesign-2026-12).
+ * Engjell chose ER 01 from his logo kit on 16 Dec 2026, replacing the bold
+ * joined ER of 15 Dec. Every place on the site that shows the mark renders
  * this component, so a redrawn monogram is swapped here, once.
  *
  * Three colour versions only: warm black on paper (default), forest on
@@ -8,10 +9,15 @@
  * with `tone` (or a text colour on a parent when tone="current").
  */
 
-/** Monogram outline (the bold joined ER), viewBox 0 0 125.83 100. Same path as public/brand/er-monogram-*.svg. */
+/**
+ * Monogram outline (ER 01), viewBox 0 0 113 100. The E and R stand side by
+ * side with one straight gap: the R has no stem of its own, its bowl opens
+ * into the gap, and the E's bottom arm runs on under the R. Same path as
+ * public/brand/er-monogram-*.svg.
+ */
 export const MONOGRAM_PATH =
-  'M0 0H21.15V100H0ZM0 0H75V21.15H0ZM0 39.42H38.46V60.58H0ZM0 78.85H41.35V100H0ZM53.85 0H75V100H53.85ZM64.42 0H80.96V21.15H64.42ZM64.42 47.12H80.96V68.27H64.42ZM80.77 0A34.13 34.13 0 0 1 80.77 68.27H80.58V47.12H80.77A12.98 12.98 0 0 0 80.77 21.15H80.58V0ZM75 47.12L98.9 47.12L125.83 100L101.92 100Z';
-export const MONOGRAM_RATIO = 125.83 / 100;
+  'M0 0H47V20H22V40H47V60H22V80H59V100H0Z M56 0H71C91 0 104 11 104 30Q104 46 90 53Q99 57 103 70L113 100H89L80 72Q76 60 65 60H56V40H70C86 40 86 20 70 20H56Z';
+export const MONOGRAM_RATIO = 113 / 100;
 
 const TONES = {
   ink: '#1A1813',
@@ -38,7 +44,7 @@ export function Monogram({
     <svg
       width={+(height * MONOGRAM_RATIO).toFixed(2)}
       height={height}
-      viewBox="0 0 125.83 100"
+      viewBox="0 0 113 100"
       className={`block shrink-0 ${className}`}
       role={title ? 'img' : undefined}
       aria-label={title}

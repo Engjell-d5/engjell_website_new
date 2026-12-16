@@ -27,7 +27,7 @@ Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `
 - Colours: see `brand/tokens.css`. Mostly warm paper and warm black; forest green is the signature, not the colour of everything. Dark forest only in the footer. No gold, blue, gradients or second accent.
 - Type: Montserrat in sentence case (600 headlines and wordmark, 500 display, 400 text). Bebas Neue only for big numbers. No ALL CAPS headlines (small uppercase labels are fine).
 - Corners: 4px for cards, photos and panels; 0 for full-bleed bands; 999px only for pill buttons and avatars.
-- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses brand/favicon.svg (small-size cut with a slightly wider gap). The mark is the bold joined ER (strokes about a fifth of the cap height), chosen by Engjell on 15 Dec over the lighter draft.
+- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses brand/favicon.svg (same mark; there is no separate small-size cut). The mark is ER 01, chosen by Engjell on 16 Dec 2026 from his logo kit: the E and R side by side with one straight gap, the R with no stem of its own and its bowl opening into the gap, the E's bottom arm running under the R. It replaced the bold joined ER (15 Dec).
 - Motion: slow and minimal; sections fade in once; nothing bounces or loops.
 
 ## Copy rules
