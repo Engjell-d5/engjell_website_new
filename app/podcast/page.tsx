@@ -1,10 +1,10 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
-import { Check } from 'lucide-react';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PodcastApplicationButton from '@/components/PodcastApplicationButton';
-import MintBanner from '@/components/site/MintBanner';
-import SectionLabel from '@/components/site/SectionLabel';
 import { FeaturedEpisode, EpisodeRow, EpisodeCard } from '@/components/site/Episodes';
+import { Num } from '@/components/site/Blocks';
+import { ForestBand, Hero, Section } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { getVideos } from '@/lib/data';
 import { PERSON } from '@/lib/person';
@@ -17,34 +17,31 @@ const YOUTUBE_CHANNEL = 'https://www.youtube.com/@engjellrraklli';
 export const dynamic = 'force-dynamic';
 
 /*
- * Relaunch copy, written 2026-12-11 for the new season in January 2027.
- * The show moved from founders and the human side of building a company
- * (burnout, co-founders, bootstrapping) to one subject: how European service
- * companies (agencies, consultancies, dev shops) use AI to productize what
- * they sell and change how their teams work. Guests are founders and CTOs;
- * episodes are in English. The earlier episodes stay in the list below and
- * the page says what they were about, so nobody mistakes them for the new
- * focus. After launch, the two "January 2027" lines (under the title and in
- * the closing banner) can go.
+ * Relaunch copy for the new season in January 2027. The show moved from
+ * founders and the human side of building a company (burnout, co-founders,
+ * bootstrapping) to one subject: how European service companies (agencies,
+ * consultancies, dev shops) turn what they sell into products, and what
+ * changes in their teams when they do. Business first (his call, 15 Dec
+ * 2026): automation comes up as one of the things that changed, not as the
+ * pitch. Guests are founders and CTOs; episodes are in English. The earlier
+ * episodes stay in the list below and the page says what they were about.
+ * After launch, the two "January 2027" lines can go.
  *
  * Subscribing points at YouTube only, because that is the one place the show
  * is published today. Add Spotify or Apple links here when they exist.
- *
- * 2026-12-14: lightly reworded in his plain LinkedIn voice. TAGLINE is the
- * show's own line and stays.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Scaling the Unscalable: the Podcast',
   description:
-    'How European agencies, consultancies and dev shops use AI to productize what they sell and change how their teams work. A podcast hosted by Engjell Rraklli.',
+    'How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their teams when they do. A podcast by Engjell Rraklli.',
   path: '/podcast',
 });
 
-const TAGLINE = 'Services were never meant to scale. AI is changing that.';
+const TAGLINE = 'Services were never meant to scale. Some companies are proving otherwise.';
 
 const FOR = [
   'Founders and partners of agencies, consultancies and dev shops deciding what to productize first',
-  'CTOs and technical leads changing how their teams build and deliver with AI',
+  'CTOs and technical leads changing how their teams build and deliver',
   'Operators whose delivery still depends on a handful of senior people',
   'Anyone selling their expertise by the hour who thinks that model won’t last much longer',
 ];
@@ -55,12 +52,12 @@ const TAKEAWAYS = [
     body: 'How one company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
   },
   {
-    title: 'Where AI does the work',
-    body: 'Which parts of delivery run on AI today, which tools and workflows, and where a person still has to decide.',
+    title: 'What runs without people',
+    body: 'Which parts of delivery now run on software and AI, which tools and workflows, and where a person still has to decide.',
   },
   {
     title: 'How the team changed',
-    body: 'Roles, hiring, and how people spend their day once the work changes. Most AI talks skip this part.',
+    body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.',
   },
   {
     title: 'How the selling changed',
@@ -174,162 +171,146 @@ export default async function Podcast() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectSchema) }} />
       )}
 
-      <MintBanner text="Scaling the Unscalable" as="h1" id="podcast-title">
-        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5">
-          <div className="min-w-0 max-w-[46em]">
-            <p className="m-0 text-[clamp(30px,2.8vw,42px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
-              {TAGLINE}
-            </p>
-            <p className="mt-3 text-[17px] leading-relaxed text-[var(--text)]">
-              How European agencies, consultancies and dev shops use AI to productize what they sell and
-              change how their teams work. Founder and CTO guests, in English.{' '}
-              <strong className="text-[var(--ink)]">New season from January 2027.</strong>
-            </p>
+      <Hero
+        label="Podcast"
+        title="Scaling the Unscalable"
+        aside={
+          <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+            <Image
+              src="/photos/podcast.jpg"
+              alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
+              fill
+              quality={85}
+              priority
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: '45% 35%' }}
+            />
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Subscribe on YouTube
-            </a>
-            <a href="#guest" className="btn btn-secondary">
-              Apply as a guest
-            </a>
-          </div>
+        }
+      >
+        <p className="-mt-3 text-[16px] text-warm-muted">A podcast by Engjell Rraklli</p>
+        <p className="max-w-[640px] text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
+          {TAGLINE}
+        </p>
+        <p className="max-w-[640px] text-[17px] leading-[1.6] text-warm-muted">
+          How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their
+          teams when they do. Founder and CTO guests, in English. <strong className="font-medium text-ink">New season from January 2027.</strong>
+        </p>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-forest">
+            Subscribe on YouTube ↗
+          </a>
+          <a href="#guest" className="link-rule">
+            Apply as a guest
+          </a>
         </div>
-      </MintBanner>
+      </Hero>
 
       {/* About and who it is for */}
-      <section className="sec-light" aria-labelledby="about-title">
-        <div className="wrap pad-y flex flex-wrap gap-x-20 gap-y-12">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <SectionLabel>About the show</SectionLabel>
-            <h2 id="about-title" className="h-section mt-3.5">
-              Service companies sell time. That’s starting to change.
-            </h2>
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-[var(--text)]">
-              <p>
-                Agencies, consultancies and dev shops have always sold time. More clients meant more people,
-                and the margins stayed where they were. AI is the first thing in a long while to change that,
-                and most of the companies figuring it out are doing it quietly, on their own.
-              </p>
-              <p>
-                Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder
-                or CTO of a European service company and we go through what they changed: what they turned
-                into a product, what they handed to AI, how their team works now, and what it cost to get
-                there.
-              </p>
-              <p>
-                I run division5, a service company in Tirana. More than 85% of our processes now run on AI
-                agents and workflows, and a person still makes the calls that matter. I’d be having these
-                conversations anyway. Episodes are in English, and long enough to get into the details.
-              </p>
-            </div>
-          </div>
-          <div className="min-w-0 flex-[1_1_380px]">
-            <SectionLabel as="h2" id="for-title">
-              Who it’s for
-            </SectionLabel>
-            <ul className="mt-5 border-b border-[var(--line)]">
-              {FOR.map((item) => (
-                <li key={item} className="flex gap-4 border-t border-[var(--line)] py-5">
-                  <Check size={20} className="mt-0.5 shrink-0 text-[var(--accent-text)]" aria-hidden="true" />
-                  <span className="text-base leading-relaxed text-[var(--ink)]">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* What listeners get */}
-      <section className="sec-dark" aria-labelledby="get-title">
-        <div className="wrap pad-y">
-          <SectionLabel>What you’ll get</SectionLabel>
-          <h2 id="get-title" className="h-section mt-3.5">
-            What you take from each episode
+      <Section id="about" className="!flex-row flex-wrap !gap-x-16">
+        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
+          <p className="eyebrow">About the show</p>
+          <h2 id="about-title" className="h-section">
+            Service companies sell time. That’s starting to change.
           </h2>
-          <div className="mt-10 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
-            {TAKEAWAYS.map((t, i) => (
-              <div key={t.title} className="flex gap-5 border-t border-[var(--line)] py-7">
-                <span className="font-bebas text-[40px] leading-none text-[var(--accent-text)]" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="text-[28px] font-medium leading-[1.12] tracking-[-0.02em]">{t.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--text)]">{t.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {allVideos.length === 0 ? (
-        <section className="sec-deep">
-          <div className="wrap pad-y">
-            <p className="text-[var(--text)]">Episodes are loading from YouTube. Check back shortly.</p>
-          </div>
-        </section>
-      ) : (
-        <section className="sec-deep" aria-labelledby="episodes-title">
-          <div className="wrap pt-[clamp(64px,7vw,104px)]">
-            <SectionLabel as="h2" id="episodes-title">
-              Episodes
-            </SectionLabel>
-            <p className="mt-4 max-w-[46em] text-[15px] leading-relaxed text-[var(--text)]">
-              Episodes before 2027 are from the show’s earlier focus: founders and the human side of
-              building a company. They’re all still here.
+          <div className="flex flex-col gap-4 text-[17px] leading-[1.65] text-ink-2">
+            <p>
+              Agencies, consultancies and dev shops have always sold time. More clients meant more people, and the margins
+              stayed where they were. That’s finally changing, and most of the companies figuring it out are doing it
+              quietly, on their own.
+            </p>
+            <p>
+              Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder or CTO of a
+              European service company and we go through what they changed: what they turned into a product, what they
+              automated, how their team works now, and what it cost to get there.
+            </p>
+            <p>
+              I run division5, a service company I started in Tirana in 2015. We went through the same change: more than 85%
+              of our processes now run on agents and workflows, and a person still makes the calls that matter. I’d be
+              having these conversations anyway. Episodes are in English, and long enough to get into the details.
             </p>
           </div>
-          <div className="wrap flex flex-wrap gap-10 pb-[clamp(64px,7vw,104px)] pt-8">
-            {featuredVideo && (
-              <div className="min-w-0 flex-[1_1_560px]">
-                <FeaturedEpisode ep={featuredVideo} priority />
+        </div>
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
+          <p className="eyebrow eyebrow-muted">Who it’s for</p>
+          <ul className="ruled">
+            {FOR.map((item) => (
+              <li key={item} className="py-4 text-[16px] leading-[1.55] text-ink">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* What listeners get */}
+      <Section id="get" label="What you’ll get" title="What you take from each episode.">
+        <ol className="grid gap-x-12 md:grid-cols-2">
+          {TAKEAWAYS.map((t, i) => (
+            <li key={t.title} className="flex gap-5 border-t border-stone py-6">
+              <Num className="w-[44px] shrink-0 text-[36px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[21px] font-medium leading-[1.25] tracking-[-0.015em]">{t.title}</h3>
+                <p className="text-[16px] leading-[1.55] text-ink-2">{t.body}</p>
               </div>
-            )}
-            {beside.length > 0 && (
-              <div className="flex min-w-0 flex-[1_1_340px] flex-col">
-                {beside.map((ep) => (
-                  <EpisodeRow key={ep.id} ep={ep} />
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section
+        id="episodes"
+        label="Episodes"
+        title="Every conversation so far."
+        note="Episodes before 2027 are from the show’s earlier focus: founders and the human side of building a company. They’re all still here."
+      >
+        {allVideos.length === 0 ? (
+          <p className="text-ink-2">Episodes are loading from YouTube. Check back shortly.</p>
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-10">
+              {featuredVideo && (
+                <div className="min-w-0 flex-[1_1_560px]">
+                  <FeaturedEpisode ep={featuredVideo} priority />
+                </div>
+              )}
+              {beside.length > 0 && (
+                <div className="flex min-w-0 flex-[1_1_340px] flex-col">
+                  {beside.map((ep) => (
+                    <EpisodeRow key={ep.id} ep={ep} />
+                  ))}
+                </div>
+              )}
+            </div>
+            {archive.length > 0 && (
+              <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {archive.map((ep) => (
+                  <EpisodeCard key={ep.id} ep={ep} />
                 ))}
               </div>
             )}
-          </div>
-        </section>
-      )}
+          </>
+        )}
+      </Section>
 
-      {archive.length > 0 && (
-        <section className="sec-dark" aria-labelledby="archive">
-          <div className="wrap pad-y">
-            <SectionLabel as="h2" id="archive">
-              Every episode
-            </SectionLabel>
-            <div className="reveal-stagger mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {archive.map((ep) => (
-                <EpisodeCard key={ep.id} ep={ep} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section id="guest" className="sec-deep scroll-mt-20" aria-labelledby="guest-title">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-[clamp(64px,7vw,104px)]">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <SectionLabel>Be a guest</SectionLabel>
-            <h2 id="guest-title" className="h-section mt-3.5">
+      <section id="guest" className="sec-sand scroll-mt-20" aria-labelledby="guest-title">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-[clamp(80px,9vw,112px)]">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
+            <p className="eyebrow">Be a guest</p>
+            <h2 id="guest-title" className="h-section">
               Changed how your company works?
             </h2>
-            <p className="mt-4 max-w-[40em] text-base leading-relaxed text-[var(--text)]">
-              The new season is for founders and CTOs of European service companies (agencies,
-              consultancies, dev shops) who have used AI to productize what they sell or to change how their
-              team works. Come on for a <strong className="text-[var(--ink)]">Conversation</strong> about what
-              you changed and how, or a <strong className="text-[var(--ink)]">Teardown</strong>, where you
-              bring the part you’re stuck on and we work through it on camera.
+            <p className="max-w-[40em] text-[17px] leading-[1.65] text-ink-2">
+              The new season is for founders and CTOs of European service companies (agencies, consultancies, dev shops)
+              who have turned what they sell into a product, or changed how their team works. Come on for a{' '}
+              <strong className="font-medium text-ink">Conversation</strong> about what you changed and how, or a{' '}
+              <strong className="font-medium text-ink">Teardown</strong>, where you bring the part you’re stuck on and we
+              work through it on camera.
             </p>
-            <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--text)]">
-              You get the full episode, short clips for your own channels, and a link to your company in the
-              episode description. It takes two minutes to apply, and I reply to every application within a
-              week.
+            <p className="max-w-[40em] text-[17px] leading-[1.65] text-ink-2">
+              You get the full episode, short clips for your own channels, and a link to your company in the episode
+              description. It takes two minutes to apply, and I reply to every application within a week.
             </p>
           </div>
           <div className="w-full max-w-[340px]">
@@ -339,26 +320,19 @@ export default async function Podcast() {
       </section>
 
       {/* Subscribe: the last thing on the page for everyone who is not a guest. */}
-      <section className="sec-mint">
-        <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-[clamp(48px,5vw,72px)]">
-          <div className="min-w-0 flex-[1_1_480px]">
-            <h2 className="text-balance text-[clamp(36px,3.6vw,56px)] leading-[0.96]">
-              New episodes from January 2027.
-            </h2>
-            <p className="mt-3 max-w-[40em] text-base leading-relaxed text-[var(--on-accent)]">
-              Subscribe on YouTube and you’ll see the first one as soon as it’s out.
-            </p>
-          </div>
-          <a
-            href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-dark"
-          >
-            Subscribe on YouTube
+      <ForestBand
+        id="subscribe"
+        title="New episodes from January 2027."
+        action={
+          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Subscribe on YouTube ↗
           </a>
-        </div>
-      </section>
+        }
+      >
+        <p className="max-w-[40em] text-[18px] leading-[1.6]">
+          Subscribe on YouTube and you’ll see the first one as soon as it’s out.
+        </p>
+      </ForestBand>
     </main>
   );
 }

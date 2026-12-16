@@ -21,7 +21,7 @@ export default function PodcastApplicationButton() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="btn btn-primary w-full">
+      <button type="button" onClick={() => setOpen(true)} className="btn btn-forest w-full">
         <Mic className="h-4 w-4 shrink-0" aria-hidden="true" />
         Apply to be a guest
       </button>
@@ -37,7 +37,7 @@ export default function PodcastApplicationButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="podcast-apply-title"
-            className="sec-dark relative my-8 w-full max-w-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--primary-mint)]"
+            className="sec-dark relative my-8 w-full max-w-2xl border border-[var(--line)] border-t-[3px] border-t-[var(--forest)]"
           >
             <button
               type="button"

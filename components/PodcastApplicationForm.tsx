@@ -81,7 +81,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
     <div>
       <div className="mb-7 border-b border-[var(--line-soft)] pb-5 pr-10">
         <p className="label flex items-center gap-2">
-          <Mic className="h-4 w-4 text-[var(--primary-mint)]" aria-hidden="true" />
+          <Mic className="h-4 w-4 text-[var(--forest)]" aria-hidden="true" />
           Scaling the Unscalable
         </p>
         <h2 id="podcast-apply-title" className="mt-2 text-[40px] font-medium leading-[1.1] tracking-[-0.02em]">
@@ -156,7 +156,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
                   <label
                     key={key}
                     className={`block cursor-pointer border p-4 transition-colors ${
-                      checked ? 'border-[var(--primary-mint)]' : 'border-[var(--line)] hover:border-[var(--muted)]'
+                      checked ? 'border-[var(--forest)]' : 'border-[var(--line)] hover:border-[var(--muted)]'
                     }`}
                   >
                     <span className="flex items-center gap-2">
@@ -167,7 +167,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
                         checked={checked}
                         onChange={handleChange}
                         disabled={loading}
-                        className="accent-[var(--primary-mint)]"
+                        className="accent-[var(--forest)]"
                       />
                       <span className="font-bold text-[var(--ink)]">{f.label}</span>
                     </span>

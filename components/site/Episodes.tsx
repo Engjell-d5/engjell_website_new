@@ -12,7 +12,7 @@ export interface Episode {
 
 const watchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-/** The big one: thumbnail, a mint "Watch" tab, then series, title and guest. */
+/** The big one: thumbnail, a forest "Watch" tab, then series, title and guest. */
 export function FeaturedEpisode({ ep, priority = false }: { ep: Episode; priority?: boolean }) {
   const t = splitEpisodeTitle(ep.title);
   return (
@@ -27,7 +27,7 @@ export function FeaturedEpisode({ ep, priority = false }: { ep: Episode; priorit
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
-        <span className="absolute bottom-0 left-0 inline-flex items-center gap-2 bg-[var(--primary-mint)] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--on-accent)]">
+        <span className="absolute bottom-0 left-0 inline-flex items-center gap-2 bg-[var(--forest)] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--on-accent)]">
           <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M2.5 1.5v9l7.5-4.5z" fill="currentColor" />
           </svg>
