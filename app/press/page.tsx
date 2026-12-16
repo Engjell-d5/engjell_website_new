@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Rule } from '@/components/site/Frame';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
@@ -10,16 +9,19 @@ import { createMetadata } from '@/lib/metadata';
 import { BIOS, ONE_LINE, wordCount } from '@/lib/bio';
 import { PRESS } from '@/lib/press';
 import { PROOF } from '@/lib/proof';
+import { Rule, Trail } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
+import './press.css';
 
 /*
  * Press kit: the one-line introduction, fact sheet, three bios that open
- * with the same sentence, photos, the monogram, and coverage.
+ * with the same sentence, photos, the monogram, and coverage. Layout in the
+ * Open Spread language of the other pages (./press.css).
  */
 export const metadata: Metadata = createMetadata({
   title: 'Press kit',
   description:
-    'Press kit for Engjell Rraklli, Albanian entrepreneur, investor and founder of division5 and divisionAI: biographies, high-resolution photography and the ER mark.',
+    'Press kit for Engjell Rraklli, Albanian entrepreneur and founder of division5 and divisionAI: biographies, high-resolution photography and the ER mark.',
   path: '/press',
 });
 
@@ -56,52 +58,44 @@ const BIO_LIST = [
 ];
 
 // TODO(redesign) photo credit and usage terms to confirm with Engjell.
+// Order sets the spread: the portrait large, then a wide shot, then two side by side.
 const PHOTOS = [
-  { src: '/photos/hero-portrait.jpg', alt: 'Engjell Rraklli in the podcast studio', caption: 'Portrait, podcast studio' },
-  { src: '/photos/stage.jpg', alt: 'Engjell Rraklli speaking on stage in Pristina', caption: 'On stage, Pristina, 2023' },
+  { src: '/photos/hero-portrait.jpg', w: 1200, h: 1500, alt: 'Engjell Rraklli in the podcast studio', caption: 'Portrait, podcast studio' },
   {
     src: '/photos/jury-albanian-skills-2024.jpg',
+    w: 1400,
+    h: 1131,
     alt: 'Engjell Rraklli on the jury at Albanian Skills 2024',
     caption: 'On the jury, Albanian Skills, 2024',
   },
-  { src: '/photos/quote-conversation.jpg', alt: 'Engjell Rraklli in conversation at an event', caption: 'In conversation, KosICT, 2023' },
+  { src: '/photos/stage.jpg', w: 1000, h: 1250, alt: 'Engjell Rraklli speaking on stage in Pristina', caption: 'On stage, Pristina, 2023' },
+  { src: '/photos/quote-conversation.jpg', w: 1600, h: 1200, alt: 'Engjell Rraklli in conversation at an event', caption: 'In conversation, KosICT, 2023' },
 ];
+const SHOT_CLASS = ['pr-shot-lead', 'pr-shot-wide', 'pr-shot-a', 'pr-shot-b'];
 
-const MARKS: { tone: LogoTone; bg: string; caption: string; file: string }[] = [
+const MARKS: { tone: LogoTone; caption: string; file: string }[] = [
   // Captions use the locked colour names (pine, warm white, graphite), brand book Edition 04.
-  { tone: 'forest', bg: 'bg-paper border border-stone', caption: 'Pine #075143 on warm white #FCFBF9 · Default', file: '/brand/er-monogram-forest.svg' },
-  { tone: 'paper', bg: 'bg-forest', caption: 'Warm white on pine · Reversed', file: '/brand/er-monogram-paper.svg' },
-  { tone: 'printInk', bg: 'bg-paper border border-stone', caption: 'Ink #111110 · Single-colour print and stamps only', file: '/brand/er-monogram-black.svg' },
+  { tone: 'forest', caption: 'Pine #075143 on warm white #FCFBF9 · Default', file: '/brand/er-monogram-forest.svg' },
+  { tone: 'paper', caption: 'Warm white on pine · Reversed', file: '/brand/er-monogram-paper.svg' },
+  { tone: 'printInk', caption: 'Ink #111110 · Single-colour print and stamps only', file: '/brand/er-monogram-black.svg' },
 ];
-
-function Head({ id, label, title, note }: { id: string; label: string; title: string; note?: string }) {
-  return (
-    <div className="flex max-w-[760px] flex-col gap-[18px]">
-      <p className="eyebrow">{label}</p>
-      <h2 id={`${id}-title`} className="h-section">
-        {title}
-      </h2>
-      {note && <p className="text-body text-warm-muted">{note}</p>}
-    </div>
-  );
-}
 
 export default function PressPage() {
+  const coverage = [...PRESS].sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <main id="main-content">
+    <main id="main-content" className="pr sec-paper">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Press kit', url: '/press' }]} />
 
-      {/* Hero */}
-      <section className="sec-paper">
-        <div className="wrap flex flex-col gap-[clamp(40px,5vw,64px)] pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
-            <div><Rule /><p className="eyebrow">Press kit</p></div>
-            <h1 className="h-display font-semibold">Introducing Engjell Rraklli.</h1>
-            <p className="lede max-w-[680px]">
-              For journalists, event hosts and anyone introducing me. Copy what you need.
-            </p>
+      {/* Opening beside the portrait, with the one-line introduction on a pine card. */}
+      <section className="pr-hero" aria-labelledby="press-title">
+        <div className="wrap pr-grid">
+          <div className="pr-hero-copy">
+            <Trail items={[{ name: 'Home', url: '/' }, { name: 'Press kit' }]} />
+            <Rule />
+            <h1 id="press-title">Introducing Engjell Rraklli.</h1>
+            <p className="pr-hero-lead">For journalists, event hosts and anyone introducing me. Copy what you need.</p>
             <nav aria-label="On this page">
-              <ul className="flex flex-wrap gap-2.5">
+              <ul className="pr-jumps">
                 {JUMPS.map((j) => (
                   <li key={j.href}>
                     <a href={j.href} className="pill">
@@ -112,83 +106,97 @@ export default function PressPage() {
               </ul>
             </nav>
           </div>
-          <div className="flex flex-col gap-5 rounded-card border border-stone bg-card p-[clamp(24px,3.6vw,44px)]">
-            <div className="flex items-center justify-between gap-4">
-              <p className="eyebrow eyebrow-muted">The one-line introduction</p>
+          <figure className="pr-hero-photo">
+            <div className="pr-photo" data-m="photo">
+              <Image
+                src="/photos/studio-smile.jpg"
+                alt="Engjell Rraklli smiling at the microphone in the podcast studio"
+                width={1600}
+                height={2000}
+                quality={85}
+                priority
+                sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
+              />
+            </div>
+          </figure>
+          <div className="pr-oneline">
+            <div className="pr-oneline-top">
+              <p className="eyebrow">The one-line introduction</p>
               <CopyButton text={ONE_LINE} />
             </div>
-            <p className="max-w-[1000px] text-[clamp(22px,2.6vw,32px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
-              {ONE_LINE}
-            </p>
+            <p>{ONE_LINE}</p>
           </div>
         </div>
       </section>
 
-      {/* Fact sheet */}
-      <section id="facts" className="sec-paper scroll-mt-20" aria-labelledby="facts-title">
-        <div className="wrap flex flex-col gap-8 pb-std">
-          <div className="border-t border-ink pt-10">
-            <Head id="facts" label="Fact sheet" title="The facts, in one place." />
+      {/* Fact sheet, its heading held beside it. */}
+      <section id="facts" className="pr-facts" aria-labelledby="facts-title">
+        <div className="wrap pr-grid">
+          <div className="pr-side">
+            <div className="pr-sticky">
+              <p className="eyebrow">Fact sheet</p>
+              <h2 id="facts-title">The facts, in one place.</h2>
+            </div>
           </div>
-          <dl className="ruled">
+          <dl className="pr-main">
             {FACTS.map((f) => (
-              <div key={f.k} className="flex flex-wrap gap-x-8 gap-y-1.5 py-[18px]">
-                <dt className="flex-[0_0_200px] text-[16px] text-warm-muted">{f.k}</dt>
-                <dd className="min-w-0 flex-[1_1_320px] text-[18px] leading-[1.5] text-ink">{f.v}</dd>
+              <div key={f.k} className="pr-fact">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* Bios */}
-      <section id="bios" className="sec-paper scroll-mt-20" aria-labelledby="bios-title">
-        <div className="wrap flex flex-col gap-8 pb-std">
-          <div className="border-t border-ink pt-10">
-            <Head
-              id="bios"
-              label="Bios"
-              title="Short, medium and long."
-              note="Short for a programme, medium for an introduction, long for a profile or an article."
-            />
+      {/* Bios, in ruled rows with a copy button each. */}
+      <section id="bios" className="pr-bios" aria-labelledby="bios-title">
+        <div className="wrap pr-grid">
+          <div className="pr-side">
+            <p className="eyebrow">Bios</p>
+            <h2 id="bios-title">Short, medium and long.</h2>
+            <p>Short for a programme, medium for an introduction, long for a profile or an article.</p>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="pr-main">
             {BIO_LIST.map((b) => (
-              <article key={b.name} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(24px,3vw,36px)]">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="flex items-baseline gap-3 text-[20px] font-semibold tracking-[-0.01em]">
-                    {b.name}
-                    <span className="text-[15px] font-normal text-warm-muted">{wordCount(b.text)} words</span>
-                  </h3>
-                  <CopyButton text={b.text} />
-                </div>
-                <p className="max-w-[900px] text-body text-ink-2">{b.text}</p>
+              <article key={b.name} className="pr-bio">
+                <h3>
+                  {b.name}
+                  <span>{wordCount(b.text)} words</span>
+                </h3>
+                <p>{b.text}</p>
+                <CopyButton text={b.text} />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Photos */}
-      <section id="photos" className="sec-sand scroll-mt-20" aria-labelledby="photos-title">
-        <div className="wrap flex flex-col gap-8 py-std">
-          <Head id="photos" label="Photos" title="High resolution, ready to use." />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PHOTOS.map((p) => (
-              <figure key={p.src} className="m-0 flex flex-col gap-3">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-stone">
+      {/* Photos: the portrait large, three more beside it. */}
+      <section id="photos" className="pr-photos" aria-labelledby="photos-title">
+        <div className="wrap">
+          <div className="pr-grid pr-photos-head">
+            <div>
+              <p className="eyebrow">Photos</p>
+              <h2 id="photos-title">High resolution, ready to use.</h2>
+            </div>
+          </div>
+          <div className="pr-photo-grid">
+            {PHOTOS.map((p, i) => (
+              <figure key={p.src} className={`pr-shot ${SHOT_CLASS[i]}`}>
+                <div className="pr-photo" data-m="photo">
                   <Image
                     src={p.src}
                     alt={p.alt}
-                    fill
+                    width={p.w}
+                    height={p.h}
                     quality={85}
-                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    sizes={i < 2 ? '(min-width: 1440px) 680px, (min-width: 780px) 48vw, 100vw' : '(min-width: 1440px) 340px, (min-width: 780px) 24vw, 50vw'}
                   />
                 </div>
-                <figcaption className="flex flex-col items-start gap-1.5 text-[14px] text-warm-muted">
+                <figcaption>
                   <span>{p.caption}</span>
-                  <a href={p.src} download className="self-start text-ink underline underline-offset-4 hover:text-forest">
+                  <a href={p.src} download className="pr-dl">
                     Download
                   </a>
                 </figcaption>
@@ -198,24 +206,26 @@ export default function PressPage() {
         </div>
       </section>
 
-      {/* Logo */}
-      <section id="logo" className="sec-paper scroll-mt-20" aria-labelledby="logo-title">
-        <div className="wrap flex flex-col gap-8 py-std">
-          <Head
-            id="logo"
-            label="Logo"
-            title="The ER monogram."
-            note="Use only the approved ER artwork. Keep the straight gap and proportions intact. Never stretch it, outline it, add effects or put it on a busy photo."
-          />
-          <div className="grid gap-5 sm:grid-cols-3">
+      {/* The ER mark. */}
+      <section id="logo" className="pr-logo" aria-labelledby="logo-title">
+        <div className="wrap pr-grid">
+          <div className="pr-side">
+            <p className="eyebrow">Logo</p>
+            <h2 id="logo-title">The ER monogram.</h2>
+            <p>
+              Use only the approved ER artwork. Keep the straight gap and proportions intact. Never stretch it, outline it,
+              add effects or put it on a busy photo.
+            </p>
+          </div>
+          <div className="pr-main pr-marks">
             {MARKS.map((m) => (
-              <figure key={m.caption} className="m-0 flex flex-col gap-3">
-                <div className={`flex aspect-[4/3] items-center justify-center rounded-card ${m.bg}`}>
-                  <Monogram height={72} tone={m.tone} title={`ER monogram, ${m.caption.split(' · ')[0].toLowerCase()}`} />
+              <figure key={m.caption} className="pr-mark">
+                <div className={`pr-mark-tile ${m.tone === 'paper' ? 'is-pine' : 'is-light'}`}>
+                  <Monogram height={64} tone={m.tone} title={`ER monogram, ${m.caption.split(' · ')[0].toLowerCase()}`} />
                 </div>
-                <figcaption className="flex flex-col items-start gap-1.5 text-[14px] text-warm-muted">
+                <figcaption>
                   <span>{m.caption}</span>
-                  <a href={m.file} download className="self-start text-ink underline underline-offset-4 hover:text-forest">
+                  <a href={m.file} download className="pr-dl">
                     Download SVG
                   </a>
                 </figcaption>
@@ -225,52 +235,47 @@ export default function PressPage() {
         </div>
       </section>
 
-      {/* Coverage */}
-      <section id="coverage" className="sec-paper scroll-mt-20" aria-labelledby="coverage-title">
-        <div className="wrap flex flex-col gap-8 pb-std">
-          <div className="border-t border-ink pt-10">
-            <Head id="coverage" label="Coverage" title="Written about elsewhere." />
+      {/* Coverage. */}
+      <section id="coverage" className="pr-coverage" aria-labelledby="coverage-title">
+        <div className="wrap pr-grid">
+          <div className="pr-side">
+            <div className="pr-sticky">
+              <p className="eyebrow">Coverage</p>
+              <h2 id="coverage-title">Written about elsewhere.</h2>
+            </div>
           </div>
-          <ul className="ruled">
-            {[...PRESS]
-              .sort((a, b) => b.date.localeCompare(a.date))
-              .map((p) => (
-                <li key={p.url} className="flex flex-col gap-2 py-6">
-                  <span className="text-[14px] text-warm-muted">
-                    {p.outlet}, {p.date.slice(0, 4)}
-                  </span>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="self-start text-[clamp(20px,2vw,24px)] font-medium leading-[1.3] tracking-[-0.01em] text-ink transition-colors hover:text-forest"
-                  >
-                    {p.title} ↗
-                  </a>
-                  <p className="max-w-[820px] text-[16px] leading-[1.6] text-ink-2">{p.summary}</p>
-                </li>
-              ))}
+          <ul className="pr-main">
+            {coverage.map((p) => (
+              <li key={p.url} className="pr-story">
+                <span className="pr-story-meta">
+                  {p.outlet}, {p.date.slice(0, 4)}
+                </span>
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  {p.title} ↗
+                </a>
+                <p>{p.summary}</p>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="press-contact" className="sec-forest scroll-mt-20" aria-labelledby="press-contact-title">
-        <div className="wrap flex flex-col gap-6 py-std">
-          <p className="eyebrow">Interviews and press</p>
-          <h2 id="press-contact-title" className="h-section max-w-[860px]">
-            Writing a piece, or booking a guest?
-          </h2>
-          <p className="max-w-[720px] text-[clamp(18px,1.6vw,20px)] leading-[1.6]">
-            Email{' '}
-            <a href="mailto:info@engjellrraklli.com" className="text-paper underline underline-offset-4 hover:text-white">
+      {/* Contact. */}
+      <section id="press-contact" className="pr-contact" aria-labelledby="press-contact-title">
+        <div className="wrap pr-grid">
+          <div className="pr-contact-copy">
+            <p className="eyebrow">Interviews and press</p>
+            <h2 id="press-contact-title">Writing a piece, or booking a guest?</h2>
+          </div>
+          <div className="pr-contact-side">
+            <a href="mailto:info@engjellrraklli.com" className="pr-email">
               info@engjellrraklli.com
             </a>
-            . I read every message myself.
-          </p>
-          <Link href="/work#speaking" className="link-rule">
-            Booking a talk? Work with me
-          </Link>
+            <p>I read every message myself.</p>
+            <Link href="/speaking#book">
+              Booking a talk? <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
       <Motion />
