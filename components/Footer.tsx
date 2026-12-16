@@ -69,7 +69,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-[#0B3B31] pt-6 text-[13px] text-[#9DC5B9]">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-[rgba(252,251,249,0.18)] pt-6 text-[13px] text-[#9DC5B9]">
           <span>&copy; {new Date().getFullYear()} Engjell Rraklli · Tirana</span>
           <a href="mailto:info@engjellrraklli.com" className="transition-colors hover:text-white">
             info@engjellrraklli.com

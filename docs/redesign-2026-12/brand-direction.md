@@ -59,7 +59,7 @@ This is the brand's version of Kalemi's pen quote: one line that turns the origi
 
 ## Look
 
-- **Colour: pine and tangerine, chosen by Engjell on 16 Dec 2026.** Warm white #FCFBF9 (backgrounds), graphite #242424 (type and the name), pine #075143 (the ER mark, the Home headline, the quote band, rings and text accents), stone #EFEDE9 (panels) and #DEDAD3 (borders), deep pine #03261F only for the footer. Tangerine #FF924F only fills buttons, with graphite text; it is never text or a thin line on white. Dropped along the way: Forest and Paper (forest #1E6B4F, 15 Dec), oxblood with apricot, and a lighter balanced pine.
+- **Colour: pine and tangerine, chosen by Engjell on 16 Dec 2026.** Warm white #FCFBF9 (backgrounds), graphite #242424 (type and the name), pine #075143 (the ER mark, the Home headline, the quote band, rings and text accents), stone #EFEDE9 (panels) and #DEDAD3 (borders), the footer in pine #075143 too (lifted from deep pine #03261F, which read as black). Tangerine #FF924F only fills buttons, with graphite text; it is never text or a thin line on white. Dropped along the way: Forest and Paper (forest #1E6B4F, 15 Dec), oxblood with apricot, and a lighter balanced pine.
 - **Type: Schibsted Grotesk, locked by Engjell on 16 Dec 2026.** Sentence case, no ALL CAPS headlines (small uppercase labels are fine).
 
   | Element | Typeface | Weight |

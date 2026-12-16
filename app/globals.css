@@ -26,7 +26,6 @@
   --warm-muted: #5E5B59;  /* captions, meta */
   --forest: #075143;      /* signature: buttons, quote band */
   --forest-hover: #05443A;
-  --forest-deep: #03261F; /* footer only */
   --mint-on-forest: #D5E9E2;
   --tangerine: #FF924F;   /* buttons (graphite text) */
   --tangerine-hover: #F57F36;
@@ -128,7 +127,8 @@ strong, b { font-weight: 600; }
 .sec-dark, .sec-paper, .sec-light { background-color: var(--paper); color: var(--text); }
 .sec-deep, .sec-sand { background-color: var(--sand); color: var(--text); }
 .sec-mint, .sec-forest { background-color: var(--forest); color: var(--text); }
-.sec-footer { background-color: var(--forest-deep); color: var(--text); }
+/* Brand pine (16 Dec 2026). The hairline keeps it apart from a pine band above it. */
+.sec-footer { background-color: var(--forest); color: var(--text); border-top: 1px solid rgba(252,251,249,0.18); }
 
 /* The one width every section aligns to: 1280 with 48px gutters. */
 .wrap {

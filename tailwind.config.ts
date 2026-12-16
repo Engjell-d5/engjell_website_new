@@ -19,7 +19,7 @@ const config: Config = {
         ink: '#242424',
         'ink-2': '#484646',
         'warm-muted': '#5E5B59',
-        forest: { DEFAULT: '#075143', hover: '#05443A', deep: '#03261F', mint: '#D5E9E2' },
+        forest: { DEFAULT: '#075143', hover: '#05443A', mint: '#D5E9E2' },
         tangerine: { DEFAULT: '#FF924F', hover: '#F57F36' },
       },
       borderRadius: {
