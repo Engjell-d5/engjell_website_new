@@ -62,15 +62,15 @@ export const KNOWS_ABOUT = [
   'Scaling service businesses',
   'AI agents in business operations',
   'Agentic workflows',
-  'Bootstrapped software companies',
-  'Software development outsourcing',
+  'Bootstrapped companies',
+  'Talent networks in the Balkans',
   'Albanian tech ecosystem',
   'Founder-led growth',
   'B2B productized services',
-  // The software and recruitment side of division5, which the site had never
-  // claimed even though it is the business that pays the salaries.
-  'Building software engineering teams in Albania and Kosovo',
-  'Technical recruitment and vetting of software engineers',
+  // division5 as it is today, a talent network (16 Dec 2026): the business
+  // that pays the salaries.
+  'Building teams in Albania and Kosovo',
+  'Hiring and vetting developers and specialists',
   'Artificial intelligence in business',
   'Albanian entrepreneurship',
   // Kept, but last: investing is the least important of his positions.

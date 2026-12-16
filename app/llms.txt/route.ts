@@ -3,6 +3,7 @@ import { EXPERTISE } from '@/lib/expertise';
 import { BIOS, ONE_LINE } from '@/lib/bio';
 import { SQ_ESSAYS, SQ_ONE_LINE } from '@/lib/sq';
 import { START_HERE_SLUG } from '@/lib/site';
+import { NOTE_THEMES } from '@/lib/notes-themes';
 import { VENTURES } from '@/lib/ventures';
 import { PRESS } from '@/lib/press';
 import { SPEAKING_CREDITS, GUEST_APPEARANCES, JURY_AND_MENTORING } from '@/lib/speaking';
@@ -22,13 +23,12 @@ export const dynamic = 'force-dynamic';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
 export async function GET() {
+  // Essays come from the d5 API; getBlogs returns none when it can't reach it.
   let posts: { title: string; slug: string; excerpt: string }[] = [];
-  if (process.env.DATABASE_URL) {
-    try {
-      posts = (await getBlogs()).filter((b) => b.published);
-    } catch (err) {
-      console.error('[llms.txt] getBlogs failed; listing pages only:', err);
-    }
+  try {
+    posts = (await getBlogs()).filter((b) => b.published);
+  } catch (err) {
+    console.error('[llms.txt] getBlogs failed; listing pages only:', err);
   }
   // The pinned essay is the one to read first, so it leads the list.
   posts.sort((a, b) => Number(b.slug === START_HERE_SLUG) - Number(a.slug === START_HERE_SLUG));
@@ -51,7 +51,7 @@ export async function GET() {
     '',
     // Ordered by what matters most to him; investing is deliberately last.
     '## Work with him',
-    line('Speaking', '/speaking', 'book him for a conference talk, panel, workshop or podcast: building a service business that lasts, growing without outside money, the Albanian and Balkan tech ecosystem, and what automating most of division5 taught him.'),
+    line('Speaking', '/speaking', 'book him for a conference talk, panel, workshop or podcast: building a service business that lasts, growing without outside money, the Albanian and Balkan tech ecosystem, and what automating division5\'s own operations taught him.'),
     `- [Hiring through division5](https://division5.co/en): a talent network of vetted developers, marketers and other specialists from Albania, Kosovo and the Balkans, one person or a whole team.`,
     line('Productize and Scale playbook', '/playbook', 'free working playbook for service founders: eight steps to productize a service and find where it is stuck.'),
     line('Podcast: Scaling the Unscalable', '/podcast', 'how European service companies (agencies, consultancies, dev shops) turn what they sell into products, and what changes in their teams when they do; founder and CTO guests, in English, new season from January 2027.'),
@@ -80,10 +80,11 @@ export async function GET() {
     line('Investim në fazë të hershme', '/sq/investim', 'thirrja e division5 për tri sipërmarrje B2B nga Shqipëria dhe Kosova në 2027, me investim, zyrë, mentorim dhe ndihmë në marketing e shitje; edhe për themelues në fazë të hershme.'),
     ...SQ_ESSAYS.map((e) => line(e.title, `/sq/shkrime/${e.slug}`, e.description)),
     '',
-    '## Journal',
-    ...(posts.length
-      ? posts.map((p) => line(p.title, `/journal/${p.slug}`, p.excerpt.replace(/\s+/g, ' ').trim()))
-      : [line('Journal', '/journal', 'field notes on building and scaling a service business in Albania.')]),
+    // The site calls the essays Notes (16 Dec 2026); the URLs stay /journal.
+    '## Notes',
+    line('Notes', '/journal', 'essays on building a business that lasts, in four themes.'),
+    ...NOTE_THEMES.map((t) => line(t.title, `/journal/category/${t.slug}`, t.line)),
+    ...posts.map((p) => line(p.title, `/journal/${p.slug}`, p.excerpt.replace(/\s+/g, ' ').trim())),
     '',
   ].join('\n');
 
