@@ -14,7 +14,11 @@ import { useEffect, useRef } from 'react';
  *
  * This animates the real header ER and the real H1. The ER appears alone,
  * centred on the pine; then it lifts to make room and the statement comes in
- * under it on one line, with the tangerine rule. The ER fades to 40% as it
+ * under it on one line, with the tangerine rule. The ER builds itself piece
+ * by piece first, the same way the footer mark does (components/site/
+ * BuildMark.tsx): the E's stem rises, its three arms slide in, the R swings in
+ * last (at Engjell's request, 16 Dec 2026). That build is drawn on a copy of
+ * the mark inside the overlay, which hands over to the real header ER. The ER fades to 40% as it
  * lifts, so the statement leads; then both travel back to
  * where the page put them (the first reveal, 2e38ab0, with the logo first,
  * at Engjell's request, 16 Dec 2026). Uniform scale only, so type
@@ -27,11 +31,23 @@ const PINE = '#075143';
 const PAPER = '#FCFBF9';
 const SEEN = 'er-reveal-seen';
 
+// The ER 01 geometry (components/brand/Logo.tsx), with the E cut into the four
+// blocks it is drawn from, as in the footer mark. Offsets are in viewBox units.
+const E_BLOCKS = [
+  { x: 0, y: 0, w: 22, h: 100, fx: 0, fy: 60 },
+  { x: 22, y: 0, w: 25, h: 20, fx: -40, fy: 0 },
+  { x: 22, y: 40, w: 25, h: 20, fx: -40, fy: 0 },
+  { x: 22, y: 80, w: 37, h: 20, fx: -40, fy: 0 },
+];
+const R_PATH =
+  'M56 0H71C91 0 104 11 104 30Q104 46 90 53Q99 57 103 70L113 100H89L80 72Q76 60 65 60H56V40H70C86 40 86 20 70 20H56Z';
+
 type Win = Window & { __erRevealT?: number };
 
 export default function BrandReveal() {
   const overlay = useRef<HTMLDivElement>(null);
   const rule = useRef<HTMLSpanElement>(null);
+  const build = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -79,7 +95,7 @@ export default function BrandReveal() {
       );
       const skipBtn = document.querySelector<HTMLElement>('.er-skip');
       const rest = Array.from(document.querySelectorAll<HTMLElement>('[data-er-rest]'));
-      if (!mark || !paths.length || !h1 || lines.length !== 2 || !overlay.current || !rule.current || !skipBtn) {
+      if (!mark || !paths.length || !h1 || lines.length !== 2 || !overlay.current || !rule.current || !build.current || !skipBtn) {
         finish();
         return;
       }
@@ -127,11 +143,22 @@ export default function BrandReveal() {
         { x: left - r[0].left, y: textTop - r[0].top, scale: s },
         { x: left + (oneLine - r[1].width) * s - r[1].left, y: textTop - r[1].top, scale: s },
       ];
+      // The build copy sits exactly where the ER stands alone.
+      Object.assign(build.current.style, {
+        left: `${(vw - m.width * sMark) / 2}px`,
+        top: `${(vh - markH) / 2}px`,
+        width: `${m.width * sMark}px`,
+        height: `${markH}px`,
+      });
+      const parts = Array.from(build.current.querySelectorAll<SVGElement>('[data-part]'));
       Object.assign(rule.current.style, { left: `${(vw - 48) / 2}px`, top: `${textTop + lineH + gapB}px` });
 
-      const end = 3.6;
+      // Everything after the build moves later by this much.
+      const d = 0.4;
+      const end = 3.6 + d;
       const tl = gsap.timeline({ paused: true, onComplete: finish });
-      gsap.set(mark, { ...markFrom, y: markSoloY + 10, transformOrigin: '0 0', opacity: 0 });
+      gsap.set(mark, { ...markFrom, y: markSoloY, transformOrigin: '0 0', opacity: 0 });
+      gsap.set(parts, { opacity: 0 });
       gsap.set(paths, { fill: PAPER });
       gsap.set(lines, { transformOrigin: '0 0' });
       gsap.set(lines[0], { ...lineFrom[0], y: lineFrom[0].y + 16 });
@@ -141,38 +168,47 @@ export default function BrandReveal() {
       gsap.set(rest, { opacity: 0, y: 12 });
       gsap.set(rule.current, { opacity: 0 });
 
-      // 1. The ER alone, centred.
-      tl.to(mark, { opacity: 1, y: markSoloY, duration: 0.45, ease: 'power2.out' }, 0)
+      // 1. The ER builds itself, centred: stem, three arms, then the R
+      // (about a second, a little quicker than the footer), then the real header ER takes over from the copy.
+      parts.forEach((p, i) => {
+        tl.fromTo(
+          p,
+          { x: Number(p.dataset.fx), y: Number(p.dataset.fy), opacity: 0 },
+          { x: 0, y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' },
+          0.1 + i * 0.12,
+        );
+      });
+      tl.set(mark, { opacity: 1 }, 0.95).set(build.current, { opacity: 0 }, 0.95)
         // 2. The ER fades to 40% and lifts a little, making room; then the
         // statement and the rule come in under it, so the statement leads.
-        .to(mark, { y: markFrom.y, opacity: 0.4, duration: 0.5, ease: 'power2.inOut' }, 0.7)
+        .to(mark, { y: markFrom.y, opacity: 0.4, duration: 0.5, ease: 'power2.inOut' }, 0.7 + d)
         // The statement waits until the ER has nearly arrived, so they never overlap.
-        .to(h1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1)
-        .to(lines[0], { y: lineFrom[0].y, duration: 0.45, ease: 'power2.out' }, 1.1)
-        .to(lines[1], { y: lineFrom[1].y, duration: 0.45, ease: 'power2.out' }, 1.1)
-        .to(rule.current, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1)
+        .to(h1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
+        .to(lines[0], { y: lineFrom[0].y, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
+        .to(lines[1], { y: lineFrom[1].y, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
+        .to(rule.current, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
         // The rule leaves before anything moves, so it never meets the mark.
-        .to(rule.current, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 1.8)
+        .to(rule.current, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 1.8 + d)
         // 3. Both go to their places.
-        .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.0)
+        .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
         // Back to full strength on the way to the header.
-        .to(mark, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, 2.0)
-        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.0)
+        .to(mark, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, 2 + d)
+        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
         // The second line drops first and slides after, so it passes under
         // the first instead of through it.
-        .to(lines[1], { scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.0)
-        .to(lines[1], { y: 0, duration: 0.85, ease: 'power3.inOut' }, 2.0)
-        .to(lines[1], { x: 0, duration: 0.85, ease: 'power3.inOut' }, 2.15)
-        .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1)
+        .to(lines[1], { scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
+        .to(lines[1], { y: 0, duration: 0.85, ease: 'power3.inOut' }, 2 + d)
+        .to(lines[1], { x: 0, duration: 0.85, ease: 'power3.inOut' }, 2.15 + d)
+        .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
         // Both turn pine quickly as the ground passes the middle, so the two
         // colours never meet at the same tone for long.
-        .to(paths, { fill: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4)
-        .to(h1, { color: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4)
+        .to(paths, { fill: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
+        .to(h1, { color: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
         // The ground is warm white now: lift it so the page shows through.
-        .set(overlay.current, { visibility: 'hidden' }, 2.9)
-        .to(skipBtn, { opacity: 0, duration: 0.4, ease: 'power1.in' }, 2.1)
-        .to(nav, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.7)
-        .to(rest, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.9)
+        .set(overlay.current, { visibility: 'hidden' }, 2.9 + d)
+        .to(skipBtn, { opacity: 0, duration: 0.4, ease: 'power1.in' }, 2.1 + d)
+        .to(nav, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.7 + d)
+        .to(rest, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.9 + d)
         .set({}, {}, end);
 
       const targets = [mark, ...paths, h1, ...lines, ...nav, ...rest, overlay.current, rule.current, skipBtn];
@@ -202,6 +238,23 @@ export default function BrandReveal() {
     <>
       <div ref={overlay} className="er-overlay" aria-hidden="true">
         <span ref={rule} className="er-overlay-rule" />
+        <svg ref={build} viewBox="0 0 113 100" className="er-overlay-build" focusable="false">
+          {E_BLOCKS.map((b, i) => (
+            <rect
+              key={i}
+              data-part
+              data-fx={b.fx}
+              data-fy={b.fy}
+              x={b.x}
+              y={b.y}
+              width={b.w + (i > 0 ? 0.4 : 0)}
+              height={b.h}
+              fill={PAPER}
+              {...(i > 0 ? { transform: 'translate(-0.2 0)' } : {})}
+            />
+          ))}
+          <path data-part data-fx={40} data-fy={0} d={R_PATH} fill={PAPER} />
+        </svg>
       </div>
       <button type="button" className="er-skip">
         Skip
