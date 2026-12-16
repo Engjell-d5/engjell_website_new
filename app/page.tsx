@@ -136,14 +136,14 @@ export default async function Home() {
             <h2
               id="story-title"
               data-m="lines"
-              className="-mt-2 max-w-[19ch] text-[clamp(34px,3.68vw,58px)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink"
+              className="-mt-2 max-w-[16ch] text-[clamp(34px,3.68vw,58px)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink"
             >
-              I started a game studio. The company it became is still here.
+              It started as a game studio.
             </h2>
             <p className="max-w-[46ch] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
-              At {PROOF.foundedAt}, I founded division5 in Tirana. When the money ran out, software development kept it alive.
-              Today, my companies build software, engineering teams and AI systems our
-              clients can keep improving.
+              I founded division5 in Tirana at {PROOF.foundedAt} to make games. When the money ran out, we took on software
+              projects for other companies to keep going. That work became the company. It was profitable within two years,
+              and today we’re {PROOF.peopleTodayWords} people.
             </p>
             <div className="flex flex-wrap items-center gap-6 pt-1">
               <Link href="/about" className="btn btn-primary">
