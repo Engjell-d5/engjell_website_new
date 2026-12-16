@@ -103,7 +103,7 @@ export default function Ventures() {
             <h1 className="h-display font-semibold">The people, and the systems.</h1>
             <p className="lede max-w-[720px]">
               Two companies, both started in Tirana. division5 is the people: engineers from across the Balkans, working with
-              companies in Europe and beyond. divisionAI is our R&amp;D company for AI: it builds the systems, and tests them inside division5 first.
+              companies in Europe and beyond. divisionAI is our R&amp;D company for AI.
             </p>
           </div>
           <nav aria-label="The companies" className="mt-[clamp(40px,5vw,64px)]">
@@ -192,8 +192,7 @@ export default function Ventures() {
               </a>
             </div>
             <p className="lede max-w-[760px]">
-              Our R&amp;D company for AI. It builds business systems with AI agents inside them, and every one runs at division5
-              before anyone else uses it.
+              Our R&amp;D company for AI. It builds business systems with AI agents inside them.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-16 gap-y-10">

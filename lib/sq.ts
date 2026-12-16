@@ -184,5 +184,5 @@ export const SQ_VALUES = [
 export const SQ_VENTURE_LINES: Record<string, string> = {
   division5: 'Platformë që lidh inxhinierë të verifikuar nga Ballkani që punojnë me AI me kompani në Evropë e më gjerë.',
   // His R&D wording (16 Dec 2026).
-  divisionAI: 'Kompania jonë e kërkimit dhe zhvillimit për AI. Çdo gjë që ndërton funksionon fillimisht te division5.',
+  divisionAI: 'Kompania jonë e kërkimit dhe zhvillimit për AI.',
 };
