@@ -71,7 +71,7 @@ export default async function Home() {
         <div className="wrap flex min-h-[calc(100svh-73px)] flex-col justify-end pb-[clamp(28px,4vw,48px)] md:min-h-[calc(100svh-89px)]">
           <h1
             id="hero-title"
-            className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.045em] text-ink sm:text-[min(15.5vw,224px)]"
+            className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.045em] text-forest sm:text-[min(15.5vw,224px)]"
           >
             Build what
             <br />

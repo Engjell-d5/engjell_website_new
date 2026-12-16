@@ -11,10 +11,10 @@ const THIS_YEAR = 'M534.4 289.6 L534.7 311.4 L532.7 333.2 L528.5 354.7 L522.2 37
 export default function Rings({ label = 'Tree rings, one for every year of building since 21', className = '' }: { label?: string; className?: string }) {
   return (
     <svg viewBox="0 0 600 600" className={`block h-auto w-full ${className}`} role="img" aria-label={label}>
-      <path d={YEARS} fill="none" stroke="#1A1813" strokeOpacity="0.3" strokeWidth="1.2" />
-      <path d={MILESTONES} fill="none" stroke="#1E6B4F" strokeWidth="2.6" />
-      <path d={THIS_YEAR} fill="none" stroke="#1E6B4F" strokeWidth="4" />
-      <circle cx="300" cy="300" r="4" fill="#1A1813" />
+      <path d={YEARS} fill="none" stroke="#242424" strokeOpacity="0.3" strokeWidth="1.2" />
+      <path d={MILESTONES} fill="none" stroke="#075143" strokeWidth="2.6" />
+      <path d={THIS_YEAR} fill="none" stroke="#075143" strokeWidth="4" />
+      <circle cx="300" cy="300" r="4" fill="#242424" />
     </svg>
   );
 }
@@ -37,13 +37,13 @@ export function CompanyRings({ since, name, size = 150 }: { since: number; name:
             cy={80 - i * 0.3}
             r={step * (i + 1)}
             fill="none"
-            stroke={last ? '#1E6B4F' : '#1A1813'}
+            stroke={last ? '#075143' : '#242424'}
             strokeOpacity={last ? 1 : 0.4}
             strokeWidth={last ? 2.4 : 1.1}
           />
         );
       })}
-      <circle cx="80" cy="80" r="2" fill="#1A1813" />
+      <circle cx="80" cy="80" r="2" fill="#242424" />
     </svg>
   );
 }

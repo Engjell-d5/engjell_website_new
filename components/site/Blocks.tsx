@@ -106,7 +106,7 @@ export function FounderQuote({
           {signature}
         </blockquote>
       </div>
-      <div className="relative min-h-[360px] min-w-0 flex-[1_1_560px] bg-[#2A7A5C] lg:min-h-[600px]">
+      <div className="relative min-h-[360px] min-w-0 flex-[1_1_560px] bg-[#075143] lg:min-h-[600px]">
         <Image
           src={photo.src}
           alt={photo.alt}

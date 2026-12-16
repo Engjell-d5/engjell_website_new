@@ -4,8 +4,9 @@
  * joined ER of 15 Dec. Every place on the site that shows the mark renders
  * this component, so a redrawn monogram is swapped here, once.
  *
- * Three colour versions only: warm black on paper (default), forest on
- * paper, paper on forest. The mark takes `currentColor`, so set the colour
+ * Pine + tangerine palette (16 Dec 2026): the `forest` tone is pine #075143,
+ * `ink` graphite #242424, `paper` warm white #FCFBF9. In the lockup the mark
+ * is pine and the name graphite. The mark takes `currentColor`, so set the colour
  * with `tone` (or a text colour on a parent when tone="current").
  */
 
@@ -20,9 +21,9 @@ export const MONOGRAM_PATH =
 export const MONOGRAM_RATIO = 113 / 100;
 
 const TONES = {
-  ink: '#1A1813',
-  forest: '#1E6B4F',
-  paper: '#F6F4EE',
+  ink: '#242424',
+  forest: '#075143',
+  paper: '#FCFBF9',
   current: 'currentColor',
 } as const;
 
@@ -68,7 +69,8 @@ export default function Logo({
 }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`} style={{ color: TONES[tone] }}>
-      <Monogram height={height} tone={tone} />
+      {/* The mark is pine on paper; the name stays graphite. */}
+      <Monogram height={height} tone={tone === 'ink' ? 'forest' : tone} />
       {/* Montserrat SemiBold, tracking tightened by 1% (brand platform). */}
       <span className="whitespace-nowrap text-[18px] font-semibold leading-none tracking-[-0.01em]">Engjell Rraklli</span>
     </span>

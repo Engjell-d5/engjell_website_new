@@ -24,10 +24,10 @@ Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `
 
 ## Look
 
-- Colours: see `brand/tokens.css`. Mostly warm paper and warm black; forest green is the signature, not the colour of everything. Dark forest only in the footer. No gold, blue, gradients or second accent.
+- Colours: see `brand/tokens.css`. Pine #075143 and tangerine #FF924F, with graphite #242424 type on warm white #FCFBF9 and stone #EFEDE9 panels, chosen by Engjell on 16 Dec 2026. Pine is the signature and the text accent (ER mark, Home headline, quote band, rings); deep pine #03261F only in the footer. Tangerine only fills buttons (graphite text), never text or thin lines. Variable names kept from the forest palette: --forest is pine, --paper warm white, --ink graphite, --sand stone.
 - Type: Montserrat in sentence case (600 headlines and wordmark, 500 display, 400 text). Bebas Neue only for big numbers. No ALL CAPS headlines (small uppercase labels are fine).
 - Corners: 4px for cards, photos and panels; 0 for full-bleed bands; 999px only for pill buttons and avatars.
-- Logo: the ER monogram. Three colour versions only: warm black on paper (default, header), forest on paper, paper on forest. Header lockup = monogram + "Engjell Rraklli" in Montserrat 600. Favicon uses brand/favicon.svg (same mark; there is no separate small-size cut). The mark is ER 01, chosen by Engjell on 16 Dec 2026 from his logo kit: the E and R side by side with one straight gap, the R with no stem of its own and its bowl opening into the gap, the E's bottom arm running under the R. It replaced the bold joined ER (15 Dec).
+- Logo: the ER monogram. Colour versions: pine on warm white (default, header), graphite on warm white, warm white on pine. Header lockup = pine monogram + "Engjell Rraklli" in graphite, Montserrat 600. Favicon uses brand/favicon.svg (same mark; there is no separate small-size cut). The mark is ER 01, chosen by Engjell on 16 Dec 2026 from his logo kit: the E and R side by side with one straight gap, the R with no stem of its own and its bowl opening into the gap, the E's bottom arm running under the R. It replaced the bold joined ER (15 Dec).
 - Motion: slow and minimal; sections fade in once; nothing bounces or loops.
 
 ## Copy rules

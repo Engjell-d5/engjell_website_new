@@ -33,7 +33,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
   },
 ];
 
-const linkClass = 'text-[15px] text-[#BFD2C8] transition-colors hover:text-white';
+const linkClass = 'text-[15px] text-[#BCD6CC] transition-colors hover:text-white';
 
 export default function Footer() {
   return (
@@ -69,7 +69,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-[#174F3A] pt-6 text-[13px] text-[#A0BEB1]">
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-[#0B3B31] pt-6 text-[13px] text-[#9DC5B9]">
           <span>&copy; {new Date().getFullYear()} Engjell Rraklli · Tirana</span>
           <a href="mailto:info@engjellrraklli.com" className="transition-colors hover:text-white">
             info@engjellrraklli.com

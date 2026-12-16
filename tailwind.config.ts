@@ -12,14 +12,15 @@ const config: Config = {
       // semantic var(--ink) / var(--text) / var(--muted) inside sections that
       // can sit on forest; these fixed names are for paper-only places.
       colors: {
-        paper: '#F6F4EE',
-        sand: '#ECE8E0',
-        stone: '#DBD5CA',
-        card: '#FAF8F4',
-        ink: '#1A1813',
-        'ink-2': '#4A463E',
-        'warm-muted': '#5C574D',
-        forest: { DEFAULT: '#1E6B4F', hover: '#175A42', deep: '#0D261C', mint: '#D3E6DC' },
+        paper: '#FCFBF9',
+        sand: '#EFEDE9',
+        stone: '#DEDAD3',
+        card: '#F7F6F3',
+        ink: '#242424',
+        'ink-2': '#484646',
+        'warm-muted': '#5E5B59',
+        forest: { DEFAULT: '#075143', hover: '#05443A', deep: '#03261F', mint: '#D5E9E2' },
+        tangerine: { DEFAULT: '#FF924F', hover: '#F57F36' },
       },
       borderRadius: {
         card: '4px',

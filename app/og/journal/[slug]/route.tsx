@@ -10,9 +10,14 @@ import { getBlogBySlug } from '@/lib/data';
 // Prisma cannot run on the edge runtime.
 export const runtime = 'edge';
 
-const MINT = '#23C18C';
-const RICH_BLACK = '#001823';
-const BORDER = '#1a3a4a';
+// Pine + tangerine palette (16 Dec 2026): warm white card, graphite type,
+// pine accents, tangerine base bar.
+const PINE = '#075143';
+const PAPER = '#FCFBF9';
+const GRAPHITE = '#242424';
+const MUTED = '#5E5B59';
+const TANGERINE = '#FF924F';
+const BORDER = '#DEDAD3';
 
 const bebasPromise = fetch(
   new URL('../../../fonts/BebasNeue-Bold.ttf', import.meta.url)
@@ -58,7 +63,7 @@ export async function GET(
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: RICH_BLACK,
+          backgroundColor: PAPER,
           padding: '56px 64px 0',
         }}
       >
@@ -73,10 +78,10 @@ export async function GET(
           }}
         >
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 18 }}>
-            <span style={{ color: MINT, fontSize: 44, fontFamily: bebasFamily }}>/</span>
+            <span style={{ color: PINE, fontSize: 44, fontFamily: bebasFamily }}>/</span>
             <span
               style={{
-                color: '#ffffff',
+                color: GRAPHITE,
                 fontSize: 40,
                 letterSpacing: 6,
                 fontFamily: bebasFamily,
@@ -85,14 +90,14 @@ export async function GET(
               ENGJELL RRAKLLI
             </span>
           </div>
-          <span style={{ color: '#8fa5ae', fontSize: 22, letterSpacing: 8 }}>FIELD NOTES</span>
+          <span style={{ color: MUTED, fontSize: 22, letterSpacing: 8 }}>FIELD NOTES</span>
         </div>
 
         {/* Title */}
         <div style={{ display: 'flex', flexGrow: 1, alignItems: 'center' }}>
           <div
             style={{
-              color: '#ffffff',
+              color: GRAPHITE,
               fontSize: titleSize,
               lineHeight: 1.04,
               letterSpacing: 2,
@@ -116,14 +121,14 @@ export async function GET(
             paddingBottom: 34,
           }}
         >
-          <span style={{ color: MINT, fontSize: 26, letterSpacing: 6, textTransform: 'uppercase' }}>
+          <span style={{ color: PINE, fontSize: 26, letterSpacing: 6, textTransform: 'uppercase' }}>
             {category}
           </span>
-          <span style={{ color: '#8fa5ae', fontSize: 24, letterSpacing: 2 }}>engjellrraklli.com</span>
+          <span style={{ color: MUTED, fontSize: 24, letterSpacing: 2 }}>engjellrraklli.com</span>
         </div>
 
-        {/* Mint base bar */}
-        <div style={{ display: 'flex', height: 12, margin: '0 -64px', backgroundColor: MINT }} />
+        {/* Tangerine base bar */}
+        <div style={{ display: 'flex', height: 12, margin: '0 -64px', backgroundColor: TANGERINE }} />
       </div>
     ),
     {

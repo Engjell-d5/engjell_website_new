@@ -2,7 +2,7 @@
 
 Dec 15, 2026 @division5
 
-Engjell Rraklli builds businesses that last: profitable, principled and useful, since 21. Positioning, colour and type agreed in the 15 Dec 2026 sessions; the ER 01 monogram chosen on 16 Dec.
+Engjell Rraklli builds businesses that last: profitable, principled and useful, since 21. Positioning and type agreed in the 15 Dec 2026 sessions; the ER 01 monogram and the pine and tangerine palette chosen on 16 Dec.
 
 ## The core
 
@@ -59,9 +59,9 @@ This is the brand's version of Kalemi's pen quote: one line that turns the origi
 
 ## Look
 
-- **Colour: warm paper and warm black, with forest green as the signature.** Roughly 60% warm paper #F6F4EE (backgrounds), 18% warm black #1A1813 (type and logo), 12% forest green #1E6B4F (buttons, the quote band, business cards, covers), and the rest sand #ECE8E0 (second backgrounds) and stone #DBD5CA (borders and dividers). Dark forest #0D261C only for the footer. Green is the signature people recognise, not the colour of everything. No gold, blue, gradients or second accent: the restraint is part of what makes the identity credible. See the [warm homepage](https://claude.ai/artifact/BoAM1U5D7UuEHUdGN2q3Gk#artboard-MainWarm).
+- **Colour: pine and tangerine, chosen by Engjell on 16 Dec 2026.** Warm white #FCFBF9 (backgrounds), graphite #242424 (type and the name), pine #075143 (the ER mark, the Home headline, the quote band, rings and text accents), stone #EFEDE9 (panels) and #DEDAD3 (borders), deep pine #03261F only for the footer. Tangerine #FF924F only fills buttons, with graphite text; it is never text or a thin line on white. Dropped along the way: Forest and Paper (forest #1E6B4F, 15 Dec), oxblood with apricot, and a lighter balanced pine.
 - **Type:** Montserrat in sentence case, SemiBold for headlines and Regular for text. Bebas Neue only for big numbers. No ALL CAPS headlines.
-- **Logo:** the ER 01 monogram, chosen by Engjell on 16 Dec 2026 from his logo kit. The E and R stand side by side with one straight gap: the R has no stem of its own, its bowl opens into the gap, and the E's bottom arm runs on under the R. Three colour versions only: warm black on paper (default), forest on paper, paper on forest. Wordmark in Montserrat SemiBold with tracking tightened by 1%. Favicon uses the same mark; there is no separate small-size cut. Full set: [ER monogram](https://claude.ai/artifact/BoAM1U5D7UuEHUdGN2q3Gk#artboard-Logos18). Dropped along the way: tree rings, the arch, roots, the taproot, the dovetail, the signature badge, the bold joined ER (15 Dec).
+- **Logo:** the ER 01 monogram, chosen by Engjell on 16 Dec 2026 from his logo kit. The E and R stand side by side with one straight gap: the R has no stem of its own, its bowl opens into the gap, and the E's bottom arm runs on under the R. Colour versions: pine on warm white (default), graphite on warm white, warm white on pine. Wordmark in Montserrat SemiBold with tracking tightened by 1%. Favicon uses the same mark; there is no separate small-size cut. Full set: [ER monogram](https://claude.ai/artifact/BoAM1U5D7UuEHUdGN2q3Gk#artboard-Logos18). Dropped along the way: tree rings, the arch, roots, the taproot, the dovetail, the signature badge, the bold joined ER (15 Dec).
 - **Corners:** round only for the logo, avatars and pill buttons. Cards and photos 4px, full-bleed photos and bands square.
 - **Photography:** natural light, at work with the team or with clients, real places in Tirana. Studio and neon shots stay inside the podcast section.
 - **Motion:** slow and minimal. Sections fade in once on load; nothing bounces or loops.
@@ -113,7 +113,7 @@ Goal: when people or AI answers look for top Albanian entrepreneurs, Engjell's n
 ## Open questions
 
 - [x] Is "Build what lasts." locked as the line?
-- [x] Colour: warm paper with a forest green accent
+- [x] Colour: pine and tangerine on warm white (16 Dec)
 - [x] Logo: the ER monogram
 - [ ] Albanian versions of the line and the origin line
 - [ ] Final check of every number before it goes public

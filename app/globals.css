@@ -14,17 +14,19 @@
    tokens (--ink, --text, --muted, --line, --accent-text), so a component
    placed on forest flips its text and rules without knowing where it is. */
 :root {
-  --paper: #F6F4EE;       /* page background */
-  --sand: #ECE8E0;        /* second backgrounds, bands */
-  --stone: #DBD5CA;       /* borders, dividers */
-  --card: #FAF8F4;        /* cards on paper */
-  --warm-black: #1A1813;  /* type and logo */
-  --ink-2: #4A463E;       /* body text */
-  --warm-muted: #5C574D;  /* captions, meta */
-  --forest: #1E6B4F;      /* signature: buttons, quote band */
-  --forest-hover: #175A42;
-  --forest-deep: #0D261C; /* footer only */
-  --mint-on-forest: #D3E6DC;
+  --paper: #FCFBF9;       /* page background */
+  --sand: #EFEDE9;        /* second backgrounds, bands */
+  --stone: #DEDAD3;       /* borders, dividers */
+  --card: #F7F6F3;        /* cards on paper */
+  --warm-black: #242424;  /* type and logo */
+  --ink-2: #484646;       /* body text */
+  --warm-muted: #5E5B59;  /* captions, meta */
+  --forest: #075143;      /* signature: buttons, quote band */
+  --forest-hover: #05443A;
+  --forest-deep: #03261F; /* footer only */
+  --mint-on-forest: #D5E9E2;
+  --tangerine: #FF924F;   /* buttons (graphite text) */
+  --tangerine-hover: #F57F36;
   --radius-card: 4px;
 
   /* Older names, kept so pages not yet redrawn still resolve. "Mint" is now
@@ -39,7 +41,7 @@
   --on-accent: var(--paper);
 }
 
-/* Semantic tokens, paper surfaces (the default). Contrast on #F6F4EE:
+/* Semantic tokens, paper surfaces (the default). Contrast on #FCFBF9:
    ink 16:1, text 8.9:1, muted 6.6:1, forest as text 6.2:1. */
 :root, .sec-dark, .sec-deep, .sec-light, .sec-paper, .sec-sand {
   --ink: var(--warm-black);
@@ -47,7 +49,7 @@
   --muted: var(--warm-muted);
   --line: var(--stone);
   --line-strong: var(--warm-black);
-  --line-soft: #E4DFD5;
+  --line-soft: #E8E5E0;
   --accent-text: var(--forest);
   --field-bg: var(--paper);
   --field-line: var(--warm-black);
@@ -57,13 +59,13 @@
 .sec-mint, .sec-forest, .sec-footer {
   --ink: #FFFFFF;
   --text: var(--mint-on-forest);
-  --muted: #A0BEB1;
-  --line: rgba(246, 244, 238, 0.22);
-  --line-strong: rgba(246, 244, 238, 0.5);
-  --line-soft: rgba(246, 244, 238, 0.14);
+  --muted: #9DC5B9;
+  --line: rgba(252, 251, 249, 0.22);
+  --line-strong: rgba(252, 251, 249, 0.5);
+  --line-soft: rgba(252, 251, 249, 0.14);
   --accent-text: var(--paper);
-  --field-bg: rgba(246, 244, 238, 0.06);
-  --field-line: rgba(246, 244, 238, 0.4);
+  --field-bg: rgba(252, 251, 249, 0.06);
+  --field-line: rgba(252, 251, 249, 0.4);
 }
 
 /* Aliases for older component classes and inline var() references. */
@@ -259,10 +261,10 @@ a { color: inherit; }
 }
 /* Primary is warm black, as in the references; forest is for the one
    action a section exists for. */
-.btn-primary, .btn-dark { background: var(--warm-black); color: var(--paper); }
-.btn-primary:hover, .btn-dark:hover { background: #33302A; }
-.btn-forest { background: var(--forest); color: var(--paper); }
-.btn-forest:hover { background: var(--forest-hover); }
+.btn-primary, .btn-dark { background: var(--tangerine); color: var(--warm-black); }
+.btn-primary:hover, .btn-dark:hover { background: var(--tangerine-hover); }
+.btn-forest { background: var(--tangerine); color: var(--warm-black); }
+.btn-forest:hover { background: var(--tangerine-hover); }
 .btn-secondary, .btn-secondary-on-image {
   background: transparent;
   color: var(--ink);
