@@ -17,12 +17,13 @@ export default function RingTile({
   bottom?: ReactNode;
   children?: ReactNode;
 }) {
+  const labelled = Boolean(top || bottom || children);
   return (
     <div className={`sec-forest relative overflow-hidden rounded-card ${className}`}>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-[60%] overflow-hidden" aria-hidden="true">
-        <Rings variant="signature" className="absolute left-[8%] top-1/2 h-[128%] w-auto max-w-none -translate-y-1/2" />
+      <div className={`pointer-events-none absolute inset-y-0 right-0 overflow-hidden ${labelled ? 'w-[60%]' : 'w-full'}`} aria-hidden={labelled ? true : undefined}>
+        <Rings variant="signature" className={`absolute top-1/2 h-[128%] w-auto max-w-none -translate-y-1/2 ${labelled ? 'left-[8%]' : 'left-[14%]'}`} />
       </div>
-      {(top || bottom || children) && (
+      {labelled && (
         <div className="relative flex h-full max-w-[44%] flex-col justify-between gap-6 p-[clamp(20px,2.6vw,36px)]">
           {top ? <p className="eyebrow !text-paper">{top}</p> : <span />}
           {children}

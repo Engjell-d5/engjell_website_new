@@ -4,6 +4,7 @@ import InvestApplyBar from '@/components/InvestApplyBar';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import { Num } from '@/components/site/Blocks';
 import { Head, Hero, Section } from '@/components/site/Frame';
+import RingTile from '@/components/site/RingTile';
 import { VENTURES } from '@/lib/ventures';
 import { INVEST_PATHS, type InvestLocale } from '@/lib/invest';
 import { INVEST_COPY } from '@/lib/invest-copy';
@@ -49,19 +50,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
       <Hero
         label={c.heroLabel}
         title={c.heroTitle}
-        aside={
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
-            <Image
-              src="/photos/kosict-listening.jpg"
-              alt={c.heroImageAlt}
-              fill
-              quality={85}
-              priority
-              sizes="(min-width: 1024px) 480px, 100vw"
-              className="object-cover"
-            />
-          </div>
-        }
+        aside={<RingTile className="aspect-square w-full" />}
       >
         <div className="flex max-w-[640px] flex-col gap-4 text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-warm-muted [&_strong]:font-medium [&_strong]:text-ink">
           {c.heroLede.map((p, i) => (
@@ -79,32 +68,28 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
       </Hero>
 
       <Section id="what" label={c.whatLabel} title={c.whatTitle} note={c.categoriesNote}>
-        <NumberedList items={c.categories} />
+        <NumberedColumns items={c.categories} />
       </Section>
 
-      <Section id="where" className="!flex-row flex-wrap !gap-x-16">
-        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
-          <Head id="where" label={c.whereLabel} title={c.whereTitle} />
-          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-card bg-sand">
-            <Image
-              src="/photos/adc-audience.jpg"
-              alt={c.whereImageAlt}
-              fill
-              quality={85}
-              sizes="(min-width: 1024px) 560px, 100vw"
-              className="object-cover"
-            />
+      {/* The one pine statement band. */}
+      <section id="where" className="sec-forest scroll-mt-20" aria-labelledby="where-title">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-10 py-major">
+          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5">
+            <p className="eyebrow">{c.whereLabel}</p>
+            <h2 id="where-title" className="text-[clamp(40px,5.4vw,76px)] font-semibold leading-[1.02] tracking-[-0.03em] !text-paper">
+              {c.whereTitle}
+            </h2>
+          </div>
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 text-body text-paper [&_strong]:font-medium [&_strong]:!text-paper">
+            {c.whereBody.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
         </div>
-        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4 text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
-          {c.whereBody.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
-      </Section>
+      </section>
 
-      <Section id="look-for" label={c.lookLabel} title={c.lookTitle}>
-        <RuledColumns items={c.lookingFor} />
+      <Section id="look-for" afterBand label={c.lookLabel} title={c.lookTitle}>
+        <NumberedColumns items={c.lookingFor.map((body) => ({ body }))} four />
         {/* The point where a fitting founder decides; the way in should be right there. */}
         <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href="#apply" className="btn btn-forest">
@@ -135,19 +120,31 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         <p className="max-w-[46em] text-[16px] leading-[1.6] text-warm-muted">{c.playbook}</p>
       </Section>
 
-      <Section id="not-for" label={c.notForLabel} title={c.notForTitle} note={c.notForIntro}>
-        <RuledColumns items={c.notFor} />
+      <Section id="not-for" className="!flex-row flex-wrap !gap-x-16">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <Head id="not-for" label={c.notForLabel} title={c.notForTitle} note={c.notForIntro} />
+        </div>
+        <ul className="min-w-0 flex-[1_1_520px] border-b border-stone">
+          {c.notFor.map((item) => (
+            <li key={item} className="border-t border-stone py-5 text-body text-ink">
+              {item}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <section id="apply" className="sec-sand scroll-mt-20" aria-labelledby="apply-title">
         <div className="wrap flex flex-wrap gap-x-16 gap-y-10 py-std">
           <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
             <Head id="apply" label={c.applyLabel} title={c.applyTitle} />
-            {c.applyBody.map((p, i) => (
-              <p key={i} className="max-w-[34em] text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">
-                {p}
-              </p>
-            ))}
+            <ol className="flex flex-col">
+              {c.applyBody.map((p, i) => (
+                <li key={i} className="flex gap-5 border-t border-stone py-5">
+                  <Num className="w-[40px] shrink-0 text-[32px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                  <p className="max-w-[34em] text-body text-ink-2 [&_strong]:font-medium [&_strong]:text-ink">{p}</p>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="min-w-0 flex-[1_1_560px]">
             <InvestForm locale={locale} />
@@ -176,15 +173,17 @@ function NumberedList({ items, cols = false }: { items: { title: string; body: s
   );
 }
 
-/** Plain ruled rows in two columns. */
-function RuledColumns({ items }: { items: string[] }) {
+/** Numbered columns: a Bebas number, an optional title and the body. Three across, or four with `four`. */
+function NumberedColumns({ items, four = false }: { items: { title?: string; body: string }[]; four?: boolean }) {
   return (
-    <ul className="grid gap-x-12 md:grid-cols-2">
-      {items.map((item) => (
-        <li key={item} className="border-t border-stone py-5 text-body text-ink">
-          {item}
+    <ol className={`grid gap-x-10 gap-y-2 md:grid-cols-2 ${four ? 'xl:grid-cols-4' : 'lg:grid-cols-3'}`}>
+      {items.map((x, i) => (
+        <li key={x.title ?? x.body} className="flex flex-col gap-3 border-t border-stone pb-6 pt-6">
+          <Num className="text-[44px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+          {x.title && <h3 className="text-[clamp(20px,2vw,24px)] font-semibold leading-[1.2] tracking-[-0.015em]">{x.title}</h3>}
+          <p className={`text-ink-2 ${x.title ? 'text-[16px] leading-[1.6]' : 'text-body !text-ink'}`}>{x.body}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
