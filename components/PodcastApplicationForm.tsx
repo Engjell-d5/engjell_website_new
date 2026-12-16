@@ -109,7 +109,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
+                className="w-full field p-3 text-sm font-sans disabled:opacity-50"
                 disabled={loading}
               />
             </div>
@@ -123,7 +123,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
+                className="w-full field p-3 text-sm font-sans disabled:opacity-50"
                 disabled={loading}
               />
             </div>
@@ -141,7 +141,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
               value={formData.link}
               onChange={handleChange}
               required
-              className="w-full field p-3 text-sm font-montserrat disabled:opacity-50"
+              className="w-full field p-3 text-sm font-sans disabled:opacity-50"
               disabled={loading}
             />
           </div>
@@ -189,7 +189,7 @@ export default function PodcastApplicationForm({ onSuccess }: PodcastApplication
               minLength={20}
               rows={4}
               placeholder="A few sentences is plenty."
-              className="w-full field p-3 text-sm resize-none font-montserrat disabled:opacity-50"
+              className="w-full field p-3 text-sm resize-none font-sans disabled:opacity-50"
               disabled={loading}
             />
           </div>

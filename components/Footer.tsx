@@ -42,7 +42,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-end justify-between gap-10">
           <div className="flex flex-col gap-6">
             <Monogram height={28} tone="paper" />
-            <p className="text-[clamp(44px,6vw,80px)] font-medium leading-none tracking-[-0.04em] text-white">
+            <p className="text-[clamp(44px,6vw,80px)] font-semibold leading-none tracking-[-0.03em] text-white">
               Build what lasts.
             </p>
           </div>

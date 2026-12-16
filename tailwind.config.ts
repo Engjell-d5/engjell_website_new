@@ -27,7 +27,7 @@ const config: Config = {
       },
       fontFamily: {
         'bebas': ['var(--font-bebas)', 'Bebas Neue', 'sans-serif'],
-        'montserrat': ['var(--font-montserrat)', 'Montserrat', 'sans-serif'],
+        'sans': ['var(--font-sans)', 'Schibsted Grotesk', 'system-ui', 'sans-serif'],
         'mono': ['var(--font-mono)', 'JetBrains Mono', 'Courier New', 'monospace'],
       },
     },
@@ -35,7 +35,7 @@ const config: Config = {
   plugins: [],
   safelist: [
     'font-bebas',
-    'font-montserrat',
+    'font-sans',
   ],
 };
 export default config;

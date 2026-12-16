@@ -44,7 +44,7 @@ export default function PhotoTiles({ tiles, label = 'What I do' }: { tiles: Tile
             <SectionLabel keepCase={t.keepCase} className="!text-[var(--primary-mint)]">
               {t.label}
             </SectionLabel>
-            <h3 className="mt-2.5 text-[clamp(54px,5vw,76px)] font-medium leading-[1] tracking-[-0.03em] !text-white">{t.title}</h3>
+            <h3 className="mt-2.5 text-[clamp(54px,5vw,76px)] font-semibold leading-[1] tracking-[-0.03em] !text-white">{t.title}</h3>
             <p className="mt-2.5 max-w-[22em] text-[15px] leading-relaxed text-[#D5DEE1]">{t.body}</p>
           </div>
         </Link>

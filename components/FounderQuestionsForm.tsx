@@ -196,7 +196,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
     );
   }
 
-  const field = 'w-full field p-3 text-sm font-montserrat disabled:opacity-50';
+  const field = 'w-full field p-3 text-sm font-sans disabled:opacity-50';
 
   return (
     <form className="panel-inset space-y-14 p-7 md:p-10" onSubmit={handleSubmit}>

@@ -59,7 +59,7 @@ export function EpisodeRow({ ep }: { ep: Episode }) {
         <Image src={ep.thumbnailUrl} alt="" fill quality={85} sizes="144px" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
       </div>
       <div className="min-w-0">
-        <h4 className="font-montserrat text-[15px] font-semibold leading-snug tracking-normal !text-[var(--ink)] transition-colors group-hover:!text-[var(--accent-text)]">
+        <h4 className="font-sans text-[15px] font-semibold leading-snug tracking-normal !text-[var(--ink)] transition-colors group-hover:!text-[var(--accent-text)]">
           {t.title}
         </h4>
         <p className="meta mt-1.5">

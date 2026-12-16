@@ -136,7 +136,7 @@ export default function Ventures() {
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Founded May 2015 · Tirana</p>
               <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-                <h2 id="division5-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.035em]">
+                <h2 id="division5-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
                   division5
                 </h2>
                 <a href="https://division5.co" target="_blank" rel="noopener noreferrer" className="link-rule">
@@ -184,7 +184,7 @@ export default function Ventures() {
           <div className="flex flex-col gap-5">
             <p className="eyebrow">Founded 2025 · Tirana</p>
             <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-              <h2 id="divisionai-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.035em]">
+              <h2 id="divisionai-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
                 divisionAI
               </h2>
               <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="link-rule">

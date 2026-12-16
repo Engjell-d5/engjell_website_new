@@ -71,7 +71,7 @@ export default function Logo({
     <span className={`inline-flex items-center gap-3 ${className}`} style={{ color: TONES[tone] }}>
       {/* The mark is pine on paper; the name stays graphite. */}
       <Monogram height={height} tone={tone === 'ink' ? 'forest' : tone} />
-      {/* Montserrat SemiBold, tracking tightened by 1% (brand platform). */}
+      {/* Schibsted Grotesk SemiBold, tracking tightened by 1% (brand platform). */}
       <span className="whitespace-nowrap text-[18px] font-semibold leading-none tracking-[-0.01em]">Engjell Rraklli</span>
     </span>
   );

@@ -202,7 +202,7 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
   }
 
   const field =
-    'w-full field p-3 text-sm font-montserrat disabled:opacity-50';
+    'w-full field p-3 text-sm font-sans disabled:opacity-50';
 
   const select = (name: 'geography' | 'customers' | 'model' | 'revenue', text: string, options: Option[]) => (
     <div>

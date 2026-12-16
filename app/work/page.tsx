@@ -194,7 +194,7 @@ export default function WorkPage() {
         <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-12 pb-[clamp(72px,9vw,120px)] pt-[clamp(24px,3vw,40px)]">
           <div className="flex min-w-0 flex-[7_1_520px] animate-slide-up flex-col gap-8">
             <p className="eyebrow">Work with me</p>
-            <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink">
+            <h1 className="text-[clamp(48px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.03em] text-ink">
               Three ways to work together.
             </h1>
             <div className="flex max-w-[620px] flex-col gap-4 text-[clamp(19px,1.7vw,22px)] leading-[1.5] text-warm-muted">

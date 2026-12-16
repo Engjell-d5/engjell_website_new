@@ -12,7 +12,7 @@
   --mint-on-forest: #D5E9E2; /* secondary text on pine */
   --tangerine: #FF924F;  /* buttons, with graphite text */
   /* Variable names kept from forest: --forest is pine, --paper warm white, --ink graphite, --sand stone. */
-  --font-sans: 'Montserrat', system-ui, sans-serif;   /* 600 headlines/wordmark, 500 display, 400 text */
+  --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;   /* 600 headlines/wordmark, 500 UI, 400 text */
   --font-numbers: 'Bebas Neue', sans-serif;           /* big numbers only */
   --radius-card: 4px;    /* cards, photos, panels; full-bleed 0; pills 999px; nothing else above 8px */
 }

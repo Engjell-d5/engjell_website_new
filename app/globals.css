@@ -2,13 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fonts are loaded via next/font in layout.tsx (Montserrat, Bebas Neue). */
+/* Fonts are loaded via next/font in layout.tsx (Schibsted Grotesk, Bebas Neue). */
 
 /* ── Brand: Forest & Paper ───────────────────────────────────────────────
    "Build what lasts." (docs/redesign-2026-12). Mostly warm paper and warm
    black; forest green is the signature, not the colour of everything; dark
    forest only in the footer. No gold, blue, gradients or second accent.
-   Montserrat in sentence case; Bebas Neue only for big numbers.
+   Schibsted Grotesk in sentence case; Bebas Neue only for big numbers.
 
    Sections set a surface (.sec-*). Each surface sets the same semantic
    tokens (--ink, --text, --muted, --line, --accent-text), so a component
@@ -88,7 +88,7 @@ html { scroll-behavior: smooth; }
 body {
   background-color: var(--paper);
   color: var(--text);
-  font-family: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
@@ -102,11 +102,11 @@ a { color: inherit; }
 ::selection { background-color: var(--forest); color: var(--paper); }
 
 /* In the base layer so any utility on the element (a size, a tracking)
-   wins over these defaults. Headlines are Montserrat in sentence case. */
+   wins over these defaults. Headlines are Schibsted Grotesk SemiBold in sentence case. */
 @layer base {
   h1, h2, h3, h4 {
-    font-family: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
-    font-weight: 500;
+    font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.08;
     color: var(--ink);
@@ -143,7 +143,7 @@ a { color: inherit; }
 /* ── Type ─────────────────────────────────────────────────────────────── */
 /* Small uppercase label above a heading ("The story"). */
 .eyebrow, .label, .section-label, .page-label {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -169,32 +169,32 @@ a { color: inherit; }
 .h-display {
   font-size: clamp(44px, 7vw, 96px);
   line-height: 0.98;
-  font-weight: 500;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 /* Homepage headline. */
 .h-hero {
   font-size: clamp(56px, 9vw, 128px);
   line-height: 0.92;
-  font-weight: 500;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 /* Big section headline (homepage). */
 .h-big {
   font-size: clamp(36px, 5vw, 60px);
   line-height: 1.04;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
 /* Section headline (inner pages). */
 .h-section {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
   font-size: clamp(32px, 4vw, 52px);
   line-height: 1.06;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink);
 }
@@ -249,7 +249,7 @@ a { color: inherit; }
   gap: 0.5rem;
   min-height: 50px;
   padding: 0 1.625rem;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
@@ -397,11 +397,11 @@ select.field option { background: var(--paper); color: var(--warm-black); }
   padding: 18px 40px 10px;
 }
 .banner-strip p, .banner-strip h1, .banner-strip h2 {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-weight: 500;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
   font-size: clamp(48px, 9vw, 140px);
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin: 0;
   text-align: center;
   color: var(--paper);
@@ -414,7 +414,7 @@ select.field option { background: var(--paper); color: var(--warm-black); }
   color: var(--text);
   line-height: 1.75;
   font-size: 19px;
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
   max-width: 44rem;
   position: relative;
   overflow-wrap: break-word;
@@ -433,8 +433,8 @@ select.field option { background: var(--paper); color: var(--warm-black); }
 }
 .blog-content p { margin: 0 0 1.4em; color: var(--text) !important; }
 .blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4, .blog-content h5, .blog-content h6 {
-  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-weight: 500;
+  font-family: var(--font-sans), 'Schibsted Grotesk', system-ui, sans-serif;
+  font-weight: 600;
   color: var(--ink) !important;
   letter-spacing: -0.02em;
   line-height: 1.15;

@@ -148,7 +148,7 @@ export default function DateTimePicker({
               min={minDate}
               required={required}
               name="scheduled-date"
-              className="w-full bg-black border border-[var(--border-color)] p-3 pl-10 pr-3 text-sm text-white focus:outline-none focus:border-[var(--primary-mint)] transition-colors font-montserrat cursor-pointer"
+              className="w-full bg-black border border-[var(--border-color)] p-3 pl-10 pr-3 text-sm text-white focus:outline-none focus:border-[var(--primary-mint)] transition-colors font-sans cursor-pointer"
               style={{ 
                 fontSize: '16px',
                 colorScheme: 'dark',
@@ -183,7 +183,7 @@ export default function DateTimePicker({
               required={required && !!date}
               disabled={!date}
               name="scheduled-time"
-              className={`w-full bg-black border border-[var(--border-color)] p-3 pl-10 pr-3 text-sm text-white focus:outline-none focus:border-[var(--primary-mint)] transition-colors font-montserrat ${
+              className={`w-full bg-black border border-[var(--border-color)] p-3 pl-10 pr-3 text-sm text-white focus:outline-none focus:border-[var(--primary-mint)] transition-colors font-sans ${
                 date ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'
               }`}
               style={{ 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { headers } from "next/headers";
@@ -12,13 +12,12 @@ import { TAGLINE } from "@/lib/bio";
 import StructuredData from "@/components/StructuredData";
 import Reveal from "@/components/site/Reveal";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  // 400 text, 500 display, 600 headlines and wordmark. 700 stays only for
-  // older pages that still ask for bold, so the browser does not fake it.
-  weight: ["400", "500", "600", "700"],
+// Schibsted Grotesk (chosen 16 Dec 2026), variable 400 to 900. Weights in use:
+// 400 text, 500 menu, buttons and small labels, 600 headlines and the name.
+const sans = Schibsted_Grotesk({
+  subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-montserrat",
+  variable: "--font-sans",
   preload: true,
   adjustFontFallback: true,
 });
@@ -68,7 +67,7 @@ export default function RootLayout({
   const lang = headers().get('x-site-lang') === 'sq' ? 'sq' : 'en';
 
   return (
-    <html lang={lang} className={`${montserrat.variable} ${bebasNeue.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${bebasNeue.variable}`}>
       <head>
         {/* Preconnect / DNS prefetch hints for third-party origins used across the site */}
         <link rel="preconnect" href="https://i.ytimg.com" crossOrigin="" />
@@ -84,7 +83,7 @@ export default function RootLayout({
       {/* No frame around the page any more: every section runs edge to edge
           and sets its own surface (see globals.css), so the body is just the
           rich-black ground. */}
-      <body className={`${montserrat.className} flex flex-col`}>
+      <body className={`${sans.className} flex flex-col`}>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <StructuredData type="Person" data={PERSON} />
         <StructuredData type="WebSite" data={websiteData} />

@@ -156,7 +156,7 @@ export default function About() {
       <section className="sec-paper">
         <div className="wrap pb-[clamp(56px,6vw,72px)] pt-[clamp(24px,4vw,48px)]">
           <p className="eyebrow">The story · Albanian entrepreneur</p>
-          <h1 className="mt-7 max-w-[1120px] text-[clamp(52px,8.4vw,124px)] font-medium leading-[0.94] tracking-[-0.04em]">
+          <h1 className="mt-7 max-w-[1120px] text-[clamp(52px,8.4vw,124px)] font-semibold leading-[0.94] tracking-[-0.03em]">
             No money, no network, no&nbsp;plan&nbsp;B.
           </h1>
           <div className="mt-14 flex flex-wrap items-start gap-x-24 gap-y-10">
