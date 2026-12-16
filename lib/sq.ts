@@ -137,15 +137,16 @@ export const SQ_ESSAYS: SqEssay[] = [
 ];
 
 export const SQ_EXPERTISE = [
-  {
-    name: 'Agjentë AI në operacionet e biznesit',
-    body: 'I përdor agjentët brenda kompanive të mia, jo në një demo. Te division5, mbi 85% e proceseve tani kryhen nga agjentë dhe flukse pune të automatizuara, dhe një njeri miraton ende çdo gjë që del nga kompania. divisionAI ndërton të njëjtat sisteme për kompani të tjera.',
-    link: { href: `/sq/shkrime/${SQ_ESSAYS[0].slug}`, label: SQ_ESSAYS[0].title },
-  },
+  // Same order as lib/expertise.ts: engineering teams first.
   {
     name: 'Ekipe inxhinierësh në Shqipëri dhe Kosovë',
-    body: 'Ndërtoj ekipe inxhinierësh në Shqipëri që nga 2015, fillimisht për projektet e klientëve të division5 dhe sot si platformë që verifikon inxhinierë nga i gjithë Ballkani që punojnë me AI, për kompani në Evropë e më gjerë.',
+    body: 'Ndërtoj ekipe inxhinierësh në Shqipëri që nga 2015, fillimisht për projektet e klientëve të division5 dhe sot si platformë që verifikon inxhinierë nga i gjithë Ballkani, për kompani në Evropë e më gjerë.',
     link: { href: 'https://division5.co', label: 'division5' },
+  },
+  {
+    name: 'Automatizimi i një biznesi shërbimesh',
+    body: 'Te division5, mbi 85% e proceseve tani kryhen nga agjentë dhe flukse pune të automatizuara, dhe një njeri miraton ende çdo gjë që del nga kompania. divisionAI ndërton të njëjtat sisteme për kompani të tjera.',
+    link: { href: `/sq/shkrime/${SQ_ESSAYS[0].slug}`, label: SQ_ESSAYS[0].title },
   },
   {
     name: 'Rritja e bizneseve të shërbimeve',
