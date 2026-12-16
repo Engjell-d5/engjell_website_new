@@ -72,7 +72,7 @@ export function Head({ id, label, title, note, rule = false }: { id?: string; la
         </div>
       )}
       {title && (
-        <h2 id={id ? `${id}-title` : undefined} className="h-section">
+        <h2 id={id ? `${id}-title` : undefined} data-m="lines" className="h-section">
           {title}
         </h2>
       )}

@@ -114,7 +114,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Services as software',
-        body: 'Work that used to be sold by the hour, now delivered mostly by software. AI handles the work and people keep the judgment. The customer pays for the result instead of a team, and serving each additional customer takes fewer resources. If you’re partway there, I’d like to hear from you.',
+        body: 'Work that used to be sold by the hour, now delivered mostly by software. AI handles work and people retain judgment. The customer pays for the result instead of a team, and serving additional customers becomes less resource-intensive. If you’re partway there, I’d like to hear from you.',
       },
       {
         title: 'High-ticket B2B products',
@@ -139,16 +139,17 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
       <>
         I want people in Albania and Kosovo to have more choices about where they build their future. Backing
-        founders is another way I can contribute to that.
+        founders who build enduring businesses here is another way I can contribute to that.
       </>,
     ],
     whyLabel: 'Why I invest',
-    whyTitle: 'Backing people who build.',
+    whyTitle: 'Backing founders who build for the long term.',
     whyBody: [
       <>
         I know how much there is to figure out when you start a business. Today I can offer other founders
         experience, introductions, infrastructure and capital. I want to work with people who care about what they
-        build and how they build it.
+        build and how they build it: businesses that solve real problems, earn customers’ trust and create value over
+        time.
       </>,
     ],
     lookLabel: 'What I look for',
@@ -221,7 +222,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       'Consumer apps. I don’t know that market well enough to help',
       'Agencies that only bill by the hour, without a repeatable offer. I’m most useful when there’s an opportunity to make delivery repeatable',
       'Businesses focused entirely on their local market. They can be excellent businesses, but helping companies sell abroad is where my experience is most relevant',
-      'Founders looking only for capital rather than an active partnership',
+      'Founders looking exclusively for capital rather than an active partnership',
     ],
     applyLabel: 'Apply',
     applyTitle: 'Tell me about your business.',
@@ -317,12 +318,13 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>,
     ],
     whyLabel: 'Pse investoj',
-    whyTitle: 'Mbështes njerëzit që ndërtojnë.',
+    whyTitle: 'Mbështes themeluesit që ndërtojnë për të ardhmen.',
     whyBody: [
       <>
         E di sa shumë gjëra duhet të mësosh kur nis një biznes. Sot mund t’u ofroj themeluesve të tjerë përvojë,
         njohje, infrastrukturë dhe kapital. Dua të punoj me njerëz që kujdesen për atë që ndërtojnë dhe mënyrën se
-        si e ndërtojnë.
+        si e ndërtojnë: biznese që zgjidhin probleme reale, fitojnë besimin e klientëve dhe krijojnë vlerë
+        afatgjatë.
       </>,
     ],
     lookLabel: 'Çfarë kërkoj',

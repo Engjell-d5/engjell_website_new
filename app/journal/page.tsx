@@ -7,6 +7,7 @@ import Pagination from '@/components/Pagination';
 import JournalList from '@/components/site/JournalList';
 import SubscribeForm from '@/components/SubscribeForm';
 import { Num } from '@/components/site/Blocks';
+import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { toCategorySlug } from '@/lib/category-slug';
@@ -128,7 +129,7 @@ export async function generateMetadata(
   return createMetadata({
     title: page > 1 ? `Notes, Page ${page}` : 'Notes',
     description:
-      'Notes by Engjell Rraklli on building service businesses, leading people, principles and creating opportunities from Albania.',
+      'Notes by Engjell Rraklli on building lasting service businesses, leading people, applying AI to real work and creating opportunities from Albania.',
     path: page > 1 ? `/journal?page=${page}` : '/journal',
   });
 }
@@ -216,12 +217,13 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
       {/* Hero */}
       <section className="sec-paper">
         <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex min-w-0 flex-[1_1_560px] animate-slide-up flex-col gap-7">
+          <div className="flex min-w-0 max-w-[1180px] flex-[1_1_560px] animate-slide-up flex-col gap-7">
             <div><Rule /><p className="eyebrow">Notes</p></div>
-            <h1 className="h-display font-semibold">Notes on building what lasts.</h1>
+            <h1 className="text-[clamp(52px,8vw,128px)] font-semibold leading-[0.94] tracking-[-0.035em] text-ink">Notes on building what lasts.</h1>
             <p className="lede max-w-[640px]">
-              Essays on building businesses, leading people and building from Albania. I write from experience, including the
-              things I got wrong, and about the principles behind the decisions.
+              Essays on building businesses, leading people and building from Albania. I write about what makes a company
+              durable, from selling and delivering useful work to designing systems and teams that can grow. That includes the
+              things I got wrong and the principles behind my decisions.
             </p>
           </div>
         </div>
@@ -260,8 +262,8 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
             <div className="wrap flex flex-col gap-10 py-std">
               <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
                 <p className="eyebrow">Read by theme</p>
-                <h2 id="themes-title" className="h-section">
-                  Three things I keep writing about.
+                <h2 id="themes-title" data-m="lines" className="h-section">
+                  What I write about.
                 </h2>
               </div>
               <div className="grid gap-x-10 gap-y-14 lg:grid-cols-3">
@@ -288,26 +290,6 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
             </div>
           </section>
 
-          {/* The guide */}
-          <section className="sec-paper" aria-labelledby="guide-title">
-            <div className="wrap pb-std">
-              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card bg-sand p-[clamp(28px,4.5vw,56px)]">
-                <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
-                  <p className="eyebrow">The guide · Being written</p>
-                  <h2 id="guide-title" className="h-section">
-                    How to build a profitable company in Albania.
-                  </h2>
-                  <p className="max-w-[680px] text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-ink-2">
-                    Everything eleven years of building division5 from Tirana taught me: what to sell first, who to sell to, how
-                    to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
-                  </p>
-                </div>
-                <Link href="/building-in-albania" className="btn btn-forest">
-                  See the outline
-                </Link>
-              </article>
-            </div>
-          </section>
         </>
       )}
 
@@ -316,7 +298,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
         <div className="wrap flex flex-col gap-8 pb-std">
           <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
             <p className="eyebrow">Every essay</p>
-            <h2 id="all-title" className="h-section">
+            <h2 id="all-title" data-m="lines" className="h-section">
               Everything I’ve written.
             </h2>
           </div>
@@ -348,12 +330,37 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
         </div>
       </section>
 
+      {page === 1 && (
+        <>
+          {/* The guide */}
+          <section className="sec-paper" aria-labelledby="guide-title">
+            <div className="wrap pb-std">
+              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card bg-sand p-[clamp(28px,4.5vw,56px)]">
+                <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+                  <p className="eyebrow">The guide · Being written</p>
+                  <h2 id="guide-title" className="h-section">
+                    How to build a profitable company in Albania.
+                  </h2>
+                  <p className="max-w-[680px] text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-ink-2">
+                    Everything eleven years of building division5 from Tirana taught me: what to sell first, who to sell to, how
+                    to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
+                  </p>
+                </div>
+                <Link href="/building-in-albania" className="btn btn-forest">
+                  See the outline
+                </Link>
+              </article>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* Subscribe */}
       <section className="sec-sand" aria-labelledby="subscribe-title">
         <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
             <p className="eyebrow">By email</p>
-            <h2 id="subscribe-title" className="h-section">
+            <h2 id="subscribe-title" data-m="lines" className="h-section">
               New notes, when I have something worth sharing.
             </h2>
             <p className="text-[17px] text-warm-muted">No schedule and no spam. Unsubscribe anytime.</p>
@@ -369,7 +376,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
         <div className="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
             <p className="eyebrow">Podcast · Scaling the Unscalable</p>
-            <h2 id="podcast" className="h-section !text-paper">
+            <h2 id="podcast" data-m="lines" className="h-section !text-paper">
               Services don’t scale. Or so we’ve been told.
             </h2>
             {latest && episode && <p className="text-body text-forest-mint">Latest episode: {episode.title}</p>}
@@ -379,6 +386,7 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
           </Link>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

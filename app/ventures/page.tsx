@@ -7,8 +7,13 @@ import { createMetadata } from '@/lib/metadata';
 import { VENTURES } from '@/lib/ventures';
 import { PROOF } from '@/lib/proof';
 import { ClientLogos, Num } from '@/components/site/Blocks';
+import Motion from '@/components/site/Motion';
 
-/* Companies: division5 is the people, divisionAI the systems. */
+/*
+ * Companies (layout and copy master Edition 05): one thesis, then two service
+ * stories that keep their own identities, then the bridges to investing and
+ * the story. Character pass: names set oversized.
+ */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const FOUNDER = {
@@ -21,13 +26,13 @@ const FOUNDER = {
 export const metadata: Metadata = createMetadata({
   title: 'Companies',
   description:
-    'Engjell Rraklli founded division5 and divisionAI in Tirana: software engineering teams for international companies and business systems built with AI.',
+    'division5 and divisionAI are two companies founded by Engjell Rraklli in Tirana, helping businesses build software, engineering teams and AI-powered systems that create lasting value.',
   path: '/ventures',
 });
 
 const JUMP = [
-  { href: '#division5', name: 'division5', meta: 'Founded 2015 · Tirana', cue: 'The people ↓' },
-  { href: '#divisionai', name: 'divisionAI', meta: 'Founded 2025 · Tirana', cue: 'R&D for AI ↓' },
+  { href: '#division5', name: 'division5', meta: 'Founded 2015 · Tirana', cue: 'Software engineering ↓' },
+  { href: '#divisionai', name: 'divisionAI', meta: 'Founded 2025 · Tirana', cue: 'AI-powered business systems ↓' },
 ];
 
 const D5_STATS = [
@@ -51,7 +56,9 @@ function Stats({ items, cols }: { items: { n: string; t: string }[]; cols: strin
         <div key={s.t} className="flex flex-col-reverse justify-end gap-1.5 border-t border-stone pt-4">
           <dt className="text-[15px] leading-[1.4] text-warm-muted">{s.t}</dt>
           <dd>
-            <Num className="text-[clamp(44px,4.6vw,60px)] !text-forest">{s.n}</Num>
+            <Num className="text-[clamp(52px,5.6vw,84px)] !text-forest">
+              {s.n}
+            </Num>
           </dd>
         </div>
       ))}
@@ -61,33 +68,6 @@ function Stats({ items, cols }: { items: { n: string; t: string }[]; cols: strin
 
 function SmallLabel({ children }: { children: ReactNode }) {
   return <p className="eyebrow eyebrow-muted">{children}</p>;
-}
-
-function ClosingCard({
-  label,
-  title,
-  text,
-  href,
-  link,
-  tone,
-}: {
-  label: string;
-  title: string;
-  text: string;
-  href: string;
-  link: string;
-  tone?: 'stone';
-}) {
-  return (
-    <Link href={href} className={`card group flex-[1_1_440px] !gap-4 hover:border-ink ${tone === 'stone' ? '!bg-sand' : ''}`}>
-      <p className="eyebrow">{label}</p>
-      <h3 className="text-[clamp(22px,2.2vw,28px)] font-semibold leading-[1.2] tracking-[-0.02em] transition-colors group-hover:text-forest">
-        {title}
-      </h3>
-      <p className="text-body text-ink-2">{text}</p>
-      <span className="link-rule mt-auto">{link}</span>
-    </Link>
-  );
 }
 
 export default function Ventures() {
@@ -113,12 +93,18 @@ export default function Ventures() {
       {/* Hero */}
       <section className="sec-paper">
         <div className="wrap pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex max-w-[900px] animate-slide-up flex-col gap-7">
+          <div className="flex max-w-[1180px] animate-slide-up flex-col gap-7">
             <div><Rule /><p className="eyebrow">Companies</p></div>
-            <h1 className="h-display font-semibold">Companies built to last.</h1>
+            <h1 className="text-[clamp(52px,8vw,128px)] font-semibold leading-[0.94] tracking-[-0.035em] text-ink">
+              Different companies. One conviction.
+            </h1>
+            <p className="max-w-[760px] text-[clamp(24px,2.4vw,34px)] font-medium leading-[1.25] tracking-[-0.02em] text-forest">
+              I build companies that help other companies build what lasts.
+            </p>
             <p className="lede max-w-[720px]">
-              Two companies, both started in Tirana for international markets. division5 connects engineers across the Balkans
-              with companies in Europe and beyond. divisionAI is our R&amp;D company for AI.
+              Both started in Tirana for international markets. division5 helps companies build software and engineering teams.
+              divisionAI helps companies build AI into the systems they use to run their business. Different services, the same
+              commitment to creating value that lasts beyond the initial engagement.
             </p>
           </div>
           <nav aria-label="The companies" className="mt-[clamp(40px,5vw,64px)]">
@@ -149,22 +135,24 @@ export default function Ventures() {
         <div className="wrap pb-std">
           <div className="flex flex-col gap-10 border-t border-ink pt-10">
             <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
-            <div className="flex flex-col gap-5 lg:col-span-7">
+            <div className="flex flex-col gap-5 lg:col-span-12">
               <p className="eyebrow">Founded May 2015 · Tirana</p>
               <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-                <h2 id="division5-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
+                <h2 id="division5-title" className="text-[clamp(72px,11vw,176px)] font-semibold leading-[0.85] tracking-[-0.05em]">
                   division5
                 </h2>
                 <a href="https://division5.co" target="_blank" rel="noopener noreferrer" className="link-rule">
                   division5.co ↗
                 </a>
               </div>
+              <p className="text-[clamp(26px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.02em] text-forest">Technology built to last.</p>
               <p className="lede max-w-[760px]">
-                Engineers from across the Balkans, working with companies in Europe and beyond. One engineer or a whole team,
-                working in the client’s tools and on the client’s hours.
+                We help companies build software and engineering teams with the foundations to grow. From one engineer to a whole
+                team, engineers from across the Balkans work in the client’s tools, codebase and working hours. The aim is to build
+                useful technology and strengthen the client’s capacity to keep building.
               </p>
             </div>
-            <div className="flex flex-col gap-4 lg:col-span-5 lg:pt-12">
+            <div className="flex flex-col gap-4 lg:col-span-6 lg:col-start-7">
               <SmallLabel>How it started</SmallLabel>
               <p className="text-body text-ink-2">
                 I started division5 at 23 as a game development company. When the money ran out, we sold software development
@@ -198,29 +186,34 @@ export default function Ventures() {
       {/* divisionAI */}
       <section id="divisionai" className="sec-sand scroll-mt-20" aria-labelledby="divisionai-title">
         <div className="wrap flex flex-col gap-10 py-std">
-          <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-5 lg:col-span-7">
+          <div className="flex flex-col gap-5">
             <p className="eyebrow">Founded 2025 · Tirana</p>
             <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
-              <h2 id="divisionai-title" className="text-[clamp(44px,5.4vw,72px)] font-semibold leading-none tracking-[-0.025em]">
+              <h2 id="divisionai-title" className="text-[clamp(72px,11vw,176px)] font-semibold leading-[0.85] tracking-[-0.05em]">
                 divisionAI
               </h2>
               <a href="https://divisionai.co" target="_blank" rel="noopener noreferrer" className="link-rule">
                 divisionai.co ↗
               </a>
             </div>
+          </div>
+          <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <p className="text-[clamp(26px,2.6vw,36px)] font-semibold leading-[1.15] tracking-[-0.02em] text-forest">Intelligence built to last.</p>
             <p className="lede max-w-[760px]">
-              Our R&amp;D company for AI. It builds business systems with AI agents inside them.
+              Our AI research and development company helps businesses turn AI into working business systems, not experiments that
+              end at a demo.
             </p>
             <div className="flex flex-col gap-4 pt-4">
               <SmallLabel>What it does</SmallLabel>
               <p className="max-w-[640px] text-body text-ink-2">
-                We build software around how a company already works, with AI built in from the start. Agents handle much of the
-                routine work; people keep responsibility for decisions.
+                We build software around how a company works, with AI built into its workflows. Agents handle routine work; people
+                retain responsibility for decisions. The aim is to make the way a company operates more repeatable and easier to
+                improve.
               </p>
             </div>
           </div>
-            <blockquote className="m-0 min-w-0 self-center border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)] lg:col-span-5">
+            <blockquote className="m-0 min-w-0 self-end border-l-2 border-forest pl-[clamp(20px,2.4vw,32px)] lg:col-span-5">
               <p className="text-[clamp(24px,2.6vw,34px)] font-medium leading-[1.25] tracking-[-0.02em] text-ink">
                 “The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.”
               </p>
@@ -236,26 +229,46 @@ export default function Ventures() {
         </div>
       </section>
 
-      {/* Closing row */}
-      <section className="sec-paper" aria-label="More">
-        <div className="wrap flex flex-wrap gap-5 py-std">
-          <ClosingCard
-            tone="stone"
-            label="Investing"
-            title="In 2027, division5 plans to back three companies."
-            text="Built in Albania or Kosovo, to sell abroad. Office space, introductions, sales help and mentoring come with the money."
-            href="/invest"
-            link="How to apply →"
-          />
-          <ClosingCard
-            label="The story"
-            title="How both companies started."
-            text="The money running out, the products that went nowhere, and learning to get out of the way."
-            href="/about"
-            link="Read the story →"
-          />
+      {/* Investing: a small pine band (Edition 05). */}
+      <section className="sec-forest" aria-labelledby="invest-bridge-title">
+        <div className="wrap grid gap-x-6 gap-y-8 py-std lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Rule />
+            <p className="eyebrow">Investing</p>
+            <h2 id="invest-bridge-title" data-m="lines" className="mt-5 text-[clamp(36px,4.6vw,68px)] font-semibold leading-[1.0] tracking-[-0.03em] text-white">
+              Backing the next companies built to last.
+            </h2>
+          </div>
+          <div className="flex flex-col justify-end gap-5 lg:col-span-5">
+            <p className="text-[clamp(22px,2vw,28px)] font-medium leading-[1.25] text-white">In 2027, division5 plans to back three companies.</p>
+            <p className="text-[18px] leading-[1.55] text-forest-mint">
+              Built in Albania or Kosovo, to sell abroad. Office space, introductions, sales help and mentoring come with the money.
+            </p>
+            <Link href="/invest" className="link-rule !text-paper">
+              How to apply →
+            </Link>
+          </div>
         </div>
       </section>
+
+      {/* The story: a quiet closing link. */}
+      <section className="sec-paper" aria-labelledby="story-bridge-title">
+        <div className="wrap py-std">
+          <Link href="/about" className="group flex flex-wrap items-end justify-between gap-6 border-t border-ink pt-8">
+            <span className="flex flex-col gap-3">
+              <span className="eyebrow">The story</span>
+              <span id="story-bridge-title" className="text-[clamp(30px,3.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.025em] text-ink transition-colors group-hover:text-forest">
+                How both companies started.
+              </span>
+              <span className="max-w-[640px] text-body text-ink-2">
+                The money running out, the products that went nowhere, and learning to get out of the way.
+              </span>
+            </span>
+            <span className="link-rule">Read the story →</span>
+          </Link>
+        </div>
+      </section>
+      <Motion />
     </main>
   );
 }

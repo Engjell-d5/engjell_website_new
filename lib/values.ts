@@ -21,22 +21,20 @@ export type PersonalValue = {
   description: string;
 };
 
-// Rewritten 16 Dec 2026 from the layout and copy master: four principles
-// with one-word names. The words are his own from the brand brief where we
-// have them ("doing what's right is not negotiable, even if it backfires",
-// "free and in control, I don't owe anyone anything").
+// Edition 05 of the layout and copy master (16 Dec 2026), as written: four
+// principles with one-word names.
 export const VALUES: readonly PersonalValue[] = [
   {
     name: 'Fairness',
     icon: 'ShieldCheck',
     description:
-      'Doing what’s right is not negotiable, even when it backfires. I don’t want success to come at the expense of the way I treat people.',
+      'Do what’s right, even when it costs you. I don’t want success to come at the expense of the way I treat people.',
   },
   {
     name: 'Independence',
     icon: 'Mountain',
     description:
-      'For me, independence is the freedom to choose what to build, how to build it and who to build it with. I don’t owe anyone anything.',
+      'For me, independence is the freedom to choose what to build, how to build it and who to build it with.',
   },
   {
     name: 'Persistence',
@@ -48,7 +46,7 @@ export const VALUES: readonly PersonalValue[] = [
     name: 'Kindness',
     icon: 'Heart',
     description:
-      'Treat people well because it’s the right thing to do. Trust is something you earn over time.',
+      'Treat people well because it’s the right thing to do, not only because it pays off. Trust is something you earn over time.',
   },
 ] as const;
 

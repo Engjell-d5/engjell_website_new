@@ -24,7 +24,7 @@ export function SectionHead({
   return (
     <div className={`flex max-w-[760px] flex-col gap-[18px] ${className}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <Tag id={id} className={size === 'big' ? 'h-big' : 'h-section'}>
+      <Tag id={id} data-m={Tag === 'h1' ? undefined : 'lines'} className={size === 'big' ? 'h-big' : 'h-section'}>
         {title}
       </Tag>
       {lede && <p className="lede">{lede}</p>}

@@ -8,6 +8,7 @@ import RingTile from '@/components/site/RingTile';
 import { VENTURES } from '@/lib/ventures';
 import { INVEST_PATHS, type InvestLocale } from '@/lib/invest';
 import { INVEST_COPY } from '@/lib/invest-copy';
+import Motion from '@/components/site/Motion';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
@@ -99,7 +100,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
               <p key={i}>{p}</p>
             ))}
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-5">
+          <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-5">
             <Image
               src="/photos/adc-audience.jpg"
               alt={c.whereImageAlt}
@@ -136,7 +137,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
             <Head id="brings" label={c.bringsLabel} title={c.bringsTitle} />
             <p className="max-w-[46em] text-body text-ink-2">{c.bringsIntro}</p>
           </div>
-          <div className="relative aspect-[4/3] w-full min-w-0 max-w-[440px] flex-[1_1_300px] overflow-hidden rounded-card bg-sand">
+          <div data-m="photo" className="relative aspect-[4/3] w-full min-w-0 max-w-[440px] flex-[1_1_300px] overflow-hidden rounded-card bg-sand">
             <Image
               src="/photos/studio-profile.jpg"
               alt={c.bringsImageAlt}
@@ -183,6 +184,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
         </div>
       </section>
       <InvestApplyBar locale={locale} />
+      <Motion />
     </main>
   );
 }

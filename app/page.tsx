@@ -4,28 +4,29 @@ import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
 import { VENTURES } from '@/lib/ventures';
-import { CLIENT_LOGOS, FOUNDER_QUOTE, INTRO_LINE, PROOF, RING_MILESTONES } from '@/lib/proof';
+import { CLIENT_LOGOS, PROOF, RING_MILESTONES } from '@/lib/proof';
+import { yearsInBusiness } from '@/lib/site';
 import { splitEpisodeTitle } from '@/lib/format';
-import RingStory from '@/components/site/RingStory';
+import RingPicker from '@/components/site/RingPicker';
 import { Rule } from '@/components/site/Frame';
 import BrandReveal from '@/components/site/BrandReveal';
 import { Num } from '@/components/site/Blocks';
 import Motion from '@/components/site/Motion';
-import WhyBand from '@/components/site/WhyBand';
 
 /*
- * Homepage, "Build what lasts." Section order and copy from the layout and
- * copy master Edition 05 (16 Dec 2026): signature line, portrait and
- * introduction, the two companies, division5's track record, the journey in
- * rings, the founder quote, why I build, notes, podcast, founder resources,
- * and the four ways to work together.
+ * Homepage, "Build what lasts." Copy from the layout and copy master Edition
+ * 05 (16 Dec 2026); layout from his "Open Spread" direction the same evening:
+ * character from layout, not motion ("minimalistic, but with character and
+ * originality"). The page is a few spreads instead of a long stack:
  *
- * Character pass (his "too linear, nothing original", 16 Dec 2026), then
- * calmed the same evening ("hard to follow"): motion only at key points. The
- * rings draw once when they come into view (RingStory), section headlines
- * rise, photos uncover, the ways to work together fill with pine on hover
- * (Motion.tsx, globals.css). Figures, statements and the client logos stand
- * still, so everything reads at the reader's pace.
+ *   1. The line, his portrait and the game-studio hook on one screen.
+ *   2. The companies with division5's track record in a side column.
+ *   3. The rings, read at his own pace: pick a year (RingPicker).
+ *   4. Why I build, its text laid over a conference photo.
+ *   5. Notes, the podcast (panel over photo), and "What are you building?".
+ *
+ * Motion only at key points: the Brand Reveal, the rings drawing once and
+ * the footer ER (plus headlines rising and photos uncovering once, Motion.tsx).
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
@@ -39,12 +40,25 @@ export const metadata: Metadata = createMetadata({
   languages: { en: '/', sq: '/sq' },
 });
 
-// The four ways to work together, as on /work (Edition 05).
+// The four ways to work together, as on /work (Edition 05), as plain lines.
 const WAYS = [
-  { n: '01', title: 'Build your engineering team with division5', line: 'For CTOs and engineering leads', href: '/work#team' },
-  { n: '02', title: 'Build AI into your business with divisionAI', line: 'For founders and operations leaders', href: '/work#ai' },
-  { n: '03', title: 'Invite me to speak', line: 'For event organisers and podcast hosts', href: '/work#speaking' },
-  { n: '04', title: 'Get backing for your company', line: 'For founders in Albania and Kosovo', href: '/work#investing' },
+  { title: 'Build your engineering team.', who: 'division5', line: 'CTOs and engineering leaders', href: '/work#team' },
+  { title: 'Bring AI into your business.', who: 'divisionAI', line: 'Founders and operations leaders', href: '/work#ai' },
+  { title: 'Discuss an investment.', who: 'Investments', line: 'Founders building for the long term in Albania and Kosovo', href: '/work#investing' },
+  { title: 'Invite me to speak.', who: 'Speaking', line: 'Events, teams and podcast hosts', href: '/work#speaking' },
+];
+
+// Three essays to start with, picked by hand (slugs as on /journal), so the
+// section stands without the database.
+const START_HERE = [
+  { slug: 'service-vs-product', title: 'Service vs Product', line: 'Why I tried to pivot away from services, and why each reason was really about me.' },
+  { slug: 'your-service-is-your-brand', title: 'Your service is your brand', line: 'Your brand isn’t your logo, name or font. It’s what clients experience.' },
+  { slug: 'make-your-journey-purposeful', title: 'Make your journey purposeful', line: 'Careers that let young Albanians build their future at home are purpose enough.' },
+];
+
+const RESOURCES = [
+  { title: 'Productize and Scale', line: 'A practical playbook.', href: '/playbook' },
+  { title: 'Building in Albania', line: 'Lessons from building a profitable business.', href: '/building-in-albania' },
 ];
 
 async function loadContent() {
@@ -66,12 +80,7 @@ function Arrow({ children, href, external = false }: { children: React.ReactNode
 }
 
 export default async function Home() {
-  const { blogs, videos } = await loadContent();
-
-  const latest = blogs
-    .filter((b) => b.published)
-    .sort((a, z) => (z.publishedAt ?? '').localeCompare(a.publishedAt ?? ''))
-    .slice(0, 3);
+  const { videos } = await loadContent();
   const featured = videos.find((v) => v.featured) || videos[0];
   const episode = featured ? splitEpisodeTitle(featured.title) : null;
 
@@ -81,372 +90,352 @@ export default async function Home() {
     <main id="main-content">
       {/* Brand Reveal on the first visit in a session (components/site/BrandReveal.tsx). */}
       <BrandReveal />
-      {/* First screen: the line alone (his call, 16 Dec 2026). Full viewport
-          height minus the sticky header (73px, 89px from md). */}
-      <section className="sec-paper" aria-labelledby="hero-title">
-        <div className="wrap flex min-h-[calc(100svh-73px)] flex-col justify-end pb-[clamp(28px,4vw,48px)] md:min-h-[calc(100svh-89px)]">
-          <h1
-            id="hero-title"
-            className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.03em] text-forest sm:text-[min(15.5vw,224px)]"
-          >
-            <span data-er-line className="inline-block">Build what</span>
-            <br />{' '}
-            <span data-er-line className="inline-block">lasts.</span>
-          </h1>
-          <a
-            href="#intro"
-            data-er-rest
-            className="mt-[clamp(40px,7vh,88px)] inline-flex items-center gap-2 self-start text-[14px] text-warm-muted transition-colors hover:text-ink"
-          >
-            Scroll <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </section>
 
-      {/* Second screen: the portrait (7) beside the introduction (5), layout and copy master 16 Dec 2026. */}
-      <section id="intro" className="sec-paper scroll-mt-20" aria-label="Introduction">
-        <div className="wrap grid items-end gap-x-6 gap-y-10 pb-std pt-[clamp(32px,4vw,56px)] lg:grid-cols-12">
-          <figure className="m-0 flex min-w-0 flex-col gap-3.5 lg:col-span-7">
-            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card sm:aspect-[6/5]">
+      {/* First screen, one spread: the line, the hook and the story's first lines (7) beside the portrait (5). */}
+      <section className="sec-paper" aria-labelledby="hero-title">
+        <div className="wrap grid gap-x-6 gap-y-10 pb-[clamp(48px,6vw,96px)] pt-[clamp(28px,4vw,56px)] lg:min-h-[calc(100svh-89px)] lg:grid-cols-12 lg:items-center">
+          <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
+            <p data-er-rest className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="eyebrow">Engjell Rraklli</span>
+              <span aria-hidden="true" className="h-px w-10 bg-stone" />
+              <span className="text-[15px] text-warm-muted">Founder of division5 and divisionAI</span>
+            </p>
+            <h1
+              id="hero-title"
+              className="max-w-none animate-slide-up text-[clamp(64px,10.6vw,168px)] font-semibold leading-[0.88] tracking-[-0.035em] text-forest"
+            >
+              <span data-er-line className="inline-block">
+                Build what
+              </span>
+              <br />{' '}
+              <span data-er-line className="inline-block">
+                lasts.
+              </span>
+            </h1>
+            <div data-er-rest className="flex flex-col gap-6">
+              <Rule />
+              <h2 className="-mt-3 max-w-[560px] text-[clamp(28px,2.7vw,40px)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink">
+                I started a game studio. The company it became is still here.
+              </h2>
+              <p className="max-w-[540px] text-[clamp(18px,1.4vw,20px)] leading-[1.55] text-ink-2">
+                At {PROOF.foundedAt}, I founded division5 in Tirana. When the money ran out, software development kept it alive.
+                Today, my companies build software, engineering teams and AI systems our
+                clients can keep improving.
+              </p>
+              <div className="flex flex-wrap items-center gap-6 pt-1">
+                <Link href="/about" className="btn btn-primary">
+                  Read my story
+                </Link>
+                <a href="#companies" className="link-rule">
+                  Explore my companies ↓
+                </a>
+              </div>
+            </div>
+          </div>
+          <figure data-er-rest className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/hero-portrait.jpg"
                 alt="Engjell Rraklli smiling in the podcast studio"
                 fill
                 quality={85}
-                sizes="(min-width: 1024px) 760px, 100vw"
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover"
                 style={{ objectPosition: '50% 30%' }}
               />
             </div>
-            <figcaption className="text-[13px] leading-normal text-warm-muted">
-              In the studio where I record Scaling the Unscalable.
-            </figcaption>
+            <figcaption className="text-[13px] leading-normal text-warm-muted">In the studio where I record Scaling the Unscalable.</figcaption>
           </figure>
-          <div className="flex min-w-0 flex-col gap-8 pb-9 lg:col-span-5 lg:pl-6">
-            <p data-m="lines" className="text-[clamp(24px,2.3vw,32px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
-              {INTRO_LINE}
-            </p>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link href="/about" className="btn btn-primary">
-                Read my story
-              </Link>
-              <Link href="/work" className="link-rule">
-                Work with me →
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Companies first (Edition 05): one shared headline, then two panels, light and stone, with oversized names. */}
-      <section id="companies" className="sec-paper" aria-labelledby="companies-title">
-        <div className="wrap flex flex-col gap-[clamp(40px,5vw,64px)] py-major">
-          <div className="grid gap-x-6 gap-y-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <Rule />
-              <p className="eyebrow">What I’ve built</p>
-              <h2 id="companies-title" data-m="lines" className="mt-5 text-[clamp(44px,6.4vw,96px)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
-                Different companies. One conviction.
-              </h2>
+      {/* Companies (8) beside division5's track record (4), one spread. divisionAI sits in pine, set in from the left. */}
+      <section id="companies" className="sec-paper scroll-mt-20" aria-labelledby="companies-title">
+        <div className="wrap grid gap-x-6 gap-y-14 pb-std pt-major lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-[clamp(48px,6vw,80px)] lg:col-span-8">
+            <div className="flex flex-col gap-6">
+              <div>
+                <Rule />
+                <p className="eyebrow">The companies</p>
+                <h2 id="companies-title" data-m="lines" className="mt-5 text-[clamp(44px,5.8vw,92px)] font-semibold leading-[0.96] tracking-[-0.035em] text-ink">
+                  Different companies. One conviction.
+                </h2>
+              </div>
+              <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+                <strong className="block pb-2 font-semibold text-ink">I build companies that help other companies build what lasts.</strong>
+                From Tirana, we help businesses around the world build software that can evolve, engineering teams that grow and
+                intelligent systems that improve how people work.
+              </p>
             </div>
-            <p className="max-w-[420px] self-end text-[19px] leading-[1.5] text-ink-2 lg:col-span-4">
-              Both started in Tirana. Different services, the same commitment: helping clients build capabilities they can keep
-              improving.
-            </p>
+            {VENTURES.map((v) =>
+              v === d5 ? (
+                <article key={v.name} className="co-panel grid gap-x-6 gap-y-5 border-t border-ink pt-6 md:grid-cols-8">
+                  <div className="flex flex-col gap-2 md:col-span-8">
+                    <p className="text-[14px] text-warm-muted">Founded {v.since} · Tirana</p>
+                    <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-ink">{v.name}</h3>
+                  </div>
+                  <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-forest md:col-span-4">{v.line}</p>
+                  <div className="flex flex-col gap-4 md:col-span-4">
+                    <p className="text-body text-ink-2">{v.pitch}</p>
+                    <Arrow href={v.url} external>
+                      Visit {v.name} ↗
+                    </Arrow>
+                  </div>
+                </article>
+              ) : (
+                <article
+                  key={v.name}
+                  className="co-panel sec-forest grid gap-x-6 gap-y-5 rounded-card p-[clamp(24px,3.4vw,48px)] md:ml-[clamp(0px,8vw,120px)] md:grid-cols-8"
+                >
+                  <div className="flex flex-col gap-2 md:col-span-8">
+                    <p className="text-[14px] text-forest-mint">Founded {v.since} · Tirana</p>
+                    <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">{v.name}</h3>
+                  </div>
+                  <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-white md:col-span-4">{v.line}</p>
+                  <div className="flex flex-col gap-4 md:col-span-4">
+                    <p className="text-body text-forest-mint">{v.pitch}</p>
+                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule self-start text-[15px] !text-paper">
+                      Visit {v.name} ↗
+                    </a>
+                  </div>
+                </article>
+              ),
+            )}
           </div>
-          <ul className="grid gap-6 md:grid-cols-2">
-            {VENTURES.map((v) => (
-              <li
-                key={v.name}
-                className={`co-panel flex flex-col justify-between gap-14 overflow-hidden rounded-card p-[clamp(24px,3.4vw,48px)] ${
-                  v === d5 ? 'border border-stone bg-card' : 'bg-sand'
-                }`}
-              >
-                <div className="flex flex-col gap-6">
-                  <h3 className="co-name text-[clamp(56px,7.2vw,116px)] font-semibold leading-[0.9] tracking-[-0.045em] text-ink">{v.name}</h3>
-                  <p className="text-[clamp(24px,2.3vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em] text-forest">{v.line}</p>
-                  <p className="max-w-[520px] text-body text-ink-2">{v.pitch}</p>
-                  {v === d5 && (
-                    <p className="text-[15px] leading-normal text-ink">
-                      {PROOF.peopleToday} people today · {PROOF.clients} clients · profitable within {PROOF.profitableWithinYears} years
-                    </p>
-                  )}
-                  <Arrow href={v.url} external>
-                    Visit {v.name} ↗
-                  </Arrow>
-                </div>
-                <p className="flex items-baseline gap-3 border-t border-stone pt-5">
-                  <Num className="text-[52px] leading-none !text-forest">{v.since}</Num>
-                  <span className="text-[13px] text-warm-muted">Founded{v === d5 ? ' · Tirana' : ''}</span>
+
+          {/* The track record, all division5's, in a tall stone column that stays beside the companies. */}
+          <aside className="min-w-0 lg:col-span-4" aria-labelledby="record-title">
+            <div className="flex flex-col gap-8 rounded-card bg-sand p-[clamp(24px,2.8vw,40px)] lg:sticky lg:top-[112px]">
+              <h2 id="record-title" className="eyebrow eyebrow-muted">
+                <span className="normal-case tracking-normal">division5</span> track record
+              </h2>
+              <div className="flex flex-col gap-4">
+                <Num className="text-[clamp(120px,12vw,200px)] leading-[0.78] !text-forest">{yearsInBusiness()}</Num>
+                <p className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">Years in the market.</p>
+                <p className="text-[15px] leading-[1.55] text-warm-muted">
+                  Founded in Tirana in {PROOF.founded}. Our longest-standing client has been with us for a decade.
                 </p>
+              </div>
+              <dl className="flex flex-col">
+                {[
+                  { n: PROOF.employedAlongTheWay, t: `People employed since founding; ${PROOF.peopleToday} today.` },
+                  { n: PROOF.clients, t: `Clients served since ${PROOF.founded}.` },
+                  { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
+                ].map((r) => (
+                  <div key={r.t} className="flex items-center gap-5 border-t border-stone py-5">
+                    <dt className="w-[46%] shrink-0">
+                      <Num className="text-[clamp(44px,4vw,60px)] leading-[0.85] !text-forest">{r.n}</Num>
+                    </dt>
+                    <dd className="text-[15px] leading-[1.45] text-ink-2">{r.t}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        {/* Some of the clients, a still row. */}
+        <div className="wrap flex flex-col gap-6 pb-major">
+          <p className="eyebrow eyebrow-muted border-t border-stone pt-8">
+            Clients include · <span className="normal-case tracking-normal">division5</span>
+          </p>
+          <ul className="flex flex-wrap items-center gap-x-[clamp(40px,5vw,80px)] gap-y-6">
+            {CLIENT_LOGOS.map((l) => (
+              <li key={l.src} className="flex h-[56px] shrink-0 items-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt={l.alt} loading="lazy" className="block h-auto w-auto opacity-[0.82]" style={{ maxHeight: l.h }} />
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-6">
-            <p className="eyebrow eyebrow-muted">
-              Clients include · <span className="normal-case tracking-normal">division5</span>
-            </p>
-            <div>
-              <ul className="flex flex-wrap items-center gap-x-[clamp(48px,6vw,96px)] gap-y-6">
-                {CLIENT_LOGOS.map((l) => (
-                  <li key={l.src} className="flex h-[64px] shrink-0 items-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={l.src} alt={l.alt} loading="lazy" className="block h-auto w-auto opacity-[0.82]" style={{ maxHeight: l.h }} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Evidence: a proof ledger, all division5's. Two principal figures, then three. */}
-      <section aria-labelledby="evidence-title" className="sec-sand overflow-hidden">
-        <div className="wrap flex flex-col gap-10 py-major">
-          <h2 id="evidence-title" className="eyebrow">
-            <span className="normal-case tracking-normal">division5</span> track record
-          </h2>
-          <dl className="grid gap-x-6 gap-y-12 md:grid-cols-2">
-            {[
-              { n: PROOF.employedAlongTheWay, t: `People employed by division5 since founding; ${PROOF.peopleToday} today.` },
-              { n: PROOF.network, t: 'Professionals in division5’s network across the Balkans.' },
-            ].map((r) => (
-              <div key={r.t} className="flex min-w-0 flex-col gap-4 border-t border-ink pt-6">
-                <dt>
-                  <Num className="text-[clamp(120px,17vw,260px)] leading-[0.82] !text-forest">
-                    {r.n}
-                  </Num>
-                </dt>
-                <dd className="max-w-[440px] text-[19px] leading-[1.45] text-ink">{r.t}</dd>
-              </div>
-            ))}
-          </dl>
-          <dl className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
-            {[
-              { n: PROOF.clients, t: `Clients served since ${PROOF.founded}.`, count: true },
-              { n: String(PROOF.founded), t: `Founded in May ${PROOF.founded}.`, count: false },
-              { n: `Since ${PROOF.longestClientSince}`, t: 'Our longest-standing client relationship.', count: false },
-            ].map((r) => (
-              <div key={r.t} className="flex min-w-0 flex-col gap-3 border-t border-ink pt-5">
-                <dt>
-                  <Num className="text-[clamp(56px,6vw,92px)] leading-[0.88]">
-                    {r.n}
-                  </Num>
-                </dt>
-                <dd className="text-[16px] leading-[1.5] text-ink-2">{r.t}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Personal journey: the rings grow one year at a time as you scroll, 2015 in tangerine. */}
-      <RingStory
+      {/* The story in rings, at the reader's pace: pick a year, see the trunk as it was. */}
+      <RingPicker
         id="story"
-        label="The story"
+        label="My story, year by year"
         title="One ring at a time."
-        intro={`Every year had to be earned. I started testing business ideas at ${PROOF.startedAt}, and learned how to keep a company going by delivering work people would pay for.`}
+        intro={`Each ring marks a year since ${PROOF.founded - (PROOF.foundedAt - PROOF.startedAt)}. Every year had to be earned: I started testing business ideas at ${PROOF.startedAt}, and learned how to keep a company going by delivering work people would pay for.`}
+        pickLabel="Choose a milestone"
         milestones={RING_MILESTONES}
         link={{ href: '/about', label: 'Read the full story →' }}
       />
 
-      {/* The founder quote, on its own, after the timeline (Edition 05). */}
-      <section className="sec-paper" aria-label="Founder quote">
-        <div className="wrap py-major">
-          <blockquote className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
-            <span aria-hidden="true" className="num text-[clamp(120px,14vw,220px)] leading-[0.7] !text-forest lg:col-span-2">
-              “
-            </span>
-            <div className="flex flex-col gap-8 lg:col-span-10">
-              <p data-m="lines" className="max-w-[1100px] text-[clamp(32px,4.4vw,64px)] font-medium leading-[1.12] tracking-[-0.025em] text-ink">
-                {FOUNDER_QUOTE}
-              </p>
-              <footer className="flex flex-col gap-1">
-                <span className="text-[17px] font-semibold text-ink">Engjell Rraklli</span>
-                <span className="text-[15px] text-warm-muted">Founder of division5</span>
-              </footer>
+      {/* Why I build: the statement laid over the lower left of a conference photo. */}
+      <section id="why" className="sec-paper scroll-mt-20 overflow-hidden" aria-labelledby="why-title">
+        <div className="wrap grid gap-y-8 py-major lg:grid-cols-12">
+          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-8 lg:col-start-5 lg:row-start-1">
+            <div data-m="photo" className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/stage-adc-room.jpg"
+                alt="Engjell Rraklli presenting on stage to a packed audience"
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '50% 40%' }}
+              />
             </div>
-          </blockquote>
+            <figcaption className="text-right text-[13px] text-warm-muted">Albanian Developers Conference, Pristina, 2023.</figcaption>
+          </figure>
+          <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(220px,24vw,360px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
+            <div>
+              <Rule />
+              <p className="eyebrow">Why Albania</p>
+            </div>
+            <h2 id="why-title" data-m="lines" className="text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
+              A career shouldn’t mean leaving home.
+            </h2>
+            <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
+              Independence is worth earning without compromising what’s right. I want the next generation in Albania to have the
+              freedom to build world-class careers here. Building companies and backing founders is how I want to expand that
+              choice.
+            </p>
+            <div className="flex flex-wrap gap-x-8 gap-y-3">
+              <Arrow href="/building-in-albania">Building in Albania →</Arrow>
+              <Arrow href="/invest">My investment approach →</Arrow>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Purpose: the pine statement, set large, lighting up as it is read. */}
-      <WhyBand link={{ href: '/building-in-albania', label: 'Read the guide →' }} />
-
-      {/* Latest writing: one leading essay across half the grid, two stacked beside it. */}
+      {/* Notes: the question on the left (5), three essays to start with on the right (7), set large. */}
       <section id="notes" className="sec-paper" aria-labelledby="notes-title">
-        <div className="wrap flex flex-col gap-12 py-major">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+        <div className="wrap grid gap-x-6 gap-y-12 py-major lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
             <div>
               <Rule />
               <p className="eyebrow">Notes</p>
-              <h2 id="notes-title" data-m="lines" className="mt-5 text-[clamp(44px,5.6vw,84px)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
-                Notes on building what lasts.
+              <h2 id="notes-title" data-m="lines" className="mt-5 text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
+                The things I learned the hard way.
               </h2>
             </div>
-            <Arrow href="/journal">All essays →</Arrow>
+            <p className="max-w-[440px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+              Firsthand lessons on building service businesses and leading teams. What worked, what didn’t and what I’d do
+              differently.
+            </p>
+            <Arrow href="/journal">All notes →</Arrow>
           </div>
-          {latest.length > 0 && (
-            <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
-              <article className="flex flex-col gap-5 border-t border-ink pt-6 lg:col-span-6">
-                <p className="eyebrow eyebrow-muted">{latest[0].category || 'Essay'}</p>
-                <h3 className="text-[clamp(32px,3.6vw,52px)] font-semibold leading-[1.04] tracking-[-0.03em]">
-                  <Link href={`/journal/${latest[0].slug}`} className="transition-colors hover:text-forest">
-                    {latest[0].title}
+          <div className="min-w-0 lg:col-span-7">
+            <p className="eyebrow eyebrow-muted pb-4">Start here</p>
+            <ul className="border-b border-stone">
+              {START_HERE.map((e) => (
+                <li key={e.slug} className="border-t border-stone first:border-ink">
+                  <Link href={`/journal/${e.slug}`} className="group flex items-start justify-between gap-6 py-7">
+                    <span className="flex min-w-0 flex-col gap-2">
+                      <span className="text-[clamp(26px,2.6vw,38px)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors group-hover:text-forest">
+                        {e.title}
+                      </span>
+                      <span className="max-w-[560px] text-[16px] leading-[1.5] text-ink-2">{e.line}</span>
+                    </span>
+                    <span aria-hidden="true" className="pt-2 text-[24px] text-ink transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
                   </Link>
-                </h3>
-                {latest[0].excerpt && <p className="line-clamp-3 max-w-[560px] text-body text-ink-2">{latest[0].excerpt}</p>}
-                <Arrow href={`/journal/${latest[0].slug}`}>Read the essay →</Arrow>
-              </article>
-              <ul className="flex flex-col lg:col-span-5 lg:col-start-8">
-                {latest.slice(1).map((b) => (
-                  <li key={b.id} className="flex flex-col gap-3 border-t border-stone py-6 first:border-ink">
-                    <p className="eyebrow eyebrow-muted">{b.category || 'Essay'}</p>
-                    <h3 className="text-[clamp(22px,2vw,28px)] font-semibold leading-[1.18] tracking-[-0.015em]">
-                      <Link href={`/journal/${b.slug}`} className="transition-colors hover:text-forest">
-                        {b.title}
-                      </Link>
-                    </h3>
-                    {b.excerpt && <p className="line-clamp-2 text-[16px] leading-[1.55] text-ink-2">{b.excerpt}</p>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Podcast: a pine show feature, the studio photo wide (7) beside the show (5). */}
-      <section id="podcast" className="sec-forest overflow-hidden" aria-labelledby="podcast-title">
-        <div className="wrap grid items-center gap-x-6 gap-y-10 py-major lg:grid-cols-12">
-          <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card lg:col-span-7">
+      {/* Podcast: the studio photo (7) with the show's panel laid over its right edge. */}
+      <section id="podcast" className="sec-paper" aria-labelledby="podcast-title">
+        <div className="wrap grid items-center gap-y-0 pb-major lg:grid-cols-12">
+          <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-7 lg:col-start-1 lg:row-start-1">
             <Image
-              src="/photos/podcast.jpg"
-              alt="Engjell Rraklli laughing at the microphone in the podcast studio"
+              src="/photos/studio-profile.jpg"
+              alt="Engjell Rraklli at the microphone in the podcast studio"
               fill
               quality={85}
               sizes="(min-width: 1024px) 760px, 100vw"
               className="object-cover"
-              style={{ objectPosition: '50% 30%' }}
+              style={{ objectPosition: '40% 40%' }}
             />
           </div>
-          <div className="flex flex-col gap-6 lg:col-span-5 lg:pl-6">
+          <div className="relative z-10 -mt-10 mx-4 flex flex-col gap-6 rounded-card bg-sand p-[clamp(28px,3.4vw,52px)] sm:mx-8 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0">
             <div>
               <Rule />
-              <p className="eyebrow">Podcast · Scaling the Unscalable</p>
+              <p className="eyebrow">The podcast</p>
             </div>
-            <h2 id="podcast-title" data-m="lines" className="text-[clamp(30px,3vw,44px)] font-semibold leading-[1.1] tracking-[-0.025em] text-white">
-              Conversations with European service-company founders and CTOs about building businesses that scale.
+            <h2 id="podcast-title" data-m="lines" className="text-[clamp(40px,4.4vw,68px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
+              Scaling the Unscalable.
             </h2>
-            <p className="text-[19px] leading-[1.5] text-forest-mint">
-              We get into the details of productizing services, improving delivery and putting AI to work.
+            <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+              Conversations with European service-company founders and CTOs about the real mechanics of growth: productization,
+              AI, automation and teams that don’t depend on one person.
             </p>
             {episode && featured && (
-              <p className="text-[16px] text-paper">
+              <p className="text-[16px] text-ink">
                 Latest:{' '}
                 <a
                   href={`https://www.youtube.com/watch?v=${featured.videoId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-white"
+                  className="underline underline-offset-4 hover:text-forest"
                 >
                   {episode.title}
                   {episode.guest ? `, with ${episode.guest}` : ''} ↗
                 </a>
               </p>
             )}
-            <Link href="/podcast" className="link-rule !text-paper">
-              All episodes →
-            </Link>
+            <Arrow href="/podcast">All episodes →</Arrow>
           </div>
         </div>
       </section>
 
-      {/* Practical founder resources: the guide and the playbook, side by side, in type. */}
-      <section id="founders" className="sec-sand" aria-labelledby="founders-title">
-        <div className="wrap grid gap-x-6 gap-y-10 py-major lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <div>
-              <Rule />
-              <p className="eyebrow">For founders</p>
-            </div>
-            <h2 id="founders-title" data-m="lines" className="h-section">
-              Practical help for building a durable business.
-            </h2>
-            <p className="max-w-[480px] text-body text-ink-2">
-              I’m writing a guide to building a profitable company in Albania, and a free playbook for founders who want to make
-              their services easier to scale.
-            </p>
-          </div>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-            {[
-              { kind: 'The guide · being written', title: 'How to build a profitable company in Albania.', href: '/building-in-albania', cta: 'Read the guide →' },
-              { kind: 'The playbook · free', title: 'Productize and Scale', href: '/playbook', cta: 'Get the playbook →' },
-            ].map((r) => (
-              <li key={r.href}>
-                <Link
-                  href={r.href}
-                  className="group flex h-full min-h-[300px] flex-col justify-between gap-10 rounded-card bg-paper p-[clamp(24px,2.6vw,36px)] transition-colors hover:bg-forest"
-                >
-                  <span className="eyebrow eyebrow-muted transition-colors group-hover:!text-forest-mint">{r.kind}</span>
-                  <span className="flex flex-col gap-6">
-                    <span className="text-[clamp(28px,2.6vw,38px)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors group-hover:text-white">
-                      {r.title}
-                    </span>
-                    <span className="text-[16px] text-ink transition-colors group-hover:text-white">{r.cta}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Work with me: four full-width rows that fill with pine. */}
+      {/* Work with me: the question and the resources (5) beside four big lines (7). */}
       <section id="work" className="sec-paper" aria-labelledby="work-title">
-        <div className="wrap grid gap-x-6 gap-y-12 py-major lg:grid-cols-12">
-          <div className="flex flex-col gap-10 lg:col-span-8">
+        <div className="wrap grid gap-x-6 gap-y-14 border-t border-ink pb-major pt-std lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
             <div>
               <Rule />
               <p className="eyebrow">Work with me</p>
-              <h2 id="work-title" data-m="lines" className="mt-5 text-[clamp(44px,6.4vw,96px)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
-                Four ways to work together.
+              <h2 id="work-title" data-m="lines" className="mt-5 text-[clamp(52px,6.4vw,104px)] font-semibold leading-[0.94] tracking-[-0.04em] text-ink">
+                What are you building?
               </h2>
             </div>
-            <nav aria-label="Ways to work with me">
-              <ol className="border-b border-ink">
-                {WAYS.map((o) => (
-                  <li key={o.href} className="border-t border-ink">
-                    <Link href={o.href} className="way-row flex items-center gap-5 py-6 pr-2">
-                      <Num className="way-n w-[64px] shrink-0 text-[clamp(40px,4vw,56px)] !text-forest">{o.n}</Num>
-                      <span className="flex min-w-0 flex-1 flex-col gap-1">
-                        <span className="text-[clamp(22px,2.3vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">{o.title}</span>
-                        <span className="way-line text-[15px] text-warm-muted">{o.line}</span>
-                      </span>
-                      <span aria-hidden="true" className="way-arrow text-[28px] text-ink">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <Link href="/work#contact" className="link-rule">
-              Something else? Tell me what you’re working on.
-            </Link>
-          </div>
-          <figure className="m-0 lg:col-span-4 lg:pt-[clamp(120px,14vw,200px)]">
-            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-stone">
-              <Image
-                src="/photos/stage.jpg"
-                alt="Engjell Rraklli speaking on stage to a full audience"
-                fill
-                quality={85}
-                sizes="(min-width: 1024px) 440px, 100vw"
-                className="object-cover"
-              />
+            <p className="max-w-[420px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+              If you’re building something you want to be proud of in ten years, let’s talk.
+            </p>
+            <a href="mailto:info@engjellrraklli.com" className="link-rule self-start">
+              Email me directly ↗
+            </a>
+            <div className="mt-4 flex max-w-[440px] flex-col rounded-card bg-sand px-6 pb-2 pt-6">
+              <p className="eyebrow eyebrow-muted pb-3">Resources for founders</p>
+              {RESOURCES.map((r) => (
+                <Link key={r.href} href={r.href} className="group flex items-start justify-between gap-4 border-t border-stone py-4">
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[17px] font-medium leading-[1.3] text-ink transition-colors group-hover:text-forest">{r.title}</span>
+                    <span className="text-[14px] text-warm-muted">{r.line}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-[18px] text-ink transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              ))}
             </div>
-          </figure>
+          </div>
+          <nav aria-label="Ways to work with me" className="min-w-0 lg:col-span-7">
+            <ol className="border-b border-ink">
+              {WAYS.map((o) => (
+                <li key={o.href} className="border-t border-ink">
+                  <Link href={o.href} className="way-row flex items-center gap-5 py-7 pl-1 pr-2">
+                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <span className="text-[clamp(26px,2.9vw,42px)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">{o.title}</span>
+                      <span className="way-line text-[15px] text-warm-muted">
+                        {o.who} · {o.line}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="way-arrow text-[30px] text-ink">
+                      →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </section>
       <Motion />

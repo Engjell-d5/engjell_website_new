@@ -6,6 +6,7 @@ import QuestionsReveal from '@/components/site/QuestionsReveal';
 import { Num } from '@/components/site/Blocks';
 import { createMetadata } from '@/lib/metadata';
 import { FOUNDER_QUESTIONS_COPY, QUESTION_COUNT } from '@/lib/founder-questions';
+import Motion from '@/components/site/Motion';
 
 /*
  * The pillar guide. Outline only: the chapter text is still to be written
@@ -108,7 +109,7 @@ export default function BuildingInAlbania() {
           <div className="mt-[clamp(32px,4vw,48px)] flex max-w-[760px] flex-col gap-6">
             <p className="lede">
               A practical guide from eleven years of building division5 in Tirana. Written for founders in Albania, Kosovo
-              and the diaspora.
+              and the diaspora who want to build companies with lasting value.
             </p>
             <p className="text-[15px] text-warm-muted">By Engjell Rraklli · Being written, one chapter at a time</p>
           </div>
@@ -231,6 +232,7 @@ export default function BuildingInAlbania() {
           </Link>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

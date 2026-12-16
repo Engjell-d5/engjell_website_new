@@ -10,6 +10,7 @@ import { createMetadata } from '@/lib/metadata';
 import { BIOS, ONE_LINE, wordCount } from '@/lib/bio';
 import { PRESS } from '@/lib/press';
 import { PROOF } from '@/lib/proof';
+import Motion from '@/components/site/Motion';
 
 /*
  * Press kit: the one-line introduction, fact sheet, three bios that open
@@ -272,6 +273,7 @@ export default function PressPage() {
           </Link>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

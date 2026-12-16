@@ -32,6 +32,7 @@ export default function RingStory({
   intro,
   milestones,
   link,
+  ringsLabel,
 }: {
   id: string;
   label: string;
@@ -39,6 +40,8 @@ export default function RingStory({
   intro: string;
   milestones: Milestone[];
   link?: { href: string; label: string };
+  /** Accessible name of the drawing; defaults to the English description. */
+  ringsLabel?: string;
 }) {
   // Computed here rather than passed in, so the paths are not sent twice.
   const { rings, viewBox } = useMemo(() => ringsGeometry(), []);
@@ -111,7 +114,10 @@ export default function RingStory({
             viewBox={viewBox}
             className="block aspect-square h-auto w-[min(82vw,46vh)] max-w-none lg:-mr-[10vw] lg:w-[min(58vw,84vh)]"
             role="img"
-            aria-label={`Growth rings, one for every year since ${rings[0]?.year}; ${FOUNDED}, the year division5 was founded, in tangerine. ${last ? `${last.when}: ${last.what}` : ''}`}
+            aria-label={
+              ringsLabel ??
+              `Growth rings, one for every year since ${rings[0]?.year}; ${FOUNDED}, the year division5 was founded, in tangerine. ${last ? `${last.when}: ${last.what}` : ''}`
+            }
           >
             {rings.map((rg, i) => {
               const founded = rg.year === FOUNDED;

@@ -5,6 +5,7 @@ import PlaybookCta, { PlaybookCover } from '@/components/PlaybookCta';
 import { Num } from '@/components/site/Blocks';
 import { Hero, Section } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
+import Motion from '@/components/site/Motion';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
@@ -69,7 +70,7 @@ export default function PlaybookPage() {
         <p className="max-w-[620px] text-[clamp(18px,1.6vw,21px)] leading-[1.55] text-warm-muted">
           I founded division5 in Albania in May 2015, when I was 23. Since then I’ve learned that whatever is holding a
           company back is usually something that only exists in the founder’s head. This playbook helps you get it out of
-          yours and onto paper.
+          yours and onto paper, so the business has a foundation it can grow on.
         </p>
         <div className="max-w-[560px] pt-2">
           <PlaybookCta variant="form" />
@@ -127,6 +128,7 @@ export default function PlaybookPage() {
           </div>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

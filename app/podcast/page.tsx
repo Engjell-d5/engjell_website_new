@@ -6,10 +6,11 @@ import EpisodeArchive from '@/components/site/EpisodeArchive';
 import RingTile from '@/components/site/RingTile';
 import { formatDateShort, formatDuration, splitEpisodeTitle } from '@/lib/format';
 import { Num } from '@/components/site/Blocks';
-import { ForestBand, Hero, Section } from '@/components/site/Frame';
+import { ForestBand, Rule, Section, Trail } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { getVideos } from '@/lib/data';
 import { PERSON } from '@/lib/person';
+import Motion from '@/components/site/Motion';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 const SERIES_ID = `${siteUrl}/podcast#series`;
@@ -173,42 +174,51 @@ export default async function Podcast() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectSchema) }} />
       )}
 
-      <Hero
-        trail={[{ name: 'Notes', url: '/journal' }, { name: 'Podcast' }]}
-        label="Podcast"
-        title="Scaling the Unscalable"
-        aside={
-          <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
-            <Image
-              src="/photos/podcast.jpg"
-              alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
-              fill
-              quality={85}
-              priority
-              sizes="(min-width: 1024px) 480px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: '45% 35%' }}
-            />
+      {/* Show masthead (Edition 05): the show on pine, its title set large, the studio photo uncovering beside it. */}
+      <section className="sec-forest overflow-hidden" aria-labelledby="show-title">
+        <div className="wrap grid gap-x-6 gap-y-12 pb-[clamp(56px,7vw,112px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
+          <div className="flex min-w-0 animate-slide-up flex-col gap-7 lg:col-span-7">
+            <Trail items={[{ name: 'Notes', url: '/journal' }, { name: 'Podcast' }]} />
+            <div>
+              <Rule />
+              <p className="eyebrow !text-[#9DC5B9]">Podcast</p>
+            </div>
+            <h1 id="show-title" className="text-[clamp(56px,8.4vw,136px)] font-semibold leading-[0.9] tracking-[-0.04em] text-white">
+              Scaling the <span className="block">Unscalable</span>
+            </h1>
+            <p className="-mt-2 text-[16px] text-forest-mint">A podcast by Engjell Rraklli</p>
+            <p className="max-w-[640px] text-[clamp(24px,2.4vw,32px)] font-medium leading-[1.25] tracking-[-0.015em] text-white">
+              {TAGLINE}
+            </p>
+            <p className="max-w-[600px] text-body text-forest-mint">
+              How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their
+              teams when they do. Founder and CTO guests, in English. <strong className="font-medium text-white">New season from January 2027.</strong>
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+              <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-forest">
+                Subscribe on YouTube ↗
+              </a>
+              <a href="#guest" className="link-rule !text-paper">
+                Apply as a guest
+              </a>
+            </div>
           </div>
-        }
-      >
-        <p className="-mt-3 text-[16px] text-warm-muted">A podcast by Engjell Rraklli</p>
-        <p className="max-w-[640px] text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.3] tracking-[-0.015em] text-ink">
-          {TAGLINE}
-        </p>
-        <p className="max-w-[640px] text-body text-warm-muted">
-          How European agencies, consultancies and dev shops turn what they sell into products, and what changes in their
-          teams when they do. Founder and CTO guests, in English. <strong className="font-medium text-ink">New season from January 2027.</strong>
-        </p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-forest">
-            Subscribe on YouTube ↗
-          </a>
-          <a href="#guest" className="link-rule">
-            Apply as a guest
-          </a>
+          <div className="min-w-0 self-end lg:col-span-5">
+            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-[#0E5E4F]">
+              <Image
+                src="/photos/podcast.jpg"
+                alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
+                fill
+                quality={85}
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '45% 35%' }}
+              />
+            </div>
+          </div>
         </div>
-      </Hero>
+      </section>
 
       {/* About and who it is for */}
       <Section id="about" className="!flex-row flex-wrap !gap-x-16">
@@ -230,7 +240,8 @@ export default async function Podcast() {
             <p>
               I run division5, a service company I started in Tirana in 2015. We’ve been working through the same transition,
               putting processes into one system and introducing agents and workflows. I’d be having these conversations
-              anyway. Episodes are in English, and long enough to get into the details.
+              anyway. The point is to understand how service businesses can grow without losing the quality of their work.
+              Episodes are in English, and long enough to get into the details.
             </p>
           </div>
         </div>
@@ -342,6 +353,7 @@ export default async function Podcast() {
           </div>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

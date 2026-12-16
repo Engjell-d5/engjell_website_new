@@ -18,6 +18,7 @@ import {
   GUEST_APPEARANCES,
 } from '@/lib/speaking';
 import { BIOS, wordCount } from '@/lib/bio';
+import Motion from '@/components/site/Motion';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
 
@@ -99,7 +100,7 @@ export default function Speaking() {
         title="I talk about what we did, and what it cost."
         aside={
           <figure className="m-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
+            <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/stage-kosict-slide.jpg"
                 alt="Engjell Rraklli on stage beside his speaker slide"
@@ -140,8 +141,10 @@ export default function Speaking() {
           {TALKS.map((talk, i) => (
             <article key={talk.title} className="flex flex-wrap gap-x-16 gap-y-6 border-t border-ink pt-6">
               <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
-                <Num className="text-[44px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h3 className="text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.15] tracking-[-0.02em]">{talk.title}</h3>
+                <Num className="text-[clamp(64px,6vw,96px)] leading-[0.8] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h3 className="text-[clamp(30px,3.4vw,48px)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                  {talk.title}
+                </h3>
                 <p className="text-body text-ink-2">{talk.abstract}</p>
                 <p className="text-[15px] text-warm-muted">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
               </div>
@@ -188,7 +191,7 @@ export default function Speaking() {
             . If you want to see how I do with an hour and no script before you book me, watch an episode or two.
           </p>
           <figure className="m-0 mt-4 max-w-[480px]">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand">
+            <div data-m="photo" className="relative aspect-[5/4] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/jury-albanian-skills-2024.jpg"
                 alt="Engjell Rraklli on the Albanian Skills entrepreneurship jury, December 2024"
@@ -306,6 +309,7 @@ export default function Speaking() {
           .
         </p>
       </ForestBand>
+      <Motion />
     </main>
   );
 }

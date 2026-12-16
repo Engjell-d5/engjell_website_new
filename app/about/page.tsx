@@ -7,17 +7,21 @@ import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
 import { PRESS } from '@/lib/press';
 import { JURY_AND_MENTORING, SPEAKING_CREDITS } from '@/lib/speaking';
-import { PROOF } from '@/lib/proof';
-import RingsBand from '@/components/site/RingsBand';
+import { PROOF, RING_MILESTONES } from '@/lib/proof';
+import RingStory from '@/components/site/RingStory';
+import FounderQuote from '@/components/site/FounderQuote';
+import ChapterIndex from '@/components/site/ChapterIndex';
+import Motion from '@/components/site/Motion';
 import WhyBand from '@/components/site/WhyBand';
 import { VALUES } from '@/lib/values';
 import { Num, SectionHead } from '@/components/site/Blocks';
 
 /*
- * The story page, in the order of the layout and copy master (16 Dec 2026):
- * introduction, track record, four chapters, the rings timeline, why I build,
- * values, beyond business, stages and press, and an FAQ whose schema is
- * generated from the same list as the visible copy.
+ * The story page, in the order of the layout and copy master Edition 05 (16 Dec
+ * 2026): introduction, four chapters with an index that follows the reading,
+ * the ring story, the founder quote, track record, why I build, values,
+ * beyond business, stages and press, and an FAQ whose schema is generated
+ * from the same list as the visible copy.
  */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -25,16 +29,16 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com'
 export const metadata: Metadata = createMetadata({
   title: 'My Story',
   description:
-    'The story of Engjell Rraklli, an Albanian entrepreneur, from starting division5 in Tirana to building independent businesses and backing founders.',
+    'The story of Engjell Rraklli, from starting division5 in Tirana to building divisionAI, helping companies grow and backing founders in Albania and Kosovo.',
   path: '/about',
 });
 
 /** The first FAQ answer (layout and copy master, 16 Dec 2026). */
 const SUMMARY =
-  'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI. Based in Tirana, he builds businesses for international markets and shares lessons from his entrepreneurial journey.';
+  'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI. Based in Tirana, he builds companies that help clients develop software, engineering teams and AI-powered business systems, and shares lessons from his entrepreneurial journey.';
 
 /** The first-person lead under the H1. */
-const LEAD = `I started testing business ideas at ${PROOF.startedAt} and founded division5 at ${PROOF.foundedAt}. Since then I’ve learned what it takes to keep a business alive, what independence means to me and why how we succeed matters as much as success itself.`;
+const LEAD = `I started testing business ideas at ${PROOF.startedAt} and founded division5 at ${PROOF.foundedAt}. I’ve learned what it takes to keep a business alive, why independence matters to me and why how we succeed matters as much as success itself. Today I build companies that help others build something lasting.`;
 
 const FACTS = [
   { k: 'Based in', v: 'Tirana, Albania' },
@@ -86,11 +90,17 @@ const CHAPTERS = [
     when: 'Today',
     title: 'Building beyond the first company',
     body: [
-      'division5 connects engineers across the Balkans with companies in Europe and beyond.',
-      'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own. I’m also sharing what I’ve learned through writing, speaking and conversations with founders.',
+      'division5 helps companies build software and engineering teams through people across the Balkans.',
+      'In 2025 I started divisionAI to build software around the way we work. division5 now runs on one system of our own. That experience reinforced something I learned the hard way: lasting value comes from the way a business operates, not the latest tool.',
+      'Through both companies, we now help other businesses build capabilities they can keep improving. I’m also sharing what I’ve learned through writing, speaking and conversations with founders.',
     ],
   },
 ];
+
+// The ring story on this page keeps the longer Today line (Edition 05, Story).
+const STORY_MILESTONES = RING_MILESTONES.map((m) =>
+  m.when === 'Today' ? { ...m, what: 'Building companies, sharing lessons and preparing to back other founders.' } : m,
+);
 
 // Visible copy and FAQPage schema come from this one list.
 const FAQ = [
@@ -154,7 +164,7 @@ export default function About() {
               <Rule />
               <p className="eyebrow">The story · Albanian entrepreneur</p>
             </div>
-            <h1 className="text-[clamp(44px,6vw,76px)] font-semibold leading-[1] tracking-[-0.03em]">Building on my own&nbsp;terms.</h1>
+            <h1 className="text-[clamp(52px,7.4vw,112px)] font-semibold leading-[0.94] tracking-[-0.035em]">Building on my own&nbsp;terms.</h1>
             <p className="max-w-[640px] text-[clamp(20px,1.9vw,24px)] font-medium leading-[1.4] tracking-[-0.01em] text-ink-2">{LEAD}</p>
             <dl className="grid gap-6 border-t border-stone pt-6 sm:grid-cols-3">
               {FACTS.map((f) => (
@@ -183,25 +193,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* At a glance */}
-      <section aria-label="Track record" className="sec-sand">
-        <div className="wrap py-std">
-          <dl className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
-            {AT_A_GLANCE.map((f) => (
-              <div key={f.t} className="flex flex-col gap-3 border-t border-ink py-7 pr-4">
-                <dt className="sr-only">{f.t}</dt>
-                <dd className="flex flex-col gap-3">
-                  <Num className="text-[clamp(48px,5vw,64px)]">{f.n}</Num>
-                  <span aria-hidden="true" className="text-[15px] leading-[1.45] text-ink-2">
-                    {f.t}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       {/* Four chapters */}
       <section id="chapters" className="sec-paper" aria-label="The story in four chapters">
         <div className="wrap flex flex-wrap items-start gap-x-24 gap-y-14 py-major">
@@ -210,28 +201,17 @@ export default function About() {
             <p className="text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
               Eleven years of building, one lesson at a time.
             </p>
-            <ol className="ruled mt-2">
-              {CHAPTERS.map((c, i) => (
-                <li key={c.id}>
-                  <a href={`#${c.id}`} className="group flex items-baseline gap-4 py-3.5">
-                    <span className="num w-[34px] shrink-0 text-[26px] leading-none text-forest">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="flex flex-col gap-0.5">
-                      <span className="text-[17px] font-medium text-ink transition-colors group-hover:text-forest">{c.title}</span>
-                      <span className="text-[13px] text-warm-muted">{c.when}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <ChapterIndex chapters={CHAPTERS.map(({ id, title, when }) => ({ id, title, when }))} />
           </aside>
           <div className="flex min-w-0 max-w-[720px] flex-[1_1_560px] flex-col gap-16">
             {CHAPTERS.map((c, i) => (
               <div key={c.id} className="contents">
                 <article id={c.id} className="flex scroll-mt-28 flex-col gap-5">
+                  <Num className="text-[clamp(96px,11vw,168px)] leading-[0.78] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
                   <p className="eyebrow">
                     Chapter {String(i + 1).padStart(2, '0')} · {c.when}
                   </p>
-                  <h2 className="text-[clamp(34px,3.4vw,44px)] font-semibold leading-[1.05] tracking-[-0.025em]">{c.title}</h2>
+                  <h2 data-m="lines" className="text-[clamp(38px,4.4vw,64px)] font-semibold leading-[1.0] tracking-[-0.03em]">{c.title}</h2>
                   {c.body.map((p) => (
                     <p key={p.slice(0, 24)} className="text-[clamp(18px,1.6vw,20px)] leading-[1.75] text-ink-2">
                       {p}
@@ -240,7 +220,9 @@ export default function About() {
                 </article>
                 {c.id === 'cheating' && (
                   <div className="-mt-6 flex flex-col gap-10">
-                    <blockquote className="my-2 border-l-[3px] border-forest py-1.5 pl-8 text-[clamp(26px,2.8vw,34px)] leading-[1.3] tracking-[-0.015em] text-ink">
+                    <blockquote
+                      className="my-6 text-[clamp(40px,5.6vw,84px)] font-semibold leading-[1.0] tracking-[-0.035em] text-forest lg:-mr-[8vw]"
+                    >
                       “I call it cheating on your business.”
                     </blockquote>
                     <p className="text-[clamp(18px,1.6vw,20px)] leading-[1.75] text-ink-2">
@@ -251,7 +233,7 @@ export default function About() {
                 )}
                 {c.id === 'out-of-the-way' && (
                   <figure className="m-0">
-                    <div className="relative aspect-[3/2] overflow-hidden rounded-card bg-sand">
+                    <div data-m="photo" className="relative aspect-[3/2] overflow-hidden rounded-card bg-sand">
                       <Image
                         src="/photos/quote-conversation.jpg"
                         alt="Engjell Rraklli in conversation at an event"
@@ -270,8 +252,40 @@ export default function About() {
         </div>
       </section>
 
-      {/* Rings timeline on warm white, closed by the founder quote; then the pine purpose band. */}
-      <RingsBand id="timeline" tone="light" label="Timeline" title="Every year had to be earned." />
+      {/* The timeline as the ring story, then the founder quote and the track record. */}
+      <RingStory
+        id="timeline"
+        label="Timeline"
+        title="Every year had to be earned."
+        intro={`One ring for every year since I turned ${PROOF.startedAt}. The tangerine one is ${PROOF.founded}, the year I founded division5 in Tirana.`}
+        milestones={STORY_MILESTONES}
+      />
+      <FounderQuote />
+
+      {/* Track record after the chapters (Edition 05): a ledger, figures counting up. */}
+      <section aria-label="Track record" className="sec-sand">
+        <div className="wrap flex flex-col gap-8 py-major">
+          <p className="eyebrow">
+            <span className="normal-case tracking-normal">division5</span> track record
+          </p>
+          <dl className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
+            {AT_A_GLANCE.map((f) => (
+              <div key={f.t} className="flex flex-col gap-3 border-t border-ink py-7 pr-4">
+                <dt className="sr-only">{f.t}</dt>
+                <dd className="flex flex-col gap-3">
+                  <Num className="text-[clamp(64px,7.4vw,112px)] leading-[0.85] !text-forest">
+                    {f.n}
+                  </Num>
+                  <span aria-hidden="true" className="text-[16px] leading-[1.45] text-ink-2">
+                    {f.t}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
 
       <WhyBand link={{ href: '/building-in-albania', label: 'Explore Building in Albania →' }} />
 
@@ -279,11 +293,11 @@ export default function About() {
       <section className="sec-paper" aria-labelledby="beliefs-title">
         <div className="wrap flex flex-col gap-12 py-major">
           <SectionHead eyebrow="Values" title="What I believe." id="beliefs-title" />
-          <ol className="grid gap-6 md:grid-cols-2">
+          <ol className="grid gap-x-6 gap-y-10 md:grid-cols-2">
             {VALUES.map((v, i) => (
-              <li key={v.name} className="flex flex-col gap-3 rounded-card border border-stone bg-card p-[clamp(24px,3vw,36px)]">
-                <Num className="text-[44px] leading-none !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h3 className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.02em]">{v.name}</h3>
+              <li key={v.name} className="flex flex-col gap-4 border-t border-ink pb-6 pt-6 md:pr-10">
+                <Num className="text-[clamp(64px,6vw,96px)] leading-[0.8] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h3 className="text-[clamp(28px,2.8vw,40px)] font-semibold leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
                 <p className="max-w-[36em] text-body text-ink-2">{v.description}</p>
               </li>
             ))}
@@ -422,10 +436,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* Close: the line, and where to go next. */}
+      {/* Close: where to go next (Edition 05: no repeated signature; the footer carries it). */}
       <section className="sec-paper" aria-label="Build what lasts">
         <div className="wrap flex flex-col gap-10 border-t border-stone py-major">
-          <p className="text-[clamp(56px,9vw,128px)] font-semibold leading-[0.92] tracking-[-0.03em] text-forest">Build what lasts.</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/ventures" className="btn btn-primary">
               Explore my companies
@@ -436,6 +449,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <Motion />
     </main>
   );
 }

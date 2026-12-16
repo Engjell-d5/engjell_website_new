@@ -15,27 +15,33 @@
 import { PROOF } from '@/lib/proof';
 import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 
-// Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are the layout and copy
-// master's Albanian text (16 Dec 2026), shared with the press kit.
+// Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are Edition 05 of the
+// layout and copy master (16 Dec 2026), as written.
 export const SQ_ONE_LINE =
   'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI dhe drejtues i podcastit Scaling the Unscalable.';
 
 export const SQ_BIOS = {
   short:
-    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5 dhe divisionAI dhe drejton podcastin Scaling the Unscalable.',
-  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Ai ndërton biznese për tregjet ndërkombëtare, mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
+    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Ka themeluar division5 dhe divisionAI, që ndihmojnë kompanitë të ndërtojnë softuer dhe sisteme biznesi me AI. Drejton podcastin Scaling the Unscalable.',
+  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Kompanitë e tij ndihmojnë klientët të zhvillojnë softuer, ekipe inxhinierike dhe sisteme biznesi me vlerë afatgjatë. Ai mbështet themelues të tjerë dhe drejton podcastin Scaling the Unscalable.`,
 };
 
-/** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts. */
-export const SQ_INTRO_LINE = `Ndërtoj biznese nga Shqipëria, mbështes themelues të tjerë dhe ndaj atë që mësoj gjatë rrugës. E nisa division5 në Tiranë në vitin ${PROOF.founded}, klient pas klienti.`;
+/** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts (Edition 05). */
+export const SQ_INTRO_LINE =
+  'Ndërtoj kompani nga Shqipëria që ndihmojnë biznese të tjera të krijojnë vlerë afatgjatë. Përmes division5 dhe divisionAI, i ndihmojmë të zhvillojnë softuer, ekipe inxhinierike dhe sisteme biznesi me AI që mund të rriten me ta. Mbështes edhe themelues të tjerë dhe ndaj mësimet nga përvoja ime.';
 
-/** The /sq journey; mirrors TIMELINE in lib/proof.ts, with the game studio from the master. */
-export const SQ_TIMELINE = [
-  { when: `${PROOF.startedAt} vjeç`, what: 'Nisa të provoja ide biznesi.' },
-  { when: `${PROOF.foundedAt} vjeç · ${PROOF.founded}`, what: 'Themelova division5 në Tiranë, fillimisht si studio lojërash.' },
-  { when: `${PROOF.profitableAt} vjeç`, what: 'Kur mbaruan paratë, kaluam te shërbimet e zhvillimit të softuerit, dhe kompania u bë fitimprurëse.' },
-  { when: '2025', what: 'Themelova divisionAI për të ndërtuar sisteme rreth mënyrës si punojmë.' },
-  { when: 'Sot', what: 'Ndërtoj kompani, ndaj atë që mësoj dhe përgatitem të mbështes themelues të tjerë.' },
+/** The /sq journey, told by the growing rings; mirrors RING_MILESTONES in lib/proof.ts (Edition 05 words). */
+export const SQ_RING_MILESTONES = [
+  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `${PROOF.startedAt} vjeç`, what: 'Nisa të provoja ide biznesi.' },
+  { year: PROOF.founded, when: `${PROOF.foundedAt} vjeç · ${PROOF.founded}`, what: 'Themelova division5 në Tiranë, fillimisht si studio lojërash.' },
+  {
+    year: PROOF.founded + PROOF.profitableWithinYears,
+    when: `${PROOF.profitableAt} vjeç`,
+    what: 'Kur mbaruan paratë, nisëm të ofronim shërbime zhvillimi softueri. Brenda dy vitesh kompania u bë fitimprurëse.',
+  },
+  { year: PROOF.founded + (27 - PROOF.foundedAt), when: '27 vjeç', what: 'Nënshkrova një partneritet për ta kthyer division5 në një markë globale.' },
+  { year: 2025, when: '2025', what: 'Themelova divisionAI për të ndërtuar sisteme rreth mënyrës se si punojmë.' },
+  { year: new Date().getFullYear(), when: 'Sot', what: 'Ndërtoj kompani, ndaj atë që mësoj dhe përgatitem të mbështes themelues të tjerë.' },
 ];
 
 // The /about chapters in Albanian. /sq became the Albanian home in the layout
@@ -180,29 +186,24 @@ export const SQ_EXPERTISE = [
   },
 ];
 
-/** Same order and meaning as lib/values.ts, under the master's Albanian names (16 Dec 2026). */
+/** Same order and meaning as lib/values.ts (Edition 05, as written). */
 export const SQ_VALUES = [
-  {
-    name: 'Drejtësia',
-    description: 'Të bësh atë që është e drejtë nuk negociohet, edhe kur të kthehet kundër. Nuk dua që suksesi të vijë në kurriz të mënyrës si i trajtoj njerëzit.',
-  },
-  {
-    name: 'Pavarësia',
-    description: 'Për mua, pavarësia është liria të zgjedh çfarë ndërtoj, si e ndërtoj dhe me kë. Nuk i detyrohem askujt asgjë.',
-  },
-  {
-    name: 'Këmbëngulja',
-    description: 'Nëntë biznese të tjera dështuan gjatë rrugës. Mësova të qëndroj me punën mjaftueshëm gjatë për të kuptuar çfarë duhej ndryshuar vërtet.',
-  },
-  {
-    name: 'Mirësia',
-    description: 'Trajtoji mirë njerëzit, sepse kjo është e drejtë. Besimi fitohet me kohë.',
-  },
+  { name: 'Drejtësia', description: 'Bëj atë që është e drejtë, edhe kur të kushton.' },
+  { name: 'Pavarësia', description: 'Për mua, pavarësia do të thotë të kesh lirinë të zgjedhësh çfarë ndërton, si dhe me kë.' },
+  { name: 'Këmbëngulja', description: 'Dështimet më kanë mësuar se duhet të qëndrosh mjaftueshëm gjatë për të kuptuar çfarë duhet të ndryshosh.' },
+  { name: 'Mirësia', description: 'Të sillesh mirë me njerëzit është e drejtë në vetvete, jo vetëm kur të sjell përfitim.' },
 ];
 
-/** Venture lines for /sq, keyed by lib/ventures.ts names. */
-export const SQ_VENTURE_LINES: Record<string, string> = {
-  division5: 'Lidh inxhinierë nga i gjithë Ballkani me kompani në Evropë e më gjerë.',
-  // His R&D wording (16 Dec 2026).
-  divisionAI: 'Kompania jonë e kërkimit dhe zhvillimit për AI.',
+/** Company lines for /sq, keyed by lib/ventures.ts names; mirror `line` and `pitch` there (Edition 05). */
+export const SQ_VENTURES: Record<string, { line: string; pitch: string }> = {
+  division5: {
+    line: 'Teknologji e ndërtuar për të zgjatur.',
+    pitch:
+      'Ndihmojmë kompanitë të zhvillojnë softuer dhe ekipe inxhinierike që rriten bashkë me biznesin e tyre. Inxhinierë nga Ballkani punojnë me klientë në Evropë e më gjerë.',
+  },
+  divisionAI: {
+    line: 'Inteligjencë artificiale me vlerë afatgjatë.',
+    pitch:
+      'Ndihmojmë kompanitë ta kthejnë AI-në në sisteme praktike biznesi. Softueri dhe agjentët mbështesin proceset reale të punës; përgjegjësia për vendimet mbetet te njerëzit.',
+  },
 };

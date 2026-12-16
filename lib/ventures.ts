@@ -36,7 +36,7 @@ export const VENTURES: Venture[] = [
     since: 2015,
     line: 'Technology built to last.',
     pitch:
-      'We help companies build software and engineering teams that grow with their business. Engineers from across the Balkans work alongside clients in Europe and beyond.',
+      'We build software and engineering teams that grow with your business. Engineers from across the Balkans work alongside your people, in your tools and codebase.',
   },
   {
     name: 'divisionAI',
@@ -53,7 +53,7 @@ export const VENTURES: Venture[] = [
     since: 2025,
     line: 'Intelligence built to last.',
     pitch:
-      'We help companies turn AI into practical business systems. Software and agents work around real processes, with people retaining responsibility for decisions.',
+      'We turn AI into working business systems. Software and agents support your real workflows; people remain responsible for the decisions that matter.',
   },
 ];
 
