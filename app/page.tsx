@@ -179,7 +179,7 @@ export default async function Home() {
                 </h2>
               </div>
               <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                <strong className="block pb-2 font-semibold text-ink">I build companies that help other companies build what lasts.</strong>
+                <strong className="block pb-2 font-semibold text-ink">I build companies that help businesses build what lasts.</strong>
                 From Tirana, we help businesses around the world find the people they need and build AI systems that improve how
                 they work.
               </p>

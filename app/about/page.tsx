@@ -304,7 +304,7 @@ export default function About() {
                 </p>
                 <p>Through both companies, we now help other businesses build capabilities they can keep improving.</p>
               </div>
-              <p className="st-side-statement">I build companies that help other companies build what lasts.</p>
+              <p className="st-side-statement">I build companies that help businesses build what lasts.</p>
               <div className="st-companies">
                 <article className="st-company">
                   <h3>division5</h3>
