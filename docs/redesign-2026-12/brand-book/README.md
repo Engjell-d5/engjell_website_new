@@ -25,7 +25,7 @@ Notes:
 
 ### Brand Reveal: "The brand becomes the website"
 
-Home only, on the first visit in a session (Edition 04, p29). The first reveal, with the logo first (Engjell, 16 Dec 2026; the E-and-R opening of 450b164 was dropped). On pine, the white ER appears alone in the middle; it lifts to make room and "Build what lasts." comes in under it on one line, with the tangerine rule, while the ER dims so the statement leads; then the ER goes to its place in the header and the statement becomes the headline, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER (two paths, `.er-e` and `.er-r`, in `components/brand/Logo.tsx`) and the real headline, so the finished frame is the homepage itself.
+Home only, on the first visit in a session (Edition 04, p29). The first reveal, with the logo first (Engjell, 16 Dec 2026; the E-and-R opening of 450b164 was dropped). On pine, the white ER appears alone in the middle; it fades to 40% and lifts a little to make room, and "Build what lasts." comes in under it on one line, with the tangerine rule, so the statement leads; then the ER goes to its place in the header and the statement becomes the headline, the pine turns to warm white, and the site is there. Built in `components/site/BrandReveal.tsx` with GSAP; it moves the real header ER (two paths, `.er-e` and `.er-r`, in `components/brand/Logo.tsx`) and the real headline, so the finished frame is the homepage itself.
 
 Opening composition: ER 88 px high (64 px on a phone), then the statement on one line at up to 62% of the width (84% on a phone), then the 48 x 3 tangerine rule, centred as a block.
 
@@ -33,8 +33,8 @@ Opening composition: ER 88 px high (64 px on a phone), then the statement on one
 |---|---|---|
 | 0–450 ms | The ER fades in alone, centred, rising 10 px | power2.out |
 | 450–700 ms | Hold on the ER | |
-| 700–1150 ms | The ER lifts to its place in the opening | power2.inOut |
-| 1100–1550 ms | The statement fades up under it; the tangerine rule fades in; the ER dims to 40% so the statement leads | power2.out |
+| 700–1200 ms | The ER fades to 40% and lifts a little, making room for the statement | power2.inOut |
+| 1100–1550 ms | The statement fades up under it; the tangerine rule fades in | power2.out |
 | 1550–1800 ms | Hold | |
 | 1800–2000 ms | The rule fades out, before anything moves | power1.in |
 | 2000–3000 ms | ER moves to the header; the statement moves into the headline (the second line drops, then slides) | power3.inOut |

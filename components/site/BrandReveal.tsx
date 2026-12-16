@@ -14,8 +14,8 @@ import { useEffect, useRef } from 'react';
  *
  * This animates the real header ER and the real H1. The ER appears alone,
  * centred on the pine; then it lifts to make room and the statement comes in
- * under it on one line, with the tangerine rule, while the ER dims to 40%
- * so the statement leads; then both travel back to
+ * under it on one line, with the tangerine rule. The ER fades to 40% as it
+ * lifts, so the statement leads; then both travel back to
  * where the page put them (the first reveal, 2e38ab0, with the logo first,
  * at Engjell's request, 16 Dec 2026). Uniform scale only, so type
  * is never stretched. Any click, tap, key, wheel or scroll, or the Skip
@@ -143,12 +143,11 @@ export default function BrandReveal() {
 
       // 1. The ER alone, centred.
       tl.to(mark, { opacity: 1, y: markSoloY, duration: 0.45, ease: 'power2.out' }, 0)
-        // 2. The ER lifts to make room; the statement and the rule come in under it.
-        .to(mark, { y: markFrom.y, duration: 0.45, ease: 'power2.inOut' }, 0.7)
+        // 2. The ER fades to 40% and lifts a little, making room; then the
+        // statement and the rule come in under it, so the statement leads.
+        .to(mark, { y: markFrom.y, opacity: 0.4, duration: 0.5, ease: 'power2.inOut' }, 0.7)
         // The statement waits until the ER has nearly arrived, so they never overlap.
-        // As it comes in the ER dims, so the statement is the thing to read.
         .to(h1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1)
-        .to(mark, { opacity: 0.4, duration: 0.45, ease: 'power2.out' }, 1.1)
         .to(lines[0], { y: lineFrom[0].y, duration: 0.45, ease: 'power2.out' }, 1.1)
         .to(lines[1], { y: lineFrom[1].y, duration: 0.45, ease: 'power2.out' }, 1.1)
         .to(rule.current, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1)
