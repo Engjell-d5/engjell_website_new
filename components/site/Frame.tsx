@@ -35,6 +35,7 @@ export function Section({
   children,
   band = false,
   rule = false,
+  afterBand = false,
   className = '',
 }: {
   id: string;
@@ -44,11 +45,13 @@ export function Section({
   children?: ReactNode;
   band?: boolean;
   rule?: boolean;
+  /** Set when a band sits right above, so the opening rule gets air. */
+  afterBand?: boolean;
   className?: string;
 }) {
   return (
     <section id={id} aria-labelledby={title ? `${id}-title` : undefined} className={`${band ? 'sec-sand' : 'sec-paper'} scroll-mt-20`}>
-      <div className={`wrap ${band ? 'py-std' : 'pb-std'}`}>
+      <div className={`wrap ${band ? 'py-std' : afterBand ? 'py-std' : 'pb-std'}`}>
         <div className={`flex flex-col gap-10 ${band ? '' : 'border-t border-ink pt-10'} ${className}`}>
           {(label || title) && <Head id={id} label={label} title={title} note={note} rule={rule} />}
           {children}

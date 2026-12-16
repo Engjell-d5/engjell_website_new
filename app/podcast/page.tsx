@@ -2,7 +2,9 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PodcastApplicationButton from '@/components/PodcastApplicationButton';
-import { FeaturedEpisode, EpisodeRow, EpisodeCard } from '@/components/site/Episodes';
+import EpisodeArchive from '@/components/site/EpisodeArchive';
+import RingTile from '@/components/site/RingTile';
+import { formatDateShort, formatDuration, splitEpisodeTitle } from '@/lib/format';
 import { Num } from '@/components/site/Blocks';
 import { ForestBand, Hero, Section } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
@@ -103,8 +105,7 @@ export default async function Podcast() {
   // falls back to allVideos[0], and a `!v.featured` test would let that same
   // video through and render it twice.
   const otherVideos = allVideos.filter((v) => v.id !== featuredVideo?.id);
-  const beside = otherVideos.slice(0, 3);
-  const archive = otherVideos.slice(3);
+  const featured = featuredVideo ? splitEpisodeTitle(featuredVideo.title) : null;
 
   // VideoObject schema for the visible videos (featured + up to 9 others)
   const schemaVideos = [featuredVideo, ...otherVideos.slice(0, 9)].filter(Boolean) as YouTubeVideo[];
@@ -172,6 +173,7 @@ export default async function Podcast() {
       )}
 
       <Hero
+        trail={[{ name: 'Notes', url: '/journal' }, { name: 'Podcast' }]}
         label="Podcast"
         title="Scaling the Unscalable"
         aside={
@@ -259,8 +261,38 @@ export default async function Podcast() {
         </ol>
       </Section>
 
+      {featuredVideo && featured && (
+        <section id="featured" className="sec-sand" aria-labelledby="featured-title">
+          <div className="wrap grid items-center gap-x-16 gap-y-10 py-major lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <RingTile
+              className="aspect-[16/10] w-full"
+              top="Scaling the Unscalable"
+              bottom={`Featured · ${formatDuration(featuredVideo.duration)}`}
+            />
+            <div className="flex min-w-0 flex-col gap-5">
+              <p className="eyebrow">Featured episode</p>
+              <h2 id="featured-title" className="h-section">
+                {featured.title}
+              </h2>
+              {featured.guest && <p className="text-body text-ink-2">{featured.guest}</p>}
+              <p className="meta">{formatDateShort(featuredVideo.publishedAt)}</p>
+              <a
+                href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary self-start"
+              >
+                Watch on YouTube ↗
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
       <Section
         id="episodes"
+        rule
+        afterBand
         label="Episodes"
         title="Every conversation so far."
         note="Episodes before 2027 are from the show’s earlier focus: founders and the human side of building a company. They’re all still here."
@@ -268,32 +300,24 @@ export default async function Podcast() {
         {allVideos.length === 0 ? (
           <p className="text-ink-2">Episodes are loading from YouTube. Check back shortly.</p>
         ) : (
-          <>
-            <div className="flex flex-wrap gap-10">
-              {featuredVideo && (
-                <div className="min-w-0 flex-[1_1_560px]">
-                  <FeaturedEpisode ep={featuredVideo} priority />
-                </div>
-              )}
-              {beside.length > 0 && (
-                <div className="flex min-w-0 flex-[1_1_340px] flex-col">
-                  {beside.map((ep) => (
-                    <EpisodeRow key={ep.id} ep={ep} />
-                  ))}
-                </div>
-              )}
-            </div>
-            {archive.length > 0 && (
-              <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {archive.map((ep) => (
-                  <EpisodeCard key={ep.id} ep={ep} />
-                ))}
-              </div>
-            )}
-          </>
+          <EpisodeArchive episodes={allVideos} />
         )}
       </Section>
 
+      {/* Where to listen: YouTube only, until Spotify or Apple exist. */}
+      <ForestBand
+        id="subscribe"
+        title="New episodes from January 2027."
+        action={
+          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Subscribe on YouTube ↗
+          </a>
+        }
+      >
+        <p className="max-w-[40em] text-body">
+          Subscribe on YouTube and you’ll see the first one as soon as it’s out.
+        </p>
+      </ForestBand>
       <section id="guest" className="sec-sand scroll-mt-20" aria-labelledby="guest-title">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-8 py-std">
           <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
@@ -318,21 +342,6 @@ export default async function Podcast() {
           </div>
         </div>
       </section>
-
-      {/* Subscribe: the last thing on the page for everyone who is not a guest. */}
-      <ForestBand
-        id="subscribe"
-        title="New episodes from January 2027."
-        action={
-          <a href={`${YOUTUBE_CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-            Subscribe on YouTube ↗
-          </a>
-        }
-      >
-        <p className="max-w-[40em] text-body">
-          Subscribe on YouTube and you’ll see the first one as soon as it’s out.
-        </p>
-      </ForestBand>
     </main>
   );
 }
