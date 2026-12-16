@@ -67,8 +67,16 @@ export default function RootLayout({
   const lang = headers().get('x-site-lang') === 'sq' ? 'sq' : 'en';
 
   return (
-    <html lang={lang} className={`${sans.variable} ${bebasNeue.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${bebasNeue.variable}`} suppressHydrationWarning>
       <head>
+        {/* Brand Reveal: first visit to Home in a session only, with motion
+            allowed. Shows the opening until components/site/BrandReveal.tsx
+            runs; the class goes after 4s whatever happens. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==='/'&&!sessionStorage.getItem('er-reveal-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('er-reveal');window.__erRevealT=setTimeout(function(){d.classList.remove('er-reveal');d.classList.add('er-revealed')},4000)}}catch(e){}`,
+          }}
+        />
         {/* Preconnect / DNS prefetch hints for third-party origins used across the site */}
         <link rel="preconnect" href="https://i.ytimg.com" crossOrigin="" />
         <link rel="preconnect" href="https://i9.ytimg.com" crossOrigin="" />

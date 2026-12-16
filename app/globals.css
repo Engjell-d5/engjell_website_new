@@ -609,3 +609,22 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .trail { font-size: 13px; line-height: 1.4; color: var(--muted); }
 .trail a { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .trail .sep { padding: 0 0.4em; }
+
+/* ── Brand Reveal (components/site/BrandReveal.tsx) ───────────────────────
+   Everything here is scoped to html.er-reveal, which only the inline script
+   in app/layout.tsx adds, so without JavaScript the page is the page. */
+.er-overlay, .er-skip { display: none; }
+html.er-reveal .er-overlay { display: block; position: fixed; inset: 0; z-index: 99; background: var(--forest); }
+.er-overlay-rule { position: absolute; width: 48px; height: 3px; background: var(--tangerine); opacity: 0; }
+html.er-reveal .er-skip {
+  display: inline-flex; align-items: center; position: fixed; top: 16px; right: 16px; z-index: 102;
+  min-height: 44px; padding: 0 18px; border: 1px solid rgba(252, 251, 249, 0.6); border-radius: 999px;
+  background: transparent; color: var(--paper); font-size: 14px; font-weight: 500; cursor: pointer;
+}
+html.er-reveal .er-skip:focus-visible { outline: 2px solid var(--tangerine); outline-offset: 2px; }
+html.er-reveal .site-header { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
+html.er-reveal .site-header .wrap > :not([data-er-mark]),
+html.er-reveal [data-er-mark] svg,
+html.er-reveal [data-er-rest] { opacity: 0; }
+html.er-reveal #hero-title { position: relative; z-index: 101; opacity: 0; animation: none; }
+html.er-revealed #hero-title { animation: none; }

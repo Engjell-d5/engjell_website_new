@@ -8,6 +8,7 @@ import { VENTURES } from '@/lib/ventures';
 import { ORIGIN_LINE, PROOF } from '@/lib/proof';
 import { splitEpisodeTitle } from '@/lib/format';
 import RingsBand from '@/components/site/RingsBand';
+import BrandReveal from '@/components/site/BrandReveal';
 import { ClientLogos, Num } from '@/components/site/Blocks';
 import { yearsInBusiness } from '@/lib/site';
 
@@ -65,6 +66,8 @@ export default async function Home() {
 
   return (
     <main id="main-content">
+      {/* Brand Reveal on the first visit in a session (components/site/BrandReveal.tsx). */}
+      <BrandReveal />
       {/* First screen: the line alone (his call, 16 Dec 2026). Full viewport
           height minus the sticky header (73px, 89px from md). */}
       <section className="sec-paper" aria-labelledby="hero-title">
@@ -73,12 +76,12 @@ export default async function Home() {
             id="hero-title"
             className="max-w-none animate-slide-up whitespace-nowrap text-[16.5vw] font-semibold leading-[0.9] tracking-[-0.03em] text-forest sm:text-[min(15.5vw,224px)]"
           >
-            Build what
-            <br />
-            lasts.
+            <span data-er-line className="inline-block">Build what</span>
+            <br /> <span data-er-line className="inline-block">lasts.</span>
           </h1>
           <a
             href="#intro"
+            data-er-rest
             className="mt-[clamp(40px,7vh,88px)] inline-flex items-center gap-2 self-start text-[14px] text-warm-muted transition-colors hover:text-ink"
           >
             Scroll <span aria-hidden="true">↓</span>

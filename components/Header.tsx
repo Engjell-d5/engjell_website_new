@@ -82,7 +82,7 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
         <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
-          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli (home)">
+          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli (home)" data-er-mark>
             {/* The ER alone; the name lives in the page titles and footer copy. */}
             <Monogram height={32} tone="forest" />
           </Link>
