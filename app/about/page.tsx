@@ -38,7 +38,7 @@ const FACTS = [
 
 const AT_A_GLANCE = [
   { n: String(PROOF.founded), t: `Founded division5 in Tirana, at ${PROOF.foundedAt}` },
-  { n: `${PROOF.profitableWithinYears} years`, t: 'From founding to profitable' },
+  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitable' },
   { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
   { n: PROOF.peopleToday, t: 'People at division5 today' },
   { n: PROOF.network, t: 'Professionals in our network across the Balkans' },
