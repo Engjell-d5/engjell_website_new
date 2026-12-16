@@ -40,7 +40,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The first FAQ answer. */
 const SUMMARY =
-  'Engjell Rraklli is an Albanian entrepreneur, investor and founder of division5 and divisionAI. Based in Tirana, he builds companies that help clients find the people they need and build AI-powered business systems, and shares lessons from his entrepreneurial journey.';
+  'Engjell Rraklli is an Albanian entrepreneur and founder of division5 and divisionAI. Based in Tirana, he builds companies that help clients find the people they need and build AI-powered business systems, and shares lessons from his entrepreneurial journey.';
 
 const CHAPTERS = [
   { id: 'chapter-one', title: 'The money ran out' },
@@ -132,9 +132,9 @@ export default function About() {
             <h1 id="story-title">Building on my own&nbsp;terms.</h1>
             <p className="st-hero-lead">I started building companies because I wanted the freedom to shape my own future.</p>
             <p className="st-hero-body">
-              At {PROOF.startedAt}, I began testing business ideas. At {PROOF.foundedAt}, I founded division5 in Tirana.{' '}
-              {cap(word(years))} years later, what I want to build goes beyond a company of my own: businesses that can stand on
-              their own, opportunities for people here and technology others can keep building on.
+              At {PROOF.startedAt}, I started exploring business ideas. At {PROOF.foundedAt}, I founded division5 in Tirana. What
+              began as a pursuit of independence has grown into a broader ambition: to build businesses that can stand on their
+              own, create opportunities for people here and develop technology others can keep building on.
             </p>
           </div>
           <dl className="st-hero-info">
@@ -331,7 +331,7 @@ export default function About() {
             <p className="eyebrow">The journey</p>
             <h2 id="journey-title" data-m="lines">Every year had to be earned.</h2>
             <p>
-              {cap(word(rings))} rings, one for every year since I began testing business ideas in {FIRST_RING}. Choose a milestone to
+              {cap(word(rings))} rings, one for every year since I started exploring business ideas in {FIRST_RING}. Choose a milestone to
               explore what changed along the way.
             </p>
           </div>
