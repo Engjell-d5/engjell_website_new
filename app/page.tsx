@@ -13,7 +13,7 @@ import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
 /*
  * Homepage, "Build what lasts." (docs/redesign-2026-12/pages/home.html).
  * Hero, proof row, the story in rings, the founder quote, the companies,
- * notes, and the three ways to work together.
+ * notes, and the three offers from /work.
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
@@ -24,22 +24,11 @@ export const metadata: Metadata = createMetadata({
   path: '/',
 });
 
-const WAYS = [
-  {
-    href: '/work#contact',
-    title: 'An engineering team',
-    body: 'A dedicated team of engineers from division5, built around your product.',
-  },
-  {
-    href: '/speaking',
-    title: 'Speaking',
-    body: 'Talks on building a tech company outside Silicon Valley, and what it cost.',
-  },
-  {
-    href: '/invest',
-    title: 'Angel investing',
-    body: 'Backing early founders in Albania and Kosovo.',
-  },
+// The three offers, as on /work.
+const OFFERS = [
+  { n: '01', title: 'An engineering team', line: 'For CTOs and engineering leads', href: '/work#team' },
+  { n: '02', title: 'A talk at your event', line: 'For organisers and podcast hosts', href: '/work#speaking' },
+  { n: '03', title: 'Backing for your company', line: 'For founders in Albania and Kosovo', href: '/work#investing' },
 ];
 
 /** Small English number words for the ring count ("twelve"). */
@@ -82,7 +71,7 @@ export default async function Home() {
       <section className="sec-paper">
         <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-[clamp(72px,9vw,112px)] pt-[clamp(16px,3vw,40px)]">
           <div className="flex min-w-0 flex-[7_1_540px] animate-slide-up flex-col gap-8 lg:pb-10">
-            <p className="eyebrow">Albanian entrepreneur · Founder of division5</p>
+            <p className="eyebrow">Albanian entrepreneur and founder</p>
             <h1 className="h-hero">
               Build what <br className="hidden sm:block" />
               lasts.
@@ -232,7 +221,7 @@ export default async function Home() {
             ))}
           </div>
           <div className="flex flex-col gap-5 border-t border-stone pt-8">
-            <p className="eyebrow eyebrow-muted">Some of the companies division5 works with</p>
+            <p className="eyebrow eyebrow-muted">Clients include</p>
             <ClientLogos />
           </div>
         </div>
@@ -290,39 +279,41 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Work with me */}
-      <section id="work" className="sec-sand" aria-labelledby="work-title">
-        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 py-[clamp(80px,10vw,128px)]">
-          <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10">
+      {/* Work with me: the three offers from /work */}
+      <section id="work" className="sec-paper" aria-labelledby="work-title">
+        <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 pb-[clamp(80px,10vw,128px)]">
+          <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10 border-t border-ink pt-10">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Work with me</p>
               <h2 id="work-title" className="h-big">
-                Three ways to work together.
+                Three offers, narrow on purpose.
               </h2>
             </div>
-            <div className="flex flex-col">
-              {WAYS.map((w) => (
-                <Link key={w.title} href={w.href} className="group flex flex-col gap-2.5 border-t border-ink py-7">
-                  <span className="flex items-baseline justify-between gap-4">
-                    <span className="text-[clamp(24px,2.4vw,30px)] font-medium tracking-[-0.02em] text-ink transition-colors group-hover:text-forest">
-                      {w.title}
-                    </span>
-                    <span aria-hidden="true" className="text-[24px] text-ink transition-transform group-hover:translate-x-1">
-                      →
-                    </span>
-                  </span>
-                  <span className="max-w-[540px] text-[18px] leading-[1.45] text-ink-2">{w.body}</span>
-                </Link>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-6 border-t border-ink pt-8">
-              <p className="text-[20px] text-ink">Not sure which fits? Tell me what you’re working on.</p>
-              <Link href="/work#contact" className="btn btn-primary">
-                Get in touch
-              </Link>
-            </div>
+            <nav aria-label="Ways to work with me">
+              <ol className="ruled">
+                {OFFERS.map((o) => (
+                  <li key={o.href}>
+                    <Link href={o.href} className="group flex items-center gap-5 py-5">
+                      <Num className="w-[48px] shrink-0 text-[38px] !text-forest">{o.n}</Num>
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="text-[clamp(20px,2vw,24px)] font-medium leading-[1.25] tracking-[-0.015em] text-ink transition-colors group-hover:text-forest">
+                          {o.title}
+                        </span>
+                        <span className="text-[15px] text-warm-muted">{o.line}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-[22px] text-ink transition-transform group-hover:translate-x-1">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <Link href="/work#contact" className="link-rule">
+              Something else? Tell me what you’re working on.
+            </Link>
           </div>
-          <figure className="m-0 w-full min-w-0 flex-[5_1_340px]">
+          <figure className="m-0 w-full min-w-0 flex-[5_1_340px] lg:pt-10">
             <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-stone">
               <Image
                 src="/photos/stage.jpg"

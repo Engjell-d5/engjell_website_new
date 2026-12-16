@@ -45,7 +45,7 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
 // Three destinations and one action (docs/redesign-2026-12/pages/*.html).
 // `match` keeps the right item lit on the pages that sit under it.
 const NAV = [
-  { href: '/about', label: 'Story', match: ['/about', '/press', '/sq'] },
+  { href: '/about', label: 'Story', match: ['/about', '/sq'] },
   { href: '/ventures', label: 'Companies', match: ['/ventures'] },
   { href: '/journal', label: 'Notes', match: ['/journal', '/podcast', '/building-in-albania', '/playbook'] },
 ];
