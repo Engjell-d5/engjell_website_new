@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import Logo from '@/components/brand/Logo';
+import { Monogram } from '@/components/brand/Logo';
 import { isAlbanianPath, otherLanguagePath } from '@/lib/translations';
 
 /**
@@ -82,8 +82,9 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
         <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
-          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli, home">
-            <Logo />
+          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli (home)">
+            {/* The ER alone; the name lives in the page titles and footer copy. */}
+            <Monogram height={32} tone="forest" />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
