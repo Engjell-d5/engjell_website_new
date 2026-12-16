@@ -11,13 +11,13 @@ import { FIRST_BATCH_DEADLINE } from '@/lib/invest';
 import { PROOF } from '@/lib/proof';
 
 /*
- * Work with me: three offers, narrow on purpose, and a direct line for
+ * Work with me: three ways to work with me, and a direct line for
  * anything else. /contact redirects to #contact here.
  */
 export const metadata: Metadata = createMetadata({
   title: 'Work with me',
   description:
-    'Hire an engineering team through division5, book a talk, or apply for backing from Engjell Rraklli. Three offers, and a direct line for anything else.',
+    'Hire an engineering team through division5, book a talk, or apply for backing from Engjell Rraklli. Three ways to work with me, and a direct line for anything else.',
   path: '/work',
 });
 
@@ -198,12 +198,14 @@ export default function WorkPage() {
           <div className="flex animate-slide-up flex-col gap-7">
             <p className="eyebrow">Work with me</p>
             <h1 className="text-[clamp(52px,9vw,116px)] font-semibold leading-[0.93] tracking-[-0.04em] text-ink">
-              Three offers, narrow on purpose.
+              Three ways to work with me.
             </h1>
           </div>
           <div className="mt-[clamp(40px,5vw,64px)] flex flex-wrap gap-x-16 gap-y-10">
             <p className="min-w-0 flex-[1_1_420px] text-[clamp(19px,1.8vw,23px)] leading-[1.5] text-warm-muted">
-              Each one comes out of eleven years of running my own companies. If none of them fits, write to me anyway.
+              Most people who get in touch want one of three things: engineers for their team, a talk at their event, or support
+              for their company. Whichever it is, you’ll be talking to me. And if it’s something else, write to me anyway. I read
+              every message myself.
             </p>
             <nav aria-label="On this page" className="min-w-0 flex-[1_1_480px]">
               <ol className="ruled">

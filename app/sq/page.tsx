@@ -31,7 +31,7 @@ export const metadata: Metadata = createMetadata({
   languages: { en: '/about', sq: '/sq' },
 });
 
-// The three offers from /work, in Albanian. They open the English /work page;
+// The three ways to work with me from /work, in Albanian. They open the English /work page;
 // the Albanian investment page, /sq/investim, is linked from the band below.
 const OFERTAT = [
   { n: '01', title: 'Një ekip inxhinierësh', line: 'Për CTO dhe drejtues ekipesh teknike', href: '/work#team' },
@@ -208,8 +208,8 @@ export default function AboutSq() {
         </div>
       </Section>
 
-      {/* The three offers, as on the English home and /work. */}
-      <Section id="puno" label="Puno me mua" title="Tri oferta, qëllimisht të ngushta.">
+      {/* The three ways to work with me, as on the English home and /work. */}
+      <Section id="puno" label="Puno me mua" title="Tri mënyra për të punuar me mua.">
         <nav aria-label="Mënyrat për të punuar me mua">
           <ol className="ruled">
             {OFERTAT.map((o) => (

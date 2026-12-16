@@ -13,7 +13,7 @@ import { ClientLogos, FounderQuote, Num } from '@/components/site/Blocks';
 /*
  * Homepage, "Build what lasts." (docs/redesign-2026-12/pages/home.html).
  * Hero, proof row, the story in rings, the founder quote, the companies,
- * notes, and the three offers from /work.
+ * notes, and the three ways to work with me from /work.
  */
 
 // Rendered per request, see app/journal/page.tsx for why ISR is not used.
@@ -24,7 +24,7 @@ export const metadata: Metadata = createMetadata({
   path: '/',
 });
 
-// The three offers, as on /work.
+// The three ways to work with me, as on /work.
 const OFFERS = [
   { n: '01', title: 'An engineering team', line: 'For CTOs and engineering leads', href: '/work#team' },
   { n: '02', title: 'A talk at your event', line: 'For organisers and podcast hosts', href: '/work#speaking' },
@@ -281,14 +281,14 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Work with me: the three offers from /work */}
+      {/* Work with me: the three ways from /work */}
       <section id="work" className="sec-paper" aria-labelledby="work-title">
         <div className="wrap flex flex-wrap items-start gap-x-16 gap-y-14 pb-[clamp(80px,10vw,128px)]">
           <div className="flex min-w-0 flex-[7_1_500px] flex-col gap-10 border-t border-ink pt-10">
             <div className="flex flex-col gap-5">
               <p className="eyebrow">Work with me</p>
               <h2 id="work-title" className="h-big">
-                Three offers, narrow on purpose.
+                Three ways to work with me.
               </h2>
             </div>
             <nav aria-label="Ways to work with me">
