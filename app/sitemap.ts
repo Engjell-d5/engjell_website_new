@@ -113,10 +113,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return latest;
     }, undefined);
 
-    // /journal is paginated (see app/journal/page.tsx). Each page canonicalises
-    // to itself, so every one belongs in the sitemap, otherwise older posts are
-    // only reachable by crawling forward. journalPageCount accounts for the
-    // pinned "Start here" post being lifted out of the paginated feed.
+    // /journal lists every essay on one page (Notes Open Spread, 16 Dec 2026)
+    // and old ?page= URLs redirect there, so journalPageCount is 1 and no
+    // ?page= URLs are emitted.
     const journalPages = journalPageCount(publishedBlogs.map((b: any) => b.slug));
 
     const dynamicListingRoutes: MetadataRoute.Sitemap = [

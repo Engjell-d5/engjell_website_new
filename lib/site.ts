@@ -35,12 +35,13 @@ export const POSTS_PER_PAGE = 10;
 // Set to null to turn the slot off.
 export const START_HERE_SLUG: string | null = 'service-vs-product';
 
-/** Number of paginated /journal pages for a given set of published slugs. */
-export function journalPageCount(publishedSlugs: string[]): number {
-  const inFeed = START_HERE_SLUG
-    ? publishedSlugs.filter((s) => s !== START_HERE_SLUG).length
-    : publishedSlugs.length;
-  return Math.max(1, Math.ceil(inFeed / POSTS_PER_PAGE));
+/**
+ * Number of /journal pages for the sitemap. Every essay is listed on /journal
+ * itself since the Notes Open Spread layout (16 Dec 2026), and old ?page= URLs
+ * redirect there, so this is always 1. Kept so the sitemap needs no change.
+ */
+export function journalPageCount(_publishedSlugs: string[]): number {
+  return 1;
 }
 
 /**

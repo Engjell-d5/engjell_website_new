@@ -1,20 +1,25 @@
-import { Rule } from '@/components/site/Frame';
+import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import Pagination from '@/components/Pagination';
-import JournalList from '@/components/site/JournalList';
 import SubscribeForm from '@/components/SubscribeForm';
-import { Num } from '@/components/site/Blocks';
+import NotesArchive, { ThemeJump, type ArchiveItem } from '@/components/site/NotesArchive';
+import { Rule } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
 import { getBlogs, getVideos } from '@/lib/data';
-import { toCategorySlug } from '@/lib/category-slug';
 import { splitEpisodeTitle } from '@/lib/format';
-import { journalPageCount, POSTS_PER_PAGE, START_HERE_SLUG } from '@/lib/site';
+import { readingTimeMinutes } from '@/lib/reading-time';
+import { START_HERE_SLUG } from '@/lib/site';
+import { ESSAY_THEME, FURTHER_READING, NOTE_THEMES } from '@/lib/notes-themes';
+import './notes.css';
 
-/* Notes on building what lasts. */
+/*
+ * Notes on building what lasts. Layout from the Notes Open Spread draft
+ * (16 Dec 2026): masthead, "Start here" beside one longer essay, four reading
+ * themes, then every essay in one list with theme filters and a title search.
+ * All essays are on this one page now, so the old ?page= URLs redirect here.
+ */
 
 const START_HERE = {
   slug: START_HERE_SLUG ?? 'service-vs-product',
@@ -22,115 +27,19 @@ const START_HERE = {
   text: 'I spent years trying to pivot away from services, for three reasons I now know were wrong. Every business scales. Most founders just can’t scale theirs yet.',
 };
 
-// The three themes, each with essays picked by hand. Slugs checked against
-// the published sitemap on 15 Dec 2026; the build has no database, so they
-// are written out rather than looked up.
-const THEMES = [
-  {
-    title: 'Running a service business',
-    line: 'What eleven years of selling services taught me about scaling them.',
-    essays: [
-      {
-        slug: 'service-vs-product',
-        title: 'Service vs Product',
-        line: 'Why I tried to pivot away from services, and why each reason was really about me.',
-      },
-      {
-        slug: 'your-service-is-your-brand',
-        title: 'Your service is your brand',
-        line: 'Your brand isn’t your logo, name or font. It’s what clients experience.',
-      },
-      {
-        slug: 'provide-a-service-people-love-to-share',
-        title: 'Provide a service people love to share',
-        line: 'Four years of growth on referrals alone, with nothing spent on marketing or sales.',
-      },
-      {
-        slug: 'challenges-running-a-service-based-business',
-        title: 'Challenges running a service-based business',
-        line: 'Starting at 23 without a network or experience.',
-      },
-    ],
-  },
-  {
-    title: 'Leading people',
-    line: 'Culture, kindness and staying steady while the company grows.',
-    essays: [
-      {
-        slug: 'culture-starts-at-the-top',
-        title: 'Culture starts at the top',
-        line: 'Past 15 people, I wrote our values down and got them wrong.',
-      },
-      {
-        slug: 'kindness-as-the-ultimate-business-hack',
-        title: 'Kindness as the ultimate business hack',
-        line: 'Business gets called a shark tank. After eleven years, I disagree.',
-      },
-      {
-        slug: 'entrepreneurship-is-a-rollercoaster',
-        title: 'Entrepreneurship is a rollercoaster',
-        line: 'Be humble in the highs, and don’t despair in the lows.',
-      },
-    ],
-  },
-  {
-    title: 'Building in Albania',
-    line: 'Why the Silicon Valley playbook doesn’t fit here, and what does.',
-    essays: [
-      {
-        slug: 'the-silicon-valley-illusion',
-        title: 'The Silicon Valley Illusion',
-        line: 'We keep importing a culture built for unlimited venture capital. We don’t need it.',
-      },
-      {
-        slug: 'make-your-journey-purposeful',
-        title: 'Make your journey purposeful',
-        line: 'Careers that let young Albanians build their future at home are purpose enough.',
-      },
-      {
-        slug: 'mirror-mirror-on-the-wall-who-is-the-most-successful-of-them-all',
-        title: 'Mirror mirror on the wall',
-        line: 'Why impact beats vanity metrics, and four questions to ask instead of comparing.',
-      },
-    ],
-  },
-];
-
 // Rendered per request. ISR (revalidate) is wedged in the deployed
 // standalone/proxy environment: pages prerendered empty at build (no
 // DATABASE_URL in CI) kept serving the empty fallback and never revalidated.
 // Force-dynamic matches the previously-deployed, known-good behavior.
 export const dynamic = 'force-dynamic';
 
-// POSTS_PER_PAGE and START_HERE_SLUG live in lib/site.ts because app/sitemap.ts
-// needs the same numbers to emit the right set of ?page= URLs.
-
-type SearchParams = { page?: string };
-
-function parsePage(searchParams?: SearchParams): number {
-  const raw = Number(searchParams?.page);
-  return Number.isFinite(raw) && raw > 1 ? Math.floor(raw) : 1;
-}
-
-export async function generateMetadata(
-  { searchParams }: { searchParams?: SearchParams }
-): Promise<Metadata> {
-  const page = parsePage(searchParams);
-  // A page past the end must 404 here, not only in the page body: app/
-  // loading.tsx makes the body stream, so by the time the body calls
-  // notFound() the 200 status has already gone out (a soft 404). Metadata
-  // resolves before streaming starts. Skipped when no posts loaded, so a
-  // failed DB read never 404s the journal.
-  if (page > 1) {
-    const published = (await loadBlogsSafe()).filter((b) => b.published).map((b) => b.slug);
-    if (published.length > 0 && page > journalPageCount(published)) notFound();
-  }
-  // Each paginated page canonicalises to itself; only page 1 owns /journal.
+// Old paginated URLs (/journal?page=2 and on) redirect here in middleware.ts.
+export async function generateMetadata(): Promise<Metadata> {
   return createMetadata({
-    title: page > 1 ? `Notes, Page ${page}` : 'Notes',
+    title: 'Notes',
     description:
       'Notes by Engjell Rraklli on building lasting service businesses, leading people, applying AI to real work and creating opportunities from Albania.',
-    path: page > 1 ? `/journal?page=${page}` : '/journal',
+    path: '/journal',
   });
 }
 
@@ -152,7 +61,10 @@ async function loadVideosSafe() {
   return getVideos().catch(() => []);
 }
 
-export default async function Journal({ searchParams }: { searchParams?: SearchParams }) {
+const dateLabel = (iso: string | null | undefined) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
+
+export default async function Journal() {
   const [all, videos] = await Promise.all([loadBlogsSafe(), loadVideosSafe()]);
   const blogs = all
     .filter((b) => b.published)
@@ -162,28 +74,27 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
       return dateB - dateA;
     });
 
-  // The pinned post leads page 1 and is kept out of the paginated feed, so it
-  // can't appear twice (and the sitemap's page count stays right).
-  const startHere = blogs.find((b) => b.slug === START_HERE_SLUG);
-  const feed = startHere ? blogs.filter((b) => b.slug !== START_HERE_SLUG) : blogs;
-
-  const totalPages = Math.max(1, Math.ceil(feed.length / POSTS_PER_PAGE));
-  // A page past the end is a real 404, not an empty page with a 200. Only
-  // when posts loaded: a failed DB read should not 404 the journal.
-  if (blogs.length > 0 && parsePage(searchParams) > totalPages) notFound();
-  const page = Math.min(parsePage(searchParams), totalPages);
-  const pageBlogs = feed.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
-  const shown = startHere && page === 1 ? [startHere, ...pageBlogs] : pageBlogs;
-
-  // Topics for the filter pills, from every post so they are stable across
-  // pages; deduplicated by slug.
-  const categories = Array.from(
-    new Map(
-      blogs
-        .filter((b) => b.category)
-        .map((b) => [toCategorySlug(b.category), b.category])
-    ).entries()
-  ).map(([slug, name]) => ({ slug, name }));
+  const themeLabel = new Map(NOTE_THEMES.map((t) => [t.key, t.label]));
+  const items: ArchiveItem[] = blogs.map((b) => {
+    const theme = ESSAY_THEME[b.slug];
+    const date = b.publishedAt ? new Date(b.publishedAt).toISOString() : '';
+    return {
+      slug: b.slug,
+      title: b.title,
+      date: date.slice(0, 10),
+      dateLabel: dateLabel(date),
+      theme: theme ?? 'other',
+      themeLabel: (theme && themeLabel.get(theme)) || b.category || 'Notes',
+      minutes: readingTimeMinutes(b.content || b.excerpt || ''),
+    };
+  });
+  const bySlug = new Map(items.map((it) => [it.slug, it]));
+  const meta = (slug: string) => {
+    const it = bySlug.get(slug);
+    return it ? [it.dateLabel, `${it.minutes} min read`].filter(Boolean).join(' · ') : '';
+  };
+  const startHere = blogs.find((b) => b.slug === START_HERE.slug);
+  const further = bySlug.get(FURTHER_READING.slug);
 
   // The newest episode by date, whatever is featured.
   const latest = [...videos].sort(
@@ -194,196 +105,222 @@ export default async function Journal({ searchParams }: { searchParams?: SearchP
   const collectionData = {
     name: 'Engjell Rraklli: Notes on building what lasts',
     description: 'Essays on building a profitable company in Albania, running a service business, and leading people.',
-    url: page > 1 ? `${siteUrl}/journal?page=${page}` : `${siteUrl}/journal`,
+    url: `${siteUrl}/journal`,
     inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', url: siteUrl, name: 'Engjell Rraklli' },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: shown.map((b, i) => ({
+      itemListElement: items.map((it, i) => ({
         '@type': 'ListItem',
-        position: (page - 1) * POSTS_PER_PAGE + i + 1,
-        url: `${siteUrl}/journal/${b.slug}`,
-        name: b.title,
+        position: i + 1,
+        url: `${siteUrl}/journal/${it.slug}`,
+        name: it.title,
       })),
     },
   };
 
-
   return (
-    <main id="main-content">
+    <main id="main-content" className="nt">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Notes', url: '/journal' }]} />
       <StructuredData type="CollectionPage" data={collectionData} />
 
-      {/* Hero */}
-      <section className="sec-paper">
-        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-12 pb-std pt-[clamp(24px,3vw,40px)]">
-          <div className="flex min-w-0 max-w-[1180px] flex-[1_1_560px] animate-slide-up flex-col gap-7">
-            <div><Rule /><p className="eyebrow">Notes</p></div>
-            <h1 className="text-[clamp(52px,8vw,128px)] font-semibold leading-[0.94] tracking-[-0.035em] text-ink">Notes on building what lasts.</h1>
-            <p className="lede max-w-[640px]">
-              Essays on building businesses, leading people and building from Albania. I write about what makes a company
-              durable, from selling and delivering useful work to designing systems and teams that can grow. That includes the
-              things I got wrong and the principles behind my decisions.
-            </p>
+      {/* Masthead */}
+      <section className="nt-mast" aria-labelledby="page-title">
+        <div className="wrap nt-grid">
+          <div className="nt-mast-title">
+            <Rule />
+            <p className="eyebrow">Notes</p>
+            <h1 id="page-title">Notes on building what lasts.</h1>
+          </div>
+          <div className="nt-note">
+            <p>Essays on building businesses, leading people and building from Albania.</p>
+            <p>I write about what makes a company durable: the work, the people, the systems, and the things I got wrong along the way.</p>
           </div>
         </div>
       </section>
 
-      {page === 1 && (
-        <>
-          {/* Start here: the pinned essay on a pine cover card. */}
-          <section id="start-here" className="sec-sand" aria-labelledby="start-here-title">
-            <div className="wrap grid items-center gap-x-16 gap-y-10 py-major lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-              <div
-                className="sec-forest flex aspect-[4/3] w-full min-w-0 flex-col justify-between gap-6 overflow-hidden rounded-card p-[clamp(24px,3.4vw,48px)] sm:aspect-[16/10]"
-                aria-hidden="true"
-              >
-                <span className="eyebrow !text-paper">Start here</span>
-                <span className="text-[clamp(40px,7vw,96px)] font-semibold leading-[0.95] tracking-[-0.03em] text-paper [overflow-wrap:anywhere]">
-                  {START_HERE.title}
-                </span>
-                <span className="eyebrow !text-paper">Engjell Rraklli · Notes</span>
-              </div>
-              <div className="flex min-w-0 flex-col gap-5">
-                <p className="eyebrow">Start here</p>
-                <h2 id="start-here-title" className="h-section">
-                  {START_HERE.title}
-                </h2>
-                <p className="text-body text-ink-2">{startHere?.excerpt || START_HERE.text}</p>
-                <Link href={`/journal/${START_HERE.slug}`} className="link-rule">
-                  Read the essay →
-                </Link>
-              </div>
+      {/* Start here, beside one longer essay */}
+      <section className="nt-feature" aria-label="Featured reading">
+        <div className="wrap nt-grid">
+          <article className="nt-primary">
+            <div>
+              <p className="eyebrow">Start here</p>
+              <h2>
+                <Link href={`/journal/${START_HERE.slug}`}>{START_HERE.title}</Link>
+              </h2>
+              <p>{START_HERE.text}</p>
             </div>
-          </section>
-
-          {/* Read by theme */}
-          <section id="themes" className="sec-paper scroll-mt-20" aria-labelledby="themes-title">
-            <div className="wrap flex flex-col gap-10 py-std">
-              <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
-                <p className="eyebrow">Read by theme</p>
-                <h2 id="themes-title" data-m="lines" className="h-section">
-                  What I write about.
-                </h2>
-              </div>
-              <div className="grid gap-x-10 gap-y-14 lg:grid-cols-3">
-                {THEMES.map((t, i) => (
-                  <div key={t.title} className="flex flex-col gap-4">
-                    <Num className="text-[56px] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                    <h3 className="text-[clamp(24px,2.2vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em]">{t.title}</h3>
-                    <p className="text-[16px] leading-[1.55] text-warm-muted">{t.line}</p>
-                    <ul className="ruled mt-2">
-                      {t.essays.map((e) => (
-                        <li key={e.slug}>
-                          <Link href={`/journal/${e.slug}`} className="group flex flex-col gap-1 py-4">
-                            <span className="text-[17px] font-medium leading-[1.35] text-ink transition-colors group-hover:text-forest">
-                              {e.title}
-                            </span>
-                            <span className="text-[15px] leading-[1.5] text-warm-muted">{e.line}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+            <div className="nt-foot">
+              <Link href={`/journal/${START_HERE.slug}`} className="nt-arrow">
+                Read the essay <span aria-hidden="true">→</span>
+              </Link>
+              {startHere && <span className="nt-meta">{meta(START_HERE.slug)}</span>}
             </div>
-          </section>
+          </article>
+          <article className="nt-secondary">
+            <p className="eyebrow nt-muted">Further reading</p>
+            {further && <p className="nt-meta">{meta(FURTHER_READING.slug)}</p>}
+            <h2>
+              <Link href={`/journal/${FURTHER_READING.slug}`}>{FURTHER_READING.title}</Link>
+            </h2>
+            <p>{FURTHER_READING.text}</p>
+            <Link href={`/journal/${FURTHER_READING.slug}`} className="nt-arrow">
+              Read the long-form essay <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+          <nav className="nt-feature-nav" aria-label="On this page">
+            <a href="#themes" className="nt-arrow">
+              Browse by theme <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#archive" className="nt-arrow">
+              {items.length > 0 ? `Browse all ${items.length} essays` : 'Browse every essay'} <span aria-hidden="true">↓</span>
+            </a>
+          </nav>
+        </div>
+      </section>
 
-        </>
-      )}
+      {/* Read by theme */}
+      <section id="themes" className="nt-themes" aria-labelledby="themes-title">
+        <div className="wrap">
+          <div className="nt-grid">
+            <div className="nt-themes-head">
+              <p className="eyebrow nt-muted">Read by theme</p>
+              <h2 id="themes-title" data-m="lines">
+                What I write about.
+              </h2>
+            </div>
+            <p className="nt-summary">Start with a question you’re working through. Each collection leads to essays from my own experience.</p>
+          </div>
+          <div className="nt-grid nt-theme-grid">
+            {NOTE_THEMES.map((t) => {
+              const inTheme = items.filter((it) => it.theme === t.key).length;
+              return (
+                <article key={t.key} className={`nt-theme nt-t-${t.key}`}>
+                  <h3>{t.title}</h3>
+                  <p className="nt-theme-line">{t.line}</p>
+                  <ul className="nt-theme-list">
+                    {t.essays.map((e) => (
+                      <li key={e.slug}>
+                        <Link href={`/journal/${e.slug}`}>
+                          <span>
+                            <span className="nt-a-title">{e.title}</span>
+                            <span className="nt-a-line">{e.line}</span>
+                          </span>
+                          <span className="nt-a-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {inTheme > t.essays.length && (
+                    <ThemeJump theme={t.key} className="nt-arrow nt-theme-jump">
+                      All {inTheme} {t.label.toLowerCase()} essays <span aria-hidden="true">↓</span>
+                    </ThemeJump>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Every essay */}
-      <section id="all" className="sec-paper scroll-mt-20" aria-labelledby="all-title">
-        <div className="wrap flex flex-col gap-8 pb-std">
-          <div className="flex flex-col gap-[18px] border-t border-ink pt-10">
-            <p className="eyebrow">Every essay</p>
-            <h2 id="all-title" data-m="lines" className="h-section">
-              Everything I’ve written.
-            </h2>
+      <section id="archive" className="nt-archive" aria-labelledby="archive-title">
+        <div className="wrap">
+          <div className="nt-grid">
+            <div className="nt-archive-head">
+              <p className="eyebrow nt-muted">Every essay</p>
+              <h2 id="archive-title" data-m="lines">
+                Everything I’ve written.
+              </h2>
+            </div>
+            <p className="nt-archive-desc">The complete published collection, newest first. Find a subject or search by title.</p>
           </div>
-          <nav aria-label="Browse by topic">
-            <ul className="flex flex-wrap gap-2.5">
-              <li>
-                <Link href="/journal#all" className="pill" aria-current={page === 1 ? 'page' : undefined}>
-                  All
-                </Link>
-              </li>
-              {categories.map(({ slug, name }) => (
-                <li key={slug}>
-                  <Link href={`/journal/category/${slug}`} className="pill">
-                    {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {shown.length === 0 ? (
-            <p className="text-ink-2">New essays are on the way.</p>
+          {items.length === 0 ? (
+            <p className="nt-archive-empty">New essays are on the way.</p>
           ) : (
-            <>
-              {page > 1 && <p className="meta">Page {page} of {totalPages}</p>}
-              <JournalList items={shown} pinnedSlug={START_HERE_SLUG} />
-              <Pagination basePath="/journal" page={page} totalPages={totalPages} />
-            </>
+            <NotesArchive items={items} themes={NOTE_THEMES.map(({ key, label }) => ({ key, label }))} />
           )}
         </div>
       </section>
 
-      {page === 1 && (
-        <>
-          {/* The guide */}
-          <section className="sec-paper" aria-labelledby="guide-title">
-            <div className="wrap pb-std">
-              <article className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-card bg-sand p-[clamp(28px,4.5vw,56px)]">
-                <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
-                  <p className="eyebrow">The guide · Being written</p>
-                  <h2 id="guide-title" className="h-section">
-                    How to build a profitable company in Albania.
-                  </h2>
-                  <p className="max-w-[680px] text-[clamp(17px,1.5vw,19px)] leading-[1.6] text-ink-2">
-                    Everything eleven years of building division5 from Tirana taught me: what to sell first, who to sell to, how
-                    to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
-                  </p>
-                </div>
-                <Link href="/building-in-albania" className="btn btn-forest">
-                  See the outline
-                </Link>
-              </article>
-            </div>
-          </section>
-        </>
-      )}
+      {/* The playbook, and the guide being written */}
+      <section className="nt-res" aria-labelledby="guide-title">
+        <div className="wrap nt-grid">
+          <div className="nt-guide-visual">
+            <p className="eyebrow">Free playbook</p>
+            <p className="nt-guide-title">Productize and Scale.</p>
+            <p className="nt-guide-data">
+              <span>8 practical steps</span>
+              <span>11 pages</span>
+            </p>
+          </div>
+          <div className="nt-guide-copy">
+            <p className="eyebrow nt-muted">Put the ideas into practice</p>
+            <h2 id="guide-title" data-m="lines">
+              Build a service business that can grow beyond you.
+            </h2>
+            <p>
+              A practical workbook for founders. Work through the offer, customers, delivery, founder dependency and automation, then turn
+              the answers into a plan for the next 90 days.
+            </p>
+            <Link href="/playbook" className="btn btn-primary">
+              Get the free playbook <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="nt-guide-next">
+            <p className="eyebrow nt-muted">In progress</p>
+            <h3>How to build a profitable company in Albania.</h3>
+            <p>Lessons from eleven years of building division5 in Tirana: what to sell first, who to sell to, how to hire and how to stay profitable.</p>
+            <Link href="/building-in-albania" className="nt-arrow">
+              See the outline <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      {/* Subscribe */}
-      <section className="sec-sand" aria-labelledby="subscribe-title">
-        <div className="wrap flex flex-wrap items-end gap-x-16 gap-y-8 py-std">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[18px]">
-            <p className="eyebrow">By email</p>
-            <h2 id="subscribe-title" data-m="lines" className="h-section">
+      {/* By email */}
+      <section className="nt-news" aria-labelledby="subscribe-title">
+        <div className="wrap nt-grid">
+          <div className="nt-news-copy">
+            <p className="eyebrow nt-muted">By email</p>
+            <h2 id="subscribe-title" data-m="lines">
               New notes, when I have something worth sharing.
             </h2>
-            <p className="text-[17px] text-warm-muted">No schedule and no spam. Unsubscribe anytime.</p>
+            <p>No fixed schedule. Unsubscribe anytime.</p>
           </div>
-          <div className="min-w-0 flex-[1_1_420px]">
+          <div className="nt-news-action">
             <SubscribeForm variant="inline" />
           </div>
         </div>
       </section>
 
-      {/* The podcast: the show's tagline and one button, on pine after the stone newsletter. */}
-      <section className="sec-forest" aria-labelledby="podcast">
-        <div className="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-std">
-          <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+      {/* The podcast on pine */}
+      <section className="nt-pod" aria-labelledby="podcast-title">
+        <div className="wrap nt-grid">
+          <figure className="nt-pod-visual">
+            <div className="nt-photo" data-m="photo">
+              <Image
+                src="/photos/studio-laugh.jpg"
+                alt="Engjell Rraklli recording Scaling the Unscalable in the podcast studio"
+                width={2000}
+                height={1500}
+                quality={80}
+                sizes="(max-width: 780px) 92vw, 46vw"
+              />
+            </div>
+            <figcaption>Scaling the Unscalable · In the studio.</figcaption>
+          </figure>
+          <div className="nt-pod-copy">
             <p className="eyebrow">Podcast · Scaling the Unscalable</p>
-            <h2 id="podcast" data-m="lines" className="h-section !text-paper">
-              Services don’t scale. Or so we’ve been told.
-            </h2>
-            {latest && episode && <p className="text-body text-forest-mint">Latest episode: {episode.title}</p>}
+            <h2 id="podcast-title">Services don’t scale. Or so we’ve been told.</h2>
+            <p>Conversations with founders and CTOs examining how service businesses productize, change their teams and build systems that scale.</p>
+            {latest && episode && <p className="nt-latest">Latest episode: {episode.title}</p>}
+            <Link href="/podcast" className="btn btn-primary">
+              Explore the podcast <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <Link href="/podcast" className="btn btn-primary">
-            Explore the podcast
-          </Link>
         </div>
       </section>
       <Motion />

@@ -26,6 +26,12 @@ export async function middleware(request: NextRequest) {
     res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return res;
   }
+  // /journal lists every essay on one page since the Notes Open Spread
+  // layout (16 Dec 2026), so the old paginated URLs move there for good.
+  if (pathname === '/journal' && request.nextUrl.searchParams.has('page')) {
+    return NextResponse.redirect(new URL('/journal', request.url), 308);
+  }
+
   // Tell the root layout which language the page is in, so the Albanian
   // pages under /sq render <html lang="sq"> rather than "en".
   const requestHeaders = new Headers(request.headers);
