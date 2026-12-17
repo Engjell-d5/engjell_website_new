@@ -298,9 +298,9 @@ export default async function Home() {
               A career shouldn’t mean leaving home.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              I wanted independence, but not at any cost. I want the next generation in Albania to have the
-              freedom to build world-class careers here. Building companies and backing founders is how I want to expand that
-              choice.
+              I wanted the freedom to shape my own future. Today, I want the next generation in Albania to have that
+              same freedom: to build world-class careers without having to leave. Building companies and backing founders is my
+              way of making that possible.
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-3">
               <Arrow href="/building-in-albania">Building in Albania →</Arrow>

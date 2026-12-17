@@ -293,8 +293,9 @@ export default async function HomeSq() {
               Karriera nuk duhet të nënkuptojë largimin nga vendi.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              Doja pavarësinë, por jo me çdo kusht. Dua që brezi i ardhshëm në Shqipëri të ketë lirinë të ndërtojë karriera të
-              nivelit botëror këtu. Ndërtimi i kompanive dhe mbështetja e themeluesve është mënyra si dua ta zgjeroj këtë zgjedhje.
+              Doja lirinë të ndërtoja vetë të ardhmen time. Sot dua që brezi i ardhshëm në Shqipëri të ketë po atë liri: të
+              ndërtojë karriera të nivelit botëror pa qenë nevoja të largohet. Ndërtimi i kompanive dhe mbështetja e themeluesve
+              është mënyra ime për ta bërë këtë të mundur.
             </p>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] font-medium leading-[1.45] text-forest">
               Besoj se suksesi duhet të fitohet me punë dhe me vlerën që krijon, jo të varet nga lidhjet që ke.
