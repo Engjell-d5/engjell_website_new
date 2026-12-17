@@ -117,7 +117,7 @@ export default function EssayLayout({
           <EssayContents lang={lang} />
           <div className="es-rail-share">
             <p className="eyebrow">{shareLabel}</p>
-            <ShareRow url={shareUrl} title={title} />
+            <ShareRow url={shareUrl} title={title} lang={lang} />
           </div>
         </aside>
         <article className="es-article">
@@ -126,7 +126,7 @@ export default function EssayLayout({
           {children}
           <div className="es-end">
             <p className="eyebrow">{shareLabel}</p>
-            <ShareRow url={shareUrl} title={title} />
+            <ShareRow url={shareUrl} title={title} lang={lang} />
           </div>
         </article>
       </div>

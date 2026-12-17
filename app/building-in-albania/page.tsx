@@ -17,15 +17,16 @@ import './building.css';
  * until it is. Each chapter points to the essay it grows out of meanwhile.
  * The questions also have their own page, /founder-questions.
  *
- * TODO(redesign): write the six chapters; then drop `noindex`, add the page
- * to app/sitemap.ts, and show the reading time and "Updated" date in the byline.
+ * Indexed and in the sitemap since 17 Dec 2026 (live-site review): the page
+ * already links each chapter to an essay you can read now and to the 23
+ * questions. TODO: write the six chapters, then show the reading time and an
+ * "Updated" date in the byline.
  */
 export const metadata: Metadata = createMetadata({
   title: 'How to build a profitable company in Albania',
   description:
     'A practical guide by Engjell Rraklli from eleven years of building division5 in Tirana, for founders in Albania, Kosovo and the diaspora. Being written, one chapter at a time.',
   path: '/building-in-albania',
-  noindex: true,
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';

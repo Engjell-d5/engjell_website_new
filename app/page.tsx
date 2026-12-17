@@ -11,6 +11,7 @@ import { Rule } from '@/components/site/Frame';
 import BrandReveal from '@/components/site/BrandReveal';
 import { Num } from '@/components/site/Blocks';
 import Motion from '@/components/site/Motion';
+import { deadlineFor } from '@/lib/invest';
 
 /*
  * Homepage, "Build what lasts." Copy from the final copy master Edition 06
@@ -103,6 +104,13 @@ export default async function Home() {
               lasts.
             </span>
           </h1>
+          <p
+            data-er-rest
+            className="absolute bottom-[clamp(28px,3vw,40px)] left-[var(--margin)] flex min-h-[47px] max-w-[46%] flex-col justify-center gap-[2px] text-[15px] leading-[1.3] md:max-w-none md:text-[16px]"
+          >
+            <span className="font-semibold text-ink">Engjell Rraklli</span>
+            <span className="hidden text-ink-2 sm:block">Founder of division5 and divisionAI · Tirana</span>
+          </p>
           <a
             data-er-rest
             href="#story"
@@ -299,6 +307,41 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Investing, while the first round is open (live-site review, 17 Dec 2026): one pine band with the
+          figure, the deadline and the way to apply. Tangerine only for the rule and the button, on pine. */}
+      <section id="investing" className="sec-forest scroll-mt-20" aria-labelledby="investing-title">
+        <div className="wrap grid gap-x-6 gap-y-10 py-[clamp(64px,8vw,120px)] lg:grid-cols-12 lg:items-end">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+            <div>
+              <Rule />
+              <p className="eyebrow">Investing · Applications open</p>
+            </div>
+            <h2 id="investing-title" data-m="lines" className="text-[clamp(36px,4.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
+              I want more companies to be built here.
+            </h2>
+            <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
+              In 2027, division5 plans to back three B2B companies building from Albania and Kosovo for international markets.
+              Alongside capital, I bring experience, infrastructure and introductions.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+              <Link href="/invest#apply" className="btn btn-forest">
+                Apply for the first round →
+              </Link>
+              <Link href="/invest" className="link-rule text-[15px] !text-paper">
+                What I invest in →
+              </Link>
+            </div>
+          </div>
+          <div className="flex min-w-0 items-end gap-5 border-t border-[var(--line)] pt-6 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-start lg:gap-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <Num className="text-[clamp(112px,12vw,200px)] !text-white">3</Num>
+            <p className="max-w-[300px] text-[16px] leading-[1.5] text-forest-mint">
+              companies in the first round. Applications close on{' '}
+              <span className="whitespace-nowrap">{deadlineFor('en')}.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Notes: the heading on the left (5), the featured essays on the right (7), set large. */}
       <section id="notes" className="sec-paper" aria-labelledby="notes-title">
         <div className="wrap grid gap-x-6 gap-y-12 py-major lg:grid-cols-12">
@@ -403,10 +446,11 @@ export default async function Home() {
             </div>
             <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:self-end">
               <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                I’m writing a guide to building a profitable company in Albania, and a free playbook for founders who want to make
-                their services easier to scale.
+                Twenty-three questions to work through before you build, a guide I’m writing on building a profitable company in
+                Albania, and a free playbook for founders who want to make their services easier to scale.
               </p>
               <div className="flex flex-wrap gap-x-8 gap-y-3">
+                <Arrow href="/founder-questions">Answer the 23 questions →</Arrow>
                 <Arrow href="/building-in-albania">Read the guide →</Arrow>
                 <Arrow href="/playbook">Get the playbook →</Arrow>
               </div>

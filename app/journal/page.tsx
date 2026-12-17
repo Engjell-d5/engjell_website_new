@@ -277,9 +277,14 @@ export default async function Journal() {
               Everything {yearsInBusinessWord().toLowerCase()} years of building division5 from Tirana taught me: what to sell first, who to
               sell to, how to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
             </p>
-            <Link href="/building-in-albania" className="btn btn-primary">
-              See the outline <span aria-hidden="true">→</span>
-            </Link>
+            <div className="nt-guide-actions">
+              <Link href="/building-in-albania" className="btn btn-primary">
+                See the outline <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/founder-questions" className="link-rule">
+                Or start with the 23 questions for founders →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -63,6 +63,7 @@
 .sp-formats-copy .eyebrow { color: var(--muted); margin-bottom: 13px; }
 .sp-formats-copy h2 { max-width: 12ch; margin-bottom: 14px; }
 .sp-formats-copy > p:not(.eyebrow) { font-size: 16px; color: var(--muted); margin-bottom: 26px; }
+.sp-formats-copy > p.sp-formats-record { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 52ch; margin-top: -10px; }
 .sp-format { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 8px 24px; border-top: 1px solid var(--sp-line); padding: 18px 0; }
 .sp-format dt { font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
 .sp-format dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }

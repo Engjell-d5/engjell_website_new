@@ -111,14 +111,11 @@ export default function Speaking() {
             <Rule />
             <p className="eyebrow">Speaking</p>
             <h1 id="speaking-title">I talk about what we did and what it&nbsp;cost.</h1>
+            {/* Shorter opening so "Book me" sits on the first screen (live-site review, 17 Dec 2026);
+                the record moved to the formats section below. */}
             <p className="sp-hero-lead">
-              I’ve spent {yearsInBusinessWord().toLowerCase()} years building a tech company in Albania. There are enough people
-              predicting what will happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
-            </p>
-            <p className="sp-hero-body">
-              division5 became profitable within two years, has employed more than 500 people and has worked with more than
-              100 clients. We’ve also been automating our operations, while keeping people responsible for decisions. Ask me
-              about the parts that went badly too.
+              {yearsInBusinessWord()} years of building companies in Albania taught me lessons that don’t come from textbooks.
+              I speak about what worked, what went wrong and what it took to build something profitable.
             </p>
             <div className="sp-actions">
               <a href="#book" className="btn btn-primary">
@@ -166,6 +163,11 @@ export default function Speaking() {
             <p className="eyebrow">Formats</p>
             <h2 id="formats-title">Stage, panel, room or microphone.</h2>
             <p>In English or Albanian.</p>
+            <p className="sp-formats-record">
+              The background: division5 became profitable within two years, has employed more than 500 people and has worked
+              with more than 100 clients. We’ve also been automating our operations, while keeping people responsible for
+              decisions. Ask me about the parts that went badly too.
+            </p>
             <dl>
               {FORMATS.map((f) => (
                 <div key={f.name} className="sp-format">

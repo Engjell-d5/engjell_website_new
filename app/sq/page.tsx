@@ -84,6 +84,10 @@ export default async function HomeSq() {
             Build what
             <br /> lasts.
           </h1>
+          <p className="absolute bottom-[clamp(28px,3vw,40px)] left-[var(--margin)] flex min-h-[47px] max-w-[46%] flex-col justify-center gap-[2px] text-[15px] leading-[1.3] md:max-w-none md:text-[16px]">
+            <span className="font-semibold text-ink">Engjëll Rraklli</span>
+            <span className="hidden text-ink-2 sm:block">Themelues i division5 dhe divisionAI · Tiranë</span>
+          </p>
           <a
             href="#hyrje"
             className="group absolute bottom-[clamp(28px,3vw,40px)] right-[var(--margin)] flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"

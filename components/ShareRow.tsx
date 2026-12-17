@@ -6,7 +6,14 @@ import { Linkedin, Link2, Check } from 'lucide-react';
 // Share affordance for journal posts: X, LinkedIn, and copy-link. Square and
 // outlined like every other secondary action, and it reads its colours from
 // the surface it sits on.
-export default function ShareRow({ url, title }: { url: string; title: string }) {
+const LABELS = {
+  en: { li: 'Share on LinkedIn', x: 'Share on X', copy: 'Copy link', copied: 'Copied', prompt: 'Copy this link:' },
+  // Albanian essays (live-site review, 17 Dec 2026).
+  sq: { li: 'Shpërndaje në LinkedIn', x: 'Shpërndaje në X', copy: 'Kopjo lidhjen', copied: 'U kopjua', prompt: 'Kopjo këtë lidhje:' },
+} as const;
+
+export default function ShareRow({ url, title, lang = 'en' }: { url: string; title: string; lang?: 'en' | 'sq' }) {
+  const t = LABELS[lang];
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -16,7 +23,7 @@ export default function ShareRow({ url, title }: { url: string; title: string })
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard unavailable (http / old browser): fall back to prompt
-      window.prompt('Copy this link:', url);
+      window.prompt(t.prompt, url);
     }
   };
 
@@ -28,16 +35,16 @@ export default function ShareRow({ url, title }: { url: string; title: string })
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <a href={liHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label="Share on LinkedIn">
+      <a href={liHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label={t.li}>
         <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
         LinkedIn
       </a>
-      <a href={xHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label="Share on X">
+      <a href={xHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label={t.x}>
         <span aria-hidden="true" className="text-[13px] font-semibold leading-none">X</span>
       </a>
-      <button type="button" onClick={copy} className={btn} aria-label="Copy link">
+      <button type="button" onClick={copy} className={btn} aria-label={t.copy}>
         {copied ? <Check className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
-        {copied ? 'Copied' : 'Copy link'}
+        {copied ? t.copied : t.copy}
       </button>
     </div>
   );

@@ -21,8 +21,11 @@ export const CONTACT_TOPIC_EVENT = 'contact-topic';
  * travel in the message body so they reach the inbox without a schema
  * change; company is also sent on its own, which the D5 forward reads.
  */
-export default function ContactForm({ defaultTopic = 'Finding talent (division5)' }: { defaultTopic?: Topic } = {}) {
-  const [topic, setTopic] = useState<Topic>(defaultTopic);
+export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } = {}) {
+  // Nothing is preselected: a general "write to me" link must not file the
+  // message under division5 (live-site review, 17 Dec 2026). A topic comes
+  // from ?topic= or a TopicLink, or from the visitor's own tap.
+  const [topic, setTopic] = useState<Topic | null>(defaultTopic ?? null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -74,7 +77,7 @@ export default function ContactForm({ defaultTopic = 'Finding talent (division5)
     }
     setLoading(true);
 
-    const header = [`Topic: ${topic}`, formData.company.trim() && `Company: ${formData.company.trim()}`]
+    const header = [`Topic: ${topic ?? 'Not chosen'}`, formData.company.trim() && `Company: ${formData.company.trim()}`]
       .filter(Boolean)
       .join('\n');
 
@@ -132,7 +135,7 @@ export default function ContactForm({ defaultTopic = 'Finding talent (division5)
   return (
     <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
       <fieldset className="flex flex-col gap-2.5">
-        <legend className="form-label">What is it about?</legend>
+        <legend className="form-label">What is it about? (optional)</legend>
         <div className="flex flex-wrap gap-2.5">
           {TOPICS.map((t) => (
             <button key={t} type="button" className="pill" aria-pressed={topic === t} onClick={() => setTopic(t)} disabled={loading}>

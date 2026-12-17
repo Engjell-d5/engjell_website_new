@@ -193,7 +193,10 @@ export default async function Podcast() {
       group: seriesGroup(t.series),
     };
   });
-  const guest = featured?.guest ? featured.guest.charAt(0).toUpperCase() + featured.guest.slice(1) : null;
+  // Some episode records already start the guest with "with" ("with Gerrit
+  // McGowan"), which printed "with With ..." (live-site review, 17 Dec 2026).
+  const guestName = featured?.guest?.trim().replace(/^with\s+/i, '') ?? '';
+  const guest = guestName ? guestName.charAt(0).toUpperCase() + guestName.slice(1) : null;
   const subscribeUrl = `${YOUTUBE_CHANNEL}?sub_confirmation=1`;
 
   return (

@@ -13,12 +13,12 @@ export const SQ_ESSAY_SLUGS = [
 const PAIRS: { en: string; sq: string }[] = [
   // /sq is the Albanian home (layout and copy master, 16 Dec 2026).
   { en: '/', sq: '/sq' },
-  // The English founder questions live on the guide now (/founder-questions
-  // redirects there), so the switch pairs the guide with the Albanian
-  // questions and never lands on a redirect. The AI guides are retired.
+  // The founder questions have their own page again (the workbook, 17 Dec
+  // 2026). Building in Albania has no Albanian version yet, so its switch
+  // goes to the Albanian home rather than to the questions (live-site review).
   // Literal rather than imported from lib/founder-questions.ts, which this
   // client module would otherwise pull into every page's bundle.
-  { en: '/building-in-albania', sq: '/sq/pyetje-per-themeluesit' },
+  { en: '/founder-questions', sq: '/sq/pyetje-per-themeluesit' },
   // Literal too: lib/invest.ts is small, but lib/invest-copy.tsx is not.
   { en: '/invest', sq: '/sq/investim' },
   ...SQ_ESSAY_SLUGS.map((e) => ({ en: `/journal/${e.enSlug}`, sq: `/sq/shkrime/${e.slug}` })),
