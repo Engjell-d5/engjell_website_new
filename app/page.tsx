@@ -19,7 +19,7 @@ import { deadlineFor } from '@/lib/invest';
  * character from layout, not motion ("minimalistic, but with character and
  * originality"). The page is a few spreads instead of a long stack:
  *
- *   1. The line with his portrait on warm stone, then why he started, what it grew into and why he builds.
+ *   1. The line alone, then why he started, his portrait, what it grew into and why he builds.
  *   2. The companies with division5's track record in a side column.
  *   3. The rings, read at his own pace: pick a year (RingPicker).
  *   4. Notes, with the podcast as one more row.
@@ -91,72 +91,75 @@ export default async function Home() {
       {/* Brand Reveal on the first visit in a session (components/site/BrandReveal.tsx). */}
       <BrandReveal />
 
-      {/* The opening (homepage refinement, 17 Dec 2026): one warm-stone surface with the header, the line on
-          the left with who he is under it, his portrait on the right. On phones: the line, who he is, the
-          portrait, then the story. No forced full-screen height. */}
-      <section className="home-hero" aria-labelledby="hero-title">
-        <div className="wrap home-hero-inner">
-          <div className="min-w-0">
-            <h1 id="hero-title" className="animate-slide-up font-semibold text-forest">
-              <span data-er-line className="inline-block">
-                Build what
+      {/* The opening, one composition: the conviction fills the first screen; scrolling on, the reason he
+          started, the portrait, then what he does now and what it is for (his copy, 16 Dec 2026). Each
+          piece comes in once as it is reached; nothing pins or scrubs. */}
+      <section className="sec-paper" aria-labelledby="hero-title">
+        <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
+          <h1
+            id="hero-title"
+            className="max-w-none animate-slide-up text-[clamp(48px,17vw,110px)] leading-[0.98] tracking-[-0.04em] md:text-[clamp(60px,14.5vw,220px)] md:leading-[0.92] md:tracking-[-0.045em] font-semibold text-forest"
+          >
+            <span data-er-line className="inline-block">
+              Build what
+            </span>
+            <br />{' '}
+            <span data-er-line className="inline-block">
+              lasts.
+            </span>
+          </h1>
+          {/* Quiet identification by the story cue (Edition 08): small, never competing with the line. */}
+          <div
+            data-er-rest
+            className="absolute bottom-[clamp(24px,3vw,40px)] left-[var(--margin)] right-[var(--margin)] flex flex-col items-start gap-2 md:left-auto md:items-end md:gap-1"
+          >
+            <p className="text-[15px] font-medium leading-[22px] text-ink-2">
+              Engjell Rraklli · Entrepreneur &amp; investor
+            </p>
+            <a
+              href="#story"
+              className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
+            >
+              <span className="underline underline-offset-[5px] group-hover:no-underline">The story behind it</span>
+              <span
+                aria-hidden="true"
+                className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+              >
+                ↓
               </span>
-              <br />{' '}
-              <span data-er-line className="inline-block">
-                lasts.
-              </span>
-            </h1>
-            {/* Who he is and the story cue, directly under the line. */}
-            <div data-er-rest className="hero-identity flex flex-col items-start gap-2">
-              <p className="text-[15px] font-medium leading-[22px] text-ink">
-                Engjell Rraklli · Entrepreneur &amp; investor
-              </p>
-              <a href="#story" className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]">
-                <span className="underline underline-offset-[5px] group-hover:no-underline">The story behind it</span>
-                <span
-                  aria-hidden="true"
-                  className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
-                >
-                  ↓
-                </span>
-              </a>
-            </div>
+            </a>
           </div>
-          <figure data-er-rest className="hero-portrait relative m-0 overflow-hidden rounded-[4px] bg-stone">
-            <Image
-              src="/photos/hero-portrait.jpg"
-              alt="Engjell Rraklli in the podcast studio"
-              fill
-              priority
-              quality={85}
-              sizes="(min-width: 768px) 428px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: 'center 37%' }}
-            />
-          </figure>
         </div>
-      </section>
 
-      {/* Back to off-white: why he started on the left, the story and the links on the right, so the first
-          two sections read as one introduction. The portrait is in the hero only. */}
-      <section id="story" className="sec-paper scroll-mt-20" aria-labelledby="story-title">
-        <div className="wrap grid gap-x-6 gap-y-8 py-[clamp(64px,8vw,120px)] lg:grid-cols-12">
+        <div id="story" className="wrap grid scroll-mt-20 gap-x-6 gap-y-[clamp(40px,5vw,72px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
           <h2
-            id="story-title"
             data-m="lines"
-            className="max-w-[18ch] text-[clamp(30px,3.4vw,52px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-6"
+            className="max-w-[24ch] text-[clamp(32px,3.9vw,60px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-10"
           >
             I started building companies because I wanted{' '}
             <span className="text-forest">the freedom to shape my own future.</span>
           </h2>
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:pt-2">
-            <p className="text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-ink-2">
+          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-1 lg:row-start-2">
+            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
+              <Image
+                src="/photos/hero-portrait.jpg"
+                alt="Engjell Rraklli in the podcast studio"
+                fill
+                quality={85}
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: '50% 30%' }}
+              />
+            </div>
+          </figure>
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-7 lg:row-start-2 lg:self-center">
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
               At {PROOF.startedAt}, I began exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
               <span className="whitespace-nowrap">division5</span> in Tirana. {yearsInBusinessWord()} years later, my ambition extends
               beyond my own company: businesses that can stand on their own and more opportunities for people here.
             </p>
             {/* Why I build, folded in here (17 Dec design review: Home in six sections). */}
-            <p className="text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-ink-2">
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
               A career shouldn’t mean leaving home. I want the next generation in Albania to have the choice to pursue
               world-class careers here. Building companies and backing founders is my way of making that possible.
             </p>

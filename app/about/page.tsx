@@ -7,9 +7,8 @@ import { PERSON } from '@/lib/person';
 import { PRESS } from '@/lib/press';
 import { JURY_AND_MENTORING, SPEAKING_CREDITS } from '@/lib/speaking';
 import { FOUNDER_QUOTE, PROOF, RING_MILESTONES } from '@/lib/proof';
-import { yearsInBusiness } from '@/lib/site';
+import { yearsInBusiness, yearsInBusinessWord } from '@/lib/site';
 import { VALUES } from '@/lib/values';
-import { VENTURES } from '@/lib/ventures';
 import { Rule } from '@/components/site/Frame';
 import ChapterIndex from '@/components/site/ChapterIndex';
 import RingCard, { type CardMilestone } from '@/components/site/RingCard';
@@ -17,15 +16,12 @@ import Motion from '@/components/site/Motion';
 import './story.css';
 
 /*
- * The story page, the memoir to the homepage's manifesto (Story refinement,
- * 17 Dec 2026, on the Story Open Spread layout and the Edition 06 copy):
- * a warm stone opening with the first lines in graphite and a candid photo,
- * a compact chapter index that stays in view, four chapters that each get
- * their own composition (text-led; his words on stone; a wide documentary
- * photo; the companies as an uneven spread), the rings on pine, the track
- * record on stone, why I build, values set as type, community and stages on
- * stone, questions, and where to go next. No ER and no graphics behind text.
- * Layout styles: ./story.css.
+ * The story page, built to the Story Open Spread draft (16 Dec 2026), copy
+ * from the final copy master Edition 06 (17 Dec 2026): an opening with a
+ * stage photo and a pine note, four chapters in a book layout with the index
+ * beside them, the years (rings card, track record, quote), why I build,
+ * values, beyond business, stages and press, questions, and where to go
+ * next. Layout styles: ./story.css.
  */
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -128,141 +124,145 @@ export default function About() {
       <StructuredData type="ProfilePage" data={profilePageData} />
       <StructuredData type="FAQPage" data={faqData} />
 
-      {/* Opening, on warm stone (Story refinement, 17 Dec 2026): the memoir's first lines in graphite, so the pine
-          stays the brand statement's, three facts, and a candid photo that is not the homepage portrait. */}
+      {/* Opening: the story's first lines beside a portrait, and a pine note into the chapters. */}
       <section className="st-hero" aria-labelledby="story-title">
-        <div className="wrap st-hero-grid">
+        <div className="wrap st-grid">
           <div className="st-hero-copy">
-            <p className="eyebrow">The story</p>
+            <p className="eyebrow">The story · Albanian entrepreneur</p>
             <h1 id="story-title">Building on my own&nbsp;terms.</h1>
             <p className="st-hero-body">
               I wanted to build a company on my own terms. For years, the hardest part was learning how to build one that didn’t
-              depend on me.
+              depend on me. This is the story of how a small game studio in Tirana became a profitable business, what I learned from
+              the companies that failed and why my ambitions today extend beyond my first company.
             </p>
-            <a href="#chapters" className="st-arrow">
-              Explore the four chapters <span aria-hidden="true">↓</span>
-            </a>
-            <dl className="st-hero-info">
-              <div>
-                <dt className="eyebrow">Based in</dt>
-                <dd>Tirana, Albania</dd>
-              </div>
-              <div>
-                <dt className="eyebrow">Founded</dt>
-                <dd>
-                  division5 <span aria-hidden="true">·</span> divisionAI
-                </dd>
-              </div>
-              <div>
-                <dt className="eyebrow">Hosts</dt>
-                <dd>Scaling the Unscalable</dd>
-              </div>
-            </dl>
           </div>
+          <dl className="st-hero-info">
+            <div>
+              <dt className="eyebrow">Based in</dt>
+              <dd>Tirana, Albania</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Founded</dt>
+              <dd>division5 ({PROOF.founded}), divisionAI (2025)</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Hosts</dt>
+              <dd>Scaling the Unscalable</dd>
+            </div>
+          </dl>
           <figure className="st-hero-photo">
             <div className="st-photo">
               <Image
-                src="/photos/kosict-listening.jpg"
-                alt="Engjell Rraklli listening to another attendee between sessions at KosICT"
-                width={2000}
-                height={1500}
+                src="/photos/podcast.jpg"
+                alt="Engjell Rraklli smiling at the microphone in the podcast studio"
+                width={1400}
+                height={1050}
                 quality={85}
                 priority
-                sizes="(min-width: 1440px) 520px, (min-width: 768px) 38vw, 100vw"
-                style={{ objectPosition: '74% 40%' }}
+                sizes="(min-width: 1440px) 560px, (min-width: 680px) 40vw, 75vw"
+                style={{ objectPosition: '44% 40%' }}
               />
             </div>
-            <figcaption className="st-caption">Between sessions at KosICT, Pristina, 2023.</figcaption>
+            <figcaption className="st-caption">Recording Scaling the Unscalable, Tirana.</figcaption>
           </figure>
+          <div className="st-hero-note">
+            <p>{yearsInBusinessWord()} years of building, one lesson at a time.</p>
+            <a href="#chapters">
+              In four chapters <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* The four chapters, each in its own composition, under a compact index that stays in view while they are read. */}
-      <div className="st-chapters" id="chapters">
+      {/* The four chapters, with the index beside them. */}
+      <div className="wrap st-book" id="chapters">
         <nav className="st-chapter-nav" aria-label="Story chapters">
-          <div className="wrap st-chapter-nav-inner">
-            <p className="st-chapter-nav-label" aria-hidden="true">
-              In four chapters
-            </p>
-            <ChapterIndex chapters={CHAPTERS} />
+          <p className="eyebrow">In four chapters</p>
+          <ChapterIndex chapters={CHAPTERS} />
+          <div className="st-shortcuts">
+            <a href="#journey">
+              Timeline <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#why">
+              Why I build <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </nav>
 
-        {/* 01, the beginning: quiet and text-led. The year carries it; early photos can join it when there are some. */}
-        <section id="chapter-one" className="st-chapter st-ch1" aria-labelledby="chapter-one-title">
-          <div className="wrap st-ch1-grid">
-            <p className="st-ch1-year num" aria-hidden="true">
-              {PROOF.founded}
-              <small>At {PROOF.foundedAt} · Tirana</small>
-            </p>
-            <div className="st-ch1-text">
-              <p className="eyebrow st-chapter-eyebrow">Chapter 01 · The beginning</p>
-              <h2 id="chapter-one-title" data-m="lines">
-                The money ran out.
-              </h2>
-              <div className="st-read">
-                <p>
-                  I founded division5 at {PROOF.foundedAt} as a game development company. I had no connections, no references and no
-                  experience.
-                </p>
+        <div className="st-book-content">
+          <section id="chapter-one" className="st-chapter st-ch1" aria-labelledby="chapter-one-title">
+            <div className="st-chapter-grid">
+              <div className="st-date num" aria-label={`${PROOF.founded}, age ${PROOF.foundedAt}`}>
+                {PROOF.founded}
+                <small>At {PROOF.foundedAt} · Tirana</small>
+              </div>
+              <div className="st-heading">
+                <p className="eyebrow">Chapter 01 · {PROOF.founded} · At {PROOF.foundedAt}</p>
+                <h2 id="chapter-one-title" data-m="lines">The money ran out</h2>
+              </div>
+              <div className="st-chapter-copy">
+                <p>I founded division5 at {PROOF.foundedAt} as a game development company. I had no connections, no references and no experience.</p>
                 <p>
                   The plan lasted until the money ran out, which didn’t take long. The only way to keep the company alive was to sell
                   software development services, so that’s what we did.
                 </p>
               </div>
+              <figure>
+                <div className="st-photo" data-m="photo">
+                  <Image
+                    src="/photos/stage-kosict-slide.jpg"
+                    alt="Engjell Rraklli on stage with a slide about his background in game development"
+                    width={2000}
+                    height={1500}
+                    quality={85}
+                    sizes="(min-width: 1440px) 520px, (min-width: 680px) 40vw, 75vw"
+                  />
+                </div>
+                <figcaption className="st-caption">Speaking about my work and my background in game development.</figcaption>
+              </figure>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 02, the turning point, on stone: his own words are the picture. */}
-        <section id="chapter-two" className="st-chapter st-ch2" aria-labelledby="chapter-two-title">
-          <div className="wrap st-ch2-grid">
-            <div className="st-ch2-head">
-              <p className="eyebrow st-chapter-eyebrow">Chapter 02 · The turning point</p>
-              <h2 id="chapter-two-title" data-m="lines">
-                Cheating on the business.
-              </h2>
+          <section id="chapter-two" className="st-chapter st-ch2" aria-labelledby="chapter-two-title">
+            <div className="st-chapter-grid">
+              <div className="st-heading">
+                <p className="eyebrow">Chapter 02 · Once we could pay salaries</p>
+                <h2 id="chapter-two-title" data-m="lines">Cheating on the business</h2>
+              </div>
+              <div className="st-chapter-copy">
+                <p>
+                  Once we could pay salaries, I kept trying to pivot into a product. Every attempt took my attention away from the business
+                  that was paying those salaries, and none of the products got far enough to matter.
+                </p>
+                <p>I call it cheating on your business, and looking back, that’s exactly what I was doing.</p>
+                <p>Nine other businesses I started along the way failed. division5 survived because it kept doing the one thing clients paid for.</p>
+              </div>
+              <aside className="st-pull" aria-hidden="true">
+                <blockquote>“I call it cheating on your business.”</blockquote>
+                <p>Engjell Rraklli</p>
+              </aside>
             </div>
-            <figure className="st-ch2-quote">
-              <blockquote>
-                <p>“I call it cheating on your business.”</p>
-              </blockquote>
-            </figure>
-            <div className="st-read st-ch2-copy">
-              <p>
-                Once we could pay salaries, I kept trying to pivot into a product. Every attempt took my attention away from the business
-                that was paying those salaries, and none of the products got far enough to matter.
-              </p>
-              <p>I call it cheating on your business, and looking back, that’s exactly what I was doing.</p>
-              <p>Nine other businesses I started along the way failed. division5 survived because it kept doing the one thing clients paid for.</p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 03, the lesson: people first, in a wide documentary picture, then the text. */}
-        <section id="chapter-three" className="st-chapter st-ch3" aria-labelledby="chapter-three-title">
-          <div className="wrap">
-            <figure className="st-ch3-photo">
-              <div className="st-photo" data-m="photo">
-                <Image
-                  src="/photos/quote-conversation.jpg"
-                  alt="Engjell Rraklli in conversation with another attendee at KosICT"
-                  width={1600}
-                  height={1200}
-                  quality={85}
-                  sizes="(min-width: 1440px) 1312px, 100vw"
-                />
+          <section id="chapter-three" className="st-chapter st-ch3" aria-labelledby="chapter-three-title">
+            <div className="st-chapter-grid">
+              <div className="st-heading">
+                <p className="eyebrow">Chapter 03 · Eight years in</p>
+                <h2 id="chapter-three-title" data-m="lines">Getting out of the way</h2>
               </div>
-              <figcaption className="st-caption">In conversation at KosICT, Pristina, 2023.</figcaption>
-            </figure>
-            <div className="st-ch3-grid">
-              <div className="st-ch3-head">
-                <p className="eyebrow st-chapter-eyebrow">Chapter 03 · The lesson · Eight years in</p>
-                <h2 id="chapter-three-title" data-m="lines">
-                  Getting out of the way.
-                </h2>
-              </div>
-              <div className="st-read">
+              <figure>
+                <div className="st-photo" data-m="photo">
+                  <Image
+                    src="/photos/quote-conversation.jpg"
+                    alt="Engjell Rraklli in conversation at an event"
+                    width={1600}
+                    height={1200}
+                    quality={85}
+                    sizes="(min-width: 1440px) 820px, (min-width: 680px) 60vw, 75vw"
+                  />
+                </div>
+              </figure>
+              <div className="st-chapter-copy">
                 <p>
                   Clients were attached to me, not to the company. Every proposal and every difficult call waited for me, and I took that as a
                   sign I was essential. It was the opposite.
@@ -270,20 +270,15 @@ export default function About() {
                 <p>We wrote down how the work gets done and used it to train new people. After that, losing someone slowed us down, but it didn’t stop us.</p>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* 04, the evolution: the text, then the two companies as an uneven spread. */}
-        <section id="chapter-four" className="st-chapter st-ch4" aria-labelledby="chapter-four-title">
-          <div className="wrap">
-            <div className="st-ch4-grid">
-              <div className="st-ch4-head">
-                <p className="eyebrow st-chapter-eyebrow">Chapter 04 · The evolution</p>
-                <h2 id="chapter-four-title" data-m="lines">
-                  Building beyond the first company.
-                </h2>
+          <section id="chapter-four" className="st-chapter st-ch4" aria-labelledby="chapter-four-title">
+            <div className="st-chapter-grid">
+              <div className="st-heading">
+                <p className="eyebrow">Chapter 04 · Today</p>
+                <h2 id="chapter-four-title" data-m="lines">Building beyond the first company</h2>
               </div>
-              <div className="st-read">
+              <div className="st-chapter-copy">
                 <p>Today, division5 connects businesses with developers, marketers and other specialists across the Balkans.</p>
                 <p>
                   In 2025, I started divisionAI. We began by bringing division5’s own data, workflows and tools together in one system we
@@ -296,206 +291,172 @@ export default function About() {
                 </p>
               </div>
             </div>
-            <div className="st-spread">
-              {VENTURES.map((v) => (
-                <Link key={v.name} href={`/ventures#${v.name.toLowerCase()}`} className={`st-co st-co-${v.name.toLowerCase()}`}>
-                  <span className="st-co-since">Since {v.since}</span>
-                  <span className="st-co-name">{v.name}</span>
-                  <span className="st-co-line">{v.line}</span>
-                  <span className="st-co-more">
-                    About {v.name} <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
-      {/* The journey, the page's one pine moment: the rings, read at your own pace. */}
-      <section id="journey" className="st-journey sec-forest scroll-mt-24" aria-labelledby="journey-title">
+      {/* The journey: the rings card, the track record beside it, the founder quote. */}
+      <section id="journey" className="st-journey scroll-mt-24" aria-labelledby="journey-title">
         <div className="wrap st-grid">
           <div className="st-journey-intro">
             <Rule />
             <p className="eyebrow">The journey</p>
-            <h2 id="journey-title" data-m="lines">
-              The years that shaped me.
-            </h2>
+            <h2 id="journey-title" data-m="lines">The years that shaped me.</h2>
             <p>Each ring represents a year since I started exploring business ideas in {FIRST_RING}.</p>
           </div>
           <RingCard milestones={STORY_MILESTONES} keyLabel={`${PROOF.founded} · the year division5 began`} />
-        </div>
-      </section>
-
-      {/* Track record, on stone and compact: the founder quote beside the numbers it rests on. */}
-      <section className="st-record" aria-labelledby="proof-heading">
-        <div className="wrap st-grid">
-          <figure className="st-record-quote">
-            <blockquote>“{FOUNDER_QUOTE}”</blockquote>
-            <figcaption className="st-caption">Engjell Rraklli</figcaption>
-          </figure>
-          <div className="st-record-stats">
-            <p className="eyebrow" id="proof-heading">
+          <aside className="st-proof" aria-labelledby="proof-heading">
+            <p className="eyebrow">
               <span className="normal-case tracking-normal">division5</span> track record
             </p>
+            <h3 id="proof-heading">
+              <span className="num st-headline-number">{years}</span>
+              Years in the market since founding division5 in {PROOF.founded}
+            </h3>
             <dl>
-              {[{ n: String(years), t: `Years in the market since ${PROOF.founded}` }, ...PROOF_STATS].map((s) => (
+              {PROOF_STATS.map((s) => (
                 <div key={s.t} className="st-stat">
                   <dd className="num">{s.n}</dd>
                   <dt>{s.t}</dt>
                 </div>
               ))}
             </dl>
-          </div>
+          </aside>
+          <figure className="st-journey-quote">
+            <blockquote>“{FOUNDER_QUOTE}”</blockquote>
+            <figcaption className="st-caption">Engjell Rraklli</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Why I build: people, not a portrait. */}
+      {/* Why I build */}
       <section id="why" className="st-purpose scroll-mt-24" aria-labelledby="purpose-title">
         <div className="wrap st-grid">
-          <figure className="st-purpose-photo">
-            <div className="st-photo" data-m="photo">
-              <Image
-                src="/photos/adc-audience.jpg"
-                alt="Young developers in the audience at the Albanian Developers Conference"
-                width={2000}
-                height={1333}
-                quality={85}
-                sizes="(min-width: 1440px) 700px, (min-width: 960px) 50vw, 100vw"
-              />
-            </div>
-            <figcaption className="st-caption">In the audience at the Albanian Developers Conference, Pristina, 2023.</figcaption>
-          </figure>
-          <div className="st-purpose-copy">
+          <div className="st-purpose-head">
             <p className="eyebrow">Why I build</p>
-            <h2 id="purpose-title" data-m="lines">
-              A career shouldn’t mean leaving home.
-            </h2>
+            <h2 id="purpose-title" data-m="lines">A career shouldn’t mean leaving home.</h2>
+          </div>
+          <div className="st-purpose-body">
             <p>
               I wanted the freedom to shape my own future. Today, I want the next generation in Albania to have that same freedom: to
               build world-class careers without having to leave. Building companies and backing founders is my way of making that
               possible.
             </p>
-            <Link href="/building-in-albania" className="st-arrow">
-              Explore Building in Albania <span aria-hidden="true">→</span>
-            </Link>
+            <div className="st-actions">
+              <Link href="/building-in-albania" className="st-arrow">
+                Explore Building in Albania <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* What I believe: set as type, one value to a line. */}
+      {/* Values */}
       <section className="st-values-sec" aria-labelledby="values-title">
-        <div className="wrap">
+        <div className="wrap st-grid">
           <div className="st-values-title">
+            <Rule />
             <p className="eyebrow">Values</p>
-            <h2 id="values-title" data-m="lines">
-              What I believe.
-            </h2>
+            <h2 id="values-title" data-m="lines">What I believe.</h2>
           </div>
-          <ol className="st-values">
-            {VALUES.map((v, i) => (
+          <ul className="st-values">
+            {VALUES.map((v) => (
               <li key={v.name} className="st-value">
-                <span className="st-value-n" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <h3>{v.name}</h3>
                 <p>{v.description}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      {/* Community and speaking, on stone: the jury photo, what he does beyond business, stages and press. */}
-      <div className="st-stone">
-        <section className="st-community" aria-labelledby="community-title">
-          <div className="wrap st-grid">
-            <figure className="st-community-photo">
-              <div className="st-photo" data-m="photo">
-                <Image
-                  src="/photos/jury-albanian-skills-2024.jpg"
-                  alt="Engjell Rraklli seated with fellow jury members at Albanian Skills"
-                  width={1400}
-                  height={1131}
-                  quality={85}
-                  sizes="(min-width: 1440px) 700px, (min-width: 680px) 50vw, 100vw"
-                  style={{ objectPosition: '48% 48%' }}
-                />
-              </div>
-              <figcaption className="st-caption">On the jury, Albanian Skills, 2024.</figcaption>
-            </figure>
-            <div className="st-community-copy">
-              <p className="eyebrow">Beyond business</p>
-              <h2 id="community-title" data-m="lines">
-                Sharing what I’ve learned.
-              </h2>
-              <ul className="st-activities">
-                {JURY.map((j) => (
-                  <li key={j.event} className="st-activity">
-                    <div>
-                      {j.event === 'Pirate Summit' ? 'Pirate Summit, Cologne' : j.event}
-                      <small>
-                        {j.role} · {j.years}
-                      </small>
-                    </div>
-                  </li>
-                ))}
-                <li className="st-activity">
-                  <div>Talks across Albania and Kosovo</div>
-                  <Link href="/speaking">Speaking →</Link>
-                </li>
-                <li className="st-activity">
+      {/* Beyond business: only facts already on the site (lib/speaking.ts, the podcast). */}
+      <section className="st-community" aria-labelledby="community-title">
+        <div className="wrap st-grid">
+          <figure className="st-community-photo">
+            <div className="st-photo" data-m="photo">
+              <Image
+                src="/photos/jury-albanian-skills-2024.jpg"
+                alt="Engjell Rraklli seated with fellow jury members at Albanian Skills"
+                width={1400}
+                height={1131}
+                quality={85}
+                sizes="(min-width: 1440px) 700px, (min-width: 680px) 50vw, 75vw"
+                style={{ objectPosition: '48% 48%' }}
+              />
+            </div>
+            <figcaption className="st-caption">On the jury, Albanian Skills, 2024.</figcaption>
+          </figure>
+          <div className="st-community-copy">
+            <p className="eyebrow">Beyond business</p>
+            <h2 id="community-title" data-m="lines">Sharing what I’ve learned.</h2>
+            <ul className="st-activities">
+              {JURY.map((j) => (
+                <li key={j.event} className="st-activity">
                   <div>
-                    Scaling the Unscalable
-                    <small>Podcast host</small>
+                    {j.event === 'Pirate Summit' ? 'Pirate Summit, Cologne' : j.event}
+                    <small>
+                      {j.role} · {j.years}
+                    </small>
                   </div>
-                  <Link href="/podcast">Podcast →</Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+              <li className="st-activity">
+                <div>Talks across Albania and Kosovo</div>
+                <Link href="/speaking">Speaking →</Link>
+              </li>
+              <li className="st-activity">
+                <div>
+                  Scaling the Unscalable
+                  <small>Podcast host</small>
+                </div>
+                <Link href="/podcast">Podcast →</Link>
+              </li>
+            </ul>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="st-library" aria-label="Speaking and press">
-          <div className="wrap st-grid">
-            <div className="st-events">
-              <p className="eyebrow">On stage</p>
-              <h2>Where I’ve spoken.</h2>
-              <ul className="st-event-list">
-                {STAGES.slice(0, 6).map((s) => (
-                  <li key={`${s.event}-${s.year}`} className="st-event-row">
-                    <span>{s.year}</span>
-                    <span>
-                      {s.event} · {s.location.split(',')[0]}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link href="/speaking" className="st-arrow">
-                Book a talk <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <div id="press" className="st-press">
-              <p className="eyebrow">In the press</p>
-              <h2>Where I’ve been featured.</h2>
-              {[...PRESS]
-                .sort((a, b) => b.date.localeCompare(a.date))
-                .slice(0, 4)
-                .map((p) => (
-                  <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="st-press-item">
-                    <span className="eyebrow">
-                      {p.outlet} · {p.date.slice(0, 4)}
-                    </span>
-                    {p.title} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              <Link href="/press" className="st-arrow">
-                Press kit and bios <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+      {/* Library: stages and press */}
+      <section className="st-library" aria-label="Speaking and press">
+        <div className="wrap st-grid">
+          <div className="st-events">
+            <p className="eyebrow">On stage</p>
+            <h2>Where I’ve spoken.</h2>
+            <ul className="st-event-list">
+              {STAGES.slice(0, 6).map((s) => (
+                <li key={`${s.event}-${s.year}`} className="st-event-row">
+                  <span>{s.year}</span>
+                  <span>
+                    {s.event} · {s.location.split(',')[0]}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/speaking" className="st-arrow">
+              Book a talk <span aria-hidden="true">→</span>
+            </Link>
           </div>
-        </section>
-      </div>
+          <div id="press" className="st-press">
+            <p className="eyebrow">In the press</p>
+            <h2>Where I’ve been featured.</h2>
+            {[...PRESS]
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .slice(0, 4)
+              .map((p) => (
+                <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="st-press-item">
+                  <span className="eyebrow">
+                    {p.outlet} · {p.date.slice(0, 4)}
+                  </span>
+                  {p.title} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            <Link href="/press" className="st-arrow">
+              Press kit and bios <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Questions */}
       <section className="st-faq" aria-labelledby="faq-title">

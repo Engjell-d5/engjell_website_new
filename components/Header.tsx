@@ -93,7 +93,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`site-header ${pathname === '/' || pathname === '/sq' ? 'is-home' : ''} ${scrolled || open ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
         <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
           <Link
             href={sq ? '/sq' : '/'}
