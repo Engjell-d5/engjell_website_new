@@ -87,8 +87,9 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="wrap flex min-h-[64px] items-center justify-between gap-6 lg:min-h-[72px]">
-          {/* Swiss Modernist (17 Dec 2026): the red ER with the name in capitals beside it. The name fades in
-              last during the Brand Reveal (data-er-rest), so the ER still opens alone. */}
+          {/* Swiss Modernist (17 Dec 2026): the red ER with the name in capitals beside it. In the Brand Reveal
+              the ER opens alone and the name comes in beside it second, before the statement (data-er-rest
+              keeps it hidden until then; components/site/BrandReveal.tsx). */}
           <Link
             href={sq ? '/sq' : '/'}
             className="flex min-h-[48px] items-center gap-3 text-ink"
