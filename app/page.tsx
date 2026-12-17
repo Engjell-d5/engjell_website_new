@@ -93,7 +93,7 @@ export default async function Home() {
         <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
           <h1
             id="hero-title"
-            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
+            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] md:text-[clamp(60px,14.5vw,220px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
           >
             <span data-er-line className="inline-block">
               Build what

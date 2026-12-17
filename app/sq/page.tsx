@@ -79,7 +79,7 @@ export default async function HomeSq() {
           <h1
             id="hero-title"
             lang="en"
-            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
+            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] md:text-[clamp(60px,14.5vw,220px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
           >
             Build what
             <br /> lasts.
