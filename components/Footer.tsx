@@ -101,7 +101,9 @@ export default function Footer() {
     <footer className="sec-footer overflow-hidden">
       <div className="wrap flex flex-col gap-14 pb-12 pt-[clamp(72px,8vw,96px)]">
         <div className="flex flex-col gap-6">
-          <Monogram height={32} tone="paper" />
+          <span className="text-[#9DC5B9]">
+            <Monogram height={32} tone="current" />
+          </span>
           <p className="text-[clamp(40px,4.4vw,64px)] font-semibold leading-none tracking-[-0.03em] text-white">
             Build what lasts.
           </p>

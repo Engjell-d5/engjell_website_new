@@ -33,8 +33,10 @@
 .wk-paths { grid-column: 7 / 13; display: flex; flex-direction: column; align-self: center; }
 .wk-path { display: grid; grid-template-columns: minmax(32px, 50px) minmax(0, 1fr) 32px; gap: 14px; align-items: center; padding: 20px 5px; border-top: 1px solid var(--wk-line); min-height: 112px; transition: background-color 0.2s ease; color: var(--ink); }
 .wk-path:last-child { border-bottom: 1px solid var(--wk-line); }
-.wk-path:hover { background: var(--sand); }
-.wk-path:hover .wk-path-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.wk-path:hover, .wk-path:focus-visible { background: var(--forest); color: #fff; }
+.wk-path:hover .wk-path-title, .wk-path:focus-visible .wk-path-title { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.wk-path:hover .num, .wk-path:hover .wk-path-arrow, .wk-path:focus-visible .num, .wk-path:focus-visible .wk-path-arrow { color: #fff; }
+.wk-path:hover .wk-path-audience, .wk-path:focus-visible .wk-path-audience { color: #BCD6CC; }
 .wk-path .num { font-size: clamp(28px, 3vw, 42px); line-height: 1; color: var(--forest); align-self: start; margin-top: 5px; }
 .wk-path-title { display: block; font-size: clamp(23px, 2.54vw, 37px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.08; }
 .wk-path-audience { display: block; font-size: 15px; line-height: 1.45; color: var(--muted); margin-top: 7px; }
