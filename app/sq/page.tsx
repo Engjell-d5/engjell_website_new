@@ -74,64 +74,62 @@ export default async function HomeSq() {
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Shqip', url: '/sq' }]} />
       <StructuredData type="ProfilePage" data={profilePageData} />
 
-      {/* The opening, as on the English home: the signature line fills the first screen (in English), then the reason. */}
-      <section className="sec-paper" aria-labelledby="hero-title">
-        <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
-          <h1
-            id="hero-title"
-            lang="en"
-            className="max-w-none animate-slide-up text-[clamp(48px,17vw,110px)] leading-[0.98] tracking-[-0.04em] md:text-[clamp(60px,14.5vw,220px)] md:leading-[0.92] md:tracking-[-0.045em] font-semibold text-forest"
-          >
-            Build what
-            <br /> lasts.
-          </h1>
-          {/* Quiet identification by the story cue (Edition 08). */}
-          <div className="absolute bottom-[clamp(24px,3vw,40px)] left-[var(--margin)] right-[var(--margin)] flex flex-col items-start gap-2 md:left-auto md:items-end md:gap-1">
-            <p className="text-[15px] font-medium leading-[22px] text-ink-2">Engjëll Rraklli · Sipërmarrës dhe investitor</p>
-            <a
-              href="#hyrje"
-              className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
-            >
-              <span className="underline underline-offset-[5px] group-hover:no-underline">Si nisi e gjitha</span>
-              <span
-                aria-hidden="true"
-                className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
-              >
-                ↓
-              </span>
-            </a>
+      {/* The opening, as on the English home (homepage refinement, 17 Dec 2026): one warm-stone surface with the
+          header, the line (in English) with who he is under it, the portrait on the right. */}
+      <section className="home-hero" aria-labelledby="hero-title">
+        <div className="wrap home-hero-inner">
+          <div className="min-w-0">
+            <h1 id="hero-title" lang="en" className="animate-slide-up font-semibold text-forest">
+              Build what
+              <br /> lasts.
+            </h1>
+            <div className="hero-identity flex flex-col items-start gap-2">
+              <p className="text-[15px] font-medium leading-[22px] text-ink">Engjëll Rraklli · Sipërmarrës dhe investitor</p>
+              <a href="#hyrje" className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]">
+                <span className="underline underline-offset-[5px] group-hover:no-underline">Si nisi e gjitha</span>
+                <span
+                  aria-hidden="true"
+                  className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+                >
+                  ↓
+                </span>
+              </a>
+            </div>
           </div>
+          <figure className="hero-portrait relative m-0 overflow-hidden rounded-[4px] bg-stone">
+            <Image
+              src="/photos/hero-portrait.jpg"
+              alt="Engjëll Rraklli në studion e podcastit"
+              fill
+              priority
+              quality={85}
+              sizes="(min-width: 768px) 428px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: 'center 37%' }}
+            />
+          </figure>
         </div>
+      </section>
 
-        <div id="hyrje" className="wrap grid scroll-mt-20 gap-x-6 gap-y-[clamp(40px,5vw,72px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
+      {/* Back to off-white: the statement on the left, the story and the links on the right; the portrait is in the hero only. */}
+      <section id="hyrje" className="sec-paper scroll-mt-20" aria-labelledby="hyrje-title">
+        <div className="wrap grid gap-x-6 gap-y-8 py-[clamp(64px,8vw,120px)] lg:grid-cols-12">
           <h2
+            id="hyrje-title"
             data-m="lines"
-            className="max-w-[24ch] text-[clamp(32px,3.9vw,60px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-10"
+            className="max-w-[18ch] text-[clamp(30px,3.4vw,52px)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink lg:col-span-6"
           >
             Nisa të ndërtoj kompani sepse doja të kisha <span className="text-forest">lirinë të formësoja vetë të ardhmen time.</span>
           </h2>
-          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-5 lg:col-start-1 lg:row-start-2">
-            <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
-              <Image
-                src="/photos/hero-portrait.jpg"
-                alt="Engjëll Rraklli në studion e podcastit"
-                fill
-                quality={85}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '50% 30%' }}
-              />
-            </div>
-          </figure>
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-7 lg:row-start-2 lg:self-center">
-            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:pt-2">
+            <p className="text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-ink-2">
               Në moshën {PROOF.startedAt}-vjeçare nisa të provoja ide biznesi. Në moshën {PROOF.foundedAt}-vjeçare themelova{' '}
               <span className="whitespace-nowrap">division5</span> në Tiranë. {yearsInBusinessWordSq()} vjet më
               vonë, kjo ambicie nuk lidhet më vetëm me mua. Dua të ndërtoj kompani që qëndrojnë më vete dhe të krijoj më shumë
               mundësi për njerëzit këtu.
             </p>
             {/* Pse ndërtoj, folded in here as on the English home (17 Dec design review). */}
-            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+            <p className="text-[clamp(18px,1.4vw,21px)] leading-[1.55] text-ink-2">
               Karriera nuk duhet të nënkuptojë largimin nga vendi. Dua që brezi i ri në Shqipëri të ketë mundësinë të ndërtojë
               një karrierë të nivelit ndërkombëtar këtu. Ndërtimi i kompanive dhe mbështetja e themeluesve të tjerë janë mënyra
               ime për ta bërë këtë të mundur.
