@@ -37,14 +37,14 @@ export default function SubscribeForm({ variant = 'card' }: { variant?: Subscrib
       const data = await response.json();
 
       if (response.ok) {
-        setStatus({ ok: true, text: "You're subscribed. Talk soon." });
+        setStatus({ ok: true, text: 'You’re subscribed.' });
         setEmail('');
         setWebsite('');
       } else {
-        setStatus({ ok: false, text: data.error || 'Failed to subscribe' });
+        setStatus({ ok: false, text: 'We couldn’t subscribe you. Please try again.' });
       }
     } catch (error) {
-      setStatus({ ok: false, text: 'An error occurred. Please try again.' });
+      setStatus({ ok: false, text: 'We couldn’t subscribe you. Please try again.' });
     } finally {
       setLoading(false);
     }

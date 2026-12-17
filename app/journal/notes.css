@@ -36,8 +36,8 @@
 .nt-primary a:focus-visible, .nt-pod a:focus-visible { outline-color: var(--tangerine); }
 .nt-secondary { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: flex-end; gap: 15px; border-top: 1px solid var(--nt-line); padding: 24px 0 10px; }
 .nt-secondary .nt-meta { font-size: 14px; color: var(--muted); }
-.nt .nt-secondary h2 { font-size: clamp(31px, 3.35vw, 48px); max-width: 12.5ch; line-height: 1.08; }
-.nt-secondary h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nt .nt-secondary h3 { font-size: clamp(31px, 3.35vw, 48px); max-width: 12.5ch; line-height: 1.08; }
+.nt-secondary h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .nt-secondary p:not(.eyebrow):not(.nt-meta) { font-size: 18px; line-height: 1.45; max-width: 32ch; color: var(--ink-2); }
 .nt-feature-nav { grid-column: 1 / 13; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 13px; border-top: 1px solid var(--nt-line); padding-top: 10px; }
 .nt-feature-nav .nt-arrow { font-size: 15px; }
@@ -160,7 +160,7 @@
   .nt-primary { grid-column: 1 / 13; min-height: 315px; }
   .nt .nt-primary h2 { font-size: clamp(47px, 9vw, 72px); }
   .nt-secondary { grid-column: 3 / 13; border-top: 0; border-left: 1px solid var(--nt-line); padding: 5px 0 8px 23px; margin-top: 10px; gap: 13px; }
-  .nt .nt-secondary h2 { max-width: 20ch; }
+  .nt .nt-secondary h3 { max-width: 20ch; }
   .nt-feature { padding-bottom: 47px; }
   .nt-themes { padding: 15px 0 53px; }
   .nt-themes-head, .nt-summary { grid-column: 1 / 13; }
@@ -207,7 +207,7 @@
   .nt-foot { gap: 8px; }
   .nt .nt-foot .nt-arrow { font-size: 16px; }
   .nt-secondary { grid-column: 2 / 13; padding-left: 17px; margin-top: 12px; }
-  .nt .nt-secondary h2 { font-size: 34px; }
+  .nt .nt-secondary h3 { font-size: 34px; }
   .nt-secondary p:not(.eyebrow):not(.nt-meta) { font-size: 17px; }
   .nt-feature-nav { flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 3px; }
   .nt-feature-nav .nt-arrow { min-height: 39px; }

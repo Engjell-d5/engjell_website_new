@@ -2,12 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { createMetadata } from '@/lib/metadata';
-import { getBlogs, getVideos } from '@/lib/data';
 import { VENTURES } from '@/lib/ventures';
-import { PROOF, RING_MILESTONES } from '@/lib/proof';
+import { FOUNDER_QUOTE, PROOF, RING_MILESTONES } from '@/lib/proof';
 import { ClientCarousel } from '@/components/site/ClientCarousel';
-import { yearsInBusiness } from '@/lib/site';
-import { splitEpisodeTitle } from '@/lib/format';
+import { yearsInBusiness, yearsInBusinessWord } from '@/lib/site';
 import RingPicker from '@/components/site/RingPicker';
 import { Rule } from '@/components/site/Frame';
 import BrandReveal from '@/components/site/BrandReveal';
@@ -15,16 +13,16 @@ import { Num } from '@/components/site/Blocks';
 import Motion from '@/components/site/Motion';
 
 /*
- * Homepage, "Build what lasts." Copy from the layout and copy master Edition
- * 05 (16 Dec 2026); layout from his "Open Spread" direction the same evening:
+ * Homepage, "Build what lasts." Copy from the final copy master Edition 06
+ * (17 Dec 2026); layout from his "Open Spread" direction (16 Dec 2026):
  * character from layout, not motion ("minimalistic, but with character and
  * originality"). The page is a few spreads instead of a long stack:
  *
- *   1. The line, his portrait and the game-studio hook on one screen.
+ *   1. The line alone, then why he started, his portrait and what it grew into.
  *   2. The companies with division5's track record in a side column.
  *   3. The rings, read at his own pace: pick a year (RingPicker).
  *   4. Why I build, its text laid over a conference photo.
- *   5. Notes, the podcast (panel over photo), and "What are you building?".
+ *   5. Notes, the podcast (panel over photo), founder resources, four ways to work together.
  *
  * Motion only at key points: the Brand Reveal, the rings drawing once and
  * the footer ER (plus headlines rising and photos uncovering once, Motion.tsx).
@@ -34,39 +32,39 @@ import Motion from '@/components/site/Motion';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = createMetadata({
-  title: 'Engjell Rraklli: Albanian entrepreneur and investor',
+  title: 'Engjell Rraklli — Albanian entrepreneur and investor',
   description:
-    'Engjell Rraklli is an Albanian entrepreneur and investor. He founded division5, a talent network across the Balkans, and divisionAI, which builds AI-powered business systems.',
+    'Engjell Rraklli is an Albanian entrepreneur and investor. His companies, division5 and divisionAI, help businesses find talent and build their own AI-powered business systems.',
   path: '/',
   languages: { en: '/', sq: '/sq' },
 });
 
-// The four ways to work together, as on /work (Edition 05), as plain lines.
+// The four ways to work together (copy master Edition 06).
 const WAYS = [
-  { title: 'Build your team.', who: 'division5', line: 'Founders, CTOs and hiring managers', href: '/work#team' },
-  { title: 'Build AI into your business.', who: 'divisionAI', line: 'Founders and operations leaders', href: '/work#ai' },
-  { title: 'Invite me to speak.', who: 'Speaking', line: 'Events, teams and podcast hosts', href: '/work#speaking' },
-  { title: 'Get backing for your company.', who: 'Investments', line: 'Founders building for the long term in Albania and Kosovo', href: '/work#investing' },
+  { title: 'Build your team', line: 'Find the people your business needs to grow.', href: '/work#team' },
+  { title: 'Build AI into your business', line: 'Improve how your business operates with software and AI.', href: '/work#ai' },
+  { title: 'Invite me to speak', line: 'Practical lessons from building companies.', href: '/speaking' },
+  { title: 'Get backing for your company', line: 'Capital, experience and access for ambitious founders.', href: '/invest' },
 ];
 
-// Three essays to start with, picked by hand (slugs as on /journal), so the
-// section stands without the database.
-const START_HERE = [
+// The featured essays, picked in the copy master (slugs as on /journal), so
+// the section stands without the database. Lines are the master's own.
+const FEATURED_NOTES = [
   { slug: 'service-vs-product', title: 'Service vs Product', line: 'Why I tried to pivot away from services, and why each reason was really about me.' },
-  { slug: 'your-service-is-your-brand', title: 'Your service is your brand', line: 'Your brand isn’t your logo, name or font. It’s what clients experience.' },
-  { slug: 'make-your-journey-purposeful', title: 'Make your journey purposeful', line: 'Careers that let young Albanians build their future at home are purpose enough.' },
+  {
+    slug: 'how-to-scale-a-service-business-in-the-ai-era',
+    title: 'How to Scale a Service Business in the AI Era',
+    line: 'What a decade of running division5 taught me about scaling, and what AI changes.',
+  },
+  { slug: 'the-silicon-valley-illusion', title: 'The Silicon Valley Illusion', line: 'We keep importing a culture built for unlimited venture capital. We don’t need it.' },
 ];
 
-const RESOURCES = [
-  { title: 'Productize and Scale', line: 'A practical playbook.', href: '/playbook' },
-  { title: 'Building in Albania', line: 'Lessons from building a profitable business.', href: '/building-in-albania' },
-];
-
-async function loadContent() {
-  if (!process.env.DATABASE_URL) return { blogs: [], videos: [] };
-  const [blogs, videos] = await Promise.all([getBlogs().catch(() => []), getVideos().catch(() => [])]);
-  return { blogs, videos };
-}
+// The featured conversation, fixed in the copy master so it never depends on the video feed.
+const FEATURED_EPISODE = {
+  title: 'How Burnout Redefined My Entrepreneurial Journey',
+  guest: 'Gerrit McGowan',
+  url: 'https://www.youtube.com/watch?v=fjAG3VTS67o',
+};
 
 function Arrow({ children, href, external = false }: { children: React.ReactNode; href: string; external?: boolean }) {
   return external ? (
@@ -81,10 +79,6 @@ function Arrow({ children, href, external = false }: { children: React.ReactNode
 }
 
 export default async function Home() {
-  const { videos } = await loadContent();
-  const featured = videos.find((v) => v.featured) || videos[0];
-  const episode = featured ? splitEpisodeTitle(featured.title) : null;
-
   const d5 = VENTURES.find((v) => v.name === 'division5');
 
   return (
@@ -136,7 +130,7 @@ export default async function Home() {
             <div data-m="photo" className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand">
               <Image
                 src="/photos/hero-portrait.jpg"
-                alt="Engjell Rraklli smiling in the podcast studio"
+                alt="Engjell Rraklli in the podcast studio"
                 fill
                 quality={85}
                 sizes="(min-width: 1024px) 520px, 100vw"
@@ -144,24 +138,19 @@ export default async function Home() {
                 style={{ objectPosition: '50% 30%' }}
               />
             </div>
-            <figcaption className="text-[13px] leading-normal text-warm-muted">In the studio where I record Scaling the Unscalable.</figcaption>
           </figure>
           <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end lg:pb-[clamp(40px,5vw,72px)]">
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="eyebrow">Engjell Rraklli</span>
-              <span aria-hidden="true" className="h-px w-10 bg-stone" />
-              <span className="eyebrow eyebrow-muted">Founder, entrepreneur</span>
-            </p>
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
-              At {PROOF.startedAt}, I started exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
-              <span className="whitespace-nowrap">division5</span> in Tirana. What began as a pursuit of independence has grown
-              into a broader ambition: to build businesses that can stand on their own, create opportunities for people here and
-              develop technology others can keep building on.
+              At {PROOF.startedAt}, I began exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
+              <span className="whitespace-nowrap">division5</span> in Tirana. {yearsInBusinessWord()} years later, that ambition is
+              no longer just about me. I want to build companies that can stand on their own, help other businesses grow stronger
+              and give more people the opportunity to build their future here.
             </p>
-            <div className="pt-1">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-1">
               <Link href="/about" className="btn btn-primary">
-                My story →
+                Read my story →
               </Link>
+              <Arrow href="/work">Work with me →</Arrow>
             </div>
           </div>
         </div>
@@ -180,16 +169,17 @@ export default async function Home() {
                 </h2>
               </div>
               <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                <strong className="block pb-2 font-semibold text-ink">I build companies that help businesses build what lasts.</strong>
-                Through <span className="whitespace-nowrap">division5</span>, we help companies find the people they need. Through
-                divisionAI, we build systems that improve how businesses work. Both started in Tirana.
+                {/* His words, 17 Dec 2026 (replaces the copy master's bridge line). */}
+                <strong className="block pb-2 font-semibold text-ink">I build companies that make other businesses stronger.</strong>
+                Through <span className="whitespace-nowrap">division5</span>, we help businesses find the right people. Through
+                divisionAI, we build the systems that help them work better.
               </p>
             </div>
             {VENTURES.map((v) =>
               v === d5 ? (
                 <article key={v.name} className="co-panel grid gap-x-6 gap-y-5 border-t border-ink pt-6 md:grid-cols-8">
                   <div className="flex flex-col gap-2 md:col-span-8">
-                    <p className="text-[14px] text-warm-muted">Founded {v.since} · Tirana</p>
+                    <p className="text-[14px] text-warm-muted">{v.since} · Founded · Tirana</p>
                     <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-ink">{v.name}</h3>
                   </div>
                   <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-forest md:col-span-4">{v.line}</p>
@@ -206,7 +196,7 @@ export default async function Home() {
                   className="co-panel sec-forest grid gap-x-6 gap-y-5 rounded-card p-[clamp(24px,3.4vw,48px)] md:ml-[clamp(0px,8vw,120px)] md:grid-cols-8"
                 >
                   <div className="flex flex-col gap-2 md:col-span-8">
-                    <p className="text-[14px] text-forest-mint">Founded {v.since} · Tirana</p>
+                    <p className="text-[14px] text-forest-mint">{v.since} · Founded · Tirana</p>
                     <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">{v.name}</h3>
                   </div>
                   <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-white md:col-span-4">{v.line}</p>
@@ -228,48 +218,54 @@ export default async function Home() {
                 <span className="normal-case tracking-normal">division5</span> track record
               </h2>
               <div className="flex flex-col gap-4">
-                <Num className="text-[clamp(120px,12vw,200px)] leading-[0.78] !text-forest">{yearsInBusiness()}</Num>
-                <p className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">Years in the market.</p>
-                <p className="text-[15px] leading-[1.55] text-warm-muted">
-                  Founded in Tirana in {PROOF.founded}. Our longest-standing client has been with us for a decade.
-                </p>
+                <Num className="text-[clamp(104px,10vw,168px)] leading-[0.78] !text-forest">{yearsInBusiness()}</Num>
+                <p className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">Years in the market</p>
               </div>
               <dl className="flex flex-col">
                 {[
-                  { n: PROOF.employedAlongTheWay, t: `People employed since founding; ${PROOF.peopleToday} today.` },
-                  { n: PROOF.clients, t: `Clients served since ${PROOF.founded}.` },
-                  { n: PROOF.network, t: 'Professionals in our network across the Balkans.' },
+                  { n: PROOF.employedAlongTheWay, t: 'People employed since founding' },
+                  { n: PROOF.network, t: 'Professionals in our Balkan network' },
+                  { n: PROOF.clients, t: 'Clients served' },
+                  { n: PROOF.peopleToday, t: 'People at division5 today' },
+                  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitability' },
                 ].map((r) => (
-                  <div key={r.t} className="flex items-center gap-5 border-t border-stone py-5">
+                  <div key={r.t} className="flex items-center gap-5 border-t border-stone py-4">
                     <dt className="w-[46%] shrink-0">
-                      <Num className="text-[clamp(44px,4vw,60px)] leading-[0.85] !text-forest">{r.n}</Num>
+                      <Num className="text-[clamp(40px,3.6vw,54px)] leading-[0.85] !text-forest">{r.n}</Num>
                     </dt>
                     <dd className="text-[15px] leading-[1.45] text-ink-2">{r.t}</dd>
                   </div>
                 ))}
               </dl>
+              <p className="text-[15px] leading-[1.55] text-warm-muted">
+                Our longest-standing client relationship began in {PROOF.longestClientSince}.
+              </p>
             </div>
           </aside>
         </div>
 
         {/* Some of the clients, a slow carousel. */}
-        <div className="wrap pb-major">
+        <div className="wrap flex flex-col gap-8 pb-major">
           <ClientCarousel
             className="border-t border-stone pt-8"
-            label={<>Clients include · <span className="normal-case tracking-normal">division5</span></>}
+            label={<>Selected <span className="normal-case tracking-normal">division5</span> clients</>}
           />
+          <div>
+            <Arrow href="/ventures">Explore the companies →</Arrow>
+          </div>
         </div>
       </section>
 
       {/* The story in rings, at the reader's pace: pick a year, see the trunk as it was. */}
       <RingPicker
         id="milestones"
-        label="My story, year by year"
-        title="One ring at a time."
-        intro={`Each ring marks a year since ${PROOF.founded - (PROOF.foundedAt - PROOF.startedAt)}. Every year had to be earned: I started testing business ideas at ${PROOF.startedAt}, and learned how to keep a company going by delivering work people would pay for.`}
+        label="The story"
+        title="The years that shaped me."
+        intro={`Each ring represents a year since I started exploring business ideas in ${RING_MILESTONES[0].year}. Together, they tell the story of what I built, what I got wrong and what I learned along the way.`}
         pickLabel="Choose a milestone"
         milestones={RING_MILESTONES}
         link={{ href: '/about', label: 'Read the full story →' }}
+        quote={{ text: FOUNDER_QUOTE, by: 'Engjell Rraklli' }}
       />
 
       {/* Why I build: the statement laid over the lower left of a conference photo. */}
@@ -292,7 +288,7 @@ export default async function Home() {
           <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(220px,24vw,360px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
             <div>
               <Rule />
-              <p className="eyebrow">Why Albania</p>
+              <p className="eyebrow">Why I build</p>
             </div>
             <h2 id="why-title" data-m="lines" className="text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
               A career shouldn’t mean leaving home.
@@ -302,15 +298,14 @@ export default async function Home() {
               same freedom: to build world-class careers without having to leave. Building companies and backing founders is my
               way of making that possible.
             </p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3">
-              <Arrow href="/building-in-albania">Building in Albania →</Arrow>
-              <Arrow href="/invest">My investment approach →</Arrow>
+            <div>
+              <Arrow href="/building-in-albania">Explore Building in Albania →</Arrow>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Notes: the question on the left (5), three essays to start with on the right (7), set large. */}
+      {/* Notes: the heading on the left (5), the featured essays on the right (7), set large. */}
       <section id="notes" className="sec-paper" aria-labelledby="notes-title">
         <div className="wrap grid gap-x-6 gap-y-12 py-major lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
@@ -318,19 +313,20 @@ export default async function Home() {
               <Rule />
               <p className="eyebrow">Notes</p>
               <h2 id="notes-title" data-m="lines" className="mt-5 text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
-                The things I learned the hard way.
+                Notes on building what lasts.
               </h2>
             </div>
             <p className="max-w-[440px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-              Firsthand lessons on building service businesses and leading teams. What worked, what didn’t and what I’d do
-              differently.
+              Lessons from building companies, leading people and creating opportunities from Albania.
             </p>
-            <Arrow href="/journal">All notes →</Arrow>
+            <div>
+              <Arrow href="/journal">Read all notes →</Arrow>
+            </div>
           </div>
           <div className="min-w-0 lg:col-span-7">
-            <p className="eyebrow eyebrow-muted pb-4">Start here</p>
+            <p className="eyebrow eyebrow-muted pb-4">Featured</p>
             <ul className="border-b border-stone">
-              {START_HERE.map((e) => (
+              {FEATURED_NOTES.map((e) => (
                 <li key={e.slug} className="border-t border-stone first:border-ink">
                   <Link href={`/journal/${e.slug}`} className="group flex items-start justify-between gap-6 py-7">
                     <span className="flex min-w-0 flex-col gap-2">
@@ -367,35 +363,65 @@ export default async function Home() {
           <div className="relative z-10 -mt-10 mx-4 flex flex-col gap-6 rounded-card bg-sand p-[clamp(28px,3.4vw,52px)] sm:mx-8 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0">
             <div>
               <Rule />
-              <p className="eyebrow">The podcast</p>
+              <p className="eyebrow">Podcast</p>
             </div>
             <h2 id="podcast-title" data-m="lines" className="text-[clamp(40px,4.4vw,68px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
-              Scaling the Unscalable.
+              Scaling the Unscalable
             </h2>
-            <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-              Conversations with European service-company founders and CTOs about the real mechanics of growth: productization,
-              AI, automation and teams that don’t depend on one person.
+            <p className="text-[clamp(20px,1.7vw,24px)] font-medium leading-[1.3] tracking-[-0.01em] text-forest">
+              Services don’t scale. Or so we’ve been told.
             </p>
-            {episode && featured && (
-              <p className="text-[16px] text-ink">
-                Latest:{' '}
-                <a
-                  href={`https://www.youtube.com/watch?v=${featured.videoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 hover:text-forest"
-                >
-                  {episode.title}
-                  {episode.guest ? `, with ${episode.guest}` : ''} ↗
-                </a>
+            <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+              Conversations with founders and CTOs who are changing how service businesses grow — what they productize, what they
+              automate, how their teams evolve and what it costs to make the change.
+            </p>
+            <div className="flex flex-col gap-2 border-t border-stone pt-5">
+              <p className="text-[13px] text-warm-muted">Featured conversation</p>
+              <p className="text-[17px] font-medium leading-[1.35] text-ink">
+                {FEATURED_EPISODE.title} · with {FEATURED_EPISODE.guest}
               </p>
-            )}
-            <Arrow href="/podcast">All episodes →</Arrow>
+              <a
+                href={FEATURED_EPISODE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-rule self-start text-[15px]"
+              >
+                Watch episode ↗
+              </a>
+            </div>
+            <div>
+              <Arrow href="/podcast">Explore the podcast →</Arrow>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Work with me: the question and the resources (5) beside four big lines (7). */}
+      {/* For founders: the guide and the playbook, one short spread. */}
+      <section id="resources" className="sec-paper" aria-labelledby="resources-title">
+        <div className="wrap pb-major">
+          <div className="grid gap-x-6 gap-y-8 rounded-card bg-sand p-[clamp(28px,4vw,64px)] lg:grid-cols-12">
+            <div className="flex min-w-0 flex-col lg:col-span-6">
+              <Rule />
+              <p className="eyebrow">For founders</p>
+              <h2 id="resources-title" data-m="lines" className="mt-5 text-[clamp(36px,4vw,60px)] font-semibold leading-[1] tracking-[-0.03em] text-ink">
+                Practical help for building a business.
+              </h2>
+            </div>
+            <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:self-end">
+              <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
+                I’m writing a guide to building a profitable company in Albania, and a free playbook for founders who want to make
+                their services easier to scale.
+              </p>
+              <div className="flex flex-wrap gap-x-8 gap-y-3">
+                <Arrow href="/building-in-albania">Read the guide →</Arrow>
+                <Arrow href="/playbook">Get the playbook →</Arrow>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Work with me: the heading (5) beside four big lines (7). */}
       <section id="work" className="sec-paper" aria-labelledby="work-title">
         <div className="wrap grid gap-x-6 gap-y-14 border-t border-ink pb-major pt-std lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-8 lg:col-span-5">
@@ -403,29 +429,15 @@ export default async function Home() {
               <Rule />
               <p className="eyebrow">Work with me</p>
               <h2 id="work-title" data-m="lines" className="mt-5 text-[clamp(52px,6.4vw,104px)] font-semibold leading-[0.94] tracking-[-0.04em] text-ink">
-                What are you building?
+                Four ways to work together.
               </h2>
             </div>
             <p className="max-w-[420px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-              There are four ways I can help, depending on what you’re building. If none of them fits, write to me directly.
+              Something else?{' '}
+              <Link href="/work#contact" className="underline underline-offset-4 hover:text-forest">
+                Tell me what you’re working on.
+              </Link>
             </p>
-            <a href="mailto:info@engjellrraklli.com" className="link-rule self-start">
-              info@engjellrraklli.com ↗
-            </a>
-            <div className="mt-4 flex max-w-[440px] flex-col rounded-card bg-sand px-6 pb-2 pt-6">
-              <p className="eyebrow eyebrow-muted pb-3">Resources for founders</p>
-              {RESOURCES.map((r) => (
-                <Link key={r.href} href={r.href} className="group flex items-start justify-between gap-4 border-t border-stone py-4">
-                  <span className="flex flex-col gap-0.5">
-                    <span className="text-[17px] font-medium leading-[1.3] text-ink transition-colors group-hover:text-forest">{r.title}</span>
-                    <span className="text-[14px] text-warm-muted">{r.line}</span>
-                  </span>
-                  <span aria-hidden="true" className="text-[18px] text-ink transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link>
-              ))}
-            </div>
           </div>
           <nav aria-label="Ways to work with me" className="min-w-0 lg:col-span-7">
             <ol className="border-b border-ink">
@@ -434,9 +446,7 @@ export default async function Home() {
                   <Link href={o.href} className="way-row flex items-center gap-5 py-7 pl-1 pr-2">
                     <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                       <span className="text-[clamp(26px,2.9vw,42px)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">{o.title}</span>
-                      <span className="way-line text-[15px] text-warm-muted">
-                        {o.who} · {o.line}
-                      </span>
+                      <span className="way-line text-[15px] text-warm-muted">{o.line}</span>
                     </span>
                     <span aria-hidden="true" className="way-arrow text-[30px] text-ink">
                       →

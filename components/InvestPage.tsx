@@ -59,12 +59,8 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
             <Rule />
             <p className="eyebrow">{c.heroLabel}</p>
             <h1 id="invest-title">{c.heroTitle}</h1>
-            <p className="iv-lead">{c.heroLede[0]}</p>
-            {c.heroLede.slice(1, 2).map((p, i) => (
-              <p key={i} className="iv-body">
-                {p}
-              </p>
-            ))}
+            <p className="iv-lead">{c.heroSub}</p>
+            <p className="iv-body">{c.heroLede[0]}</p>
             <div className="iv-actions">
               <a href="#apply" className="btn btn-primary">
                 {c.applyCta} <span aria-hidden="true">↓</span>
@@ -79,7 +75,7 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
             <p className="num iv-year" aria-hidden="true">
               2027
             </p>
-            {c.heroLede.slice(2).map((p, i) => (
+            {c.heroLede.slice(1).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
           </aside>

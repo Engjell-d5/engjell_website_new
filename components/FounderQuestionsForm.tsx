@@ -169,7 +169,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
           // Nothing to clean up.
         }
       } else {
-        setError(data.error || c.errorGeneric);
+        setError(c.errorGeneric);
       }
     } catch {
       setError(c.errorGeneric);

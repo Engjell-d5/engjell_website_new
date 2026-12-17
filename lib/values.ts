@@ -21,14 +21,14 @@ export type PersonalValue = {
   description: string;
 };
 
-// Edition 05 of the layout and copy master (16 Dec 2026), as written: four
-// principles with one-word names.
+// The final copy master, Edition 06 (17 Dec 2026), as written. Justice is
+// the internal value; in public English it is Fairness (Brand Book 06).
 export const VALUES: readonly PersonalValue[] = [
   {
-    name: 'Justice',
+    name: 'Fairness',
     icon: 'ShieldCheck',
     description:
-      'Do what’s right, even when it costs you. I don’t want success to come at the expense of the way I treat people.',
+      'Do what’s right, even when it costs you. Success should never come at the expense of how we treat people.',
   },
   {
     name: 'Independence',

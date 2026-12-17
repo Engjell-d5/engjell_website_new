@@ -75,7 +75,7 @@
 .co-clients-intro p:not(.eyebrow) { font-size: 15px; margin-top: 14px; color: var(--ink-2); }
 .co-clients-list { grid-column: 5 / 13; min-width: 0; }
 .co-clients-bottom { grid-column: 5 / 13; font-size: 15px; color: var(--muted); margin-top: 4px; }
-.co-clients-bottom a { text-decoration: underline; text-underline-offset: 3px; color: var(--forest); }
+.co-clients-bottom p a { text-decoration: underline; text-underline-offset: 3px; color: var(--forest); }
 
 /* ── divisionAI band ─────────────────────────────────────────────────── */
 .co-ai { background: var(--sand); padding: 70px 0 86px; scroll-margin-top: 80px; }
@@ -234,3 +234,8 @@
   .co-ai-quote blockquote { font-size: 31px; }
   .co-track { padding: 19px; }
 }
+
+/* Copy master Edition 06: the divisionAI process spans wider, in-house as prose. */
+.co-ai-story .co-ai-process { grid-column: 1 / 8; }
+.co-inhouse-body { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.co-clients-bottom p { margin: 0; }

@@ -15,7 +15,7 @@ export type ArchiveEpisode = {
 };
 
 const GROUPS: { key: ArchiveEpisode['group'] | 'all'; label: string }[] = [
-  { key: 'all', label: 'All episodes' },
+  { key: 'all', label: 'All conversations' },
   { key: 'scaling', label: 'Scaling the Unscalable' },
   { key: 'unfiltered', label: 'Unfiltered Entrepreneurship' },
   { key: 'other', label: 'Other conversations' },

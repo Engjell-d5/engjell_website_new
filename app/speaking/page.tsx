@@ -6,7 +6,7 @@ import CopyButton from '@/components/site/CopyButton';
 import { Rule, Trail } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
-import { yearsOfBuilding } from '@/lib/site';
+import { yearsInBusinessWord } from '@/lib/site';
 import {
   TALKS,
   SPEAKING_CREDITS,
@@ -61,7 +61,7 @@ const speakingPageData = {
 };
 
 export const metadata: Metadata = createMetadata({
-  title: 'Speaking and Podcast Appearances',
+  title: 'Speaking and Podcast Appearances | Engjell Rraklli',
   description:
     'Talks on building a service business that lasts, growing without outside money, and building a tech company outside Silicon Valley. Booking, topics and bios.',
   path: '/speaking',
@@ -109,10 +109,11 @@ export default function Speaking() {
           <div className="sp-hero-copy">
             <Trail items={[{ name: 'Work with me', url: '/work#speaking' }, { name: 'Speaking' }]} />
             <Rule />
-            <h1 id="speaking-title">I talk about what we did, and what it&nbsp;cost.</h1>
+            <p className="eyebrow">Speaking</p>
+            <h1 id="speaking-title">I talk about what we did and what it&nbsp;cost.</h1>
             <p className="sp-hero-lead">
-              I’ve spent {yearsOfBuilding()} years building a company in Albania. There are enough people predicting what
-              will happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
+              I’ve spent {yearsInBusinessWord().toLowerCase()} years building a tech company in Albania. There are enough people
+              predicting what will happen. I’d rather tell you what happened at division5, what it cost us and what went wrong.
             </p>
             <p className="sp-hero-body">
               division5 became profitable within two years, has employed more than 500 people and has worked with more than
@@ -131,17 +132,16 @@ export default function Speaking() {
           <figure className="sp-hero-photo">
             <div className="sp-photo" data-m="photo">
               <Image
-                src="/photos/stage-adc-crowd.jpg"
-                alt="Engjell Rraklli speaking on stage, with the audience in front"
-                width={1600}
-                height={2000}
+                src="/photos/stage-kosict-slide.jpg"
+                alt="Engjell Rraklli on stage beside his speaker slide"
+                width={2000}
+                height={1500}
                 quality={85}
                 priority
                 sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
-                style={{ objectPosition: '50% 35%' }}
+                style={{ objectPosition: '36% 50%' }}
               />
             </div>
-            <figcaption className="sp-caption">On stage at the Albanian Developers Conference.</figcaption>
           </figure>
           {stages && (
             <div className="sp-hero-note">
@@ -253,8 +253,9 @@ export default function Speaking() {
             </figure>
             <div className="sp-proof-copy">
               <p className="eyebrow">Proof you can check</p>
-              <span className="num sp-proof-num">{HOSTED_EPISODES}</span>
-              <h2 id="proof-title">Recorded long-form conversations.</h2>
+              <h2 id="proof-title">
+                <span className="num sp-proof-num">{HOSTED_EPISODES}</span> Recorded long-form conversations.
+              </h2>
               <p>
                 I host <Link href="/podcast">Scaling the Unscalable</Link>. If you want to see how I do with an hour and no
                 script before you book me, watch an episode or two.
@@ -312,8 +313,8 @@ export default function Speaking() {
               <h2 id="bios-title">Bios, ready to paste.</h2>
             </div>
             <p className="sp-summary">
-              I host a show myself, so I know what makes an episode easy to edit. I come prepared, I don’t pitch, and I’m
-              happy to return the favour and have you on my show. Copy anything below, no need to ask.
+              I host a show myself, so I know what makes an episode easy to edit. I come prepared and focus on the conversation, not a
+              sales pitch. Copy anything below, no need to ask.
             </p>
           </div>
           <div className="sp-bio-cards">
@@ -337,11 +338,8 @@ export default function Speaking() {
         <div className="wrap sp-grid">
           <div className="sp-book-copy">
             <Rule />
-            <h2 id="book-title">Book me.</h2>
-            <p>
-              Tell me the audience, the date and the format, and I’ll tell you quickly whether I’m the right person for it.
-              If I’m not, I usually know who is.
-            </p>
+            <h2 id="book-title">Book me</h2>
+            <p>Tell me the audience, date and format, and I’ll let you know whether I’m the right fit.</p>
             <div className="sp-actions">
               <Link href="/work?topic=speaking#contact" className="btn btn-primary">
                 Ask about a date
@@ -367,7 +365,6 @@ export default function Speaking() {
                 style={{ objectPosition: '40% 40%' }}
               />
             </div>
-            <figcaption className="sp-caption">Between sessions at KosICT, Pristina.</figcaption>
           </figure>
         </div>
       </section>

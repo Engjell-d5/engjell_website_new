@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { FIRST_BATCH_DEADLINE, FIRST_BATCH_DEADLINE_SQ, INVEST_PATHS, type InvestLocale } from '@/lib/invest';
+import { yearsInBusinessWord, yearsInBusinessWordSq } from '@/lib/site';
 
 /**
  * Copy for the investment page, EN (/invest) and SQ (/sq/investim). The
@@ -34,6 +35,9 @@ export interface InvestCopy {
   crumbs: { name: string; url: string }[];
   heroLabel: string;
   heroTitle: ReactNode;
+  /** The short line under the H1 (Edition 06 master, 17 Dec 2026). */
+  heroSub: string;
+  /** [0] beside the H1; the rest under the big 2027. */
   heroLede: ReactNode[];
   applyCta: string;
   whatCta: string;
@@ -90,38 +94,30 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     heroLabel: 'Investing · Albania and Kosovo',
     // No angel pun (his call, 15 Dec 2026). The meta title keeps "Angel
     // Investing" because that is what founders search for.
-    heroTitle: 'Backing for founders in Albania and Kosovo.',
+    heroTitle: 'Backing founders in Albania and Kosovo.',
+    heroSub: 'Build here. Sell abroad.',
     heroLede: [
       <>
-        I invest in B2B companies built in {strong('Albania and Kosovo')}: productized digital services,
-        high-ticket B2B products, and services turned into software.
+        In 2027, division5 plans to back {strong('three B2B companies')} building from Albania and Kosovo for
+        international markets. Alongside capital, I bring experience, infrastructure, introductions and the lessons
+        I’ve learned from {yearsInBusinessWord().toLowerCase()} years of building businesses here.
       </>,
-      <>
-        I’m not a fund and there’s no committee. The money comes from me directly or through my companies,{' '}
-        <Link href="/ventures" className="text-link">
-          division5 and divisionAI
-        </Link>
-        , depending on what the business needs.
-      </>,
-      <>
-        In 2027 division5 plans to back {strong('three companies')}. Early-stage founders are welcome too. If the idea is
-        promising, apply even if you don’t tick every box below.
-      </>,
-      <>Applications for the {strong(`first batch close on ${FIRST_BATCH_DEADLINE}`)}.</>,
+      <>Early-stage founders are welcome to apply.</>,
+      <>{strong(`First application round closes on ${FIRST_BATCH_DEADLINE}.`)}</>,
     ],
-    applyCta: 'Apply for the first batch',
+    applyCta: 'Apply for the first round',
     whatCta: 'What I invest in',
     heroImageAlt: 'Engjell Rraklli listening during a conversation at KosICT in Prishtina',
     whatLabel: 'What I invest in',
-    whatTitle: 'Three kinds of business.',
+    whatTitle: 'Three kinds of business',
     categories: [
       {
         title: 'B2B productized digital services',
-        body: 'A service sold like a product: defined scope, defined price and a repeatable way to deliver it. If serving the second client takes much less work than serving the first, you’re moving in the right direction. If every project starts from a blank page, that’s where I’d start.',
+        body: 'A service sold like a product: defined scope, defined price and a repeatable way to deliver it. If serving the second client takes less work than serving the first, you’re moving in the right direction. If every project starts from a blank page, that’s where I’d start.',
       },
       {
         title: 'Services as software',
-        body: 'Work that used to be sold by the hour, now delivered mostly by software. AI handles work and people retain judgment. The customer pays for the result instead of a team, and serving additional customers becomes less resource-intensive. If you’re partway there, I’d like to hear from you.',
+        body: 'Work that used to be sold by the hour, now delivered mostly by software. Software and AI handle repeatable work, with people retaining judgment. The customer pays for the result instead of a team, and serving additional customers becomes less resource-intensive. If you’re partway there, I’d like to hear from you.',
       },
       {
         title: 'High-ticket B2B products',
@@ -153,29 +149,36 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     quote: 'I know how hard it is to build a company from Albania and find customers abroad. I’ve spent more than a decade doing it.',
     quoteBy: 'Engjell Rraklli',
     juryAlt: 'Engjell Rraklli seated with fellow jury members at Albanian Skills',
-    juryCaption: 'On the jury · Albanian Skills, 2024.',
+    juryCaption: 'On the jury, Albanian Skills, 2024.',
     whyLabel: 'Why I invest',
-    whyTitle: 'I want more companies to be built here.',
+    whyTitle: 'Backing founders who build for the long term.',
     whyBody: [
       <>
-        Today, I can offer other founders some of what I had to figure out along the way: experience, introductions,
-        infrastructure and capital. I want to back people who care about what they build, how they build it and the
-        people they build it with.
+        I know how much there is to figure out when you start a business. I want to work with founders who care
+        about what they build and how they build it: businesses that solve real problems, earn customers’ trust and
+        create opportunities for people here.
+      </>,
+      <>
+        I’m not a fund. I invest directly or through my companies,{' '}
+        <Link href="/ventures" className="text-link">
+          division5 and divisionAI
+        </Link>
+        , depending on what the business needs.
       </>,
     ],
     lookLabel: 'What I look for',
-    lookTitle: 'Five things that count in your favour.',
+    lookTitle: 'Five things that count in your favour',
     lookingFor: [
       'Revenue, however small, or a buyer who has said yes. Early stage is fine, as long as someone has shown they’ll pay',
       'Work you deliver the same way every time, or a clear plan to get there. Selling the same thing twice is worth more to me than one custom project',
-      'A founder who can say where the business is stuck',
+      'A founder who knows exactly what the business is stuck on',
       'A market beyond Albania and Kosovo. Customers already paying in Europe or the US count, and a realistic plan to reach them counts too',
       'A founder who treats people fairly, takes responsibility and is honest about what isn’t working',
     ],
     lookCta: 'That’s my business. Apply',
-    lookNote: `These are considerations, not automatic exclusions. The first batch closes ${FIRST_BATCH_DEADLINE}.`,
+    lookNote: `These are considerations, not automatic exclusions. The first round closes ${FIRST_BATCH_DEADLINE}.`,
     bringsLabel: 'What I bring besides money',
-    bringsTitle: 'Experience, people and a place to work.',
+    bringsTitle: 'Six things that come with the money',
     bringsIntro: (
       <>
         I founded{' '}
@@ -192,15 +195,15 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     brings: [
       {
         title: 'Office space and infrastructure',
-        body: 'A place for your team to work in our office, with the infrastructure you need from day one.',
+        body: 'Access to office space and infrastructure where it makes sense for your team.',
       },
       {
         title: 'Customers and the network around them',
-        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. Where it fits, I make the introduction myself.',
+        body: 'Introductions to the companies we already work with through division5 and divisionAI, and to the people around them. Where there is a genuine fit, I can make introductions to people who can help move things forward.',
       },
       {
         title: 'Marketing and sales',
-        body: 'Building a productized service is rarely the hard part. The hard part is getting in front of buyers again and again, without the founder closing every deal. I’ve spent more time on that than on anything else, and it’s where most companies here get stuck.',
+        body: 'Building a productized service is rarely the hard part. The hard part is getting in front of buyers again and again, without the founder closing every deal. It’s a challenge I’ve spent years working on, and one where I can help.',
       },
       {
         title: 'Mentoring on strategy and running the company',
@@ -208,12 +211,12 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Streamlining how you deliver',
-        body: 'Turning work you redo for every client into something that runs the same way every time. It makes a service business easier to run and to grow, and you need it before you can automate anything.',
+        body: 'Turning work you redo for every client into something that runs the same way every time. That’s what makes a service business worth owning, and you need it before you can automate anything.',
       },
       {
         title: 'Automating what’s left',
         // "A poor job faster" is his own line, from a Threads post.
-        body: 'Once delivery is consistent, you can automate it. That’s what divisionAI does: software designed around how you work, with AI built in from the start. The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.',
+        body: 'Once delivery is consistent, you can automate it. That’s what divisionAI does: bringing your data, tools and workflows together in a system you own, with AI built in. The order matters. If you did a poor job by hand, automation just lets you do a poor job faster.',
       },
     ],
     playbook: (
@@ -226,7 +229,7 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       </>
     ),
     notForLabel: 'Where I’m least useful',
-    notForTitle: 'Four cases where I can’t help much.',
+    notForTitle: 'Four cases where I can’t help much',
     notForIntro:
       'The call is open, so none of these rules you out. But I’d rather tell you now than after you’ve spent time on an application.',
     notFor: [
@@ -239,15 +242,13 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     applyTitle: 'Tell me about your business.',
     applyBody: [
       <>
-        {strong(`The first batch closes on ${FIRST_BATCH_DEADLINE}.`)} I’ll still read applications that come in
-        after that, and they’ll go into the next batch.
+        {strong(`The first application round closes on ${FIRST_BATCH_DEADLINE}.`)} Applications after that date will
+        be considered for the next round.
       </>,
-      <>
-        I read applications myself. I’ll let you know whether there’s a fit, rather than leave you waiting.
-      </>,
+      <>I read applications myself. I’ll be in touch if I see a fit.</>,
       <>
         Want to go deeper first? The{' '}
-        <Link href="/building-in-albania#questions" className="text-link">
+        <Link href="/founder-questions" className="text-link">
           23 founder questions
         </Link>{' '}
         are the ones I ask every founder before we work together. Answer them for yourself, and send them to me if
@@ -269,30 +270,21 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     // The old headline ("Engjëll, edhe si investitor.") leaned on the same
     // angel pun, which he ruled out on 15 Dec 2026.
     heroTitle: 'Mbështetje për themeluesit në Shqipëri dhe Kosovë.',
+    heroSub: 'Ndërto këtu. Shit jashtë.',
     heroLede: [
       <>
-        Investoj në biznese B2B të ndërtuara në {strong('Shqipëri ose Kosovë')}: shërbime digjitale të standardizuara që
-        shiten si produkte, produkte B2B me vlerë të lartë dhe shërbime të shndërruara në softuer.
+        Në vitin 2027, division5 synon të mbështesë {strong('tri kompani B2B')} që ndërtohen në Shqipëri dhe Kosovë
+        për tregjet ndërkombëtare. Përveç kapitalit, sjell përvojë, infrastrukturë, njohje dhe mësimet e marra gjatë{' '}
+        {yearsInBusinessWordSq().toLowerCase()} viteve të ndërtimit të bizneseve këtu.
       </>,
-      <>
-        Nuk jam fond dhe nuk ka komision që vendos. Investimi vjen drejtpërdrejt nga unë ose përmes kompanive të
-        mia,{' '}
-        <Link href="/ventures" className="text-link" hrefLang="en">
-          division5 dhe divisionAI
-        </Link>
-        , dhe cila prej tyre varet nga ajo që i duhet vërtet biznesit.
-      </>,
-      <>
-        Në vitin 2027, division5 synon të mbështesë {strong('tri sipërmarrje')}. Edhe themeluesit në fillimet e tyre
-        janë të mirëpritur të aplikojnë, pavarësisht nëse i plotësojnë të gjitha kriteret më poshtë.
-      </>,
-      <>Aplikimet për {strong(`raundin e parë mbyllen më ${FIRST_BATCH_DEADLINE_SQ}`)}.</>,
+      <>Edhe themeluesit në fillimet e tyre janë të mirëpritur të aplikojnë.</>,
+      <>{strong(`Raundi i parë i aplikimeve mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`)}</>,
     ],
     applyCta: 'Apliko për raundin e parë',
     whatCta: 'Ku investoj',
     heroImageAlt: 'Engjëll Rraklli duke dëgjuar gjatë një bisede në KosICT, Prishtinë',
     whatLabel: 'Ku investoj',
-    whatTitle: 'Tri lloje biznesesh.',
+    whatTitle: 'Tri lloje biznesesh',
     categories: [
       {
         title: 'Shërbime digjitale B2B të standardizuara',
@@ -332,29 +324,36 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     quote: 'E di sa e vështirë është të ndërtosh një kompani nga Shqipëria dhe të gjesh klientë jashtë saj. E kam bërë për më shumë se një dekadë.',
     quoteBy: 'Engjëll Rraklli',
     juryAlt: 'Engjëll Rraklli në jurinë e Albanian Skills, me anëtarët e tjerë të jurisë',
-    juryCaption: 'Në juri · Albanian Skills, 2024.',
+    juryCaption: 'Në juri, Albanian Skills, 2024.',
     whyLabel: 'Pse investoj',
-    whyTitle: 'Dua që këtu të ndërtohen më shumë kompani.',
+    whyTitle: 'Mbështes themeluesit që ndërtojnë për të ardhmen.',
     whyBody: [
       <>
-        Sot mund t’u ofroj themeluesve të tjerë një pjesë të asaj që më është dashur ta zbuloj vetë gjatë rrugës:
-        përvojë, njohje, infrastrukturë dhe kapital. Dua të mbështes njerëz që kujdesen për atë që ndërtojnë, për
-        mënyrën si e ndërtojnë dhe për njerëzit me të cilët e ndërtojnë.
+        E di sa shumë gjëra duhet të mësosh kur nis një biznes. Sot mund t’u ofroj themeluesve të tjerë përvojë,
+        njohje, infrastrukturë dhe kapital. Dua të punoj me njerëz që kujdesen për atë që ndërtojnë dhe mënyrën se si
+        e ndërtojnë: biznese që zgjidhin probleme reale, fitojnë besimin e klientëve dhe krijojnë mundësi këtu.
+      </>,
+      <>
+        Nuk jam fond. Investoj drejtpërdrejt ose përmes kompanive të mia,{' '}
+        <Link href="/ventures" className="text-link" hrefLang="en">
+          division5 dhe divisionAI
+        </Link>
+        , në varësi të asaj që i duhet biznesit.
       </>,
     ],
     lookLabel: 'Çfarë kërkoj',
-    lookTitle: 'Pesë gjëra që vlerësoj.',
+    lookTitle: 'Pesë gjëra që vlerësoj',
     lookingFor: [
       'Të ardhura, sado të vogla, ose një blerës që ka thënë po. Faza e hershme është në rregull; ajo që vlen është prova se dikush do të paguajë, jo hamendja se mund të paguajë',
       'Një shërbim që ofrohet njësoj çdo herë, ose një plan i qartë për ta arritur këtë. E njëjta gjë e shitur dy herë është gjithmonë më mirë se një projekt me porosi i shitur një herë',
-      'Një themelues që e di ku ka ngecur biznesi',
+      'Një themelues që e thotë ku ka ngecur biznesi pa pasur nevojë ta përgatisë përgjigjen',
       'Një treg përtej Shqipërisë dhe Kosovës. Klientët që paguajnë në Evropë ose SHBA janë avantazh, por vlen edhe një plan i besueshëm për t’i arritur',
       'Një themelues që sillet me drejtësi, merr përgjegjësi dhe flet hapur për atë që nuk funksionon',
     ],
     lookCta: 'Ky është biznesi im. Apliko',
     lookNote: `Këto janë kritere orientuese, jo kushte përjashtuese. Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`,
     bringsLabel: 'Çfarë sjell përveç parave',
-    bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë.',
+    bringsTitle: 'Bashkë me investimin vjen një dekadë përvojë',
     bringsIntro: (
       <>
         E themelova{' '}
@@ -369,11 +368,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     brings: [
       {
         title: 'Zyrë dhe infrastrukturë',
-        body: 'Një vend pune në zyrën tonë, me infrastrukturën që i duhet ekipit që nga dita e parë.',
+        body: 'Mundësi për hapësirë pune dhe infrastrukturë, sipas nevojave të ekipit.',
       },
       {
         title: 'Klientë dhe rrjeti përreth tyre',
-        body: 'Prezantime me kompanitë me të cilat punojmë tashmë përmes division5 dhe divisionAI, dhe me njerëzit përreth tyre. Kur ka kuptim, prezantimin e bëj vetë.',
+        body: 'Njohje me kompanitë me të cilat punojmë tashmë përmes division5 dhe divisionAI, dhe me njerëzit përreth tyre. Kur ka përshtatje reale, mund t’ju lidh me njerëz që mund t’ju ndihmojnë të ecni përpara.',
       },
       {
         title: 'Marketing dhe shitje',
@@ -385,11 +384,11 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
       },
       {
         title: 'Një mënyrë e qartë për ta ofruar punën',
-        body: 'Ta ktheni punën që e rishpikni për çdo klient në diçka që ecën njësoj çdo herë. Kjo e bën një biznes shërbimesh më të lehtë për ta drejtuar dhe rritur, dhe është parakusht për gjithçka më poshtë.',
+        body: 'Ta ktheni punën që e rishpikni për çdo klient në diçka që ecën njësoj çdo herë. Kjo e bën një biznes shërbimesh të vlefshëm për ta zotëruar, jo vetëm për të punuar në të, dhe është parakusht për gjithçka më poshtë.',
       },
       {
         title: 'Automatizimi i asaj që mbetet',
-        body: 'Kur ofrimi i punës bëhet i qëndrueshëm, mund të automatizohet, dhe këtë bën divisionAI: softuer i ndërtuar rreth proceseve të biznesit, me AI brenda tij. Pikërisht në këtë rend, sepse automatizimi i një procesi që askush nuk e ka rregulluar më parë thjesht e bën rrëmujën të ecë më shpejt.',
+        body: 'Kur ofrimi i punës bëhet i qëndrueshëm, mund të automatizohet, dhe këtë bën divisionAI: bashkon të dhënat, mjetet dhe proceset e punës në një sistem që i përket kompanisë, me AI të integruar. Pikërisht në këtë rend, sepse automatizimi i një procesi që askush nuk e ka rregulluar më parë thjesht e bën rrëmujën të ecë më shpejt.',
       },
     ],
     playbook: (
@@ -415,12 +414,10 @@ export const INVEST_COPY: Record<InvestLocale, InvestCopy> = {
     applyTitle: 'Na tregoni për biznesin tuaj.',
     applyBody: [
       <>
-        {strong(`Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`)} Aplikimet që vijnë pas kësaj date lexohen
-        gjithsesi dhe kalojnë në raundin e radhës.
+        {strong(`Raundi i parë mbyllet më ${FIRST_BATCH_DEADLINE_SQ}.`)} Aplikimet pas kësaj date do të shqyrtohen
+        për raundin e radhës.
       </>,
-      <>
-        I lexoj vetë aplikimet dhe do t’ju njoftoj nëse ka përshtatje, në vend që t’ju lë në pritje.
-      </>,
+      <>I lexoj vetë aplikimet dhe do t’ju kontaktoj nëse shoh se mund të punojmë së bashku.</>,
       <>
         Doni të shkoni më thellë fillimisht?{' '}
         <Link href="/sq/pyetje-per-themeluesit" className="text-link">

@@ -83,7 +83,7 @@ export default function Header() {
     <>
       <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
         <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
-          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli (home)" data-er-mark>
+          <Link href="/" className="flex min-h-[48px] items-center text-ink" aria-label="Engjell Rraklli — Home" data-er-mark>
             {/* The ER alone; the name lives in the page titles and footer copy. */}
             <Monogram height={32} tone="forest" />
           </Link>
@@ -115,7 +115,7 @@ export default function Header() {
             type="button"
             className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center text-ink transition-colors hover:text-forest lg:hidden"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={sq ? (open ? 'Mbyll menunë' : 'Hap menunë') : open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
           >

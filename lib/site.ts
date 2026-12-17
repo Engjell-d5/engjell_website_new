@@ -21,6 +21,20 @@ export function yearsInBusiness(now: Date = new Date()): number {
   return now.getMonth() < 4 ? years - 1 : years; // May is month 4
 }
 
+/** yearsInBusiness() as a word, for prose ("Eleven years later"). */
+export function yearsInBusinessWord(now: Date = new Date()): string {
+  const n = yearsInBusiness(now);
+  const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
+  return words[n] ?? String(n);
+}
+
+/** The same in Albanian ("Njëmbëdhjetë vjet më vonë"). */
+export function yearsInBusinessWordSq(now: Date = new Date()): string {
+  const n = yearsInBusiness(now);
+  const words: Record<number, string> = { 10: 'Dhjetë', 11: 'Njëmbëdhjetë', 12: 'Dymbëdhjetë', 13: 'Trembëdhjetë', 14: 'Katërmbëdhjetë', 15: 'Pesëmbëdhjetë', 16: 'Gjashtëmbëdhjetë', 17: 'Shtatëmbëdhjetë', 18: 'Tetëmbëdhjetë', 19: 'Nëntëmbëdhjetë', 20: 'Njëzet' };
+  return words[n] ?? String(n);
+}
+
 export function yearsOfHiring(): number {
   return new Date().getFullYear() - HIRING_SINCE_YEAR;
 }

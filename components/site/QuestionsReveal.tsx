@@ -6,7 +6,7 @@ import FounderQuestionsForm from '@/components/FounderQuestionsForm';
 /**
  * "Answer the questions" on /building-in-albania: the full founder questions
  * form, collapsed until asked for. Opens by itself when the address ends in
- * #questions (where /founder-questions now redirects).
+ * #questions.
  */
 export default function QuestionsReveal() {
   const [open, setOpen] = useState(false);

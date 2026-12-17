@@ -38,7 +38,7 @@ export function createMetadata({
   // name, avoids "About Engjell Rraklli | ... | Engjell Rraklli". Keep page
   // titles short: Google truncates around 60 characters.
   const pageTitle = title
-    ? title.includes(siteName)
+    ? title.includes('Rraklli') // either spelling: Engjell or Engjëll
       ? title
       : `${title} | ${siteName}`
     : defaultTitle;

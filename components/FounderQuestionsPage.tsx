@@ -40,12 +40,7 @@ export default function FounderQuestionsPage({ locale }: { locale: FqLocale }) {
 
       <PageHero
         label={c.label}
-        title={
-          <>
-            {c.titleBefore}
-            <span className="text-[var(--primary-mint)]">{c.titleMint}</span>
-          </>
-        }
+        title={`${c.titleBefore}${c.titleMint}`}
         lede={
           <>
             {c.lede.map((p, i) => (

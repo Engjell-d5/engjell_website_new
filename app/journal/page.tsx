@@ -7,16 +7,15 @@ import NotesArchive, { ThemeJump, type ArchiveItem } from '@/components/site/Not
 import { Rule } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
-import { getBlogs, getVideos } from '@/lib/data';
-import { splitEpisodeTitle } from '@/lib/format';
+import { getBlogs } from '@/lib/data';
 import { readingTimeMinutes } from '@/lib/reading-time';
-import { START_HERE_SLUG } from '@/lib/site';
+import { START_HERE_SLUG, yearsInBusinessWord } from '@/lib/site';
 import { ESSAY_THEME, FURTHER_READING, NOTE_THEMES } from '@/lib/notes-themes';
 import './notes.css';
 
 /*
- * Notes on building what lasts. Layout from the Notes Open Spread draft
- * (16 Dec 2026): masthead, "Start here" beside one longer essay, four reading
+ * Notes on building what lasts. Copy from the final copy master Edition 06
+ * (17 Dec 2026); layout from the Notes Open Spread draft (16 Dec 2026): masthead, "Start here" beside one longer essay, four reading
  * themes, then every essay in one list with theme filters and a title search.
  * All essays are on this one page now, so the old ?page= URLs redirect here.
  */
@@ -24,7 +23,7 @@ import './notes.css';
 const START_HERE = {
   slug: START_HERE_SLUG ?? 'service-vs-product',
   title: 'Service vs Product',
-  text: 'I spent years trying to pivot away from services, because I thought they couldn’t scale. Eventually, I realized I was the constraint.',
+  text: 'I spent years trying to pivot away from services, for three reasons I now know were wrong. Every business scales. Most founders just can’t scale theirs yet.',
 };
 
 // Rendered per request. ISR (revalidate) is wedged in the deployed
@@ -36,7 +35,7 @@ export const dynamic = 'force-dynamic';
 // Old paginated URLs (/journal?page=2 and on) redirect here in middleware.ts.
 export async function generateMetadata(): Promise<Metadata> {
   return createMetadata({
-    title: 'Notes',
+    title: 'Notes | Engjell Rraklli',
     description:
       'Notes by Engjell Rraklli on building lasting service businesses, leading people, applying AI to real work and creating opportunities from Albania.',
     path: '/journal',
@@ -56,16 +55,12 @@ async function loadBlogsSafe() {
   }
 }
 
-async function loadVideosSafe() {
-  if (!process.env.DATABASE_URL) return [];
-  return getVideos().catch(() => []);
-}
 
 const dateLabel = (iso: string | null | undefined) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 
 export default async function Journal() {
-  const [all, videos] = await Promise.all([loadBlogsSafe(), loadVideosSafe()]);
+  const all = await loadBlogsSafe();
   const blogs = all
     .filter((b) => b.published)
     .sort((a, b) => {
@@ -96,11 +91,6 @@ export default async function Journal() {
   const startHere = blogs.find((b) => b.slug === START_HERE.slug);
   const further = bySlug.get(FURTHER_READING.slug);
 
-  // The newest episode by date, whatever is featured.
-  const latest = [...videos].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  )[0];
-  const episode = latest ? splitEpisodeTitle(latest.title) : null;
 
   const collectionData = {
     name: 'Engjell Rraklli: Notes on building what lasts',
@@ -133,8 +123,10 @@ export default async function Journal() {
             <h1 id="page-title">Notes on building what lasts.</h1>
           </div>
           <div className="nt-note">
-            <p>Essays on building businesses, leading people and building from Albania.</p>
-            <p>I write about what makes a company durable: the work, the people, the systems, and the things I got wrong along the way.</p>
+            <p>
+              Lessons from building companies, leading people and creating opportunities from Albania. I write about what worked, what
+              didn’t and what I would do differently.
+            </p>
           </div>
         </div>
       </section>
@@ -158,14 +150,13 @@ export default async function Journal() {
             </div>
           </article>
           <article className="nt-secondary">
-            <p className="eyebrow nt-muted">Further reading</p>
             {further && <p className="nt-meta">{meta(FURTHER_READING.slug)}</p>}
-            <h2>
+            <h3 className="nt-secondary-title">
               <Link href={`/journal/${FURTHER_READING.slug}`}>{FURTHER_READING.title}</Link>
-            </h2>
+            </h3>
             <p>{FURTHER_READING.text}</p>
             <Link href={`/journal/${FURTHER_READING.slug}`} className="nt-arrow">
-              Read the long-form essay <span aria-hidden="true">→</span>
+              Read the essay <span aria-hidden="true">→</span>
             </Link>
           </article>
           <nav className="nt-feature-nav" aria-label="On this page">
@@ -189,7 +180,6 @@ export default async function Journal() {
                 What I write about.
               </h2>
             </div>
-            <p className="nt-summary">Start with a question you’re working through. Each collection leads to essays from my own experience.</p>
           </div>
           <div className="nt-grid nt-theme-grid">
             {NOTE_THEMES.map((t) => {
@@ -235,45 +225,36 @@ export default async function Journal() {
                 Everything I’ve written.
               </h2>
             </div>
-            <p className="nt-archive-desc">The complete published collection, newest first. Find a subject or search by title.</p>
           </div>
           {items.length === 0 ? (
-            <p className="nt-archive-empty">New essays are on the way.</p>
+            <p className="nt-archive-empty">Essays couldn’t load. Try again.</p>
           ) : (
             <NotesArchive items={items} themes={NOTE_THEMES.map(({ key, label }) => ({ key, label }))} />
           )}
         </div>
       </section>
 
-      {/* The playbook, and the guide being written */}
+      {/* The guide being written */}
       <section className="nt-res" aria-labelledby="guide-title">
         <div className="wrap nt-grid">
-          <div className="nt-guide-visual">
-            <p className="eyebrow">Free playbook</p>
-            <p className="nt-guide-title">Productize and Scale.</p>
+          <div className="nt-guide-visual" aria-hidden="true">
+            <p className="eyebrow">The guide</p>
+            <p className="nt-guide-title">Building in Albania.</p>
             <p className="nt-guide-data">
-              <span>8 practical steps</span>
-              <span>11 pages</span>
+              <span>Six chapters</span>
+              <span>Being written</span>
             </p>
           </div>
           <div className="nt-guide-copy">
-            <p className="eyebrow nt-muted">Put the ideas into practice</p>
+            <p className="eyebrow nt-muted">The guide · Being written</p>
             <h2 id="guide-title" data-m="lines">
-              Build a service business that can grow beyond you.
+              How to build a profitable company in Albania.
             </h2>
             <p>
-              A practical workbook for founders. Work through the offer, customers, delivery, founder dependency and automation, then turn
-              the answers into a plan for the next 90 days.
+              Everything {yearsInBusinessWord().toLowerCase()} years of building division5 from Tirana taught me: what to sell first, who to
+              sell to, how to hire, and how to stay profitable. The outline is up. The chapters follow, one at a time.
             </p>
-            <Link href="/playbook" className="btn btn-primary">
-              Get the free playbook <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <div className="nt-guide-next">
-            <p className="eyebrow nt-muted">In progress</p>
-            <h3>How to build a profitable company in Albania.</h3>
-            <p>Lessons from eleven years of building division5 in Tirana: what to sell first, who to sell to, how to hire and how to stay profitable.</p>
-            <Link href="/building-in-albania" className="nt-arrow">
+            <Link href="/building-in-albania" className="btn btn-primary">
               See the outline <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -288,7 +269,7 @@ export default async function Journal() {
             <h2 id="subscribe-title" data-m="lines">
               New notes, when I have something worth sharing.
             </h2>
-            <p>No fixed schedule. Unsubscribe anytime.</p>
+            <p>I’ll share new essays when I have something worth saying. Unsubscribe anytime.</p>
           </div>
           <div className="nt-news-action">
             <SubscribeForm variant="inline" />
@@ -310,13 +291,10 @@ export default async function Journal() {
                 sizes="(max-width: 780px) 92vw, 46vw"
               />
             </div>
-            <figcaption>Scaling the Unscalable · In the studio.</figcaption>
           </figure>
           <div className="nt-pod-copy">
             <p className="eyebrow">Podcast · Scaling the Unscalable</p>
             <h2 id="podcast-title">Services don’t scale. Or so we’ve been told.</h2>
-            <p>Conversations with founders and CTOs examining how service businesses productize, change their teams and build systems that scale.</p>
-            {latest && episode && <p className="nt-latest">Latest episode: {episode.title}</p>}
             <Link href="/podcast" className="btn btn-primary">
               Explore the podcast <span aria-hidden="true">→</span>
             </Link>

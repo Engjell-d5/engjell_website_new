@@ -29,7 +29,7 @@ const COLUMNS_SQ: Column[] = [
       { href: '/journal', label: 'Shkrime' },
       { href: '/podcast', label: 'Podcast' },
       { href: '/work', label: 'Puno me mua' },
-      { href: '/press', label: 'Për mediat' },
+      { href: '/press', label: 'Materiale për media' },
     ],
   },
   { title: 'Rrjetet', links: ELSEWHERE },

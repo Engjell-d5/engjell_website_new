@@ -21,7 +21,7 @@ import './press.css';
 export const metadata: Metadata = createMetadata({
   title: 'Press kit',
   description:
-    'Press kit for Engjell Rraklli, Albanian entrepreneur and founder of division5 and divisionAI: biographies, high-resolution photography and the ER mark.',
+    'Press kit for Engjell Rraklli, Albanian entrepreneur, investor and founder of division5 and divisionAI: biographies, high-resolution photography and the ER mark.',
   path: '/press',
 });
 
@@ -271,10 +271,13 @@ export default function PressPage() {
             <a href="mailto:info@engjellrraklli.com" className="pr-email">
               info@engjellrraklli.com
             </a>
-            <p>I read every message myself.</p>
-            <Link href="/speaking#book">
-              Booking a talk? <span aria-hidden="true">→</span>
-            </Link>
+            <p>I read the messages myself.</p>
+            <p>
+              Booking a talk?{' '}
+              <Link href="/work?topic=speaking#contact">
+                Work with me <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </div>
         </div>
       </section>

@@ -17,7 +17,7 @@ import { deadlineFor, type InvestLocale } from '@/lib/invest';
  * top of the form or the footer.
  */
 const COPY = {
-  en: { lead: 'Angel investment, first batch. ', close: 'Applications close ', apply: 'Apply' },
+  en: { lead: 'Angel investment, first round. ', close: 'Applications close ', apply: 'Apply' },
   sq: { lead: 'Investim në fazë të hershme, raundi i parë. ', close: 'Aplikimet mbyllen më ', apply: 'Apliko' },
 } as const;
 

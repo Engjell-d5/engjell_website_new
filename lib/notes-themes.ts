@@ -1,5 +1,6 @@
 /**
- * The four themes on /journal (Notes Open Spread draft, 16 Dec 2026). Each
+ * The four themes on /journal (Notes Open Spread draft, 16 Dec 2026; copy
+ * master Edition 06, 17 Dec 2026). Each
  * has a short label for the filters, a one-line description and a few essays
  * picked by hand. ESSAY_THEME files every published essay under one theme so
  * the archive can be filtered; an essay missing from it is still listed
@@ -25,14 +26,15 @@ export const NOTE_THEMES: {
     label: 'Service business',
     line: 'What eleven years of selling services taught me about scaling them.',
     essays: [
-      { slug: 'service-vs-product', title: 'Service vs Product', line: 'Why I tried to pivot away from services, and why each reason was really about me.' },
-      { slug: 'your-service-is-your-brand', title: 'Your service is your brand', line: 'Your brand isn’t your logo, name or font. It’s what clients experience.' },
       {
         slug: 'provide-a-service-people-love-to-share',
         title: 'Provide a service people love to share',
         line: 'Four years of growth on referrals alone, without marketing or sales spend.',
       },
+      { slug: 'your-service-is-your-brand', title: 'Your service is your brand', line: 'Your brand isn’t your logo, name or font. It’s what clients experience.' },
       { slug: 'challenges-running-a-service-based-business', title: 'Challenges running a service-based business', line: 'Starting at 23 without a network or experience.' },
+      { slug: 'service-vs-product', title: 'Service vs Product', line: 'Why I tried to pivot away from services, and why each reason was really about me.' },
+      { slug: 'control-the-growth', title: 'Control the Growth', line: 'What happens when relying on referrals is no longer enough.' },
     ],
   },
   {
@@ -40,7 +42,7 @@ export const NOTE_THEMES: {
     slug: 'ai',
     title: 'AI & systems',
     label: 'AI & systems',
-    line: 'How AI changes the way we run a business.',
+    line: 'What changes when intelligence becomes part of the way a business works.',
     essays: [
       {
         slug: 'how-to-scale-a-service-business-in-the-ai-era',
@@ -67,12 +69,12 @@ export const NOTE_THEMES: {
     label: 'Leading people',
     line: 'Culture, kindness and staying steady while the company grows.',
     essays: [
-      { slug: 'culture-starts-at-the-top', title: 'Culture starts at the top', line: 'Past 15 people, I wrote our values down and got them wrong.' },
       {
         slug: 'kindness-as-the-ultimate-business-hack',
         title: 'Kindness as the ultimate business hack',
         line: 'Business gets called a shark tank. After eleven years, I disagree.',
       },
+      { slug: 'culture-starts-at-the-top', title: 'Culture starts at the top', line: 'Past 15 people, I wrote our values down and got them wrong.' },
       { slug: 'entrepreneurship-is-a-rollercoaster', title: 'Entrepreneurship is a rollercoaster', line: 'Be humble in the highs, and don’t despair in the lows.' },
     ],
   },
@@ -89,14 +91,14 @@ export const NOTE_THEMES: {
         line: 'We keep importing a culture built for unlimited venture capital. We don’t need it.',
       },
       {
+        slug: 'mirror-mirror-on-the-wall-who-is-the-most-successful-of-them-all',
+        title: 'Mirror mirror on the wall, who is the most successful of them all?',
+        line: 'Why impact beats vanity metrics, and what to ask instead of comparing.',
+      },
+      {
         slug: 'make-your-journey-purposeful',
         title: 'Make your journey purposeful',
         line: 'Careers that let young Albanians build their future at home are purpose enough.',
-      },
-      {
-        slug: 'mirror-mirror-on-the-wall-who-is-the-most-successful-of-them-all',
-        title: 'Mirror mirror on the wall',
-        line: 'Why impact beats vanity metrics, and what to ask instead of comparing.',
       },
     ],
   },
@@ -125,7 +127,7 @@ export const ESSAY_THEME: Record<string, ThemeKey> = {
 export const FURTHER_READING = {
   slug: 'how-to-scale-a-service-business-in-the-ai-era',
   title: 'How to Scale a Service Business in the AI Era',
-  text: 'What a decade of running division5 taught me about scaling, and how AI changes the constraints a founder faces.',
+  text: 'What a decade of running division5 taught me about scaling, and what AI changes.',
 };
 
 /** The event a theme card's "All ... essays" link sends to the archive. */

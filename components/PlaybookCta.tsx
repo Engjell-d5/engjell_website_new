@@ -64,11 +64,10 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
         return;
       }
 
-      const data = await res.json().catch(() => ({}));
-      setError(data.error || 'Something went wrong. Please try again.');
+      setError('The playbook couldn’t be sent. Please try again.');
       setState('error');
     } catch {
-      setError('Something went wrong. Please try again.');
+      setError('The playbook couldn’t be sent. Please try again.');
       setState('error');
     }
   };
@@ -76,7 +75,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
   if (state === 'done') {
     return (
       <div>
-        <p className="text-[var(--text)]">Here it is. A copy is also on its way to your inbox.</p>
+        <p className="text-[var(--text)]">Check your inbox for the playbook.</p>
         <a href={PLAYBOOK_PDF} download className={`btn mt-4 ${dark ? 'btn-forest' : 'btn-dark'}`}>
           <Download size={18} aria-hidden="true" />
           Download the PDF

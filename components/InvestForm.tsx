@@ -55,15 +55,15 @@ const MODELS: Option[] = [
 
 const REVENUE: Option[] = [
   { value: 'Pre-revenue', sq: 'Ende pa të ardhura' },
-  { value: 'Under €5k / month', sq: 'Nën 5k € / muaj' },
-  { value: '€5k – €20k / month', sq: '5k – 20k € / muaj' },
-  { value: '€20k – €50k / month', sq: '20k – 50k € / muaj' },
-  { value: 'Over €50k / month', sq: 'Mbi 50k € / muaj' },
+  { value: 'Under €5k', sq: 'Nën 5k €' },
+  { value: '€5k to under €20k', sq: '5k deri nën 20k €' },
+  { value: '€20k to €50k', sq: '20k deri 50k €' },
+  { value: 'Over €50k a month', sq: 'Mbi 50k € në muaj' },
 ];
 
 const COPY = {
   en: {
-    banner: ['First batch closes ', '. Later applications go into the next batch.'],
+    banner: ['First round closes ', '. Later applications go into the next round.'],
     name: 'Your name',
     email: 'Email',
     company: 'Company',
@@ -77,12 +77,12 @@ const COPY = {
     ask: 'What do you need from me? Be specific.',
     select: 'Select',
     send: 'Send application',
-    sending: 'Sending…',
-    sentTitle: 'Application received',
-    sentBody:
-      'I read every application myself. If it’s a fit, you’ll hear from me within a week. If it’s not, I’ll still tell you, so you’re not left waiting.',
-    failed: 'Failed to send application',
-    generic: 'Something went wrong on our side. Please try again, or email info@engjellrraklli.com directly.',
+    sending: 'Sending your application…',
+    // Shown only after /api/contact answers ok (Edition 06: success only on real confirmation).
+    sentTitle: 'Thank you for applying.',
+    sentBody: 'Your application has been received.',
+    failed: 'Your application couldn’t be sent. Please try again or email info@engjellrraklli.com.',
+    generic: 'Your application couldn’t be sent. Please try again or email info@engjellrraklli.com.',
   },
   sq: {
     banner: ['Raundi i parë mbyllet më ', '. Aplikimet e mëvonshme kalojnë në raundin e radhës.'],
@@ -99,12 +99,11 @@ const COPY = {
     ask: 'Çfarë ju duhet vërtet? Jini konkretë.',
     select: 'Zgjidhni',
     send: 'Dërgo aplikimin',
-    sending: 'Po dërgohet…',
-    sentTitle: 'Aplikimi u mor',
-    sentBody:
-      'I lexoj vetë. Nëse përshtatet, do t’ju shkruaj brenda një jave, dhe nëse jo, do t’jua them gjithsesi, në vend që t’ju lë në pritje.',
-    failed: 'Aplikimi nuk u dërgua',
-    generic: 'Diçka shkoi keq nga ana jonë. Provoni përsëri, ose shkruani direkt te info@engjellrraklli.com.',
+    sending: 'Aplikimi po dërgohet…',
+    sentTitle: 'Faleminderit.',
+    sentBody: 'Aplikimi juaj është marrë.',
+    failed: 'Aplikimi nuk u dërgua. Provoni përsëri ose shkruani në info@engjellrraklli.com.',
+    generic: 'Aplikimi nuk u dërgua. Provoni përsëri ose shkruani në info@engjellrraklli.com.',
   },
 } as const;
 
@@ -183,7 +182,7 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
       if (response.ok) setSent(true);
       // The API's own messages are English; on the Albanian page a plain
       // Albanian failure line reads better than a mixed-language one.
-      else setError(locale === 'sq' ? t.failed : data.error || t.failed);
+      else setError(t.failed);
     } catch {
       setError(t.generic);
     } finally {

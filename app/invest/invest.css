@@ -49,6 +49,7 @@
 .iv-jury .iv-photo { aspect-ratio: 1.2; }
 .iv-why-copy { grid-area: 3 / 1 / 4 / 7; padding-top: 13px; }
 .iv-why-copy p { font-size: 19px; line-height: 1.5; max-width: 46ch; color: var(--ink-2); }
+.iv-why-copy p + p { margin-top: 14px; }
 
 /* ── What I invest in: three ruled rows ──────────────────────────────── */
 .iv-what { padding: 78px 0 70px; }

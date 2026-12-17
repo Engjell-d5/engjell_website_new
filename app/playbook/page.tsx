@@ -48,7 +48,7 @@ const CONTENTS = [
   ['Where the work comes from', 'Referrals are great, but they can only take you so far.'],
   ['What only you can do', 'What stops when you’re not there, and which of three reasons explains it.'],
   ['One clean version of your numbers', 'Four rows. If any row has two different answers, the next step won’t work.'],
-  ['Only now, automate', 'Starting with automation before fixing the process can be an expensive mistake. Automate a mess and you get a mess, faster.'],
+  ['Only now, automate', 'Most companies start here, and it’s an expensive mistake. Automate a mess and you get a mess, faster.'],
   ['The next ninety days', 'One constraint, one process and one channel, each with an owner and a date.'],
 ];
 
@@ -67,8 +67,8 @@ export default function PlaybookPage() {
             <p className="eyebrow">Free playbook · 11 pages</p>
             <h1 id="playbook-title">Productize and Scale</h1>
             <p className="pb-hero-lead">
-              I founded division5 in Albania in May 2015, when I was 23. One of the biggest constraints I faced was how much of
-              the business existed only in my head. This playbook helps you get it out of yours and onto paper, so the business
+              I founded division5 in Albania in May 2015, when I was 23. Since then I’ve learned that whatever is holding a
+              company back is usually something that only exists in the founder’s head. This playbook helps you get it out of yours and onto paper, so the business
               has a foundation it can grow on.
             </p>
             <div className="pb-form">

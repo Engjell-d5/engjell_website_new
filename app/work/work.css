@@ -247,3 +247,12 @@
   .wk-contact-copy h2 { font-size: 43px; }
   .wk-form-panel { padding: 23px; }
 }
+
+/* Copy master Edition 06 additions. */
+.wk-area-line { font-size: 17px; line-height: 1.45; color: var(--ink); }
+.wk-round { margin: 22px 0 0; border-top: 1px solid var(--wk-line, #D9D6CF); }
+.wk-round > div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--wk-line, #D9D6CF); font-size: 15px; line-height: 1.4; }
+.wk-round dt { font-weight: 600; color: var(--forest); }
+.wk-round dd { margin: 0; color: var(--ink-2); }
+.wk-email-inline { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+.wk-step h3 { font-size: clamp(21px, 1.9vw, 27px); max-width: 22ch; }

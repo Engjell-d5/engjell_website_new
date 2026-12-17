@@ -33,15 +33,16 @@ export const TAGLINE = 'Entrepreneur. Investor. Founder of division5.';
 // Layout and copy master (16 Dec 2026): one line and three bios, shared by
 // the press kit, /speaking and /llms.txt. Paste the same words into the
 // profiles. No "no money" claim: the money he had ran out.
+// Final copy master Edition 06 (17 Dec 2026), as written: the one line and
+// the three bios shared by the press kit, /speaking and /llms.txt.
 export const ONE_LINE =
-  'Engjell Rraklli is an Albanian entrepreneur based in Tirana, founder of division5 and divisionAI, and host of Scaling the Unscalable. His companies help businesses find the people they need and build AI-powered systems.';
+  'Engjell Rraklli is an Albanian entrepreneur and investor based in Tirana, founder of division5 and divisionAI, and host of Scaling the Unscalable.';
 
 export const BIOS = {
-  short:
-    'Engjell Rraklli is an Albanian entrepreneur and founder of division5 and divisionAI. Based in Tirana, he builds businesses, backs founders and hosts Scaling the Unscalable.',
+  short: ONE_LINE,
   medium:
-    'Engjell Rraklli is an Albanian entrepreneur and founder of division5 and divisionAI. He started division5 in Tirana in 2015, aged 23, and built it into a profitable business that has served more than 100 clients. Today, division5 is a talent network across the Balkans, while divisionAI builds AI-powered business systems. He supports founders in Albania and Kosovo and hosts Scaling the Unscalable.',
-  long: 'Engjell Rraklli is an Albanian entrepreneur based in Tirana. He founded division5 in 2015 at the age of 23, originally as a game development studio, before turning it into a profitable software services company. Since then, division5 has employed more than 500 people and served more than 100 clients, and it is now a talent network of developers and specialists across the Balkans. In 2025 he founded divisionAI to build AI-powered business systems around how companies work. His companies help clients find the people they need and build systems that improve how they work. He focuses on sustainable service businesses and creating opportunities for people in Albania and the wider Balkans. He hosts Scaling the Unscalable and has spoken at BNA Tirana Conference, LEAPin Albania, the Albanian Developers Conference and KosICT.',
+    'Engjell Rraklli is an Albanian entrepreneur and investor based in Tirana and founder of division5 and divisionAI. He started division5 in 2015, aged 23. It became profitable within two years, has employed more than 500 people and served more than 100 clients. His companies connect businesses with talent across the Balkans and build AI-powered systems clients own. He hosts Scaling the Unscalable.',
+  long: 'Engjell Rraklli is an Albanian entrepreneur and investor based in Tirana. He founded division5 in 2015 at the age of 23, initially as a game development studio before building a profitable service business. Today, division5 connects businesses with developers, marketers and other specialists across the Balkans. In 2025, he founded divisionAI to bring companies’ data, tools and workflows together in systems they own, with AI built in. His guiding belief is Build what lasts. He wants to help more people in Albania build world-class careers without having to leave and plans to back founders building for international markets. He hosts Scaling the Unscalable and speaks about building, growing and improving businesses.',
 };
 
 export function wordCount(text: string): number {

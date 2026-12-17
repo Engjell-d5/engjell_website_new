@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import QuestionsReveal from '@/components/site/QuestionsReveal';
 import { createMetadata } from '@/lib/metadata';
+import { yearsInBusinessWord } from '@/lib/site';
 import { FOUNDER_QUESTIONS_COPY, QUESTION_COUNT } from '@/lib/founder-questions';
 import Motion from '@/components/site/Motion';
 import './building.css';
@@ -13,7 +14,7 @@ import './building.css';
  * The pillar guide. Outline only: the chapter text is still to be written
  * with Engjell, so the page stays out of search (noindex, not in the sitemap)
  * until it is. Each chapter points to the essay it grows out of meanwhile.
- * /founder-questions redirects to #questions here.
+ * The questions also have their own page, /founder-questions.
  *
  * TODO(redesign): write the six chapters; then drop `noindex`, add the page
  * to app/sitemap.ts, and show the reading time and "Updated" date in the byline.
@@ -31,7 +32,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com'
 const CHAPTERS: { title: string; body: string; start: { label: string; href: string } | null }[] = [
   {
     title: 'Start with a service that pays',
-    body: 'Why I sold software services when the game money ran out, and why I believe selling services is a practical way to build a profitable business in Albania.',
+    body: 'Why I sold software services when the game money ran out, and why a service business can be a practical route to profitability in Albania.',
     start: { label: 'Service vs Product', href: '/journal/service-vs-product' },
   },
   {
@@ -106,10 +107,10 @@ export default function BuildingInAlbania() {
           <div className="ba-hero-copy">
             <Trail items={[{ name: 'Notes', url: '/journal' }, { name: 'Building in Albania' }]} />
             <Rule />
-            <p className="eyebrow">The guide</p>
+            <p className="eyebrow">The guide · Building in Albania</p>
             <h1 id="guide-title">How to build a profitable company in Albania.</h1>
             <p className="ba-hero-lead">
-              A practical guide from eleven years of building division5 in Tirana. Written for founders in Albania, Kosovo and
+              A practical guide from {yearsInBusinessWord().toLowerCase()} years of building division5 in Tirana. Written for founders in Albania, Kosovo and
               the diaspora who want to build companies with lasting value.
             </p>
             <p className="ba-byline">By Engjell Rraklli · Being written, one chapter at a time</p>
@@ -224,7 +225,7 @@ export default function BuildingInAlbania() {
           <div className="ba-next-col">
             <p className="eyebrow">Investing</p>
             <h3>Building in Albania or Kosovo, to sell abroad?</h3>
-            <p>In 2027, division5 plans to back three companies. The first batch closes on 31 January 2027.</p>
+            <p>In 2027, division5 plans to back three companies. The first application round closes on 31 January 2027.</p>
             <Link href="/invest" className="ba-arrow">
               How to apply <span aria-hidden="true">→</span>
             </Link>
@@ -232,7 +233,7 @@ export default function BuildingInAlbania() {
           <div className="ba-next-col">
             <p className="eyebrow">Something else</p>
             <h3>Tell me what you’re working on.</h3>
-            <p>I read every message myself.</p>
+            <p>I read the messages myself.</p>
             <Link href="/work#contact" className="ba-arrow">
               Write to me <span aria-hidden="true">→</span>
             </Link>

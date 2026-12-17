@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-// The reasons people write (layout and copy master Edition 05: divisionAI added).
+// The reasons people write (copy master Edition 06).
 const TOPICS = [
-  'Hiring through division5',
+  'Finding talent (division5)',
   'AI-powered business systems (divisionAI)',
   'Speaking',
   'Investing',
@@ -21,7 +21,7 @@ export const CONTACT_TOPIC_EVENT = 'contact-topic';
  * travel in the message body so they reach the inbox without a schema
  * change; company is also sent on its own, which the D5 forward reads.
  */
-export default function ContactForm({ defaultTopic = 'Hiring through division5' }: { defaultTopic?: Topic } = {}) {
+export default function ContactForm({ defaultTopic = 'Finding talent (division5)' }: { defaultTopic?: Topic } = {}) {
   const [topic, setTopic] = useState<Topic>(defaultTopic);
   const [formData, setFormData] = useState({
     name: '',
@@ -38,7 +38,7 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
   // /work?topic=speaking#contact (from other pages) picks the topic too.
   useEffect(() => {
     const fromUrl: Record<string, Topic> = {
-      team: 'Hiring through division5',
+      team: 'Finding talent (division5)',
       ai: 'AI-powered business systems (divisionAI)',
       speaking: 'Speaking',
       investing: 'Investing',
@@ -63,8 +63,16 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    if (!formData.message.trim()) {
+      setError('Tell me a little about what you’re working on.');
+      return;
+    }
+    setLoading(true);
 
     const header = [`Topic: ${topic}`, formData.company.trim() && `Company: ${formData.company.trim()}`]
       .filter(Boolean)
@@ -90,10 +98,10 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
       if (response.ok) {
         setSent(true);
       } else {
-        setError(data.error || 'Failed to send message');
+        setError('Your message couldn’t be sent. Please try again or email me directly.');
       }
     } catch {
-      setError('Something went wrong on our side. Please try again, or email info@engjellrraklli.com directly.');
+      setError('Your message couldn’t be sent. Please try again or email me directly.');
     } finally {
       setLoading(false);
     }
@@ -102,12 +110,8 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
   if (sent) {
     return (
       <div className="flex flex-col items-start gap-4 rounded-card border border-stone bg-card p-8 md:p-10" role="status">
-        <p className="eyebrow">Message sent</p>
         <p className="text-[clamp(24px,2.4vw,30px)] font-medium leading-tight tracking-[-0.02em] text-ink">
-          Thanks for writing.
-        </p>
-        <p className="max-w-[28em] text-[17px] leading-relaxed text-ink-2">
-          I read every message myself and usually reply within two business days.
+          Thanks for reaching out. Your message has been sent.
         </p>
         <button
           type="button"
@@ -126,7 +130,7 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
   const field = 'field w-full px-4 text-[16px] disabled:opacity-50';
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
       <fieldset className="flex flex-col gap-2.5">
         <legend className="form-label">What is it about?</legend>
         <div className="flex flex-wrap gap-2.5">
@@ -218,7 +222,7 @@ export default function ContactForm({ defaultTopic = 'Hiring through division5' 
         </p>
       )}
       <button type="submit" disabled={loading} className="btn btn-forest self-start">
-        {loading ? 'Sending…' : 'Send message'}
+        {loading ? 'Sending your message…' : 'Send message'}
       </button>
     </form>
   );

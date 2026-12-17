@@ -61,6 +61,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/founder-questions`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
+    },
     // The Albanian pages (lib/sq.ts), each naming its English original.
     {
       url: `${baseUrl}/sq`,
@@ -78,6 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/sq/pyetje-per-themeluesit`,
       changeFrequency: 'monthly',
       priority: 0.7,
+      alternates: { languages: { en: `${baseUrl}/founder-questions`, sq: `${baseUrl}/sq/pyetje-per-themeluesit` } },
     },
     ...SQ_ESSAYS.map((e) => ({
       url: `${baseUrl}/sq/shkrime/${e.slug}`,

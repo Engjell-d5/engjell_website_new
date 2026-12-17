@@ -43,33 +43,33 @@ export const metadata: Metadata = createMetadata({
 // Brand review, 16 Dec 2026: a premise with tension instead of a claim stated as fact.
 const TAGLINE = 'Services don’t scale. Or so we’ve been told.';
 
-/** The new season starts in January 2027; everything before is the show's earlier focus. */
-const NEW_SEASON_FROM = '2027-01-01';
-
-// Copy below from the Podcast Open Spread draft (16 Dec 2026).
+// Copy below from the final copy master Edition 06 (17 Dec 2026).
 const FOR = [
-  { who: 'Founders and partners', what: 'Deciding what to productize first.' },
-  { who: 'CTOs and technical leads', what: 'Changing how their teams build and deliver.' },
-  { who: 'Operators', what: 'Whose delivery still depends on a handful of senior people.' },
-  { who: 'Anyone selling expertise by the hour', what: 'Looking for more repeatable ways to deliver.' },
+  { who: 'Founders and partners of agencies, consultancies and dev shops', what: 'deciding what to productize first' },
+  { who: 'CTOs and technical leads', what: 'changing how their teams build and deliver' },
+  { who: 'Operators', what: 'whose delivery still depends on a handful of senior people' },
+  { who: 'Anyone selling expertise by the hour', what: 'who is looking for more repeatable ways to deliver' },
 ];
 
 const TAKEAWAYS = [
   {
-    title: 'What to productize first.',
-    body: 'How a company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
+    title: 'What to productize first',
+    body: 'How one company picked the first part of its work to turn into a fixed-scope, fixed-price product, and what it chose to leave alone.',
   },
   {
-    title: 'What they automated.',
-    body: 'Which parts of delivery now run on software and AI, which workflows they use, and where a person still has to decide.',
+    title: 'What runs without people',
+    body: 'Where software and AI can handle repeatable tasks, which tools and workflows are involved, and where people still need to decide.',
   },
-  { title: 'How the team changed.', body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.' },
+  { title: 'How the team changed', body: 'Roles, hiring, and how people spend their day once the work changes. Most talks skip this part.' },
   {
-    title: 'How the selling changed.',
-    body: 'Moving from hours and day rates to packages, outcomes or software, and how clients responded.',
+    title: 'How the selling changed',
+    body: 'Moving from hours and day rates to packages, outcomes or software, and how clients reacted.',
   },
-  { title: 'What went wrong.', body: 'The mistakes, trade-offs and what they’d do differently, not just the wins.' },
+  { title: 'What went wrong', body: 'The mistakes, the trade-offs and what they’d do differently, not just the wins.' },
 ];
+
+/** The featured conversation, fixed in the copy master. */
+const FEATURED_VIDEO_ID = 'fjAG3VTS67o';
 
 /** "PT1H15M6S" -> "1h 15m"; under an hour, "47 min". */
 function humanDuration(iso: string): string {
@@ -118,7 +118,7 @@ export default async function Podcast() {
   const allVideos = await loadVideosSafe();
 
   // Featured first, then the newest three beside it, then the archive.
-  const featuredVideo = allVideos.find((v) => v.featured) || allVideos[0];
+  const featuredVideo = allVideos.find((v) => v.videoId === FEATURED_VIDEO_ID) || allVideos.find((v) => v.featured) || allVideos[0];
   // Compare by id only: when no video carries the `featured` flag the hero
   // falls back to allVideos[0], and a `!v.featured` test would let that same
   // video through and render it twice.
@@ -193,7 +193,6 @@ export default async function Podcast() {
       group: seriesGroup(t.series),
     };
   });
-  const featuredEarlier = featuredVideo ? (featuredVideo.publishedAt ?? '') < NEW_SEASON_FROM : false;
   const guest = featured?.guest ? featured.guest.charAt(0).toUpperCase() + featured.guest.slice(1) : null;
   const subscribeUrl = `${YOUTUBE_CHANNEL}?sub_confirmation=1`;
 
@@ -222,8 +221,9 @@ export default async function Podcast() {
               <p className="pc-byline">A podcast by Engjell Rraklli</p>
               <p className="pc-thesis">{TAGLINE}</p>
               <p className="pc-intro">
-                Conversations with founders and CTOs about how European agencies, consultancies and dev shops turn what they sell into
-                products, and what changes in their teams when they do.
+                Conversations with founders and CTOs who are changing how service businesses grow — what they productize, what they
+                automate, how their teams evolve and what it actually costs to make the change. In English. New season planned for
+                January 2027.
               </p>
               <div className="pc-actions">
                 <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -238,7 +238,7 @@ export default async function Podcast() {
               <div className="pc-photo" data-m="photo">
                 <Image
                   src="/photos/studio-smile.jpg"
-                  alt="Engjell Rraklli recording Scaling the Unscalable at a podcast microphone"
+                  alt="Engjell Rraklli recording an episode of Scaling the Unscalable"
                   width={1600}
                   height={2000}
                   quality={85}
@@ -246,10 +246,8 @@ export default async function Podcast() {
                   sizes="(max-width: 780px) 84vw, 38vw"
                 />
               </div>
-              <figcaption>In the studio, Tirana.</figcaption>
             </figure>
             <div className="pc-studio-meta">
-              <span>Founders and CTOs · In English</span>
               {episodes.length > 0 && (
                 <a href="#episodes">
                   Browse all {episodes.length} episodes <span aria-hidden="true">&nbsp;↓</span>
@@ -288,78 +286,35 @@ export default async function Podcast() {
                   </span>
                 </a>
               </div>
-              <figcaption>
-                <span>{featuredEarlier ? 'From the earlier series' : 'The new season'}</span>
-                <a href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`} target="_blank" rel="noopener noreferrer">
-                  Open on YouTube ↗
-                </a>
-              </figcaption>
             </figure>
             <div className="pc-feature-copy">
               <p className="eyebrow">Featured conversation</p>
               <h2>{featured.title}</h2>
-              {guest && <p className="pc-guest">{guest}</p>}
+              {guest && <p className="pc-guest">with {guest}</p>}
               <p className="pc-meta">{[featured.series, humanDuration(featuredVideo.duration)].filter(Boolean).join(' · ')}</p>
-              {featuredEarlier && <p className="pc-note">Part of the show’s earlier conversations on the human side of building a company.</p>}
               <a
                 href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="pc-arrow"
               >
-                Watch the episode <span aria-hidden="true">↗</span>
+                Watch episode <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </section>
       )}
 
-      {/* Every episode */}
-      <section id="episodes" className="pc-archive" aria-labelledby="archive-title">
-        <div className="wrap">
-          <div className="pc-grid">
-            <div className="pc-archive-head">
-              <p className="eyebrow pc-muted">Episode archive</p>
-              <h2 id="archive-title" data-m="lines">
-                Every conversation so far.
-              </h2>
-            </div>
-            <p className="pc-archive-intro">
-              Earlier conversations cover the human side of building a company. Explore the full archive while the new season takes shape.
-            </p>
-          </div>
-          {episodes.length === 0 ? (
-            <p className="pc-archive-empty">Episodes are loading from YouTube. Check back shortly.</p>
-          ) : (
-            <PodcastArchive episodes={episodes} />
-          )}
-          <div className="pc-archive-note">
-            <span>Every episode links to the original YouTube video.</span>
-            <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="pc-arrow">
-              See the channel <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* The next season */}
+      {/* About the show, and who it's for */}
       <section id="about" className="pc-season" aria-labelledby="season-title">
         <div className="wrap">
           <div className="pc-grid">
             <div className="pc-season-head">
-              <p className="eyebrow pc-muted">The next season</p>
+              <p className="eyebrow pc-muted">About the show</p>
               <h2 id="season-title" data-m="lines">
                 Service companies sell time. That’s starting to change.
               </h2>
             </div>
-            <aside className="pc-season-card">
-              <p className="eyebrow">Planned launch</p>
-              <p className="pc-season-date num">Jan 2027</p>
-              <p>Subscribe to be there when the new conversations begin.</p>
-              <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="pc-arrow">
-                Subscribe on YouTube <span aria-hidden="true">↗</span>
-              </a>
-            </aside>
           </div>
           <div className="pc-grid pc-about">
             <div className="pc-about-copy">
@@ -368,12 +323,15 @@ export default async function Podcast() {
                 changing that relationship, and many of them are doing it quietly.
               </p>
               <p>
-                Scaling the Unscalable is where they talk about it. I sit down with a founder or CTO and go through what they changed: what
-                they turned into a product, what they automated, how their team works now, and what it cost to get there.
+                Scaling the Unscalable is where they talk about it. In each episode I sit down with a founder or CTO of a European service
+                company and we go through what they changed: what they turned into a product, what they automated, how their team works
+                now, and what it cost to get there.
               </p>
               <p>
                 I run division5, a service company I started in Tirana in 2015. We’ve been working through the same transition, putting
-                processes into one system and introducing agents and workflows. I’d be having these conversations anyway.
+                processes into one system and introducing agents and workflows. I’d be having these conversations anyway. The point is to
+                understand how service businesses can grow without losing the quality of their work. Episodes are in English, and long
+                enough to get into the details.
               </p>
             </div>
             <aside className="pc-audience">
@@ -381,8 +339,7 @@ export default async function Podcast() {
               <ul>
                 {FOR.map((f) => (
                   <li key={f.who}>
-                    <strong>{f.who}</strong>
-                    {f.what}
+                    <strong className="pc-who">{f.who}</strong> {f.what}
                   </li>
                 ))}
               </ul>
@@ -395,9 +352,9 @@ export default async function Podcast() {
       <section id="get" className="pc-takeaways" aria-labelledby="take-title">
         <div className="wrap pc-grid">
           <div className="pc-take-head">
-            <p className="eyebrow pc-muted">In each new conversation</p>
+            <p className="eyebrow pc-muted">What you’ll get</p>
             <h2 id="take-title" data-m="lines">
-              What you take away.
+              What you take from each episode.
             </h2>
           </div>
           <ol className="pc-take-list">
@@ -416,6 +373,43 @@ export default async function Podcast() {
         </div>
       </section>
 
+      {/* Every episode */}
+      <section id="episodes" className="pc-archive" aria-labelledby="archive-title">
+        <div className="wrap">
+          <div className="pc-grid">
+            <div className="pc-archive-head">
+              <p className="eyebrow pc-muted">Episode archive</p>
+              <h2 id="archive-title" data-m="lines">
+                Every conversation so far.
+              </h2>
+            </div>
+            <p className="pc-archive-intro">
+              The earlier conversations explored the human side of building companies. In the new season, we go deeper into the mechanics
+              of building businesses that can grow without depending on the founder.
+            </p>
+          </div>
+          {episodes.length === 0 ? (
+            <p className="pc-archive-empty">
+              Episodes couldn’t load.{' '}
+              <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="pc-arrow">
+                Watch on YouTube <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          ) : (
+            <PodcastArchive episodes={episodes} />
+          )}
+          <div className="pc-grid pc-archive-season">
+            <aside className="pc-season-card">
+              <h2 className="pc-season-line">A new season is planned for January 2027.</h2>
+              <p>Subscribe on YouTube for the next conversation.</p>
+              <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Subscribe on YouTube
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       {/* Be a guest */}
       <section id="guest" className="pc-guest-sec" aria-labelledby="guest-title">
         <div className="wrap pc-grid">
@@ -425,24 +419,16 @@ export default async function Podcast() {
               Changed how your company works?
             </h2>
             <p>
-              The next season is for founders and CTOs of European service companies (agencies, consultancies and dev shops) who have
-              turned what they sell into a product or changed how their team works.
+              The new season is for founders and CTOs of European service companies (agencies, consultancies, dev shops) who have turned
+              what they sell into a product or changed how their team works. Come on for a Conversation about what you changed and how,
+              or a Teardown, where you bring the part you’re stuck on and we work through it on camera.
             </p>
-            <p>I’m interested in what you changed, why, and what you learned in the process.</p>
             <PodcastApplicationButton className="btn btn-primary" />
           </div>
           <div className="pc-formats">
-            <p className="eyebrow pc-muted">Two formats</p>
-            <article className="pc-format">
-              <h3>Conversation.</h3>
-              <p>Tell the story of what you changed, how you did it, and what happened afterwards.</p>
-            </article>
-            <article className="pc-format">
-              <h3>Teardown.</h3>
-              <p>Bring a real constraint you’re stuck on. We’ll work through it together on camera.</p>
-            </article>
             <p className="pc-benefit">
-              You get the full episode, short clips for your own channels and a link to your company in the episode description.
+              You get the full episode, short clips for your own channels and a link to your company in the episode description. I read
+              guest applications myself.
             </p>
           </div>
         </div>

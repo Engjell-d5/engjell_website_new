@@ -32,6 +32,7 @@ export default function RingPicker({
   link,
   ringsLabel,
   pickLabel = 'Pick a year',
+  quote,
 }: {
   id: string;
   label: string;
@@ -41,6 +42,8 @@ export default function RingPicker({
   link?: { href: string; label: string };
   ringsLabel?: string;
   pickLabel?: string;
+  /** A signed quote under the picker (Home, copy master Edition 06). */
+  quote?: { text: string; by: string };
 }) {
   const { rings, viewBox } = useMemo(() => ringsGeometry(), []);
   const [sel, setSel] = useState(milestones.length - 1);
@@ -121,7 +124,7 @@ export default function RingPicker({
           <div className="flex flex-col gap-5 border-t border-[rgba(252,251,249,0.22)] pt-6" aria-hidden="true">
             <Num className="text-[clamp(96px,9vw,148px)] leading-[0.8] !text-white">{rings.find((r) => r.year === picked.year)?.year ?? picked.year}</Num>
             <p className="flex min-h-[4.6em] max-w-[440px] flex-col gap-1.5">
-              <span className="eyebrow !text-forest-mint">{picked.when}</span>
+              {picked.when && <span className="eyebrow !text-forest-mint">{picked.when}</span>}
               <span className="text-[clamp(22px,2vw,28px)] font-medium leading-[1.25] tracking-[-0.015em] text-white">{picked.what}</span>
             </p>
           </div>
@@ -144,7 +147,7 @@ export default function RingPicker({
               ))}
             </div>
             <p className="sr-only" aria-live="polite">
-              {picked.when}: {picked.what}
+              {picked.year}, {picked.when ? `${picked.when}: ` : ''}{picked.what}
             </p>
           </div>
 
@@ -154,10 +157,19 @@ export default function RingPicker({
             </Link>
           )}
 
+          {quote && (
+            <figure className="m-0 flex flex-col gap-3 border-t border-[rgba(252,251,249,0.22)] pt-6">
+              <blockquote className="max-w-[460px] text-[clamp(20px,1.7vw,24px)] font-medium leading-[1.35] tracking-[-0.01em] text-white">
+                “{quote.text}”
+              </blockquote>
+              <figcaption className="text-[14px] text-forest-mint">{quote.by}</figcaption>
+            </figure>
+          )}
+
           <ol className="sr-only">
             {milestones.map((m) => (
               <li key={m.year}>
-                {m.when}: {m.what}
+                {m.year}, {m.when ? `${m.when}: ` : ''}{m.what}
               </li>
             ))}
           </ol>

@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
  * (Story Open Spread, 16 Dec 2026). The chapter in view is marked in pine.
  * Styles: .st-chapter-nav in app/about/story.css.
  */
-export default function ChapterIndex({ chapters }: { chapters: { id: string; title: string }[] }) {
+export default function ChapterIndex({ chapters }: { chapters: { id: string; title: string; when?: string }[] }) {
   const [active, setActive] = useState(chapters[0]?.id);
 
   useEffect(() => {
@@ -29,7 +29,10 @@ export default function ChapterIndex({ chapters }: { chapters: { id: string; tit
       {chapters.map((c, i) => (
         <a key={c.id} href={`#${c.id}`} aria-current={c.id === active ? 'location' : undefined}>
           <span className="st-nav-number">{String(i + 1).padStart(2, '0')}</span>
-          <span>{c.title}</span>
+          <span>
+            {c.title}
+            {c.when && <small className="st-nav-when">{c.when}</small>}
+          </span>
         </a>
       ))}
     </div>

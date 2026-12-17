@@ -12,11 +12,10 @@ import Motion from '@/components/site/Motion';
 import './companies.css';
 
 /*
- * Companies, built to the Companies Open Spread draft (16 Dec 2026): an
- * opening spread with a company index, a full spread for division5, a stone
- * band for divisionAI, then investing beside the story. The draft's
- * present-tense division5 lines use the talent-network wording (his word,
- * 16 Dec 2026); software stays in how it started. The client list stays the
+ * Companies, built to the Companies Open Spread draft (16 Dec 2026), copy
+ * from the final copy master Edition 06 (17 Dec 2026): an opening spread
+ * with a company index, a full spread for division5, a stone band for
+ * divisionAI, then investing beside the story. The client list stays the
  * logo carousel he asked for. Layout styles: ./companies.css.
  */
 
@@ -29,29 +28,18 @@ const FOUNDER = {
 } as const;
 
 export const metadata: Metadata = createMetadata({
-  title: 'Companies',
+  title: 'Companies | Engjell Rraklli',
   description:
-    'division5 and divisionAI are two companies founded by Engjell Rraklli in Tirana: a talent network across the Balkans, and a company that builds AI-powered business systems.',
+    'Two companies founded in Tirana by Engjell Rraklli: division5 connects businesses with talent in the Balkans, and divisionAI builds business systems clients own.',
   path: '/ventures',
 });
 
 const D5_STATS = [
   { n: PROOF.peopleToday, t: 'People at division5 today' },
   { n: PROOF.network, t: 'Professionals in our network across the Balkans' },
-  { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
+  { n: PROOF.employedAlongTheWay, t: 'People employed since founding' },
   { n: PROOF.clients, t: 'Clients served' },
-  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitable' },
-];
-
-const APPROACH = [
-  { verb: 'Understand', t: 'Start with the work and the systems the business already relies on.' },
-  { verb: 'Integrate', t: 'Build AI into the workflow, not as a separate experiment.' },
-  { verb: 'Keep control', t: 'Let agents take on routine work and people remain responsible for decisions.' },
-];
-
-const IN_HOUSE = [
-  { when: 'Nov 2025', what: 'division5 moved onto one system.' },
-  { when: 'Apr 2026', what: 'The first agents started work.' },
+  { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitability' },
 ];
 
 export default function Ventures() {
@@ -86,23 +74,24 @@ export default function Ventures() {
                 Different companies.
                 <br className="hidden md:inline" /> One conviction.
               </h1>
-              <p className="co-lead">I build companies that help businesses build what lasts.</p>
+              {/* His words, 17 Dec 2026 (replaces the copy master's bridge line). */}
+              <p className="co-lead">I build companies that make other businesses stronger.</p>
               <p className="co-description">
-                <span className="whitespace-nowrap">division5</span> helps companies find the people they need. divisionAI builds AI into
-                the systems businesses rely on. Both were founded in Tirana and work with businesses internationally.
+                Through <span className="whitespace-nowrap">division5</span>, we help businesses find the right people. Through divisionAI,
+                we build the systems that help them work better.
               </p>
             </div>
             <nav className="co-index" aria-label="Explore the companies">
               <a className="co-entry" href="#division5">
-                <span className="eyebrow">Founded {PROOF.founded} · Tirana</span>
+                <span className="eyebrow">Founded {PROOF.founded}</span>
                 <span className="co-entry-name">division5</span>
-                <span className="co-entry-desc">A talent network across the Balkans.</span>
+                <span className="co-entry-desc">Talent network</span>
                 <span className="co-entry-arrow" aria-hidden="true">↓</span>
               </a>
               <a className="co-entry is-ai" href="#divisionai">
-                <span className="eyebrow">Founded 2025 · Tirana</span>
+                <span className="eyebrow">Founded 2025</span>
                 <span className="co-entry-name">divisionAI</span>
-                <span className="co-entry-desc">AI-powered business systems.</span>
+                <span className="co-entry-desc">Owned AI-powered business systems</span>
                 <span className="co-entry-arrow" aria-hidden="true">↓</span>
               </a>
             </nav>
@@ -123,36 +112,28 @@ export default function Ventures() {
             </div>
             <div className="co-tagline">
               <h3 data-m="lines">Teams built to last.</h3>
-              <p>A talent network of developers, marketers and other specialists from across the Balkans.</p>
+              <p>
+                We help businesses hire developers, marketers and other specialists from across the Balkans. From one person to an entire
+                team, we connect companies with the people they need to grow.
+              </p>
             </div>
           </div>
 
           <div className="co-grid co-d5-main">
             <div className="co-service">
-              <h4>Building with your team, not apart from it.</h4>
+              <h4>Find the right people, from one specialist to a whole team.</h4>
               <p>
-                We help companies hire developers, marketers and other specialists from across the Balkans, from one person to a whole
-                team. They work in our clients’ tools and working hours, as part of the team. Profiles usually arrive within 24 hours,
-                each with a recorded interview.
+                Tell us who you need, what they’ll work on and when you need them. With a complete brief, we usually share relevant
+                profiles within 24 hours. Meet the people yourself before deciding.
               </p>
-              <p>The aim is to strengthen the client’s own team, so it can keep building.</p>
-              <div className="co-actions">
-                <a className="btn btn-primary" href="https://division5.co" target="_blank" rel="noopener noreferrer">
-                  Visit division5 <span aria-hidden="true">↗</span>
-                </a>
-                <Link href="/work#team" className="co-arrow">
-                  Hire through division5 <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+              <p>If you have already found talent in Albania or Kosovo, ask us about employing them locally.</p>
             </div>
             <aside className="co-track" aria-label="division5 track record">
               <div className="co-proof-top">
                 <div>
-                  <p className="eyebrow co-muted">Since {PROOF.founded}</p>
                   <span className="num co-proof-large">{years}</span>
-                  <p className="co-proof-desc">years in the market</p>
+                  <p className="co-proof-desc">Years in the market</p>
                 </div>
-                <p className="co-proof-note">Our longest client relationship dates back to {PROOF.longestClientSince}.</p>
               </div>
               <dl className="co-ledger">
                 {D5_STATS.map((s) => (
@@ -181,35 +162,32 @@ export default function Ventures() {
               <figcaption className="co-caption">Speaking about my background in game development.</figcaption>
             </figure>
             <div className="co-origin-copy">
-              <p className="eyebrow co-muted">How it started</p>
-              <h3 data-m="lines">A game studio that became a talent network.</h3>
+              <h3 data-m="lines">How it started</h3>
               <p>
                 I started division5 at {PROOF.foundedAt} as a game development company. When the money ran out, we sold software
-                development services to keep it alive. That became the company.
+                development services to keep it alive, and that became the company.
               </p>
-              <p>
-                It was profitable within two years and grew from there, one happy client at a time. Over the years we moved from building
-                software to staff augmentation, and division5 became the talent network it is today.
-              </p>
-              <Link className="co-arrow" href="/about">
-                Read the full story <span aria-hidden="true">→</span>
-              </Link>
+              <p>It became profitable within two years, and grew from there one happy client at a time.</p>
             </div>
           </div>
 
           <div className="co-grid co-clients">
             <div className="co-clients-intro">
-              <p className="eyebrow co-muted">Clients include</p>
-              <p>Offices in Tirana and Cologne.</p>
+              <p className="eyebrow co-muted">Selected clients</p>
             </div>
             <ClientCarousel label={<span className="sr-only">Selected division5 clients</span>} className="co-clients-list" />
-            <p className="co-clients-bottom">
-              Case studies with KPMG Advisory, Esprinet and Rausgegangen are available at{' '}
-              <a href="https://division5.co" target="_blank" rel="noopener noreferrer">
-                division5.co ↗
+            <div className="co-clients-bottom">
+              <p>
+                Offices in Tirana and Cologne. Case studies with KPMG Advisory, Esprinet and Rausgegangen are on{' '}
+                <a href="https://division5.co" target="_blank" rel="noopener noreferrer">
+                  division5.co
+                </a>
+                .
+              </p>
+              <a className="btn btn-primary mt-5" href="https://division5.co" target="_blank" rel="noopener noreferrer">
+                Find talent <span aria-hidden="true">↗</span>
               </a>
-              .
-            </p>
+            </div>
           </div>
         </div>
       </section>
@@ -226,33 +204,22 @@ export default function Ventures() {
               </a>
             </div>
             <div className="co-tagline">
-              <h3 data-m="lines">Intelligence built to last.</h3>
-              <p>AI that becomes part of the way a business works.</p>
+              <h3 data-m="lines">Systems built to last.</h3>
+              <p>
+                We bring a company’s data, tools and workflows together in one system it owns, with AI built in and people responsible for
+                the decisions that matter.
+              </p>
             </div>
           </div>
 
           <div className="co-grid co-ai-story">
             <div className="co-ai-process">
-              <h4>Software around the way a company works.</h4>
-              <p>Our AI research and development company builds software around how a company works, with AI integrated into its workflows.</p>
+              <h4>One business. One system.</h4>
               <p>
-                Agents handle routine work, while people retain responsibility for decisions. The aim is to make the way a company operates
-                more repeatable and easier to improve.
+                We start by understanding how your business works, where information lives and what gets in people’s way. Then we build
+                software around those processes, bring the data together and introduce AI where it makes sense.
               </p>
-              <div className="co-actions">
-                <a className="btn btn-primary" href="https://divisionai.co" target="_blank" rel="noopener noreferrer">
-                  Visit divisionAI <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-            <div className="co-workflow" aria-label="Our approach to business workflows">
-              <p className="eyebrow">The approach</p>
-              {APPROACH.map((a) => (
-                <div key={a.verb} className="co-workflow-row">
-                  <span className="co-verb">{a.verb}</span>
-                  <p>{a.t}</p>
-                </div>
-              ))}
+              <p>Your team stays responsible for the decisions that matter. You own the system and can keep improving it.</p>
             </div>
           </div>
 
@@ -262,17 +229,14 @@ export default function Ventures() {
               <figcaption>Engjell Rraklli</figcaption>
             </figure>
             <div className="co-inhouse">
-              <p className="eyebrow">Tested in-house first</p>
-              <h3>It began in our own business.</h3>
-              <dl>
-                {IN_HOUSE.map((m) => (
-                  <div key={m.when} className="co-milestone">
-                    <dt>{m.when}</dt>
-                    <dd>{m.what}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p>We began with the workflows inside division5 before taking the lessons into other businesses.</p>
+              <h3>Tested in-house first</h3>
+              <p className="co-inhouse-body">
+                In November 2025, division5 moved onto a system of our own. In April 2026, the first agents started work. We learned why
+                the order matters: understand the work, straighten out the data, build the system, then automate.
+              </p>
+              <a className="btn btn-primary mt-6" href="https://divisionai.co" target="_blank" rel="noopener noreferrer">
+                Explore divisionAI <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -284,26 +248,25 @@ export default function Ventures() {
           <div className="co-invest">
             <div>
               <p className="eyebrow">Investing</p>
-              <h2 data-m="lines">Backing founders in Albania and Kosovo.</h2>
+              <h2 data-m="lines">Backing the next companies built to last.</h2>
+              <p>In 2027, division5 plans to back three companies.</p>
               <p>
-                In 2027, division5 plans to back three companies. Built in Albania or Kosovo, to sell abroad. Office space, introductions,
-                sales help and mentoring come with the money.
+                Built in Albania or Kosovo, to sell abroad. Office space, introductions, sales help and mentoring come with the money.
               </p>
               <Link className="btn btn-primary" href="/invest">
-                See how to apply <span aria-hidden="true">→</span>
+                How to apply <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="co-year-wrap" aria-hidden="true">
               <span className="num co-year">2027</span>
-              <p className="co-year-label">Planned first investments</p>
             </div>
           </div>
           <div className="co-story-link">
-            <p className="eyebrow">My story</p>
+            <p className="eyebrow">The story</p>
             <h3>How both companies started.</h3>
             <p>The money running out, the products that went nowhere, and learning to get out of the way.</p>
             <Link className="co-arrow" href="/about">
-              Read my story <span aria-hidden="true">→</span>
+              Read the story <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

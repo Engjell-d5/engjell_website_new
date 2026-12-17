@@ -17,9 +17,9 @@ export interface Venture {
   role: string;
   /** Year founded, shown beside the role. */
   since: number;
-  /** Edition 05 descriptor line on Home and /ventures ("Technology built to last."). */
+  /** Descriptor line on Home and /ventures (copy master Edition 06). */
   line: string;
-  /** Edition 05 one-paragraph pitch on Home. */
+  /** One-paragraph pitch on Home and /ventures (copy master Edition 06). */
   pitch: string;
 }
 
@@ -37,7 +37,7 @@ export const VENTURES: Venture[] = [
     since: 2015,
     line: 'Teams built to last.',
     pitch:
-      'We help companies hire developers, marketers and other specialists from across the Balkans, from one person to a whole team. Profiles usually arrive within 24 hours, each with a recorded interview.',
+      'We help businesses hire developers, marketers and other specialists from across the Balkans. From one person to an entire team, we connect companies with the people they need to grow.',
   },
   {
     name: 'divisionAI',
@@ -46,15 +46,15 @@ export const VENTURES: Venture[] = [
     // Was 'Artificial intelligence solutions and AI-powered products', which
     // describes every AI company. This is what it actually builds.
     description:
-      'Business systems with AI agents inside them, for operations that used to need a whole department.',
+      'Business systems a company owns: its data, tools and workflows in one system, with AI built in and people responsible for the decisions that matter.',
     image: '/ventures-divisionai.jpg',
     role: 'Founder',
     // 2025, confirmed by him 2026-11-12 (was 2022, which contradicted the AI
     // timeline: one system Nov 2025, first agents Apr 2026).
     since: 2025,
-    line: 'Intelligence built to last.',
+    line: 'Systems built to last.',
     pitch:
-      'We turn AI into working business systems. Software and agents support your real workflows; people remain responsible for the decisions that matter.',
+      'We bring a company’s data, tools and workflows together in one system it owns, with AI built in and people responsible for the decisions that matter.',
   },
 ];
 

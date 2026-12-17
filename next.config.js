@@ -74,14 +74,13 @@ const nextConfig = {
         destination: '/sq?utm_source=bna-2026&utm_medium=talk&utm_campaign=ai-guide#shkrime',
         permanent: false,
       })),
-      // "Build what lasts" redesign (2026-12): the AI guide folds into Notes,
-      // the founder questions into the Building in Albania guide, and the
-      // contact page into the form on /work.
+      // "Build what lasts" redesign (2026-12): the AI guide folds into Notes
+      // and the contact page into the form on /work. /founder-questions is its
+      // own page again (Edition 06 master, 17 Dec 2026).
       { source: '/ai-guide', destination: '/journal', permanent: true },
       // The Albanian AI guide goes the same way, to the Albanian essays on /sq
       // (there is no /sq/shkrime index page).
       { source: '/sq/udhezuesi-ai', destination: '/sq#shkrime', permanent: true },
-      { source: '/founder-questions', destination: '/building-in-albania#questions', permanent: true },
       { source: '/contact', destination: '/work#contact', permanent: true },
     ];
   },

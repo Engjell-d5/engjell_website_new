@@ -44,32 +44,28 @@ export const ORIGIN_LINE =
 export const FOUNDER_QUOTE =
   'One happy client at a time started as the only way I could build. Eleven years later, it’s the only way I want to.';
 
-/**
- * Timeline from 21 to today (homepage and story page, layout and copy master
- * Edition 05, 16 Dec 2026). The numbers live in the proof row above it, so "Today" says
- * what the work is now.
- */
+/** Timeline from 21 to today (copy master Edition 06, 17 Dec 2026). */
 export const TIMELINE = [
-  { when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana, as a game studio.' },
-  { when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
-  { when: 'At 27', what: 'Signed a partnership to turn division5 into a global brand.' },
+  { when: `At ${PROOF.startedAt} · 2013`, what: 'Started exploring business ideas.' },
+  { when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana.' },
+  { when: `${PROOF.founded + PROOF.profitableWithinYears}`, what: 'division5 became profitable.' },
+  { when: '2019', what: 'Began building division5 as an international brand.' },
   { when: '2025', what: 'Founded divisionAI.' },
-  { when: 'Today', what: 'Still building, still learning.' },
+  { when: 'Today', what: 'Building companies, sharing lessons and preparing to back other founders.' },
 ];
 
 /**
- * The same timeline with years, for the ring story (components/site/RingStory.tsx):
- * the milestone shows when its ring is reached.
+ * The same timeline with years, for the rings (RingPicker on Home, the story
+ * page): the milestone shows when its ring is picked. Words from the final
+ * copy master, Edition 06 (17 Dec 2026).
  */
 export const RING_MILESTONES = [
-  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `At ${PROOF.startedAt}`, what: 'Started testing business ideas.' },
-  { year: PROOF.founded, when: `At ${PROOF.foundedAt} · ${PROOF.founded}`, what: 'Founded division5 in Tirana, as a game studio.' },
-  { year: PROOF.founded + PROOF.profitableWithinYears, when: `At ${PROOF.profitableAt}`, what: 'division5 became profitable.' },
-  // His words, 16 Dec 2026 ("At 27 signed a partnership to turn division5 into a global brand"); 27 = 2019.
-  { year: PROOF.founded + (27 - PROOF.foundedAt), when: 'At 27', what: 'Signed a partnership to turn division5 into a global brand.' },
-  { year: 2025, when: '2025', what: 'Founded divisionAI.' },
-  { year: new Date().getFullYear(), when: 'Today', what: 'Still building, still learning.' },
+  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `At ${PROOF.startedAt}`, what: 'Started exploring business ideas.' },
+  { year: PROOF.founded, when: `At ${PROOF.foundedAt}`, what: 'Founded division5 in Tirana.' },
+  { year: PROOF.founded + PROOF.profitableWithinYears, when: '', what: 'division5 became profitable.' },
+  { year: 2019, when: '', what: 'Began building division5 as an international brand.' },
+  { year: 2025, when: '', what: 'Founded divisionAI.' },
+  { year: new Date().getFullYear(), when: 'Today', what: 'Building companies, sharing lessons and preparing to back other founders.' },
 ];
 
 /** Some of the companies division5 works with (logos from division5.co). */

@@ -15,33 +15,29 @@
 import { PROOF } from '@/lib/proof';
 import { SQ_ESSAY_SLUGS } from '@/lib/translations';
 
-// Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are Edition 05 of the
-// layout and copy master (16 Dec 2026), as written.
+// Mirrors ONE_LINE and BIOS in lib/bio.ts. The bios are the final copy
+// master, Edition 06 (17 Dec 2026), as written.
 export const SQ_ONE_LINE =
   'Engjëll Rraklli është sipërmarrës nga Tirana, themelues i division5 dhe divisionAI dhe drejtues i podcastit Scaling the Unscalable.';
 
 export const SQ_BIOS = {
   short:
-    'Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI. Me bazë në Tiranë, ndërton biznese, mbështet themelues dhe drejton podcastin Scaling the Unscalable.',
-  medium: `Engjëll Rraklli është sipërmarrës shqiptar dhe themelues i division5 dhe divisionAI. E nisi division5 në Tiranë në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare, dhe e ndërtoi në një biznes fitimprurës që u ka shërbyer mbi 100 klientëve. Sot division5 është një rrjet talentesh në Ballkan, ndërsa divisionAI ndërton sisteme biznesi me AI. Mbështet themelues në Shqipëri dhe Kosovë dhe drejton podcastin Scaling the Unscalable.`,
+    'Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana, themelues i division5 dhe divisionAI, dhe drejtues i podcastit Scaling the Unscalable.',
+  medium: `Engjëll Rraklli është sipërmarrës dhe investitor nga Tirana dhe themelues i division5 dhe divisionAI. Themeloi division5 në vitin ${PROOF.founded}, në moshën ${PROOF.foundedAt}-vjeçare. Kompania u bë fitimprurëse brenda dy vitesh, ka punësuar mbi 500 njerëz dhe u ka shërbyer mbi 100 klientëve. Kompanitë e tij i lidhin bizneset me profesionistë nga Ballkani dhe ndërtojnë sisteme me AI që u përkasin vetë klientëve. Ai drejton podcastin Scaling the Unscalable.`,
 };
 
 /** The intro beside the photo on /sq; mirrors INTRO_LINE in lib/proof.ts (Edition 05). */
 export const SQ_INTRO_LINE =
   'Ndërtoj kompani nga Shqipëria që ndihmojnë biznese të tjera të krijojnë vlerë afatgjatë. Përmes division5 dhe divisionAI, i ndihmojmë të gjejnë njerëzit që u duhen dhe të ndërtojnë sisteme biznesi me AI. Mbështes edhe themelues të tjerë dhe ndaj mësimet nga përvoja ime.';
 
-/** The /sq journey, told by the growing rings; mirrors RING_MILESTONES in lib/proof.ts (Edition 05 words). */
+/** The /sq journey, told by the growing rings; mirrors RING_MILESTONES in lib/proof.ts (copy master Edition 06). */
 export const SQ_RING_MILESTONES = [
-  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: `${PROOF.startedAt} vjeç`, what: 'Nisa të provoja ide biznesi.' },
-  { year: PROOF.founded, when: `${PROOF.foundedAt} vjeç · ${PROOF.founded}`, what: 'Themelova division5 në Tiranë, fillimisht si studio lojërash.' },
-  {
-    year: PROOF.founded + PROOF.profitableWithinYears,
-    when: `${PROOF.profitableAt} vjeç`,
-    what: 'Kur mbaruan paratë, nisëm të ofronim shërbime zhvillimi softueri. Brenda dy vitesh kompania u bë fitimprurëse.',
-  },
-  { year: PROOF.founded + (27 - PROOF.foundedAt), when: '27 vjeç', what: 'Nënshkrova një partneritet për ta kthyer division5 në një markë globale.' },
-  { year: 2025, when: '2025', what: 'Themelova divisionAI për të ndërtuar sisteme rreth mënyrës se si punojmë.' },
-  { year: new Date().getFullYear(), when: 'Sot', what: 'Ndërtoj kompani, ndaj atë që mësoj dhe përgatitem të mbështes themelues të tjerë.' },
+  { year: PROOF.founded - (PROOF.foundedAt - PROOF.startedAt), when: '', what: `Nisa të provoja ide biznesi në moshën ${PROOF.startedAt}-vjeçare.` },
+  { year: PROOF.founded, when: '', what: 'Themelova division5 në Tiranë.' },
+  { year: PROOF.founded + PROOF.profitableWithinYears, when: '', what: 'division5 u bë fitimprurëse.' },
+  { year: 2019, when: '', what: 'Nisëm ta ndërtonim division5 si një markë ndërkombëtare.' },
+  { year: 2025, when: '', what: 'Themelova divisionAI.' },
+  { year: new Date().getFullYear(), when: 'Sot', what: 'Vazhdoj të ndërtoj kompani, të ndaj përvojën dhe të përgatitem për të mbështetur themelues të tjerë.' },
 ];
 
 // The /about chapters in Albanian. /sq became the Albanian home in the layout
@@ -129,7 +125,7 @@ export const SQ_ESSAYS: SqEssay[] = [
   },
   {
     ...SQ_ESSAY_SLUGS[1],
-    title: 'Jepi kuptim rrugës që ke zgjedhur',
+    title: 'Bëje rrugëtimin tënd me qëllim',
     description:
       'Një biznes shërbimesh B2B nuk do të thotë kurrë se po ndryshon botën. Por të krijosh karriera që u lejojnë të rinjve shqiptarë ta ndërtojnë të ardhmen këtu është një qëllim që ia vlen.',
     html: [
@@ -186,24 +182,24 @@ export const SQ_EXPERTISE = [
   },
 ];
 
-/** Same order and meaning as lib/values.ts (Edition 05, as written). */
+/** Same order and meaning as lib/values.ts (copy master Edition 06, as written). */
 export const SQ_VALUES = [
-  { name: 'Drejtësia', description: 'Bëj atë që është e drejtë, edhe kur të kushton.' },
+  { name: 'Të veprosh drejt', description: 'Bëj atë që është e drejtë, edhe kur të kushton.' },
   { name: 'Pavarësia', description: 'Për mua, pavarësia do të thotë të kesh lirinë të zgjedhësh çfarë ndërton, si dhe me kë.' },
   { name: 'Këmbëngulja', description: 'Dështimet më kanë mësuar se duhet të qëndrosh mjaftueshëm gjatë për të kuptuar çfarë duhet të ndryshosh.' },
   { name: 'Mirësia', description: 'Të sillesh mirë me njerëzit është e drejtë në vetvete, jo vetëm kur të sjell përfitim.' },
 ];
 
-/** Company lines for /sq, keyed by lib/ventures.ts names; mirror `line` and `pitch` there (Edition 05). */
+/** Company lines for /sq, keyed by lib/ventures.ts names; mirror `line` and `pitch` there (copy master Edition 06). */
 export const SQ_VENTURES: Record<string, { line: string; pitch: string }> = {
   division5: {
-    line: 'Ekipe që ndërtohen për afat të gjatë.',
+    line: 'Ekipe të ndërtuara për të ardhmen.',
     pitch:
-      'Ndihmojmë kompanitë të punësojnë zhvillues, marketerë dhe specialistë të tjerë nga Ballkani, nga një person deri në një ekip të tërë. Profilet zakonisht vijnë brenda 24 orësh, secili me një intervistë të regjistruar.',
+      'Ndihmojmë bizneset të punësojnë zhvillues softueri, specialistë marketingu dhe profesionistë të tjerë nga Ballkani. Nga një specialist te një ekip i tërë, i lidhim kompanitë me njerëzit që u duhen për t’u rritur.',
   },
   divisionAI: {
-    line: 'Inteligjencë artificiale me vlerë afatgjatë.',
+    line: 'Sisteme të ndërtuara për të ardhmen.',
     pitch:
-      'Ndihmojmë kompanitë ta kthejnë AI-në në sisteme praktike biznesi. Softueri dhe agjentët mbështesin proceset reale të punës; përgjegjësia për vendimet mbetet te njerëzit.',
+      'Bashkojmë të dhënat, mjetet dhe proceset e punës në një sistem që i përket vetë kompanisë, me inteligjencën artificiale të integruar dhe me njerëzit përgjegjës për vendimet që kanë rëndësi.',
   },
 };

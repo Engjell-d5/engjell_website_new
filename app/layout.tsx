@@ -92,7 +92,7 @@ export default function RootLayout({
           and sets its own surface (see globals.css), so the body is just the
           rich-black ground. */}
       <body className={`${sans.className} flex flex-col`}>
-        <a href="#main-content" className="skip-link">Skip to content</a>
+        <a href="#main-content" className="skip-link">{lang === 'sq' ? 'Kalo te përmbajtja' : 'Skip to content'}</a>
         <StructuredData type="Person" data={PERSON} />
         <StructuredData type="WebSite" data={websiteData} />
         <Header />

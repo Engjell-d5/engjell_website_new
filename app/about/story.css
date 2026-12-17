@@ -165,7 +165,7 @@
 .st summary::-webkit-details-marker { display: none; }
 .st summary::after { content: '+'; position: absolute; right: 3px; top: 10px; font-size: 25px; line-height: 1; color: var(--forest); }
 .st details[open] > summary::after { content: '−'; }
-.st-event-list { padding-bottom: 15px; margin: 0; list-style: none; }
+.st-event-list { padding: 0; margin: 0 0 16px; list-style: none; border-bottom: 1px solid var(--st-line); }
 .st-event-row { display: grid; grid-template-columns: 60px 1fr; gap: 12px; border-top: 1px solid var(--st-line); padding: 11px 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
 .st-event-row span:first-child { font-weight: 500; color: var(--forest); }
 .st-press-item { display: block; border-top: 1px solid var(--st-line); padding: 17px 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
@@ -185,7 +185,11 @@
 
 /* ── Next ────────────────────────────────────────────────────────────── */
 .st-next { padding: 49px 0 85px; border-top: 1px solid var(--st-line); }
-.st-next h2 { grid-column: 1 / 7; font-size: clamp(43px, 5.2vw, 74px); max-width: 12ch; }
+.st-next-head { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 28px; }
+.st-next h2 { font-size: clamp(43px, 5.2vw, 74px); max-width: 12ch; }
+.st-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.st-follow p { font-size: 17px; color: var(--ink-2); }
+.st-follow ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
 .st-next-actions { grid-column: 8 / 13; align-self: center; }
 .st-next-actions > p { margin-bottom: 17px; max-width: 38ch; font-size: 18px; color: var(--ink-2); }
 .st-next .st-actions { gap: 12px 20px; margin-top: 0; }
@@ -297,7 +301,7 @@
   .st-faq { padding: 22px 0 50px; }
   .st-faq-title, .st-questions { grid-column: 1 / 5; }
   .st-next { padding: 32px 0 56px; }
-  .st-next h2, .st-next-actions { grid-column: 1 / 5; }
+  .st-next-head, .st-next-actions { grid-column: 1 / 5; }
 }
 
 @media (max-width: 360px) {
@@ -308,3 +312,7 @@
   .st-activity { font-size: 16px; }
   .st-purpose h2 { font-size: 43px; }
 }
+
+/* Chapter index: when each chapter happened (copy master Edition 06). */
+.st-nav-when { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.st-press-read { display: block; margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
