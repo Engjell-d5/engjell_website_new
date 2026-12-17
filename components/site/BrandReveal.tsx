@@ -8,12 +8,13 @@ import { useEffect, useRef } from 'react';
  *
  * The inline script in app/layout.tsx adds `er-reveal` to <html> on the
  * first visit to Home in a session, when JavaScript runs and reduced motion
- * is not asked for. Under that class globals.css shows a pine overlay and
+ * is not asked for. Under that class globals.css shows a warm-stone overlay (the
+ * hero's own colour since the 17 Dec homepage refinement) and
  * hides the header items, the H1 and the Scroll link, so the server HTML is
  * always the finished homepage and nothing hides without the class.
  *
  * This animates the real header ER and the real H1. The ER appears alone,
- * centred on the pine; then it lifts to make room and the statement comes in
+ * centred on the stone; then it lifts to make room and the statement comes in
  * under it on one line, with the tangerine rule. The ER builds itself piece
  * by piece first, the same way the footer mark does (components/site/
  * BuildMark.tsx): the E's stem rises, its three arms slide in, the R swings in
@@ -28,7 +29,6 @@ import { useEffect, useRef } from 'react';
  */
 
 const PINE = '#075143';
-const PAPER = '#FCFBF9';
 const SEEN = 'er-reveal-seen';
 
 // The ER 01 geometry (components/brand/Logo.tsx), with the E cut into the four
@@ -202,11 +202,11 @@ export default function BrandReveal() {
       gsap.set(parts, { opacity: 0 });
       // Placed and its pieces hidden: now it may show.
       gsap.set(build.current, { visibility: 'visible' });
-      gsap.set(paths, { fill: PAPER });
+      gsap.set(paths, { fill: PINE });
       gsap.set(lines, { transformOrigin: '0 0' });
       gsap.set(lines[0], { ...lineFrom[0], y: lineFrom[0].y + 16 });
       gsap.set(lines[1], { ...lineFrom[1], y: lineFrom[1].y + 16 });
-      gsap.set(h1, { color: PAPER, opacity: 0 });
+      gsap.set(h1, { color: PINE, opacity: 0 });
       gsap.set(nav, { opacity: 0 });
       gsap.set(rest, { opacity: 0, y: 12 });
       gsap.set(rule.current, { opacity: 0 });
@@ -247,13 +247,9 @@ export default function BrandReveal() {
         .to(lines[1], { y: stacked ? lineFrom[1].y : clearY, duration: 0.35, ease: 'power2.inOut' }, 2 + d)
         .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
-        .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
-        // Both turn pine quickly as the ground passes the middle, so the two
-        // colours never meet at the same tone for long.
-        .to(paths, { fill: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
-        .to(h1, { color: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
-        // The ground is warm white now: lift it so the page shows through.
-        .set(overlay.current, { visibility: 'hidden' }, 2.9 + d)
+        // The ground is already the hero's warm stone, so the ER and the line stay pine throughout;
+        // once they have landed, lift the ground so the page shows through.
+        .set(overlay.current, { visibility: 'hidden' }, 3.0 + d)
         .to(skipBtn, { opacity: 0, duration: 0.4, ease: 'power1.in' }, 2.1 + d)
         .to(nav, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.7 + d)
         .to(rest, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 2.9 + d)
@@ -297,11 +293,11 @@ export default function BrandReveal() {
               y={b.y}
               width={b.w + (i > 0 ? 0.4 : 0)}
               height={b.h}
-              fill={PAPER}
+              fill={PINE}
               {...(i > 0 ? { transform: 'translate(-0.2 0)' } : {})}
             />
           ))}
-          <path data-part data-fx={40} data-fy={0} d={R_PATH} fill={PAPER} />
+          <path data-part data-fx={40} data-fy={0} d={R_PATH} fill={PINE} />
         </svg>
       </div>
       <button type="button" className="er-skip">

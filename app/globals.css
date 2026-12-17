@@ -704,3 +704,33 @@ html.er-revealed #hero-title { animation: none; }
 .bt-tabs:not([hidden]) ~ .bt-panel .bt-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .bt-tabs:not([hidden]) ~ .bt-panel .bt-panel-top { justify-content: flex-end; margin-bottom: 4px; }
 .bt-text { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 68ch; }
+
+/* ── Home hero (homepage refinement, 17 Dec 2026) ─────────────────────────
+   Home only: the header and the hero are one warm-stone surface, with no
+   line between them. Inner-page headers are unchanged. */
+.site-header.is-home { background: var(--sand); }
+.home-hero { background-color: var(--sand); color: var(--ink-2); }
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4.4vw, 66px);
+  min-height: calc(70svh - 89px);
+  padding-block: 40px;
+}
+.home-hero h1 {
+  font-size: clamp(58px, 8.5vw, 140px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.hero-identity { margin-top: 32px; }
+.hero-portrait { width: min(100%, 428px, 42svh); aspect-ratio: 4 / 5; justify-self: end; }
+@media (max-width: 767px) {
+  .home-hero-inner { grid-template-columns: 1fr; min-height: auto; gap: 24px; padding-block: 32px; }
+  .home-hero h1 { font-size: clamp(42px, 13.6vw, 65px); line-height: 0.98; }
+  .hero-identity { margin-top: 20px; }
+  .hero-portrait { width: 100%; max-height: 340px; aspect-ratio: 5 / 4; justify-self: stretch; }
+}
+/* The opening animation now plays on warm stone, in pine. */
+html.er-reveal .er-overlay { background: var(--sand); }
+html.er-reveal .er-skip { color: var(--warm-black); border-color: rgba(36, 36, 36, 0.35); }
