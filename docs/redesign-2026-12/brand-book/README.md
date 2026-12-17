@@ -15,7 +15,7 @@ Supplied by Engjell on 16 Dec 2026.
 | `rings/rings-signature-study.svg` | Outside study, B / Signature. Superseded by `masters/`. |
 | `rings/rings-understated-study.svg` | Outside study, A / Understated. Superseded by `masters/`. |
 | `masters/` | Outlined name lockup (horizontal, stacked, name alone; pine, white, ink) and the master growth-ring artwork (signature on pine with 2015 in tangerine, understated on warm white and on pine), with generators. See `masters/README.md`. |
-| `social/linkedin-banner.png`, `social/linkedin-banner@2x.png` | LinkedIn banner, 1584 x 396 and 3168 x 792, made from the masters: pine, the signature rings at the right edge, "Build what lasts." and the tangerine rule. |
+| `social/linkedin-banner.png`, `social/linkedin-banner@2x.png` | LinkedIn banner, 1584 x 396 and 3168 x 792 (upload the @2x), Swiss Modernist (chosen 17 Dec 2026): ink ground, "Build what lasts." in white Inter 800 capitals on two lines, the signal rule, and the rings at the right edge with 2015 in red. Source: `social/linkedin-banner.html`. Replaces the pine banner shown on p28 of Edition 04. |
 
 Notes:
 - Edition 04 (like 03) is set in Lato as a fallback; the brand type is Schibsted Grotesk + Bebas Neue.
