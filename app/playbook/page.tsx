@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import PlaybookCta, { PlaybookCover } from '@/components/PlaybookCta';
@@ -52,6 +53,14 @@ const CONTENTS = [
   ['The next ninety days', 'One constraint, one process and one channel, each with an owner and a date.'],
 ];
 
+// Three pages of the PDF, rendered by scripts/build-playbook.ts (design audit,
+// 17 Dec 2026: show the inside before asking for an email).
+const PEEK = [
+  { src: '/playbook/page-02.webp', alt: 'Page two of the playbook: where it comes from and the eight steps', caption: 'Where it comes from, and the eight steps' },
+  { src: '/playbook/page-03.webp', alt: 'Page three of the playbook: step one, with a worksheet and lines to write on', caption: 'Step one, with room to write' },
+  { src: '/playbook/page-09.webp', alt: 'Page nine of the playbook: step seven, where AI comes in', caption: 'Step seven, where AI comes in' },
+];
+
 export default function PlaybookPage() {
   return (
     <main id="main-content" className="pb sec-paper">
@@ -79,6 +88,32 @@ export default function PlaybookPage() {
             <PlaybookCover />
             <p className="pb-cover-meta">PDF · 11 pages · Eight steps</p>
           </div>
+        </div>
+      </section>
+
+      {/* A look inside: three real pages. */}
+      <section className="pb-peek" aria-labelledby="peek-title">
+        <div className="wrap">
+          <div className="pb-grid pb-peek-head">
+            <div className="pb-peek-title">
+              <p className="eyebrow">A look inside</p>
+              <h2 id="peek-title">Made to be printed and written on.</h2>
+            </div>
+            <p className="pb-peek-note">
+              Every step ends with a worksheet and room for your answers. Print it, give it an afternoon, and you finish with a
+              plan for your own company.
+            </p>
+          </div>
+          <ul className="pb-peek-pages">
+            {PEEK.map((page) => (
+              <li key={page.src}>
+                <figure>
+                  <Image src={page.src} alt={page.alt} width={900} height={1273} sizes="(max-width: 780px) 72vw, 30vw" />
+                  <figcaption>{page.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

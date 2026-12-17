@@ -1,9 +1,9 @@
 'use client';
 
 import { useId, useState } from 'react';
+import Image from 'next/image';
 import { ArrowRight, Download } from 'lucide-react';
 import SectionLabel from '@/components/site/SectionLabel';
-import { Monogram } from '@/components/brand/Logo';
 
 /**
  * Email gate for the scaling playbook.
@@ -141,19 +141,22 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** The document, drawn: a warm black cover on a forest offset, paper type and the ER monogram. Decorative. */
+/**
+ * The real cover of the PDF (public/playbook/page-01.webp, rendered by
+ * scripts/build-playbook.ts) on a stone offset. Decorative.
+ */
 export function PlaybookCover({ className = 'w-full max-w-[280px]' }: { className?: string }) {
   return (
-    <div className={`relative aspect-[3/4] ${className}`} aria-hidden="true">
-      <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] rounded-card bg-forest" />
-      <div className="absolute inset-0 flex flex-col rounded-card bg-ink p-[26px] text-paper">
-        <Monogram height={28} tone="paper" />
-        <p className="mt-6 text-[40px] font-semibold leading-[1.05] tracking-[-0.03em] text-paper">Productize and Scale</p>
-        <p className="mt-3 text-xs leading-relaxed text-paper/75">
-          Eight steps to turn a service business into something that runs without you.
-        </p>
-        <p className="mt-auto text-[11px] font-medium text-paper/70">Engjell Rraklli</p>
-      </div>
+    <div className={`relative ${className}`} aria-hidden="true">
+      <div className="absolute inset-0 translate-x-[14px] translate-y-[14px] rounded-card bg-stone" />
+      <Image
+        src="/playbook/page-01.webp"
+        alt=""
+        width={900}
+        height={1273}
+        sizes="280px"
+        className="relative block h-auto w-full rounded-card"
+      />
     </div>
   );
 }
