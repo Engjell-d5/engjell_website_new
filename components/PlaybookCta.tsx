@@ -135,7 +135,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
         </p>
       )}
       <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
-        You’ll get the playbook and the occasional essay. Nothing else, and you can unsubscribe anytime.
+        I’ll email you the PDF and add you to my notes list: one email when I publish a new essay. Unsubscribe anytime.
       </p>
     </form>
   );

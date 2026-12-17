@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import ShareRow from '@/components/ShareRow';
 import { Rule, Trail } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
+import EssayContents, { EssayProgress } from '@/components/site/EssayContents';
 import './essay.css';
 
 /*
@@ -68,6 +69,7 @@ export default function EssayLayout({
 }) {
   return (
     <main id="main-content" className="es" lang={lang === 'sq' ? 'sq' : undefined}>
+      <EssayProgress />
       <header className="es-head">
         <div className="wrap es-grid">
           <div className="es-trail">
@@ -112,12 +114,14 @@ export default function EssayLayout({
               </div>
             ))}
           </dl>
+          <EssayContents lang={lang} />
           <div className="es-rail-share">
             <p className="eyebrow">{shareLabel}</p>
             <ShareRow url={shareUrl} title={title} />
           </div>
         </aside>
         <article className="es-article">
+          <EssayContents lang={lang} variant="inline" />
           {hook && <p className="es-hook">{hook}</p>}
           {children}
           <div className="es-end">

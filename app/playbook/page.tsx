@@ -116,6 +116,22 @@ export default function PlaybookPage() {
         </div>
       </section>
 
+      {/* The download again, for anyone who read the steps first (design audit, 17 Dec 2026). */}
+      <section className="pb-again" aria-labelledby="again-title">
+        <div className="wrap pb-grid">
+          <div className="pb-again-panel">
+            <div className="pb-again-copy">
+              <p className="eyebrow">Free playbook · 11 pages</p>
+              <h2 id="again-title">Get the playbook.</h2>
+              <p>The eight steps above, with space to write your answers. Give it an afternoon.</p>
+            </div>
+            <div className="pb-again-form">
+              <PlaybookCta variant="form" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="pb-more" aria-label="More">
         <div className="wrap pb-grid">
           <div className="pb-more-col">

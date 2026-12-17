@@ -132,6 +132,8 @@ export const FURTHER_READING = {
 
 /** The event a theme card's "All ... essays" link sends to the archive. */
 export const NOTES_THEME_EVENT = 'notes-theme';
+/** The event the masthead search sends to the archive, with the query. */
+export const NOTES_SEARCH_EVENT = 'notes-search';
 
 /** The theme an essay is filed under, if any. */
 export function themeOf(essaySlug: string) {

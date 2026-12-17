@@ -270,3 +270,16 @@
   .nt-others-list { grid-template-columns: 1fr; gap: 0; }
   .nt-others-list li:last-child { border-bottom: 1px solid var(--nt-line); }
 }
+
+/* Design audit 17 Dec: search in the masthead, "Latest" beside "Start here", the email signup as a sand panel. */
+.nt-mast-search { margin-top: 22px; }
+.nt-mast-search label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+.nt-mast-search-row { display: flex; gap: 8px; }
+.nt-mast-search input { flex: 1; min-width: 0; min-height: 48px; border: 1px solid #A4ACA2; background: var(--paper); border-radius: 4px; color: var(--ink); padding: 11px 13px; font: 400 16px/1.4 var(--font-sans), 'Schibsted Grotesk', sans-serif; }
+.nt-mast-search input:focus { outline: 2px solid var(--forest); outline-offset: 2px; }
+.nt-mast-search .btn { min-height: 48px; flex: none; }
+.nt-secondary .nt-latest-label { color: var(--forest); margin-bottom: -4px; }
+.nt-news { padding: 0 0 72px; }
+.nt .nt-news .nt-grid { background: var(--sand); border-top: 0; border-radius: 4px; padding: clamp(26px, 3.4vw, 52px); align-items: center; }
+.nt-news-copy p:not(.eyebrow) { color: var(--ink-2); }
+@media (max-width: 780px) { .nt-mast-search { margin-top: 18px; } }

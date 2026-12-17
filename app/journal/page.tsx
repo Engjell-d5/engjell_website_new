@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import SubscribeForm from '@/components/SubscribeForm';
-import NotesArchive, { ThemeJump, type ArchiveItem } from '@/components/site/NotesArchive';
+import NotesArchive, { NotesSearchJump, ThemeJump, type ArchiveItem } from '@/components/site/NotesArchive';
 import { Rule } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
@@ -89,7 +89,12 @@ export default async function Journal() {
     return it ? [it.dateLabel, `${it.minutes} min read`].filter(Boolean).join(' · ') : '';
   };
   const startHere = blogs.find((b) => b.slug === START_HERE.slug);
-  const further = bySlug.get(FURTHER_READING.slug);
+  // Beside "Start here": the newest essay (design audit: featured vs latest).
+  // Without essays loaded, the longer essay that used to sit here stands in.
+  const newest = items.find((it) => it.slug !== START_HERE.slug);
+  const latest = newest
+    ? { slug: newest.slug, title: newest.title, text: '', label: 'Latest', meta: meta(newest.slug) }
+    : { slug: FURTHER_READING.slug, title: FURTHER_READING.title, text: FURTHER_READING.text, label: 'Also worth reading', meta: '' };
 
 
   const collectionData = {
@@ -127,6 +132,7 @@ export default async function Journal() {
               Lessons from building companies, leading people and creating opportunities from Albania. I write about what worked, what
               didn’t and what I would do differently.
             </p>
+            <NotesSearchJump count={items.length} />
           </div>
         </div>
       </section>
@@ -150,12 +156,13 @@ export default async function Journal() {
             </div>
           </article>
           <article className="nt-secondary">
-            {further && <p className="nt-meta">{meta(FURTHER_READING.slug)}</p>}
+            <p className="eyebrow nt-latest-label">{latest.label}</p>
+            {latest.meta && <p className="nt-meta">{latest.meta}</p>}
             <h3 className="nt-secondary-title">
-              <Link href={`/journal/${FURTHER_READING.slug}`}>{FURTHER_READING.title}</Link>
+              <Link href={`/journal/${latest.slug}`}>{latest.title}</Link>
             </h3>
-            <p>{FURTHER_READING.text}</p>
-            <Link href={`/journal/${FURTHER_READING.slug}`} className="nt-arrow">
+            {latest.text && <p>{latest.text}</p>}
+            <Link href={`/journal/${latest.slug}`} className="nt-arrow">
               Read the essay <span aria-hidden="true">→</span>
             </Link>
           </article>
@@ -234,6 +241,22 @@ export default async function Journal() {
         </div>
       </section>
 
+      {/* By email */}
+      <section className="nt-news" aria-labelledby="subscribe-title">
+        <div className="wrap nt-grid">
+          <div className="nt-news-copy">
+            <p className="eyebrow nt-muted">By email</p>
+            <h2 id="subscribe-title" data-m="lines">
+              Get new notes by email.
+            </h2>
+            <p>One email when I publish a new essay. Nothing on a schedule, and you can unsubscribe anytime.</p>
+          </div>
+          <div className="nt-news-action">
+            <SubscribeForm variant="inline" />
+          </div>
+        </div>
+      </section>
+
       {/* The guide being written */}
       <section className="nt-res" aria-labelledby="guide-title">
         <div className="wrap nt-grid">
@@ -257,22 +280,6 @@ export default async function Journal() {
             <Link href="/building-in-albania" className="btn btn-primary">
               See the outline <span aria-hidden="true">→</span>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* By email */}
-      <section className="nt-news" aria-labelledby="subscribe-title">
-        <div className="wrap nt-grid">
-          <div className="nt-news-copy">
-            <p className="eyebrow nt-muted">By email</p>
-            <h2 id="subscribe-title" data-m="lines">
-              New notes, when I have something worth sharing.
-            </h2>
-            <p>I’ll share new essays when I have something worth saying. Unsubscribe anytime.</p>
-          </div>
-          <div className="nt-news-action">
-            <SubscribeForm variant="inline" />
           </div>
         </div>
       </section>

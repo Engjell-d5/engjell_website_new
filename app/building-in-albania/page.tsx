@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Rule, Trail } from '@/components/site/Frame';
 import type { Metadata } from 'next';
@@ -8,6 +7,8 @@ import { createMetadata } from '@/lib/metadata';
 import { yearsInBusinessWord } from '@/lib/site';
 import { FOUNDER_QUESTIONS_COPY, QUESTION_COUNT } from '@/lib/founder-questions';
 import Motion from '@/components/site/Motion';
+import Rings from '@/components/site/Rings';
+import { Monogram } from '@/components/brand/Logo';
 import './building.css';
 
 /*
@@ -53,7 +54,7 @@ const CHAPTERS: { title: string; body: string; start: { label: string; href: str
   {
     title: 'Get out of the way',
     body: 'Writing down how the work gets done, so the company stops depending on the founder.',
-    start: { label: 'Story, chapter three', href: '/about#out-of-the-way' },
+    start: { label: 'Story, chapter three: Getting out of the way', href: '/about#chapter-three' },
   },
   {
     title: 'The basics',
@@ -115,20 +116,20 @@ export default function BuildingInAlbania() {
             </p>
             <p className="ba-byline">By Engjell Rraklli · Being written, one chapter at a time</p>
           </div>
-          <figure className="ba-hero-photo">
-            <div className="ba-photo" data-m="photo">
-              <Image
-                src="/photos/stage-adc-wide.jpg"
-                alt="Engjell Rraklli on stage at the Albanian Developers Conference, the audience in front"
-                width={2000}
-                height={1500}
-                quality={85}
-                priority
-                sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 100vw"
-                style={{ objectPosition: '80% 50%' }}
-              />
+          {/* The guide's cover (design audit, 17 Dec 2026): its own artwork instead of a stage photo. */}
+          <figure className="ba-hero-photo ba-cover-wrap">
+            <div className="ba-cover" role="img" aria-label="Cover of the guide How to build a profitable company in Albania, by Engjell Rraklli">
+              <Rings variant="understatedPine" className="ba-cover-rings" label="" />
+              <p className="ba-cover-eyebrow">The guide</p>
+              <p className="ba-cover-title">How to build a profitable company in Albania.</p>
+              <div className="ba-cover-foot">
+                <span>
+                  Engjell Rraklli
+                  <small>Six chapters · Being written</small>
+                </span>
+                <Monogram height={30} tone="paper" />
+              </div>
             </div>
-            <figcaption className="ba-caption">Albanian Developers Conference, Tirana.</figcaption>
           </figure>
           <div className="ba-short">
             <p className="eyebrow">In short</p>
@@ -147,30 +148,41 @@ export default function BuildingInAlbania() {
             <div className="ba-side">
               <p className="eyebrow">Six chapters</p>
               <h2 id="chapters-title">In the order I had to learn them.</h2>
+              <p className="ba-side-note">Each chapter grows out of an essay I’ve already written. Until the chapter is out, the essay is the place to start.</p>
             </div>
-            <ol className="ba-list">
-              {CHAPTERS.map((c, i) => (
-                <li key={c.title} className="ba-chapter">
-                  <span className="num" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div className="ba-chapter-top">
-                    <h3>{c.title}</h3>
-                    <span className="ba-tag">Being written</span>
-                  </div>
-                  <p>{c.body}</p>
-                  <p className="ba-start">
+            <div className="ba-list">
+              <p className="ba-status">
+                <span className="ba-status-dot is-coming" aria-hidden="true" />
+                {CHAPTERS.length} chapters coming
+                <span className="ba-status-dot is-ready" aria-hidden="true" />
+                {CHAPTERS.filter((c) => c.start).length} essays to read now
+                <span className="ba-status-dot is-ready" aria-hidden="true" />
+                <a href="#questions">The {QUESTION_COUNT} questions, ready to use</a>
+              </p>
+              <ol>
+                {CHAPTERS.map((c, i) => (
+                  <li key={c.title} className="ba-chapter">
+                    <span className="num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="ba-chapter-top">
+                      <h3>{c.title}</h3>
+                      <span className="ba-tag">Chapter coming</span>
+                    </div>
+                    <p>{c.body}</p>
                     {c.start ? (
-                      <>
-                        Until it’s written, start with: <Link href={c.start.href}>{c.start.label}</Link>
-                      </>
+                      <Link href={c.start.href} className="ba-ready">
+                        <span className="ba-ready-label">Read now</span>
+                        <span className="ba-ready-title">{c.start.label}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
                     ) : (
-                      'Coming later.'
+                      <p className="ba-start">Nothing to read on this one yet.</p>
                     )}
-                  </p>
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

@@ -60,11 +60,11 @@ const STORY_MILESTONES: CardMilestone[] = RING_MILESTONES.map((m) =>
     : { ...m, short: SHORT[m.year] ?? m.when },
 );
 
+// Three numbers only (design audit, 17 Dec 2026): today's team and network
+// are already on Home and Companies, so the Story keeps the ones about the journey.
 const PROOF_STATS = [
   { n: String(PROOF.profitableWithinYears), t: 'Years from founding to profitable' },
   { n: PROOF.employedAlongTheWay, t: 'People employed along the way' },
-  { n: PROOF.peopleToday, t: 'People at division5 today' },
-  { n: PROOF.network, t: 'Professionals in our network across the Balkans' },
   { n: PROOF.clients, t: 'Clients served' },
 ];
 
@@ -153,17 +153,17 @@ export default function About() {
           <figure className="st-hero-photo">
             <div className="st-photo">
               <Image
-                src="/photos/stage-adc-crowd.jpg"
-                alt="Engjell Rraklli speaking to a full room at the Albanian Developers Conference 2023 in Pristina"
-                width={1600}
-                height={2000}
+                src="/photos/podcast.jpg"
+                alt="Engjell Rraklli smiling at the microphone in the podcast studio"
+                width={1400}
+                height={1050}
                 quality={85}
                 priority
                 sizes="(min-width: 1440px) 560px, (min-width: 680px) 40vw, 75vw"
-                style={{ objectPosition: '50% 45%' }}
+                style={{ objectPosition: '44% 40%' }}
               />
             </div>
-            <figcaption className="st-caption">Albanian Developers Conference, Pristina, 2023.</figcaption>
+            <figcaption className="st-caption">Recording Scaling the Unscalable, Tirana.</figcaption>
           </figure>
           <div className="st-hero-note">
             <p>{yearsInBusinessWord()} years of building, one lesson at a time.</p>
@@ -424,7 +424,7 @@ export default function About() {
             <p className="eyebrow">On stage</p>
             <h2>Where I’ve spoken.</h2>
             <ul className="st-event-list">
-              {STAGES.map((s) => (
+              {STAGES.slice(0, 6).map((s) => (
                 <li key={`${s.event}-${s.year}`} className="st-event-row">
                   <span>{s.year}</span>
                   <span>
@@ -441,16 +441,14 @@ export default function About() {
             <p className="eyebrow">In the press</p>
             <h2>Where I’ve been featured.</h2>
             {[...PRESS]
-              .sort((a, b) => a.date.localeCompare(b.date))
+              .sort((a, b) => b.date.localeCompare(a.date))
+              .slice(0, 4)
               .map((p) => (
                 <a key={p.url} href={p.url} target="_blank" rel="noopener noreferrer" className="st-press-item">
                   <span className="eyebrow">
                     {p.outlet} · {p.date.slice(0, 4)}
                   </span>
-                  {p.title}
-                  <span className="st-press-read">
-                    Read the article <span aria-hidden="true">↗</span>
-                  </span>
+                  {p.title} <span aria-hidden="true">↗</span>
                 </a>
               ))}
             <Link href="/press" className="st-arrow">

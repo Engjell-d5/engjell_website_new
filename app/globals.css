@@ -671,3 +671,20 @@ html.er-revealed #hero-title { animation: none; }
 
 /* Photos uncovered by Motion.tsx keep their crop while the image drifts. */
 [data-m='photo'] { overflow: hidden; }
+
+/* Bios as tabs (components/site/BioTabs.tsx): Speaking, Press. */
+.bt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.bt-tab { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 16px; font-weight: 500; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.bt-tab span { font-size: 13px; font-weight: 400; color: var(--muted); }
+.bt-tab:hover { background: var(--paper); }
+.bt-tab[aria-selected='true'] { background: var(--forest); border-color: var(--forest); color: #FFFFFF; }
+.bt-tab[aria-selected='true'] span { color: #C6DAD2; }
+.bt-panel { background: var(--paper); border-radius: 4px; padding: clamp(22px, 3vw, 40px); }
+.bt-panel + .bt-panel { margin-top: 14px; }
+.bt-panel[hidden] { display: none; }
+.bt-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.bt-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.bt-name span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.bt-tabs:not([hidden]) ~ .bt-panel .bt-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.bt-tabs:not([hidden]) ~ .bt-panel .bt-panel-top { justify-content: flex-end; margin-bottom: 4px; }
+.bt-text { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 68ch; }

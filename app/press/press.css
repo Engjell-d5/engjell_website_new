@@ -142,3 +142,12 @@
   .pr-mark-tile { aspect-ratio: 1.8; }
   .pr-contact { padding: 50px 0 56px; }
 }
+
+/* Design audit 17 Dec: one download for everything, the full lockup, sizes and formats. */
+.pr-kit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 26px; }
+.pr-kit span { font-size: 14px; color: var(--muted); }
+.pr-spec { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.pr-lockups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pr-gap); margin-bottom: var(--pr-gap); }
+.pr-lockup-tile { aspect-ratio: 2.2; padding: 0 12%; }
+.pr-lockup-tile img { width: 100%; height: auto; max-width: 360px; }
+@media (max-width: 780px) { .pr-lockups { grid-template-columns: 1fr; } .pr-lockup-tile { aspect-ratio: 2.4; } }

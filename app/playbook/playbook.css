@@ -71,3 +71,15 @@
   .pb-more { padding: 50px 0 60px; }
   .pb-more-col { grid-column: 1 / 13; }
 }
+
+/* The download again, before "Where it came from". */
+.pb-again { padding: 0 0 clamp(48px, 5vw, 72px); }
+.pb-again-panel { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pb-gap, 24px); align-items: center; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 3.6vw, 56px); }
+.pb-again-copy { grid-column: 1 / 6; }
+.pb-again-copy .eyebrow { color: #C6DAD2; margin-bottom: 12px; }
+.pb .pb-again-copy h2 { color: var(--paper); font-size: clamp(36px, 4.1vw, 56px); margin-bottom: 14px; }
+.pb-again-copy p:not(.eyebrow) { font-size: 18px; line-height: 1.5; max-width: 36ch; }
+.pb-again-form { grid-column: 7 / 13; min-width: 0; }
+.pb-again-form .form-label, .pb-again-form p, .pb-again-form a { color: var(--paper); }
+.pb-again-form p.text-\[13px\] { color: #C6DAD2; }
+@media (max-width: 900px) { .pb-again-copy, .pb-again-form { grid-column: 1 / 13; } }

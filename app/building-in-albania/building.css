@@ -103,3 +103,31 @@
   .ba-next { padding: 50px 0 60px; }
   .ba-next-col { grid-column: 1 / 13; }
 }
+
+/* Design audit 17 Dec: the guide's own cover, and what you can read now vs what is coming. */
+.ba-cover-wrap { align-self: stretch; }
+.ba-cover { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 0.74; max-height: 640px; margin-left: auto; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(24px, 3vw, 42px); display: flex; flex-direction: column; box-shadow: 14px 14px 0 var(--sand); }
+.ba .ba-cover-rings { position: absolute; z-index: -1; width: 135%; height: auto; right: -70%; top: -55%; pointer-events: none; }
+.ba-cover-eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #C6DAD2; }
+.ba-cover-title { margin-top: auto; font-size: clamp(30px, 3.1vw, 46px); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; max-width: 11ch; color: var(--paper); }
+.ba-cover-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(252, 251, 249, 0.28); font-size: 15px; font-weight: 600; }
+.ba-cover-foot small { display: block; font-size: 13px; font-weight: 400; color: #C6DAD2; margin-top: 3px; }
+.ba-side-note { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 32ch; margin-top: 16px; }
+.ba-list > ol { list-style: none; margin: 0; padding: 0; }
+.ba-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--muted); padding: 2px 0 18px; border-bottom: 1px solid var(--ba-line); margin-bottom: 18px; }
+.ba-status a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.ba-status-dot { width: 9px; height: 9px; border-radius: 50%; margin-left: 6px; }
+.ba-status-dot:first-child { margin-left: 0; }
+.ba-status-dot.is-coming { border: 1.5px dashed var(--muted); }
+.ba-status-dot.is-ready { background: var(--forest); }
+.ba-tag { border: 1.5px dashed #B9BDB5; background: transparent; }
+.ba-ready { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; margin-top: 8px; padding: 13px 16px; border-radius: 4px; background: var(--sand); color: var(--ink); min-height: 52px; transition: background-color 0.2s ease, color 0.2s ease; }
+.ba-ready:hover { background: var(--forest); color: #FFFFFF; }
+.ba-ready-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--forest); }
+.ba-ready:hover .ba-ready-label { color: #C6DAD2; }
+.ba-ready-title { font-size: 16px; font-weight: 500; }
+@media (max-width: 780px) {
+  .ba-cover { aspect-ratio: 0.9; max-height: none; box-shadow: 10px 10px 0 var(--sand); margin-right: 10px; }
+  .ba-ready { grid-template-columns: 1fr auto; }
+  .ba-ready-label { grid-column: 1 / 3; }
+}

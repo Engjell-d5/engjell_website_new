@@ -60,18 +60,30 @@ const BIO_LIST = [
 // TODO(redesign) photo credit and usage terms to confirm with Engjell.
 // Order sets the spread: the portrait large, then a wide shot, then two side by side.
 const PHOTOS = [
-  { src: '/photos/hero-portrait.jpg', w: 1200, h: 1500, alt: 'Engjell Rraklli in the podcast studio', caption: 'Portrait, podcast studio' },
+  { src: '/photos/hero-portrait.jpg', w: 1200, h: 1500, kb: 186, alt: 'Engjell Rraklli in the podcast studio', caption: 'Portrait, podcast studio' },
   {
     src: '/photos/jury-albanian-skills-2024.jpg',
     w: 1400,
     h: 1131,
+    kb: 177,
     alt: 'Engjell Rraklli on the jury at Albanian Skills 2024',
     caption: 'On the jury, Albanian Skills, 2024',
   },
-  { src: '/photos/stage.jpg', w: 1000, h: 1250, alt: 'Engjell Rraklli speaking on stage in Pristina', caption: 'On stage, Pristina, 2023' },
-  { src: '/photos/quote-conversation.jpg', w: 1600, h: 1200, alt: 'Engjell Rraklli in conversation at an event', caption: 'In conversation, KosICT, 2023' },
+  { src: '/photos/stage.jpg', w: 1000, h: 1250, kb: 122, alt: 'Engjell Rraklli speaking on stage in Pristina', caption: 'On stage, Pristina, 2023' },
+  { src: '/photos/quote-conversation.jpg', w: 1600, h: 1200, kb: 277, alt: 'Engjell Rraklli in conversation at an event', caption: 'In conversation, KosICT, 2023' },
 ];
+// Everything below in one file: the four photos, the ER mark and the full
+// lockup (SVG and transparent PNG), and the bios. Rebuilt by hand when photos,
+// marks or bios change (17 Dec 2026).
+const KIT = { href: '/press/engjell-rraklli-press-kit.zip', label: 'ZIP · 1.1 MB' };
+
 const SHOT_CLASS = ['pr-shot-lead', 'pr-shot-wide', 'pr-shot-a', 'pr-shot-b'];
+
+// The full lockup, ER with the name (docs/redesign-2026-12/brand-book/masters).
+const LOCKUPS = [
+  { file: '/brand/er-lockup-horizontal-pine.svg', tile: 'is-light', caption: 'Full lockup · Pine on warm white', w: 547, h: 100 },
+  { file: '/brand/er-lockup-horizontal-white.svg', tile: 'is-pine', caption: 'Full lockup · Warm white on pine', w: 547, h: 100 },
+];
 
 const MARKS: { tone: LogoTone; caption: string; file: string }[] = [
   // Captions use the locked colour names (pine, warm white, graphite), brand book Edition 04.
@@ -94,6 +106,12 @@ export default function PressPage() {
             <Rule />
             <h1 id="press-title">Introducing Engjell Rraklli.</h1>
             <p className="pr-hero-lead">For journalists, event hosts and anyone introducing me. Copy what you need.</p>
+            <div className="pr-kit">
+              <a href={KIT.href} download className="btn btn-primary">
+                Download the press kit <span aria-hidden="true">↓</span>
+              </a>
+              <span>Photos, logos and bios · {KIT.label}</span>
+            </div>
             <nav aria-label="On this page">
               <ul className="pr-jumps">
                 {JUMPS.map((j) => (
@@ -195,7 +213,12 @@ export default function PressPage() {
                   />
                 </div>
                 <figcaption>
-                  <span>{p.caption}</span>
+                  <span>
+                    {p.caption}
+                    <small className="pr-spec">
+                      JPG · {p.w} × {p.h} px · {p.kb} KB
+                    </small>
+                  </span>
                   <a href={p.src} download className="pr-dl">
                     Download
                   </a>
@@ -211,13 +234,30 @@ export default function PressPage() {
         <div className="wrap pr-grid">
           <div className="pr-side">
             <p className="eyebrow">Logo</p>
-            <h2 id="logo-title">The ER monogram.</h2>
+            <h2 id="logo-title">The ER monogram and lockup.</h2>
             <p>
-              Use only the approved ER artwork. Keep the straight gap and proportions intact. Never stretch it, outline it,
+              PNG versions are in the press kit. Use only the approved ER artwork. Keep the straight gap and proportions intact. Never stretch it, outline it,
               add effects or put it on a busy photo.
             </p>
           </div>
-          <div className="pr-main pr-marks">
+          <div className="pr-main">
+          <div className="pr-lockups">
+            {LOCKUPS.map((l) => (
+              <figure key={l.file} className="pr-mark">
+                <div className={`pr-mark-tile pr-lockup-tile ${l.tile}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={l.file} alt={`Engjell Rraklli lockup, ${l.caption.split(' · ')[1].toLowerCase()}`} width={l.w} height={l.h} />
+                </div>
+                <figcaption>
+                  <span>{l.caption}</span>
+                  <a href={l.file} download className="pr-dl">
+                    Download SVG
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="pr-marks">
             {MARKS.map((m) => (
               <figure key={m.caption} className="pr-mark">
                 <div className={`pr-mark-tile ${m.tone === 'paper' ? 'is-pine' : 'is-light'}`}>
@@ -231,6 +271,7 @@ export default function PressPage() {
                 </figcaption>
               </figure>
             ))}
+          </div>
           </div>
         </div>
       </section>

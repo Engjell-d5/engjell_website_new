@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { NOTES_THEME_EVENT } from '@/lib/notes-themes';
+import { NOTES_SEARCH_EVENT, NOTES_THEME_EVENT } from '@/lib/notes-themes';
 
 export type ArchiveItem = {
   slug: string;
@@ -36,8 +36,19 @@ export default function NotesArchive({ items, themes }: { items: ArchiveItem[]; 
         setQuery('');
       }
     };
+    const onSearch = (e: Event) => {
+      setFilter('all');
+      setQuery((e as CustomEvent<string>).detail || '');
+    };
+    // A search sent from the masthead without JavaScript arrives as ?q=.
+    const fromUrl = new URLSearchParams(window.location.search).get('q');
+    if (fromUrl) setQuery(fromUrl);
     window.addEventListener(NOTES_THEME_EVENT, onTheme);
-    return () => window.removeEventListener(NOTES_THEME_EVENT, onTheme);
+    window.addEventListener(NOTES_SEARCH_EVENT, onSearch);
+    return () => {
+      window.removeEventListener(NOTES_THEME_EVENT, onTheme);
+      window.removeEventListener(NOTES_SEARCH_EVENT, onSearch);
+    };
   }, []);
 
   const q = query.trim().toLowerCase();
@@ -114,5 +125,43 @@ export function ThemeJump({ theme, className, children }: { theme: string; class
     <a href="#archive" className={className} onClick={() => window.dispatchEvent(new CustomEvent(NOTES_THEME_EVENT, { detail: theme }))}>
       {children}
     </a>
+  );
+}
+
+/**
+ * The search box in the Notes masthead (design audit, 17 Dec 2026: search
+ * higher). It hands the query to the archive below and scrolls there. Without
+ * JavaScript the form reloads the page with ?q=, which the archive reads.
+ */
+export function NotesSearchJump({ count }: { count: number }) {
+  const [value, setValue] = useState('');
+  return (
+    <form
+      className="nt-mast-search"
+      role="search"
+      action="/journal#archive"
+      method="get"
+      onSubmit={(e) => {
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent(NOTES_SEARCH_EVENT, { detail: value.trim() }));
+        document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }}
+    >
+      <label htmlFor="notes-search">{count > 0 ? `Search ${count} essays` : 'Search the essays'}</label>
+      <div className="nt-mast-search-row">
+        <input
+          id="notes-search"
+          name="q"
+          type="search"
+          placeholder="Hiring, pricing, AI…"
+          autoComplete="off"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        <button type="submit" className="btn btn-primary">
+          Search
+        </button>
+      </div>
+    </form>
   );
 }

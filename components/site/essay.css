@@ -88,3 +88,30 @@
   .es-rail dl { gap: 0 20px; }
   .es-cta { padding: 26px 22px; }
 }
+
+/* ── Reading aids (design audit, 17 Dec 2026) ───────────────────────── */
+.es-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none; }
+.es-progress span { display: block; height: 100%; background: var(--forest); transform-origin: left center; transform: scaleX(0); }
+.es-toc-rail { border-top: 1px solid var(--es-line); padding: 13px 0 16px; }
+.es-toc-rail .eyebrow { color: var(--muted); margin-bottom: 8px; }
+.es-toc-list { list-style: none; margin: 0; padding: 0; counter-reset: es-toc; }
+.es-toc-list li { counter-increment: es-toc; }
+.es-toc-list a { display: grid; grid-template-columns: 24px 1fr; gap: 4px; padding: 6px 0; font-size: 14.5px; line-height: 1.35; color: var(--muted); transition: color 0.2s ease; }
+.es-toc-list a::before { content: counter(es-toc, decimal-leading-zero); font-size: 11px; letter-spacing: 0.06em; padding-top: 2px; }
+.es-toc-list a:hover { color: var(--forest); }
+.es-toc-list a[aria-current='location'] { color: var(--forest); font-weight: 600; }
+.es-toc-inline { display: none; }
+.es .blog-content h2 { scroll-margin-top: 112px; }
+@media (min-width: 1051px) { .es-rail { max-height: calc(100vh - 124px); overflow-y: auto; scrollbar-width: none; } .es-rail::-webkit-scrollbar { display: none; } }
+@media (max-width: 1050px) {
+  .es-rail { max-height: none; overflow: visible; }
+  .es-toc-rail { display: none; }
+  .es-toc-inline { display: block; border: 1px solid var(--es-line); border-radius: 4px; margin-bottom: 28px; background: var(--paper); }
+  .es-toc-inline summary { cursor: pointer; list-style: none; padding: 14px 18px; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: space-between; }
+  .es-toc-inline summary::-webkit-details-marker { display: none; }
+  .es-toc-inline summary span { font-weight: 400; color: var(--muted); margin-right: auto; margin-left: 6px; }
+  .es-toc-inline summary::after { content: '+'; font-size: 20px; font-weight: 400; color: var(--forest); }
+  .es-toc-inline[open] summary::after { content: '–'; }
+  .es-toc-inline .es-toc-list { padding: 0 18px 12px; }
+  .es-toc-inline .es-toc-list a { font-size: 15.5px; padding: 8px 0; }
+}

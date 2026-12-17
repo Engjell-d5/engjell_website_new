@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
-import CopyButton from '@/components/site/CopyButton';
+import BioTabs from '@/components/site/BioTabs';
 import { Rule, Trail } from '@/components/site/Frame';
 import { createMetadata } from '@/lib/metadata';
 import { PERSON } from '@/lib/person';
@@ -159,38 +159,6 @@ export default function Speaking() {
         </div>
       </section>
 
-      {/* Talks: one spread each, the takeaways on a sand panel. */}
-      <section id="talks" className="sp-talks" aria-labelledby="talks-title">
-        <div className="wrap">
-          <div className="sp-grid sp-head">
-            <div className="sp-heading">
-              <p className="eyebrow">Talks</p>
-              <h2 id="talks-title">Three talks, one idea each.</h2>
-            </div>
-          </div>
-          {TALKS.map((talk, i) => (
-            <article key={talk.title} className="sp-grid sp-talk">
-              <span className="num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div className="sp-talk-copy">
-                <h3>{talk.title}</h3>
-                <p>{talk.abstract}</p>
-                <p className="sp-audience">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
-              </div>
-              <div className="sp-takeaways">
-                <p className="eyebrow">What people leave with</p>
-                <ul>
-                  {talk.takeaways.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* Formats beside the record of where he has spoken. */}
       <section id="formats" className="sp-formats" aria-labelledby="formats-title">
         <div className="wrap sp-grid">
@@ -230,6 +198,41 @@ export default function Speaking() {
               ))}
             </ol>
           </aside>
+        </div>
+      </section>
+
+      {/* Talks: one spread each, the takeaways on a sand panel. */}
+      <section id="talks" className="sp-talks" aria-labelledby="talks-title">
+        <div className="wrap">
+          <div className="sp-grid sp-head">
+            <div className="sp-heading">
+              <p className="eyebrow">Talks</p>
+              <h2 id="talks-title">Three talks, one idea each.</h2>
+            </div>
+          </div>
+          {TALKS.map((talk, i) => (
+            <article key={talk.title} className="sp-grid sp-talk">
+              <span className="num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="sp-talk-copy">
+                <h3>{talk.title}</h3>
+                <p>{talk.abstract}</p>
+                <p className="sp-audience">For {talk.audience.charAt(0).toLowerCase() + talk.audience.slice(1)}</p>
+                <Link href="/work?topic=speaking#contact" className="sp-arrow sp-talk-book">
+                  Ask about this talk <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className="sp-takeaways">
+                <p className="eyebrow">What people leave with</p>
+                <ul>
+                  {talk.takeaways.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -289,6 +292,9 @@ export default function Speaking() {
           <div className="sp-fit-head">
             <p className="eyebrow">Speaking fit</p>
             <h2 id="fit-title">Where I can add the most value.</h2>
+            <Link href="/work?topic=speaking#contact" className="btn btn-primary sp-fit-book">
+              Ask about a date
+            </Link>
           </div>
           <ul className="sp-fit-list">
             {FIT.map((d, i) => (
@@ -317,19 +323,8 @@ export default function Speaking() {
               sales pitch. Copy anything below, no need to ask.
             </p>
           </div>
-          <div className="sp-bio-cards">
-            {BIO_LIST.map((b) => (
-              <article key={b.name} className="sp-bio">
-                <div className="sp-bio-top">
-                  <h3>
-                    {b.name}
-                    <span>{wordCount(b.text)} words</span>
-                  </h3>
-                  <CopyButton text={b.text} />
-                </div>
-                <p>{b.text}</p>
-              </article>
-            ))}
+          <div className="sp-bio-tabs">
+            <BioTabs bios={BIO_LIST.map((b) => ({ ...b, words: wordCount(b.text) }))} />
           </div>
         </div>
       </section>
