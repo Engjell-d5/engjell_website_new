@@ -18,8 +18,9 @@ import { useEffect, useRef } from 'react';
  * by piece first, the same way the footer mark does (components/site/
  * BuildMark.tsx): the E's stem rises, its three arms slide in, the R swings in
  * last (at Engjell's request, 16 Dec 2026). That build is drawn on a copy of
- * the mark inside the overlay, which hands over to the real header ER. The ER fades to 40% as it
- * lifts, so the statement leads; then both travel back to
+ * the mark inside the overlay, which hands over to the real header ER. The ER
+ * is signal red from its first frame and stays at full strength (his call,
+ * 17 Dec 2026: the red belongs to the mark, never to the statement); then both travel back to
  * where the page put them (the first reveal, 2e38ab0, with the logo first,
  * at Engjell's request, 16 Dec 2026). Uniform scale only, so type
  * is never stretched. Any click, tap, key, wheel or scroll, or the Skip
@@ -27,8 +28,9 @@ import { useEffect, useRef } from 'react';
  * `er-reveal-seen` is stored, so internal navigation never replays it.
  */
 
-// Swiss Modernist (17 Dec 2026): the reveal opens on ink black with a white ER;
-// as the ground turns white the ER turns signal red and the statement ink.
+// Swiss Modernist (17 Dec 2026): the reveal opens on ink black with the ER in
+// signal red and the statement in white; as the ground turns white the
+// statement turns ink. The ER is red throughout, as it is in the header.
 const SIGNAL = '#D12C20';
 const INK = '#111111';
 const PAPER = '#FFFFFF';
@@ -133,6 +135,10 @@ export default function BrandReveal() {
       const r = lines.map((l) => l.getBoundingClientRect());
 
       // The statement on one line at the H1's own size, measured off-screen.
+      // Everything that shapes the text is copied, text-transform above all:
+      // the Swiss headline is set in capitals by CSS, and measuring it in
+      // lower case made the line ~20% too short, so "LASTS." opened on top
+      // of "WHAT" (17 Dec 2026).
       const probe = document.createElement('span');
       const cs = getComputedStyle(h1);
       Object.assign(probe.style, {
@@ -141,6 +147,11 @@ export default function BrandReveal() {
         whiteSpace: 'nowrap',
         font: cs.font,
         letterSpacing: cs.letterSpacing,
+        wordSpacing: cs.wordSpacing,
+        textTransform: cs.textTransform,
+        fontKerning: cs.fontKerning,
+        fontFeatureSettings: cs.fontFeatureSettings,
+        fontVariationSettings: cs.fontVariationSettings,
         left: '-9999px',
         top: '0',
       });
@@ -205,7 +216,7 @@ export default function BrandReveal() {
       gsap.set(parts, { opacity: 0 });
       // Placed and its pieces hidden: now it may show.
       gsap.set(build.current, { visibility: 'visible' });
-      gsap.set(paths, { fill: PAPER });
+      gsap.set(paths, { fill: SIGNAL });
       gsap.set(lines, { transformOrigin: '0 0' });
       gsap.set(lines[0], { ...lineFrom[0], y: lineFrom[0].y + 16 });
       gsap.set(lines[1], { ...lineFrom[1], y: lineFrom[1].y + 16 });
@@ -226,9 +237,10 @@ export default function BrandReveal() {
       });
       // Hand over once the R has fully landed (it ends at 0.1 + 4 x 0.12 + 0.45 = 1.03 s), so nothing snaps.
       tl.set(mark, { opacity: 1 }, 1.05).set(build.current, { opacity: 0 }, 1.05)
-        // 2. The ER fades to 40% and lifts a little, making room; then the
-        // statement and the rule come in under it, so the statement leads.
-        .to(mark, { y: markFrom.y, opacity: 0.4, duration: 0.5, ease: 'power2.inOut' }, 0.7 + d)
+        // 2. The ER lifts a little, making room; then the statement and the
+        // rule come in under it. The ER stays at full strength: a dimmed red
+        // turns muddy on black.
+        .to(mark, { y: markFrom.y, duration: 0.5, ease: 'power2.inOut' }, 0.7 + d)
         // The statement waits until the ER has nearly arrived, so they never overlap.
         .to(h1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
         .to(lines[0], { y: lineFrom[0].y, duration: 0.45, ease: 'power2.out' }, 1.1 + d)
@@ -238,8 +250,6 @@ export default function BrandReveal() {
         .to(rule.current, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 1.8 + d)
         // 3. Both go to their places.
         .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
-        // Back to full strength on the way to the header.
-        .to(mark, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, 2 + d)
         // On one line, the second line first steps down until it sits just
         // under the first, still on the right: a line break forming. Then
         // both lines travel to their places on the same ease and timing. The
@@ -251,9 +261,8 @@ export default function BrandReveal() {
         .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
-        // Both turn to their colours quickly as the ground passes the middle, so the two
-        // colours never meet at the same tone for long.
-        .to(paths, { fill: SIGNAL, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
+        // The statement turns ink quickly as the ground passes the middle, so
+        // white type never sits on a mid-grey for long.
         .to(h1, { color: INK, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
         // The ground is white now: lift it so the page shows through.
         .set(overlay.current, { visibility: 'hidden' }, 2.9 + d)
@@ -300,11 +309,11 @@ export default function BrandReveal() {
               y={b.y}
               width={b.w + (i > 0 ? 0.4 : 0)}
               height={b.h}
-              fill={PAPER}
+              fill={SIGNAL}
               {...(i > 0 ? { transform: 'translate(-0.2 0)' } : {})}
             />
           ))}
-          <path data-part data-fx={40} data-fy={0} d={R_PATH} fill={PAPER} />
+          <path data-part data-fx={40} data-fy={0} d={R_PATH} fill={SIGNAL} />
         </svg>
       </div>
       <button type="button" className="er-skip">
