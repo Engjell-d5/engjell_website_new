@@ -81,7 +81,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const articleData = {
     headline: blog.title,
     description: blog.excerpt || '',
-    image: blog.imageUrl ? (blog.imageUrl.startsWith('http') ? blog.imageUrl : `${siteUrl}${blog.imageUrl}`) : `${siteUrl}/IMG_0425.JPG`,
+    // The branded share card, the same image the essay's metadata uses.
+    image: `${siteUrl}/og/journal/${blog.slug}`,
     datePublished: blog.publishedAt || blog.createdAt,
     dateModified: blog.updatedAt,
     inLanguage: 'en',
@@ -170,8 +171,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         dateIso={dateIso}
         dateText={dateText}
         readText={`${readingTime} min read`}
-        imageUrl={blog.imageUrl || null}
-        imageAlt=""
+        coverYear={blog.publishedAt ? new Date(blog.publishedAt).getFullYear() : null}
+        coverTheme={themeName || undefined}
         rail={rail}
         shareUrl={`${siteUrl}/journal/${blog.slug}`}
         shareLabel="Share this essay"
@@ -224,6 +225,16 @@ function BlogContentWithSubscribe({ content }: { content: string }) {
     decodedContent = decodeHtml(content);
   }
   decodedContent = optimizeContentImages(decodedContent);
+  // Imported posts kept a few links to Blogger's own editor, which only
+  // opened a sign-in page. A link that names division5 goes to division5.co;
+  // any other such link is dropped and its text kept.
+  decodedContent = decodedContent.replace(
+    /<a\b[^>]*?href=(["'])https?:\/\/(?:www\.)?blogger\.com\/[^"']*\1[^>]*>([\s\S]*?)<\/a>/gi,
+    (_m, _q: string, text: string) =>
+      /division5/i.test(text.replace(/<[^>]+>/g, ''))
+        ? `<a href="https://division5.co" target="_blank" rel="noopener noreferrer">${text}</a>`
+        : text
+  );
   // The page already renders the post title as the one <h1>. Some imported
   // bodies open with their own <h1> (service-vs-product did), which gave the
   // page two and made the post's real headline ambiguous to search engines.

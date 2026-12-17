@@ -130,6 +130,12 @@ export default async function HomeSq() {
               vonë, kjo ambicie nuk lidhet më vetëm me mua. Dua të ndërtoj kompani që qëndrojnë më vete dhe të krijoj më shumë
               mundësi për njerëzit këtu.
             </p>
+            {/* Pse ndërtoj, folded in here as on the English home (17 Dec design review). */}
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+              Karriera nuk duhet të nënkuptojë largimin nga vendi. Dua që brezi i ri në Shqipëri të ketë mundësinë të ndërtojë
+              një karrierë të nivelit ndërkombëtar këtu. Ndërtimi i kompanive dhe mbështetja e themeluesve të tjerë janë mënyra
+              ime për ta bërë këtë të mundur.
+            </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-1">
               <Link href="/about" hrefLang="en" className="btn btn-primary">
                 Lexo historinë time (në anglisht) →
@@ -249,39 +255,6 @@ export default async function HomeSq() {
         legend={`${PROOF.founded}, viti kur u themelua division5`}
         ringsLabel={`Unaza rritjeje, një për çdo vit që nga ${SQ_RING_MILESTONES[0].year}. Unaza e vitit ${PROOF.founded}, kur u themelua division5, është me portokalli.`}
       />
-
-      {/* Why Albania: the statement laid over the lower left of a conference photo, as on the English home. */}
-      <section id="pse" className="sec-paper scroll-mt-20 overflow-hidden" aria-labelledby="pse-title">
-        <div className="wrap grid gap-y-8 py-major lg:grid-cols-12">
-          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-8 lg:col-start-5 lg:row-start-1">
-            <div data-m="photo" className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand">
-              <Image
-                src="/photos/stage-adc-room.jpg"
-                alt="Engjëll Rraklli duke folur në skenë para një salle plot"
-                fill
-                quality={85}
-                sizes="(min-width: 1024px) 900px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '50% 40%' }}
-              />
-            </div>
-            <figcaption className="text-right text-[13px] text-warm-muted">Albanian Developers Conference, Prishtinë, 2023.</figcaption>
-          </figure>
-          <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(150px,16vw,250px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
-            <div>
-              <Rule />
-              <p className="eyebrow">Pse ndërtoj</p>
-            </div>
-            <h2 id="pse-title" data-m="lines" className="text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              Karriera nuk duhet të nënkuptojë largimin nga vendi.
-            </h2>
-            <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              Dua që brezi i ri në Shqipëri të ketë mundësinë të ndërtojë një karrierë të nivelit ndërkombëtar këtu. Ndërtimi i
-              kompanive dhe mbështetja e themeluesve të tjerë janë mënyra ime për ta bërë këtë të mundur.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Principles: four short columns (the Albanian home ran much longer than the English one; design audit, 17 Dec 2026). */}
       <section id="parimet" className="sec-paper scroll-mt-20" aria-labelledby="parimet-title">

@@ -19,11 +19,15 @@ import { deadlineFor } from '@/lib/invest';
  * character from layout, not motion ("minimalistic, but with character and
  * originality"). The page is a few spreads instead of a long stack:
  *
- *   1. The line alone, then why he started, his portrait and what it grew into.
+ *   1. The line alone, then why he started, his portrait, what it grew into and why he builds.
  *   2. The companies with division5's track record in a side column.
  *   3. The rings, read at his own pace: pick a year (RingPicker).
- *   4. Why I build, its text laid over a conference photo.
- *   5. Notes, the podcast (panel over photo), founder resources, four ways to work together.
+ *   4. Notes, with the podcast as one more row.
+ *   5. For founders: the 2027 call, then the guide, the playbook and the questions.
+ *   6. Four ways to work together.
+ *
+ * Six sections since the 17 Dec design review: the separate "Why I build"
+ * photo spread, podcast spread and resources card were folded in above.
  *
  * Motion only at key points: the Brand Reveal, the rings drawing once and
  * the footer ER (plus headlines rising and photos uncovering once, Motion.tsx).
@@ -60,12 +64,12 @@ const FEATURED_NOTES = [
   { slug: 'the-silicon-valley-illusion', title: 'The Silicon Valley Illusion', line: 'We keep importing a culture built for unlimited venture capital. We don’t need it.' },
 ];
 
-// The featured conversation, fixed in the copy master so it never depends on the video feed.
-const FEATURED_EPISODE = {
-  title: 'How Burnout Redefined My Entrepreneurial Journey',
-  guest: 'Gerrit McGowan',
-  url: 'https://www.youtube.com/watch?v=fjAG3VTS67o',
-};
+// For founders, under the 2027 call: the three things a founder can use today.
+const FOUNDER_TOOLS = [
+  { kind: 'The guide', title: 'Building in Albania', line: 'How to build a profitable company from here, one chapter at a time.', href: '/building-in-albania', action: 'Read the guide →' },
+  { kind: 'Free playbook', title: 'Productize and Scale', line: 'Eight steps to turn the work you redo for every client into something that runs without you.', href: '/playbook', action: 'Get the playbook →' },
+  { kind: 'Workbook', title: '23 questions for founders', line: 'The questions I ask every founder before we work together.', href: '/founder-questions', action: 'Answer the questions →' },
+];
 
 function Arrow({ children, href, external = false }: { children: React.ReactNode; href: string; external?: boolean }) {
   return external ? (
@@ -153,6 +157,11 @@ export default async function Home() {
               At {PROOF.startedAt}, I began exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
               <span className="whitespace-nowrap">division5</span> in Tirana. {yearsInBusinessWord()} years later, my ambition extends
               beyond my own company: businesses that can stand on their own and more opportunities for people here.
+            </p>
+            {/* Why I build, folded in here (17 Dec design review: Home in six sections). */}
+            <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
+              A career shouldn’t mean leaving home. I want the next generation in Albania to have the choice to pursue
+              world-class careers here. Building companies and backing founders is my way of making that possible.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-1">
               <Link href="/about" className="btn btn-primary">
@@ -270,69 +279,6 @@ export default async function Home() {
         quote={{ text: FOUNDER_QUOTE, by: 'Engjell Rraklli' }}
       />
 
-      {/* Why I build: the statement laid over the lower left of a conference photo. */}
-      <section id="why" className="sec-paper scroll-mt-20 overflow-hidden" aria-labelledby="why-title">
-        <div className="wrap grid gap-y-8 py-major lg:grid-cols-12">
-          <figure className="m-0 flex min-w-0 flex-col gap-3 lg:col-span-8 lg:col-start-5 lg:row-start-1">
-            <div data-m="photo" className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand">
-              <Image
-                src="/photos/stage-adc-room.jpg"
-                alt="Engjell Rraklli presenting on stage to a packed audience"
-                fill
-                quality={85}
-                sizes="(min-width: 1024px) 900px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: '50% 40%' }}
-              />
-            </div>
-            <figcaption className="text-right text-[13px] text-warm-muted">Albanian Developers Conference, Pristina, 2023.</figcaption>
-          </figure>
-          <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(150px,16vw,250px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
-            <div>
-              <Rule />
-              <p className="eyebrow">Why I build</p>
-            </div>
-            <h2 id="why-title" data-m="lines" className="text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              A career shouldn’t mean leaving home.
-            </h2>
-            <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              I want the next generation in Albania to have the choice to pursue world-class careers here. Building companies
-              and backing founders is my way of making that possible.
-            </p>
-            <div>
-              <Arrow href="/building-in-albania">Explore Building in Albania →</Arrow>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The 2027 call for founders (Edition 08, 05A): a compact pine panel, shown while the first round is
-          open. After 31 January 2027 swap it for the confirmed next-round status and a neutral "Explore investing". */}
-      <section id="investing" className="sec-paper scroll-mt-20" aria-labelledby="investing-title">
-        <div className="wrap pb-std">
-          <div className="sec-forest grid gap-x-6 gap-y-8 rounded-card p-[clamp(28px,4vw,64px)] lg:grid-cols-12 lg:items-end">
-            <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
-              <div>
-                <Rule />
-                <p className="eyebrow">2027 call · For founders</p>
-              </div>
-              <h2 id="investing-title" data-m="lines" className="text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                Build here. Sell abroad.
-              </h2>
-              <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
-                In 2027, division5 plans to back three B2B companies building from Albania and Kosovo for international markets.
-                The first application round closes on <span className="whitespace-nowrap">{deadlineFor('en')}.</span>
-              </p>
-            </div>
-            <div className="flex min-w-0 lg:col-span-4 lg:col-start-9 lg:justify-end">
-              <Link href="/invest" className="btn btn-forest">
-                Explore the investment call →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Notes: the heading on the left (5), the featured essays on the right (7), set large. */}
       <section id="notes" className="sec-paper" aria-labelledby="notes-title">
         <div className="wrap grid gap-x-6 gap-y-12 py-major lg:grid-cols-12">
@@ -370,83 +316,62 @@ export default async function Home() {
                 </li>
               ))}
             </ul>
+            {/* The podcast as one more row (17 Dec design review), in place of its own section. */}
+            <p className="eyebrow eyebrow-muted pb-4 pt-10">Podcast</p>
+            <Link href="/podcast" className="group flex items-start justify-between gap-6 border-y border-ink py-7">
+              <span className="flex min-w-0 flex-col gap-2">
+                <span className="text-[clamp(26px,2.6vw,38px)] font-semibold leading-[1.08] tracking-[-0.025em] text-ink transition-colors group-hover:text-forest">
+                  Scaling the Unscalable
+                </span>
+                <span className="max-w-[560px] text-[16px] leading-[1.5] text-ink-2">
+                  Conversations with founders and CTOs who are changing how service businesses grow.
+                </span>
+              </span>
+              <span aria-hidden="true" className="pt-2 text-[24px] text-ink transition-transform group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Podcast: the studio photo (7) with the show's panel laid over its right edge. */}
-      <section id="podcast" className="sec-paper" aria-labelledby="podcast-title">
-        <div className="wrap grid items-center gap-y-0 pb-major lg:grid-cols-12">
-          <div data-m="photo" className="relative aspect-[4/3] overflow-hidden rounded-card bg-sand lg:col-span-7 lg:col-start-1 lg:row-start-1">
-            <Image
-              src="/photos/studio-profile.jpg"
-              alt="Engjell Rraklli at the microphone in the podcast studio"
-              fill
-              quality={85}
-              sizes="(min-width: 1024px) 760px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: '40% 40%' }}
-            />
-          </div>
-          <div className="relative z-10 -mt-10 mx-4 flex flex-col gap-6 rounded-card bg-sand p-[clamp(28px,3.4vw,52px)] sm:mx-8 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0">
-            <div>
-              <Rule />
-              <p className="eyebrow">Podcast</p>
-            </div>
-            <h2 id="podcast-title" data-m="lines" className="text-[clamp(34px,3.6vw,52px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              Scaling the Unscalable
-            </h2>
-            <p className="text-[clamp(20px,1.7vw,24px)] font-medium leading-[1.3] tracking-[-0.01em] text-forest">
-              Services don’t scale. Or so we’ve been told.
-            </p>
-            <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-              Conversations with founders and CTOs who are changing how service businesses grow — what they productize, what they
-              automate, how their teams evolve and what it costs to make the change.
-            </p>
-            <div className="flex flex-col gap-2 border-t border-stone pt-5">
-              <p className="text-[13px] text-warm-muted">Featured conversation</p>
-              <p className="text-[17px] font-medium leading-[1.35] text-ink">
-                {FEATURED_EPISODE.title} · with {FEATURED_EPISODE.guest}
-              </p>
-              <a
-                href={FEATURED_EPISODE.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-rule self-start text-[15px]"
-              >
-                Watch episode ↗
-              </a>
-            </div>
-            <div>
-              <Arrow href="/podcast">Explore the podcast →</Arrow>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For founders: the guide and the playbook, one short spread. */}
-      <section id="resources" className="sec-paper" aria-labelledby="resources-title">
+      {/* For founders (17 Dec design review): the 2027 call as a compact pine panel, shown while the first
+          round is open (after 31 January 2027 swap it for the next-round status and a neutral "Explore investing"),
+          then the guide, the playbook and the questions as three short columns. */}
+      <section id="founders" className="sec-paper scroll-mt-20" aria-labelledby="founders-title">
         <div className="wrap pb-major">
-          <div className="grid gap-x-6 gap-y-8 rounded-card bg-sand p-[clamp(28px,4vw,64px)] lg:grid-cols-12">
-            <div className="flex min-w-0 flex-col lg:col-span-6">
-              <Rule />
-              <p className="eyebrow">For founders</p>
-              <h2 id="resources-title" data-m="lines" className="mt-5 text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink">
-                Practical help for building a business.
-              </h2>
-            </div>
-            <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:self-end">
-              <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                A guide to building from Albania, a playbook for scaling a service business, and the questions I ask every
-                founder.
-              </p>
-              <div className="flex flex-wrap gap-x-8 gap-y-3">
-                <Arrow href="/building-in-albania">Read the guide →</Arrow>
-                <Arrow href="/playbook">Get the playbook →</Arrow>
-                <Arrow href="/founder-questions">Answer 23 questions for founders →</Arrow>
+          <div className="sec-forest grid gap-x-6 gap-y-8 rounded-card p-[clamp(28px,4vw,64px)] lg:grid-cols-12 lg:items-end">
+            <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
+              <div>
+                <Rule />
+                <p className="eyebrow">2027 call · For founders</p>
               </div>
+              <h2 id="founders-title" data-m="lines" className="text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
+                Build here. Sell abroad.
+              </h2>
+              <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
+                In 2027, division5 plans to back three B2B companies building from Albania and Kosovo for international markets.
+                The first application round closes on <span className="whitespace-nowrap">{deadlineFor('en')}.</span>
+              </p>
+            </div>
+            <div className="flex min-w-0 lg:col-span-4 lg:col-start-9 lg:justify-end">
+              <Link href="/invest" className="btn btn-forest">
+                Explore the investment call →
+              </Link>
             </div>
           </div>
+          <ul className="mt-[clamp(40px,4vw,56px)] grid gap-x-6 gap-y-8 sm:grid-cols-3">
+            {FOUNDER_TOOLS.map((t) => (
+              <li key={t.href} className="flex min-w-0 flex-col gap-3 border-t border-ink pt-5">
+                <p className="eyebrow eyebrow-muted">{t.kind}</p>
+                <p className="text-[clamp(22px,2vw,28px)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">{t.title}</p>
+                <p className="text-[16px] leading-[1.5] text-ink-2">{t.line}</p>
+                <div className="pt-1">
+                  <Arrow href={t.href}>{t.action}</Arrow>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

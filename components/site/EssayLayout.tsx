@@ -5,6 +5,7 @@ import ShareRow from '@/components/ShareRow';
 import { Rule, Trail } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
 import EssayContents, { EssayProgress } from '@/components/site/EssayContents';
+import EssayCover from '@/components/site/EssayCover';
 import './essay.css';
 
 /*
@@ -33,8 +34,8 @@ export default function EssayLayout({
   dateIso,
   dateText,
   readText,
-  imageUrl,
-  imageAlt,
+  coverYear,
+  coverTheme,
   rail,
   shareUrl,
   shareLabel,
@@ -54,8 +55,9 @@ export default function EssayLayout({
   dateIso?: string | null;
   dateText?: string | null;
   readText: string;
-  imageUrl?: string | null;
-  imageAlt?: string;
+  /** The year the essay was written: draws the pine ring cover. */
+  coverYear?: number | null;
+  coverTheme?: string;
   rail: { label: string; value: ReactNode }[];
   shareUrl: string;
   shareLabel: string;
@@ -96,13 +98,7 @@ export default function EssayLayout({
         </div>
       </header>
 
-      {imageUrl && (
-        <figure className="wrap es-figure">
-          <div className="es-photo">
-            <Image src={imageUrl} alt={imageAlt ?? ''} fill quality={85} priority sizes="(min-width: 1440px) 1312px, 100vw" className="object-cover" />
-          </div>
-        </figure>
-      )}
+      {coverYear ? <EssayCover year={coverYear} theme={coverTheme} lang={lang} /> : null}
 
       <div className="wrap es-grid es-body">
         <aside className="es-rail" aria-label={lang === 'sq' ? 'Rreth shkrimit' : 'About this essay'}>
