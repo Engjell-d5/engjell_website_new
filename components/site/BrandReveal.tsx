@@ -74,15 +74,37 @@ export default function BrandReveal() {
     }
 
     let cancelled = false;
-    const fontsReady = Promise.race([
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((r) => setTimeout(r, 1500)),
-    ]);
+    // Everything below is measured, so it must be measured in the headline's
+    // own font. Wait for that face itself (not just document.fonts.ready,
+    // which can settle before a slow phone has it), for up to 3 s. If it
+    // isn't there by then, skip the reveal: measuring a fallback font and
+    // then swapping is what pushed "lasts." into "what" (17 Dec 2026).
+    const h1Style = (() => {
+      const el = document.getElementById('hero-title');
+      return el ? getComputedStyle(el) : null;
+    })();
+    const family = h1Style?.fontFamily.split(',')[0].trim();
+    const face = h1Style && family ? `${h1Style.fontWeight} ${h1Style.fontSize} ${family}` : '';
+    const fontReady: Promise<boolean> =
+      document.fonts && face
+        ? Promise.race([
+            document.fonts
+              .load(face, 'Build what lasts.')
+              .then(() => document.fonts.check(face, 'Build what lasts.'))
+              .catch(() => false),
+            new Promise<boolean>((r) => setTimeout(() => r(false), 3000)),
+          ])
+        : Promise.resolve(true);
 
-    Promise.all([import('gsap'), fontsReady]).then(([{ gsap }]) => {
+    Promise.all([import('gsap'), fontReady]).then(([{ gsap }, fontOk]) => {
       if (cancelled || done) return;
       const w = window as Win;
       if (w.__erRevealT) clearTimeout(w.__erRevealT);
+      // No font yet, or the 4 s failsafe in app/layout.tsx already showed the page.
+      if (!fontOk || !root.classList.contains('er-reveal')) {
+        finish();
+        return;
+      }
 
       const markLink = document.querySelector<HTMLElement>('[data-er-mark]');
       const mark = markLink?.querySelector<SVGSVGElement>('svg');
@@ -125,24 +147,36 @@ export default function BrandReveal() {
       probe.remove();
 
       // Opening composition: ER above, the statement, the tangerine rule.
-      const s = Math.min((vw * (vw < 768 ? 0.84 : 0.62)) / oneLine, 1);
-      const sMark = (vw < 768 ? 64 : 88) / m.height;
+      // On phones the statement opens on its own two lines, exactly as the
+      // page sets it, only smaller: there is no room for one line there
+      // (Engjell's S24, 17 Dec 2026), and the two lines then grow into place
+      // as one block, so they cannot touch. Wider screens open on one line.
+      const stacked = vw < 768;
+      const blockW = stacked ? Math.max(r[0].width, r[1].width) : oneLine;
+      const s = Math.min((vw * (stacked ? 0.72 : 0.62)) / blockW, 1);
+      const sMark = (stacked ? 64 : 88) / m.height;
       const markH = m.height * sMark;
       const lineH = r[0].height * s;
-      const gapA = vw < 768 ? 28 : 40;
-      const gapB = vw < 768 ? 22 : 30;
-      const total = markH + gapA + lineH + gapB + 3;
+      const blockH = stacked ? (r[1].bottom - r[0].top) * s : lineH;
+      const gapA = stacked ? 28 : 40;
+      const gapB = stacked ? 22 : 30;
+      const total = markH + gapA + blockH + gapB + 3;
       const top = Math.max(16, (vh - total) / 2);
       const textTop = top + markH + gapA;
-      const left = (vw - oneLine * s) / 2;
+      const left = (vw - blockW * s) / 2;
 
       const markFrom = { x: (vw - m.width * sMark) / 2 - m.left, y: top - m.top, scale: sMark };
       // Before the statement comes in, the ER stands alone in the middle.
       const markSoloY = (vh - markH) / 2 - m.top;
-      const lineFrom = [
-        { x: left - r[0].left, y: textTop - r[0].top, scale: s },
-        { x: left + (oneLine - r[1].width) * s - r[1].left, y: textTop - r[1].top, scale: s },
-      ];
+      const lineFrom = stacked
+        ? [
+            { x: left - r[0].left, y: textTop - r[0].top, scale: s },
+            { x: left - r[1].left, y: textTop + (r[1].top - r[0].top) * s - r[1].top, scale: s },
+          ]
+        : [
+            { x: left - r[0].left, y: textTop - r[0].top, scale: s },
+            { x: left + (oneLine - r[1].width) * s - r[1].left, y: textTop - r[1].top, scale: s },
+          ];
       // The build copy sits exactly where the ER stands alone.
       Object.assign(build.current.style, {
         left: `${(vw - m.width * sMark) / 2}px`,
@@ -151,11 +185,14 @@ export default function BrandReveal() {
         height: `${markH}px`,
       });
       const parts = Array.from(build.current.querySelectorAll<SVGElement>('[data-part]'));
-      Object.assign(rule.current.style, { left: `${(vw - 48) / 2}px`, top: `${textTop + lineH + gapB}px` });
+      // Under the start of the stacked lines; centred under the single line.
+      Object.assign(rule.current.style, { left: `${stacked ? left + 2 : (vw - 48) / 2}px`, top: `${textTop + blockH + gapB}px` });
 
-      // Where the second line steps down to before the lines travel: its
-      // top just under the first line's bottom in the opening composition.
+      // On one line, where the second line steps down to before the lines
+      // travel: its top just under the first line's bottom.
       const clearY = lineFrom[1].y + lineH + Math.round(lineH * 0.12);
+      // When the lines start for their places: after that step, or at once when stacked.
+      const tLines = stacked ? 2 : 2.3;
 
       // Everything after the build moves later by this much.
       const d = 0.4;
@@ -200,17 +237,16 @@ export default function BrandReveal() {
         .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
         // Back to full strength on the way to the header.
         .to(mark, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, 2 + d)
-        // The second line first steps down until it sits just under the
-        // first, still on the right: a line break forming. Then both lines
-        // travel to their places on the same ease and timing. The first
-        // line's bottom and the second line's top both move in step from
-        // there to where the page puts them (where they meet, as in the
-        // headline itself), so the lines never cross on any screen. The old
-        // drop-then-slide crossed on phones, where the first line grows the
-        // most (Engjell, 17 Dec 2026).
-        .to(lines[1], { y: clearY, duration: 0.35, ease: 'power2.inOut' }, 2 + d)
-        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.3 + d)
-        .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.3 + d)
+        // On one line, the second line first steps down until it sits just
+        // under the first, still on the right: a line break forming. Then
+        // both lines travel to their places on the same ease and timing. The
+        // first line's bottom and the second line's top move in step to
+        // where the page puts them (where they meet, as in the headline
+        // itself), so the lines never cross. Stacked (phones), the lines are
+        // already one block and simply grow into place (17 Dec 2026).
+        .to(lines[1], { y: stacked ? lineFrom[1].y : clearY, duration: 0.35, ease: 'power2.inOut' }, 2 + d)
+        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
+        .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
         // Both turn pine quickly as the ground passes the middle, so the two
         // colours never meet at the same tone for long.
