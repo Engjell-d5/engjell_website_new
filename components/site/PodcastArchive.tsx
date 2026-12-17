@@ -60,10 +60,17 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
           <li key={e.id} className="pc-episode" hidden={!visible[i]}>
             <a href={`https://www.youtube.com/watch?v=${e.videoId}`} target="_blank" rel="noopener noreferrer">
               <span className="pc-thumb">
+                {/* Pine with a play mark while the YouTube frame loads, or if it never does. */}
                 <span className="pc-thumb-fallback" aria-hidden="true">
-                  Watch video
+                  <span>▶</span>
                 </span>
-                {e.thumbnailUrl && <Image src={e.thumbnailUrl} alt="" fill quality={80} sizes="(max-width: 540px) 110px, 174px" />}
+                <Image
+                  src={e.thumbnailUrl || `https://i.ytimg.com/vi/${e.videoId}/hqdefault.jpg`}
+                  alt=""
+                  fill
+                  quality={80}
+                  sizes="(max-width: 540px) 110px, 174px"
+                />
                 <span className="pc-small-play" aria-hidden="true">
                   ▶
                 </span>

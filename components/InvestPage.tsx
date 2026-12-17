@@ -14,9 +14,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com'
 /**
  * /invest and /sq/investim. Copy and its rules are in lib/invest-copy.tsx.
  * Layout in the Open Spread style of Story, Companies and Work with me
- * (16 Dec 2026): the opening beside the 2027 plan, his line on pine with the
- * jury photo, three ruled rows of what he invests in, the where spread, what
- * comes with the money, the criteria beside where he is least useful, and
+ * (16 Dec 2026), in the order the design audit set (17 Dec 2026): the
+ * invitation and deadline beside the 2027 plan, three ruled rows of what he
+ * invests in with the where spread, what comes with the money (compact), his
+ * reason as a short spread, the criteria beside where he is least useful, and
  * the application with its form. Styles: app/invest/invest.css (iv-).
  *
  * Every H2 is phrased as the question a founder would actually type, which is
@@ -79,45 +80,6 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
               <p key={i}>{p}</p>
             ))}
           </aside>
-        </div>
-      </section>
-
-      {/* Why I invest: his line on pine, the jury photo, the reason */}
-      <section id="why" className="iv-why" aria-labelledby="why-title">
-        <div className="wrap">
-          <div className="iv-grid iv-head">
-            <div className="iv-heading">
-              <p className="eyebrow iv-muted">{c.whyLabel}</p>
-              <h2 id="why-title" data-m="lines">
-                {c.whyTitle}
-              </h2>
-            </div>
-          </div>
-          <div className="iv-grid iv-why-grid">
-            <figure className="iv-statement">
-              <blockquote>“{c.quote}”</blockquote>
-              <figcaption>{c.quoteBy}</figcaption>
-            </figure>
-            <figure className="iv-jury">
-              <div className="iv-photo" data-m="photo">
-                <Image
-                  src="/photos/jury-albanian-skills-2024.jpg"
-                  alt={c.juryAlt}
-                  width={1400}
-                  height={1131}
-                  quality={85}
-                  sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 80vw"
-                  style={{ objectPosition: '50% 42%' }}
-                />
-              </div>
-              <figcaption className="iv-caption">{c.juryCaption}</figcaption>
-            </figure>
-            <div className="iv-why-copy">
-              {c.whyBody.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -185,19 +147,6 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
               </h2>
               <p className="iv-brings-intro">{c.bringsIntro}</p>
             </div>
-            <figure className="iv-brings-photo">
-              <div className="iv-photo" data-m="photo">
-                <Image
-                  src="/photos/studio-profile.jpg"
-                  alt={c.bringsImageAlt}
-                  width={2000}
-                  height={1500}
-                  quality={85}
-                  sizes="(min-width: 780px) 36vw, 92vw"
-                  style={{ objectPosition: '48% 46%' }}
-                />
-              </div>
-            </figure>
           </div>
           <ol className="iv-brings-list">
             {c.brings.map((x, i) => (
@@ -211,6 +160,45 @@ export default function InvestPage({ locale }: { locale: InvestLocale }) {
             ))}
           </ol>
           <p className="iv-playbook">{c.playbook}</p>
+        </div>
+      </section>
+
+      {/* Why I invest, a short supporting spread after what comes with the money (design audit, 17 Dec 2026) */}
+      <section id="why" className="iv-why" aria-labelledby="why-title">
+        <div className="wrap">
+          <div className="iv-grid iv-head">
+            <div className="iv-heading">
+              <p className="eyebrow iv-muted">{c.whyLabel}</p>
+              <h2 id="why-title" data-m="lines">
+                {c.whyTitle}
+              </h2>
+            </div>
+          </div>
+          <div className="iv-grid iv-why-grid">
+            <figure className="iv-statement">
+              <blockquote>“{c.quote}”</blockquote>
+              <figcaption>{c.quoteBy}</figcaption>
+            </figure>
+            <figure className="iv-jury">
+              <div className="iv-photo" data-m="photo">
+                <Image
+                  src="/photos/jury-albanian-skills-2024.jpg"
+                  alt={c.juryAlt}
+                  width={1400}
+                  height={1131}
+                  quality={85}
+                  sizes="(min-width: 1440px) 560px, (min-width: 780px) 40vw, 80vw"
+                  style={{ objectPosition: '50% 42%' }}
+                />
+              </div>
+              <figcaption className="iv-caption">{c.juryCaption}</figcaption>
+            </figure>
+            <div className="iv-why-copy">
+              {c.whyBody.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

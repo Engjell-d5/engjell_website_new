@@ -11,7 +11,7 @@
 .st { --st-gap: clamp(18px, 1.6vw, 26px); --st-line: var(--stone); }
 .st .st-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--st-gap); }
 .st h1, .st h2, .st h3 { font-weight: 600; line-height: 1.03; letter-spacing: -0.045em; color: var(--ink); }
-.st h2 { font-size: clamp(36px, 4vw, 60px); }
+.st h2 { font-size: clamp(36px, 4vw, 56px); }
 .st h3 { font-size: clamp(24px, 2.5vw, 35px); }
 .st .st-caption { font-size: 13px; line-height: 1.42; color: var(--muted); margin-top: 11px; }
 .st .st-label-muted { color: var(--muted); }
@@ -130,7 +130,7 @@
 /* ── Why I build ─────────────────────────────────────────────────────── */
 .st-purpose { padding: 45px 0 85px; border-top: 1px solid var(--st-line); }
 .st-purpose-head { grid-column: 1 / 8; }
-.st-purpose h2 { font-size: clamp(46px, 5.6vw, 82px); line-height: 0.99; max-width: 12ch; margin: 17px 0 12px; }
+.st-purpose h2 { font-size: clamp(36px, 4.1vw, 56px); line-height: 0.99; max-width: 12ch; margin: 17px 0 12px; }
 .st-purpose-body { grid-column: 8 / 13; align-self: end; padding: 38px 0 0; }
 .st-purpose-body p { font-size: 20px; line-height: 1.55; max-width: 36ch; margin-bottom: 11px; color: var(--ink-2); }
 .st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 15px; }
@@ -138,7 +138,7 @@
 /* ── Values ──────────────────────────────────────────────────────────── */
 .st-values-sec { padding: 9px 0 90px; }
 .st-values-title { grid-column: 1 / 5; align-self: start; }
-.st-values-title h2 { margin-top: 13px; font-size: clamp(38px, 4.5vw, 65px); }
+.st-values-title h2 { margin-top: 13px; font-size: clamp(36px, 4.1vw, 56px); }
 .st-values { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 29px; margin: 0; padding: 0; list-style: none; }
 .st-value { border-top: 1px solid var(--st-line); padding: 22px 0 0; }
 .st-value h3 { font-size: clamp(27px, 2.8vw, 38px); line-height: 1.1; margin-bottom: 12px; }
@@ -176,7 +176,7 @@
 /* ── Questions ───────────────────────────────────────────────────────── */
 .st-faq { padding: 35px 0 81px; }
 .st-faq-title { grid-column: 1 / 5; }
-.st-faq-title h2 { margin-top: 13px; font-size: clamp(38px, 4.1vw, 60px); }
+.st-faq-title h2 { margin-top: 13px; font-size: clamp(36px, 4.1vw, 56px); }
 .st-questions { grid-column: 6 / 13; min-width: 0; }
 .st-questions details { border-top: 1px solid var(--st-line); }
 .st-questions details:last-child { border-bottom: 1px solid var(--st-line); }
@@ -186,7 +186,7 @@
 /* ── Next ────────────────────────────────────────────────────────────── */
 .st-next { padding: 49px 0 85px; border-top: 1px solid var(--st-line); }
 .st-next-head { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 28px; }
-.st-next h2 { font-size: clamp(43px, 5.2vw, 74px); max-width: 12ch; }
+.st-next h2 { font-size: clamp(36px, 4.1vw, 56px); max-width: 12ch; }
 .st-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
 .st-follow p { font-size: 17px; color: var(--ink-2); }
 .st-follow ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }

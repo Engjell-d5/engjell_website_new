@@ -23,7 +23,7 @@
 .pr-hero .pr-grid { grid-template-rows: auto auto; align-items: start; }
 .pr-hero-copy { grid-area: 1 / 1 / 2 / 8; padding: 18px 40px 0 0; }
 .pr-hero-copy .trail { margin-bottom: 26px; }
-.pr-hero h1 { font-size: clamp(46px, 5.6vw, 82px); max-width: 11ch; margin: 0 0 24px; line-height: 0.99; }
+.pr-hero h1 { font-size: clamp(44px, 5.4vw, 76px); max-width: 11ch; margin: 0 0 24px; line-height: 0.99; }
 .pr-hero-lead { font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.32; letter-spacing: -0.02em; max-width: 30ch; color: var(--ink); }
 .pr-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; list-style: none; padding: 0; }
 .pr-hero-photo { grid-area: 1 / 8 / 3 / 13; margin: 0; min-width: 0; }
@@ -102,7 +102,7 @@
 .pr-contact .pr-grid { align-items: end; }
 .pr-contact-copy { grid-column: 1 / 8; }
 .pr-contact .eyebrow { color: #C6DAD2; margin-bottom: 13px; }
-.pr-contact h2 { color: var(--paper); font-size: clamp(38px, 4.4vw, 62px); max-width: 15ch; }
+.pr-contact h2 { color: var(--paper); font-size: clamp(36px, 4.1vw, 56px); max-width: 15ch; }
 .pr-contact-side { grid-column: 9 / 13; display: flex; flex-direction: column; gap: 12px; }
 .pr-contact-side p { font-size: 17px; line-height: 1.5; color: #DCE8E3; }
 .pr-email { font-size: clamp(18px, 1.7vw, 23px); font-weight: 500; color: var(--paper); text-decoration: underline; text-underline-offset: 5px; overflow-wrap: anywhere; padding-block: 6px; }

@@ -69,6 +69,14 @@ export interface FounderQuestionsCopy {
   sending: string;
   download: string;
   answered: (n: number, total: number) => string;
+  /** The workbook, one section at a time (design audit, 17 Dec 2026). */
+  sectionOf: (n: number, total: number) => string;
+  back: string;
+  next: string;
+  showAll: string;
+  showSteps: string;
+  saved: string;
+  sendStep: string;
   sentTitle: string;
   sentBody: string;
   errorGeneric: string;
@@ -190,6 +198,13 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     sending: 'Sending your answers…',
     download: 'Download answers',
     answered: (n, total) => `${n} of ${total} answered`,
+    sectionOf: (n, total) => `Section ${n} of ${total}`,
+    back: 'Back',
+    next: 'Continue',
+    showAll: 'Show all questions',
+    showSteps: 'One section at a time',
+    saved: 'All questions are optional. Your answers are saved on this device.',
+    sendStep: 'Keep or send your answers',
     // Shown only after /api/contact answers ok.
     sentTitle: 'Thank you.',
     sentBody: 'Your answers have been received.',
@@ -309,6 +324,13 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     sending: 'Përgjigjet po dërgohen…',
     download: 'Shkarko përgjigjet',
     answered: (n, total) => `${n} nga ${total} të përgjigjura`,
+    sectionOf: (n, total) => `Pjesa ${n} nga ${total}`,
+    back: 'Mbrapa',
+    next: 'Vazhdo',
+    showAll: 'Shfaq të gjitha pyetjet',
+    showSteps: 'Një pjesë në një kohë',
+    saved: 'Të gjitha pyetjet janë opsionale. Përgjigjet ruhen në këtë pajisje.',
+    sendStep: 'Ruajini ose dërgojini përgjigjet',
     sentTitle: 'Faleminderit.',
     sentBody: 'Përgjigjet tuaja janë marrë.',
     errorGeneric: 'Përgjigjet nuk u dërguan. Shkarkojini për t’i ruajtur ose provoni përsëri.',

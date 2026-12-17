@@ -27,7 +27,7 @@
 .nt-feature .nt-grid { align-items: stretch; row-gap: var(--nt-gap); }
 .nt-primary { grid-column: 1 / 9; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 4vw, 58px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 360px; }
 .nt-primary .eyebrow { color: var(--nt-soft); }
-.nt .nt-primary h2 { color: var(--paper); font-size: clamp(47px, 6.3vw, 90px); letter-spacing: -0.055em; line-height: 0.99; margin: 20px 0 23px; max-width: 10.5ch; }
+.nt .nt-primary h2 { color: var(--paper); font-size: clamp(44px, 5.2vw, 72px); letter-spacing: -0.055em; line-height: 0.99; margin: 20px 0 23px; max-width: 10.5ch; }
 .nt-primary h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .nt-primary p:not(.eyebrow) { font-size: clamp(18px, 1.65vw, 23px); line-height: 1.38; max-width: 38ch; }
 .nt-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 17px; }
@@ -46,7 +46,7 @@
 .nt-themes { padding: 16px 0 74px; }
 .nt-themes-head { grid-column: 1 / 8; }
 .nt-themes-head .eyebrow, .nt-archive-head .eyebrow { margin-bottom: 13px; }
-.nt .nt-themes-head h2, .nt .nt-archive-head h2 { font-size: clamp(37px, 4.1vw, 58px); max-width: 15ch; }
+.nt .nt-themes-head h2, .nt .nt-archive-head h2 { font-size: clamp(36px, 4.1vw, 56px); max-width: 15ch; }
 .nt-summary { grid-column: 9 / 13; align-self: end; font-size: 18px; line-height: 1.4; color: var(--ink-2); }
 .nt-theme-grid { margin-top: 31px; align-items: start; row-gap: 39px; }
 .nt-theme { min-width: 0; border-top: 1px solid var(--nt-line); padding-top: 23px; }
@@ -127,7 +127,7 @@
 .nt-pod-visual figcaption { font-size: 13px; line-height: 1.45; color: var(--nt-soft); margin-top: 11px; }
 .nt-pod-copy { grid-column: 8 / 13; }
 .nt-pod-copy .eyebrow { color: var(--nt-soft); }
-.nt .nt-pod-copy h2 { color: var(--paper); font-size: clamp(34px, 4.4vw, 62px); margin: 13px 0 20px; max-width: 13ch; line-height: 1.03; }
+.nt .nt-pod-copy h2 { color: var(--paper); font-size: clamp(34px, 4.1vw, 56px); margin: 13px 0 20px; max-width: 13ch; line-height: 1.03; }
 .nt-pod-copy p:not(.eyebrow) { font-size: 18px; line-height: 1.45; max-width: 37ch; }
 .nt-pod-copy .nt-latest { font-size: 15px; color: var(--nt-soft); margin-top: 14px; }
 .nt-pod-copy .btn { margin-top: 24px; }

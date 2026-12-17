@@ -13,10 +13,13 @@ import { SplitText } from 'gsap/SplitText';
  *   data-m="lines"   a section headline rises into place, once
  *   data-m="photo"   a photo uncovers from the bottom, once
  *
- * Nothing moves while you read: no counting figures, no word-by-word text,
- * no drifting or parallax. Figures, statements and paragraphs are simply
- * there. Only what is below the fold on load animates, so nothing on screen
- * flickers. Reduced motion, or no JavaScript: everything as it is, still.
+ * Everything is visible by default (design audit, 17 Dec 2026). Nothing is
+ * hidden on load: a headline or photo is only set up for its move at the
+ * moment its top reaches the bottom of the screen, and the split lines and
+ * clip are removed as soon as the move ends, so wrapping follows the
+ * viewport again. Anything reached by a jump (an anchor link, a fast scroll)
+ * is simply shown. Reduced motion, or no JavaScript: no motion at all.
+ * Forms, article text and navigation never move.
  *
  * Render it at the end of each page's main, not in the root layout: its effect
  * must run after the page itself has hydrated, or the text it splits no longer
@@ -31,38 +34,51 @@ export default function Motion() {
     let ctx: gsap.Context | undefined;
     let cancelled = false;
 
+    // Only animate what arrives from below in the lower part of the screen;
+    // a jump that lands past it shows it as it is.
+    const arriving = (el: Element) => {
+      const top = el.getBoundingClientRect().top;
+      return top > window.innerHeight * 0.55;
+    };
+
     const run = () => {
       if (cancelled) return;
-      ctx = gsap.context(() => {
-        const fold = window.innerHeight * 0.9;
-        const below = (el: Element) => el.getBoundingClientRect().top > fold;
-
-        // Headlines only: running text and statements are never split.
-        document.querySelectorAll<HTMLElement>('h2[data-m="lines"]').forEach((el) => {
-          if (!below(el)) return;
+      ctx = gsap.context((self) => {
+        self.add('lines', (el: HTMLElement) => {
           const split = SplitText.create(el, { type: 'lines', mask: 'lines' });
           gsap.from(split.lines, {
             yPercent: 100,
             duration: 0.8,
             ease: 'power3.out',
             stagger: 0.06,
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            onComplete: () => split.revert(),
           });
         });
-
-        document.querySelectorAll<HTMLElement>('[data-m="photo"]').forEach((el) => {
-          if (!below(el)) return;
+        self.add('photo', (el: HTMLElement) => {
           gsap.fromTo(
             el,
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 1.0,
-              ease: 'power3.inOut',
-              scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-            },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power3.inOut', clearProps: 'clipPath' },
           );
         });
+
+        const fold = window.innerHeight * 0.9;
+        const setUp = (selector: string, kind: 'lines' | 'photo') => {
+          document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+            if (el.getBoundingClientRect().top < fold) return; // on screen at load: leave it
+            ScrollTrigger.create({
+              trigger: el,
+              start: 'top bottom',
+              once: true,
+              onEnter: () => {
+                if (arriving(el)) (self as unknown as Record<string, (e: HTMLElement) => void>)[kind](el);
+              },
+            });
+          });
+        };
+        // Headlines only: running text and statements are never split.
+        setUp('h2[data-m="lines"]', 'lines');
+        setUp('[data-m="photo"]', 'photo');
       });
       ScrollTrigger.refresh();
     };

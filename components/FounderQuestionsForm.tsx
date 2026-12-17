@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Download, Send } from 'lucide-react';
 import {
   FOUNDER_QUESTIONS_COPY,
@@ -24,6 +24,11 @@ import {
  * Two things make it usable as a self-help tool rather than only a lead form:
  * the draft is kept in localStorage as they type, and they can download their
  * answers without sending anything.
+ *
+ * Since the design audit (17 Dec 2026) it is a workbook: one of the six
+ * sections at a time, with a progress line, Back and Continue, then a last
+ * step to download or send. "Show all questions" puts the long form back.
+ * Without JavaScript (and until the saved draft is read) every question shows.
  */
 
 const EMPTY_CONTACT = {
@@ -52,6 +57,9 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [formStartTime] = useState(() => Date.now());
+  const [mode, setMode] = useState<'steps' | 'all'>('steps');
+  const [step, setStep] = useState(0);
+  const topRef = useRef<HTMLDivElement>(null);
 
   // Numbering runs across the groups, 1 to 23.
   const numbered = useMemo(() => {
@@ -70,22 +78,25 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
         if (draft?.contact && typeof draft.contact === 'object') {
           setContact({ ...EMPTY_CONTACT, ...draft.contact, website: '' });
         }
+        if (typeof draft?.step === 'number' && draft.step >= 0 && draft.step <= c.groups.length) setStep(draft.step);
+        if (draft?.mode === 'all') setMode('all');
       }
     } catch {
       // Private browsing or a damaged draft: start empty.
     }
     setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storageKey]);
 
   useEffect(() => {
     if (!ready || sent) return;
     try {
       const { website: _honeypot, ...rest } = contact;
-      window.localStorage.setItem(storageKey, JSON.stringify({ answers, contact: rest }));
+      window.localStorage.setItem(storageKey, JSON.stringify({ answers, contact: rest, step, mode }));
     } catch {
       // Storage full or blocked: the form still works, it just will not remember.
     }
-  }, [answers, contact, ready, sent, storageKey]);
+  }, [answers, contact, ready, sent, storageKey, step, mode]);
 
   const answeredCount = numbered.reduce(
     (n, g) => n + g.questions.filter((q) => (answers[q.id] || '').trim()).length,
@@ -197,127 +208,200 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
   }
 
   const field = 'w-full field p-3 text-sm font-sans disabled:opacity-50';
+  const total = numbered.length;
+  // Until the draft is read (and without JavaScript) the whole form shows.
+  const stepped = ready && mode === 'steps';
+  const showGroup = (i: number) => !stepped || step === i;
+  const showSend = !stepped || step === total;
+
+  const go = (to: number) => {
+    setStep(to);
+    requestAnimationFrame(() => {
+      const el = topRef.current;
+      if (!el) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      el.focus({ preventScroll: true });
+    });
+  };
 
   return (
-    <form className="panel-inset space-y-14 p-7 md:p-10" onSubmit={handleSubmit}>
-      {numbered.map((g) => (
-        <fieldset key={g.title} className="space-y-8">
-          {/* A legend does not pick up the site's h1–h3 type, so it names Bebas itself. */}
-          <legend className="mb-8 text-[clamp(30px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
-            {g.title}
-          </legend>
-          {g.questions.map((q) => (
-            <div key={q.id} className="flex gap-5">
-              <span
-                className="w-10 shrink-0 font-bebas text-[34px] leading-none text-[var(--accent-text)]"
-                aria-hidden="true"
+    <form className="panel-inset p-7 md:p-10" onSubmit={handleSubmit}>
+      <div ref={topRef} tabIndex={-1} className="scroll-mt-28" style={{ outline: 'none', boxShadow: 'none' }}>
+        {ready && (
+          <div className="mb-10 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <p className="text-[14px] font-medium text-[var(--ink)]" aria-live="polite">
+                {stepped ? (step < total ? c.sectionOf(step + 1, total) : c.sendStep) : c.formTitle}
+              </p>
+              <button
+                type="button"
+                className="text-[14px] font-medium text-[var(--forest)] underline underline-offset-4 hover:no-underline"
+                onClick={() => setMode(stepped ? 'all' : 'steps')}
               >
-                {pad(q.n)}
-              </span>
-              <div className="min-w-0 flex-1">
-                <label htmlFor={`fq-${q.id}`} className="block text-base leading-relaxed text-[var(--ink)]">
-                  {q.q}
-                </label>
-                {q.kind === 'text' ? (
-                  <textarea
-                    id={`fq-${q.id}`}
-                    rows={3}
-                    maxLength={2000}
-                    value={answers[q.id] || ''}
-                    onChange={(e) => setAnswer(q.id, e.target.value)}
-                    disabled={loading}
-                    className={`${field} mt-3 resize-y`}
-                  />
-                ) : (
-                  <select
-                    id={`fq-${q.id}`}
-                    value={answers[q.id] || ''}
-                    onChange={(e) => setAnswer(q.id, e.target.value)}
-                    disabled={loading}
-                    className={`${field} mt-3`}
+                {stepped ? c.showAll : c.showSteps}
+              </button>
+            </div>
+            {stepped && (
+              <ol className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total + 1}, minmax(0, 1fr))` }} aria-hidden="true">
+                {Array.from({ length: total + 1 }, (_, i) => (
+                  <li key={i}>
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      onClick={() => go(i)}
+                      className={`block h-[5px] w-full rounded-full transition-colors ${i <= step ? 'bg-[var(--forest)]' : 'bg-[var(--line)]'}`}
+                    />
+                  </li>
+                ))}
+              </ol>
+            )}
+            <p className="text-[14px] leading-relaxed text-[var(--text)]">{c.saved}</p>
+          </div>
+        )}
+      </div>
+
+      <div className={stepped ? '' : 'space-y-14'}>
+        {numbered.map((g, gi) =>
+          showGroup(gi) ? (
+            <fieldset key={g.title} className="space-y-8">
+              <legend className="mb-8 text-[clamp(26px,2.4vw,34px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
+                {g.title}
+              </legend>
+              {g.questions.map((q) => (
+                <div key={q.id} className="flex gap-5">
+                  <span
+                    className="w-10 shrink-0 font-bebas text-[34px] leading-none text-[var(--accent-text)]"
+                    aria-hidden="true"
                   >
-                    <option value="">{c.select}</option>
-                    {q.options.map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                )}
+                    {pad(q.n)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <label htmlFor={`fq-${q.id}`} className="block text-base leading-relaxed text-[var(--ink)]">
+                      {q.q}
+                    </label>
+                    {q.kind === 'text' ? (
+                      <textarea
+                        id={`fq-${q.id}`}
+                        rows={3}
+                        maxLength={2000}
+                        value={answers[q.id] || ''}
+                        onChange={(e) => setAnswer(q.id, e.target.value)}
+                        disabled={loading}
+                        className={`${field} mt-3 resize-y`}
+                      />
+                    ) : (
+                      <select
+                        id={`fq-${q.id}`}
+                        value={answers[q.id] || ''}
+                        onChange={(e) => setAnswer(q.id, e.target.value)}
+                        disabled={loading}
+                        className={`${field} mt-3`}
+                      >
+                        <option value="">{c.select}</option>
+                        {q.options.map((o) => (
+                          <option key={o} value={o}>
+                            {o}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {stepped && (
+                <div className="flex flex-wrap items-center gap-3 border-t border-[var(--line)] pt-6">
+                  {gi > 0 && (
+                    <button type="button" className="btn btn-secondary" onClick={() => go(gi - 1)}>
+                      ← {c.back}
+                    </button>
+                  )}
+                  <button type="button" className="btn btn-primary" onClick={() => go(gi + 1)}>
+                    {c.next} →
+                  </button>
+                  <span className="meta ml-auto">{c.answered(answeredCount, QUESTION_COUNT)}</span>
+                </div>
+              )}
+            </fieldset>
+          ) : null,
+        )}
+
+        {showSend && (
+          <fieldset className={`space-y-6 ${stepped ? '' : 'border-t border-[var(--line)] pt-12'}`}>
+            <legend className="sr-only">{c.aboutTitle}</legend>
+            <div>
+              <p className="text-[clamp(26px,2.4vw,34px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]" aria-hidden="true">
+                {c.aboutTitle}
+              </p>
+              <p className="mt-2 text-sm text-[var(--text)]">{c.aboutNote}</p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label htmlFor="fq-name" className="form-label">{c.name}</label>
+                <input id="fq-name" name="name" type="text" autoComplete="name" value={contact.name}
+                  onChange={setField} required disabled={loading} className={field} />
+              </div>
+              <div>
+                <label htmlFor="fq-email" className="form-label">{c.email}</label>
+                <input id="fq-email" name="email" type="email" autoComplete="email" value={contact.email}
+                  onChange={setField} required disabled={loading} className={field} />
               </div>
             </div>
-          ))}
-        </fieldset>
-      ))}
 
-      <fieldset className="space-y-6 border-t border-[var(--line)] pt-12">
-        <legend className="sr-only">{c.aboutTitle}</legend>
-        <div>
-          <p className="text-[clamp(30px,2.8vw,40px)] font-medium leading-[1.12] tracking-[-0.02em] text-[var(--ink)]" aria-hidden="true">
-            {c.aboutTitle}
-          </p>
-          <p className="mt-2 text-sm text-[var(--text)]">{c.aboutNote}</p>
-        </div>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label htmlFor="fq-company" className="form-label">{c.company}</label>
+                <input id="fq-company" name="company" type="text" autoComplete="organization" value={contact.company}
+                  onChange={setField} required disabled={loading} className={field} />
+              </div>
+              <div>
+                <label htmlFor="fq-link" className="form-label">
+                  {c.website} <span className="text-[var(--text-meta)]">{c.optional}</span>
+                </label>
+                <input id="fq-link" name="link" type="text" inputMode="url" placeholder="https://" value={contact.link}
+                  onChange={setField} disabled={loading} className={field} />
+              </div>
+            </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="fq-name" className="form-label">{c.name}</label>
-            <input id="fq-name" name="name" type="text" autoComplete="name" value={contact.name}
-              onChange={setField} required disabled={loading} className={field} />
-          </div>
-          <div>
-            <label htmlFor="fq-email" className="form-label">{c.email}</label>
-            <input id="fq-email" name="email" type="email" autoComplete="email" value={contact.email}
-              onChange={setField} required disabled={loading} className={field} />
-          </div>
-        </div>
+            <div>
+              <label htmlFor="fq-looking" className="form-label">{c.lookingFor}</label>
+              <select id="fq-looking" name="lookingFor" value={contact.lookingFor} onChange={setField}
+                required disabled={loading} className={field}>
+                <option value="" disabled>{c.select}</option>
+                {c.lookingForOptions.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="fq-company" className="form-label">{c.company}</label>
-            <input id="fq-company" name="company" type="text" autoComplete="organization" value={contact.company}
-              onChange={setField} required disabled={loading} className={field} />
-          </div>
-          <div>
-            <label htmlFor="fq-link" className="form-label">
-              {c.website} <span className="text-[var(--text-meta)]">{c.optional}</span>
-            </label>
-            <input id="fq-link" name="link" type="text" inputMode="url" placeholder="https://" value={contact.link}
-              onChange={setField} disabled={loading} className={field} />
-          </div>
-        </div>
+            {/* Honeypot: hidden from people, filled in by naive bots. */}
+            <input type="text" name="website" value={contact.website} onChange={setField}
+              tabIndex={-1} autoComplete="off" aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px' }} />
 
-        <div>
-          <label htmlFor="fq-looking" className="form-label">{c.lookingFor}</label>
-          <select id="fq-looking" name="lookingFor" value={contact.lookingFor} onChange={setField}
-            required disabled={loading} className={field}>
-            <option value="" disabled>{c.select}</option>
-            {c.lookingForOptions.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
-        </div>
+            {error && <p role="alert" className="text-sm text-[var(--secondary-orange)]">{error}</p>}
 
-        {/* Honeypot: hidden from people, filled in by naive bots. */}
-        <input type="text" name="website" value={contact.website} onChange={setField}
-          tabIndex={-1} autoComplete="off" aria-hidden="true"
-          style={{ position: 'absolute', left: '-9999px' }} />
+            <p className="meta" aria-live="polite">{c.answered(answeredCount, QUESTION_COUNT)}</p>
 
-        {error && <p role="alert" className="text-sm text-[var(--secondary-orange)]">{error}</p>}
-
-        <p className="meta" aria-live="polite">{c.answered(answeredCount, QUESTION_COUNT)}</p>
-
-        <div className="flex flex-wrap gap-3">
-          <button type="submit" disabled={loading} className="btn btn-primary">
-            <Send className="h-4 w-4" aria-hidden="true" />
-            {loading ? c.sending : c.send}
-          </button>
-          <button type="button" onClick={download} disabled={loading} className="btn btn-secondary">
-            <Download className="h-4 w-4" aria-hidden="true" />
-            {c.download}
-          </button>
-        </div>
-      </fieldset>
+            <div className="flex flex-wrap gap-3">
+              {stepped && (
+                <button type="button" className="btn btn-secondary" onClick={() => go(total - 1)}>
+                  ← {c.back}
+                </button>
+              )}
+              <button type="submit" disabled={loading} className="btn btn-primary">
+                <Send className="h-4 w-4" aria-hidden="true" />
+                {loading ? c.sending : c.send}
+              </button>
+              <button type="button" onClick={download} disabled={loading} className="btn btn-secondary">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {c.download}
+              </button>
+            </div>
+          </fieldset>
+        )}
+      </div>
     </form>
   );
 }

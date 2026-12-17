@@ -5,7 +5,7 @@ import { ArrowDown } from 'lucide-react';
 import { deadlineFor, type InvestLocale } from '@/lib/invest';
 
 /**
- * Sticky apply bar for /invest.
+ * Sticky apply pill for /invest.
  *
  * The form sits at the bottom of a long page, after the filters, on purpose:
  * founders should read what is and is not a fit before applying. The cost was
@@ -41,24 +41,31 @@ export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocal
     };
   }, []);
 
+  // A small pill in the corner rather than a full-width bar (design audit,
+  // 17 Dec 2026): a bar across the bottom covered the last lines of text
+  // while reading. Light shadow, out of the reading column on wide screens.
   return (
     <div
-      className={`sec-dark fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] shadow-[0_-8px_24px_rgba(0,0,0,0.35)] transition-transform duration-300 ${
-        visible ? 'translate-y-0' : 'pointer-events-none translate-y-full'
+      className={`fixed bottom-4 right-4 z-40 transition-[transform,opacity] duration-300 md:bottom-6 md:right-6 ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
       aria-hidden={!visible}
     >
-      <div className="wrap flex items-center justify-between gap-4 py-3">
-        <p className="text-sm text-[var(--text)]">
-          <span className="hidden sm:inline">{t.lead}</span>
+      <a
+        href="#apply"
+        className="flex items-center gap-3 rounded-full bg-forest py-2.5 pl-5 pr-2.5 text-[14px] text-white shadow-[0_6px_18px_rgba(7,81,67,0.18)] transition-colors hover:bg-forest-hover md:text-[15px]"
+        tabIndex={visible ? 0 : -1}
+        aria-label={`${t.lead}${t.close}${deadlineFor(locale)}. ${t.apply}`}
+      >
+        <span className="hidden sm:inline">
           {t.close}
-          <strong className="text-[var(--ink)]">{deadlineFor(locale)}</strong>
-        </p>
-        <a href="#apply" className="btn btn-forest shrink-0" tabIndex={visible ? 0 : -1}>
+          <strong className="font-semibold">{deadlineFor(locale)}</strong>
+        </span>
+        <span className="flex items-center gap-1.5 rounded-full bg-tangerine px-3.5 py-1.5 font-semibold text-ink">
           {t.apply}
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
-        </a>
-      </div>
+        </span>
+      </a>
     </div>
   );
 }

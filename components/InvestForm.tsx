@@ -64,6 +64,7 @@ const REVENUE: Option[] = [
 const COPY = {
   en: {
     banner: ['First round closes ', '. Later applications go into the next round.'],
+    groups: ['About you', 'Your company', 'In your words'],
     name: 'Your name',
     email: 'Email',
     company: 'Company',
@@ -86,6 +87,7 @@ const COPY = {
   },
   sq: {
     banner: ['Raundi i parë mbyllet më ', '. Aplikimet e mëvonshme kalojnë në raundin e radhës.'],
+    groups: ['Për ju', 'Kompania juaj', 'Me fjalët tuaja'],
     name: 'Emri juaj',
     email: 'Email',
     company: 'Kompania',
@@ -222,58 +224,69 @@ export default function InvestForm({ locale = 'en' }: { locale?: InvestLocale })
         {t.banner[1]}
       </p>
 
-      <form className="space-y-6" onSubmit={handleSubmit}>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="invest-name" className="form-label">{t.name}</label>
-            <input id="invest-name" name="name" type="text" autoComplete="name"
-              value={form.name} onChange={handleChange} required disabled={loading}
-              className={field} />
+      {/* Three groups (design audit, 17 Dec 2026): who you are, the company, then your own words. Fields unchanged. */}
+      <form className="space-y-10" onSubmit={handleSubmit}>
+        <fieldset className="space-y-6">
+          <legend className="mb-1 w-full border-b border-[var(--line)] pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--text-meta)]">{t.groups[0]}</legend>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label htmlFor="invest-name" className="form-label">{t.name}</label>
+              <input id="invest-name" name="name" type="text" autoComplete="name"
+                value={form.name} onChange={handleChange} required disabled={loading}
+                className={field} />
+            </div>
+            <div>
+              <label htmlFor="invest-email" className="form-label">{t.email}</label>
+              <input id="invest-email" name="email" type="email" autoComplete="email"
+                value={form.email} onChange={handleChange} required disabled={loading}
+                className={field} />
+            </div>
           </div>
-          <div>
-            <label htmlFor="invest-email" className="form-label">{t.email}</label>
-            <input id="invest-email" name="email" type="email" autoComplete="email"
-              value={form.email} onChange={handleChange} required disabled={loading}
-              className={field} />
+        </fieldset>
+
+        <fieldset className="space-y-6">
+          <legend className="mb-1 w-full border-b border-[var(--line)] pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--text-meta)]">{t.groups[1]}</legend>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label htmlFor="invest-company" className="form-label">{t.company}</label>
+              <input id="invest-company" name="company" type="text" autoComplete="organization"
+                value={form.company} onChange={handleChange} required disabled={loading}
+                className={field} />
+            </div>
+            <div>
+              <label htmlFor="invest-link" className="form-label">
+                {t.link} <span className="text-[var(--text-meta)]">{t.optional}</span>
+              </label>
+              <input id="invest-link" name="link" type="text" inputMode="url"
+                placeholder="https://"
+                value={form.link} onChange={handleChange} disabled={loading}
+                className={field} />
+            </div>
           </div>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div>
-            <label htmlFor="invest-company" className="form-label">{t.company}</label>
-            <input id="invest-company" name="company" type="text" autoComplete="organization"
-              value={form.company} onChange={handleChange} required disabled={loading}
-              className={field} />
+          <div className="grid gap-6 sm:grid-cols-2">
+            {select('geography', t.geography, GEOGRAPHIES)}
+            {select('customers', t.customers, CUSTOMERS)}
+            {select('model', t.model, MODELS)}
+            {select('revenue', t.revenue, REVENUE)}
           </div>
+        </fieldset>
+
+        <fieldset className="space-y-6">
+          <legend className="mb-1 w-full border-b border-[var(--line)] pb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--text-meta)]">{t.groups[2]}</legend>
           <div>
-            <label htmlFor="invest-link" className="form-label">
-              {t.link} <span className="text-[var(--text-meta)]">{t.optional}</span>
-            </label>
-            <input id="invest-link" name="link" type="text" inputMode="url"
-              placeholder="https://"
-              value={form.link} onChange={handleChange} disabled={loading}
-              className={field} />
+            <label htmlFor="invest-business" className="form-label">{t.business}</label>
+            <textarea id="invest-business" name="business" rows={4}
+              value={form.business} onChange={handleChange} required disabled={loading}
+              className={`${field} resize-none`} />
           </div>
-        </div>
 
-        {select('geography', t.geography, GEOGRAPHIES)}
-        {select('customers', t.customers, CUSTOMERS)}
-        {select('model', t.model, MODELS)}
-        {select('revenue', t.revenue, REVENUE)}
-
-        <div>
-          <label htmlFor="invest-business" className="form-label">{t.business}</label>
-          <textarea id="invest-business" name="business" rows={4}
-            value={form.business} onChange={handleChange} required disabled={loading}
-            className={`${field} resize-none`} />
-        </div>
-
-        <div>
-          <label htmlFor="invest-ask" className="form-label">{t.ask}</label>
-          <textarea id="invest-ask" name="ask" rows={3}
-            value={form.ask} onChange={handleChange} required disabled={loading}
-            className={`${field} resize-none`} />
-        </div>
+          <div>
+            <label htmlFor="invest-ask" className="form-label">{t.ask}</label>
+            <textarea id="invest-ask" name="ask" rows={3}
+              value={form.ask} onChange={handleChange} required disabled={loading}
+              className={`${field} resize-none`} />
+          </div>
+        </fieldset>
 
         {/* Honeypot: hidden from people, filled in by naive bots. */}
         <input type="text" name="website" value={form.website} onChange={handleChange}

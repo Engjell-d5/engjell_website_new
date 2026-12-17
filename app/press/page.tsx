@@ -107,7 +107,7 @@ export default function PressPage() {
             </nav>
           </div>
           <figure className="pr-hero-photo">
-            <div className="pr-photo" data-m="photo">
+            <div className="pr-photo">
               <Image
                 src="/photos/studio-smile.jpg"
                 alt="Engjell Rraklli smiling at the microphone in the podcast studio"
@@ -184,7 +184,7 @@ export default function PressPage() {
           <div className="pr-photo-grid">
             {PHOTOS.map((p, i) => (
               <figure key={p.src} className={`pr-shot ${SHOT_CLASS[i]}`}>
-                <div className="pr-photo" data-m="photo">
+                <div className="pr-photo">
                   <Image
                     src={p.src}
                     alt={p.alt}

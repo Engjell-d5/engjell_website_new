@@ -32,6 +32,9 @@ export default function RingPicker({
   link,
   ringsLabel,
   pickLabel = 'Pick a year',
+  prevLabel = 'Previous milestone',
+  nextLabel = 'Next milestone',
+  legend,
   quote,
 }: {
   id: string;
@@ -42,11 +45,18 @@ export default function RingPicker({
   link?: { href: string; label: string };
   ringsLabel?: string;
   pickLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  /** The key under the intro: what the tangerine ring means. */
+  legend?: string;
   /** A signed quote under the picker (Home, copy master Edition 06). */
   quote?: { text: string; by: string };
 }) {
   const { rings, viewBox } = useMemo(() => ringsGeometry(), []);
-  const [sel, setSel] = useState(milestones.length - 1);
+  // Opens on 2015, the year division5 was founded (design audit, 17 Dec 2026): the one tangerine ring
+  // explains the picture before anyone touches it.
+  const foundedIndex = milestones.findIndex((m) => m.year === FOUNDED);
+  const [sel, setSel] = useState(foundedIndex >= 0 ? foundedIndex : milestones.length - 1);
   const svgRef = useRef<SVGSVGElement>(null);
   const picked = milestones[sel];
 
@@ -81,11 +91,15 @@ export default function RingPicker({
           <div>
             <Rule />
             <p className="eyebrow">{label}</p>
-            <h2 id={`${id}-title`} data-m="lines" className="mt-5 text-[clamp(44px,5.6vw,88px)] font-semibold leading-[0.98] tracking-[-0.03em] text-white">
+            <h2 id={`${id}-title`} data-m="lines" className="mt-5 text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.03em] text-white">
               {title}
             </h2>
           </div>
           <p className="max-w-[460px] text-[18px] leading-[1.5] text-forest-mint">{intro}</p>
+          <p className="flex items-center gap-3 text-[14px] text-forest-mint" aria-hidden="true">
+            <span className="inline-block h-[3px] w-8 rounded-full bg-tangerine" />
+            {legend ?? `${FOUNDED}, the year division5 was founded`}
+          </p>
         </div>
 
         <div className="flex min-w-0 justify-center lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:justify-end">
@@ -116,6 +130,23 @@ export default function RingPicker({
                 />
               );
             })}
+            {/* Wide invisible hit areas on the milestone rings, so the rings themselves can be picked. */}
+            {rings.map((rg) => {
+              const i = milestones.findIndex((m) => m.year === rg.year);
+              if (i < 0) return null;
+              return (
+                <path
+                  key={`hit-${rg.year}`}
+                  d={rg.d}
+                  fill="none"
+                  stroke="transparent"
+                  strokeWidth={14}
+                  className="cursor-pointer"
+                  onClick={() => setSel(i)}
+                  aria-hidden="true"
+                />
+              );
+            })}
             <circle cx="0" cy="0" r="5" fill="#CBD9D5" />
           </svg>
         </div>
@@ -130,16 +161,38 @@ export default function RingPicker({
           </div>
 
           <div className="flex flex-col gap-3">
-            <p className="text-[13px] text-forest-mint">{pickLabel}</p>
-            <div role="group" aria-label={pickLabel} className="flex flex-wrap gap-x-1 gap-y-2">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-[14px] font-medium text-white">{pickLabel}</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSel((i) => Math.max(0, i - 1))}
+                  disabled={sel === 0}
+                  aria-label={prevLabel}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(252,251,249,0.4)] text-[17px] text-white transition-colors hover:border-white disabled:opacity-30"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSel((i) => Math.min(milestones.length - 1, i + 1))}
+                  disabled={sel === milestones.length - 1}
+                  aria-label={nextLabel}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(252,251,249,0.4)] text-[17px] text-white transition-colors hover:border-white disabled:opacity-30"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+            <div role="group" aria-label={pickLabel} className="flex flex-wrap gap-2">
               {milestones.map((m, i) => (
                 <button
                   key={m.year}
                   type="button"
                   aria-pressed={i === sel}
                   onClick={() => setSel(i)}
-                  className={`ring-pick border-b-2 px-3 pb-2 pt-1.5 text-[16px] font-medium tabular-nums transition-colors ${
-                    i === sel ? 'border-tangerine text-white' : 'border-transparent text-forest-mint hover:text-white'
+                  className={`ring-pick min-h-[44px] rounded-full border px-4 text-[15px] font-medium tabular-nums transition-colors ${
+                    i === sel ? 'border-white bg-white text-forest' : 'border-[rgba(252,251,249,0.4)] text-white hover:border-white'
                   }`}
                 >
                   {m.year}

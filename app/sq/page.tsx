@@ -118,7 +118,7 @@ export default async function HomeSq() {
               />
             </div>
           </figure>
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:self-end lg:pb-[clamp(40px,5vw,72px)]">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-7 lg:row-start-2 lg:self-center">
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
               Në moshën {PROOF.startedAt}-vjeçare nisa të provoja ide biznesi. Në moshën {PROOF.foundedAt}-vjeçare themelova{' '}
               <span className="whitespace-nowrap">division5</span> në Tiranë. {yearsInBusinessWordSq()} vjet më
@@ -137,101 +137,96 @@ export default async function HomeSq() {
         </div>
       </section>
 
-      {/* Companies (8) beside division5's track record (4), as on the English home. */}
+      {/* The companies, as on the English home (design audit, 17 Dec 2026): the shared line first, then each company;
+          division5's track record inside division5's block. */}
       <section id="kompanite" className="sec-paper scroll-mt-20" aria-labelledby="kompanite-title">
-        <div className="wrap grid gap-x-6 gap-y-14 pb-std pt-major lg:grid-cols-12">
-          <div className="flex min-w-0 flex-col gap-[clamp(48px,6vw,80px)] lg:col-span-8">
-            <div className="flex flex-col gap-6">
-              <div>
-                <Rule />
-                <p className="eyebrow">Kompanitë</p>
-                <h2 id="kompanite-title" data-m="lines" className="mt-5 text-[clamp(44px,5.8vw,92px)] font-semibold leading-[0.96] tracking-[-0.035em] text-ink">
-                  Dy kompani. Një bindje e përbashkët.
-                </h2>
-              </div>
-              <p className="max-w-[620px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                <strong className="block pb-2 font-semibold text-ink">Ndërtoj kompani që i bëjnë bizneset e tjera më të forta.</strong>
-                Përmes <span className="whitespace-nowrap">division5</span>, i ndihmojmë bizneset të gjejnë njerëzit e duhur. Përmes
-                divisionAI, ndërtojmë sistemet që i ndihmojnë të punojnë më mirë.
-              </p>
-            </div>
-            {VENTURES.map((v) =>
-              v === d5 ? (
-                <article key={v.name} className="co-panel grid gap-x-6 gap-y-5 border-t border-ink pt-6 md:grid-cols-8">
-                  <div className="flex flex-col gap-2 md:col-span-8">
-                    <p className="text-[14px] text-warm-muted">{v.since} · Themelimi · Tiranë</p>
-                    <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-ink">{v.name}</h3>
-                  </div>
-                  <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-forest md:col-span-4">
-                    {SQ_VENTURES[v.name]?.line ?? v.line}
-                  </p>
-                  <div className="flex flex-col gap-4 md:col-span-4">
-                    <p className="text-body text-ink-2">{SQ_VENTURES[v.name]?.pitch ?? v.pitch}</p>
-                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule self-start text-[15px]">
-                      Vizito {v.name} ↗
-                    </a>
-                  </div>
-                </article>
-              ) : (
-                <article
-                  key={v.name}
-                  className="co-panel sec-forest grid gap-x-6 gap-y-5 rounded-card p-[clamp(24px,3.4vw,48px)] md:ml-[clamp(0px,8vw,120px)] md:grid-cols-8"
-                >
-                  <div className="flex flex-col gap-2 md:col-span-8">
-                    <p className="text-[14px] text-forest-mint">{v.since} · Themelimi · Tiranë</p>
-                    <h3 className="co-name text-[clamp(56px,6.6vw,104px)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">{v.name}</h3>
-                  </div>
-                  <p className="text-[clamp(26px,2.4vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em] text-white md:col-span-4">
-                    {SQ_VENTURES[v.name]?.line ?? v.line}
-                  </p>
-                  <div className="flex flex-col gap-4 md:col-span-4">
-                    <p className="text-body text-forest-mint">{SQ_VENTURES[v.name]?.pitch ?? v.pitch}</p>
-                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule self-start text-[15px] !text-paper">
-                      Vizito {v.name} ↗
-                    </a>
-                  </div>
-                </article>
-              ),
-            )}
+        <div className="wrap grid gap-x-6 gap-y-6 pt-major lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
+            <Rule />
+            <p className="eyebrow">Kompanitë e mia</p>
+            <h2 id="kompanite-title" data-m="lines" className="mt-5 max-w-[19ch] text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
+              Ndërtoj kompani që i bëjnë bizneset e tjera më të forta.
+            </h2>
           </div>
-
-          <aside className="min-w-0 lg:col-span-4" aria-labelledby="rezultatet-title">
-            <div className="flex flex-col gap-8 rounded-card bg-sand p-[clamp(24px,2.8vw,40px)] lg:sticky lg:top-[112px]">
-              <h2 id="rezultatet-title" className="eyebrow eyebrow-muted">
-                Rezultatet e <span className="normal-case tracking-normal">division5</span>
-              </h2>
-              <div className="flex flex-col gap-4">
-                <Num className="text-[clamp(104px,10vw,168px)] leading-[0.78] !text-forest">{yearsInBusiness()}</Num>
-                <p className="text-[clamp(24px,2.2vw,30px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">Vjet në treg</p>
-              </div>
-              <dl className="flex flex-col">
-                {[
-                  { n: PROOF.employedAlongTheWay, t: 'Njerëz të punësuar që nga themelimi' },
-                  { n: PROOF.networkSq, t: 'Profesionistë në rrjetin tonë në Ballkan' },
-                  { n: PROOF.clients, t: 'Klientë që nga themelimi' },
-                  { n: PROOF.peopleToday, t: 'Njerëz në division5 sot' },
-                  { n: String(PROOF.profitableWithinYears), t: 'Vjet deri në fitimprurje' },
-                ].map((r) => (
-                  <div key={r.t} className="flex items-center gap-5 border-t border-stone py-4">
-                    <dt className="w-[46%] shrink-0">
-                      <Num className="text-[clamp(40px,3.6vw,54px)] leading-[0.85] !text-forest">{r.n}</Num>
-                    </dt>
-                    <dd className="text-[15px] leading-[1.45] text-ink-2">{r.t}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="text-[15px] leading-[1.55] text-warm-muted">
-                Bashkëpunimi ynë më i gjatë me një klient nisi në vitin {PROOF.longestClientSince}.
-              </p>
-            </div>
-          </aside>
+          <p className="max-w-[520px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2 lg:col-span-4 lg:col-start-9 lg:self-end">
+            Përmes <span className="whitespace-nowrap">division5</span>, i ndihmojmë bizneset të gjejnë njerëzit e duhur. Përmes
+            divisionAI, ndërtojmë sistemet që i ndihmojnë të punojnë më mirë.
+          </p>
         </div>
 
-        <div className="wrap pb-major">
-          <ClientCarousel
-            className="border-t border-stone pt-8"
-            label={<>Klientë të <span className="normal-case tracking-normal">division5</span></>}
-          />
+        <div className="wrap flex flex-col gap-[clamp(40px,5vw,72px)] pb-major pt-[clamp(48px,5vw,80px)]">
+          {d5 && (
+            <article className="co-panel flex flex-col gap-10 border-t border-ink pt-6" aria-labelledby="co-division5">
+              <div className="grid gap-x-6 gap-y-8 lg:grid-cols-12">
+                <div className="flex min-w-0 flex-col gap-5 lg:col-span-6">
+                  <p className="text-[14px] text-warm-muted">{d5.since} · Themelimi · Tiranë</p>
+                  <h3 id="co-division5" className="co-name text-[clamp(48px,5vw,76px)] font-semibold leading-[0.9] tracking-[-0.045em] text-ink">
+                    {d5.name}
+                  </h3>
+                  <p className="text-[clamp(24px,2.2vw,32px)] font-semibold leading-[1.1] tracking-[-0.02em] text-forest">
+                    {SQ_VENTURES[d5.name]?.line ?? d5.line}
+                  </p>
+                  <p className="max-w-[560px] text-body text-ink-2">{SQ_VENTURES[d5.name]?.pitch ?? d5.pitch}</p>
+                  <a href={d5.url} target="_blank" rel="noopener noreferrer" className="link-rule self-start text-[15px]">
+                    Vizito {d5.name} ↗
+                  </a>
+                </div>
+                <div className="min-w-0 rounded-card bg-sand p-[clamp(22px,2.6vw,36px)] lg:col-span-6">
+                  <h4 className="eyebrow eyebrow-muted">
+                    Rezultatet e <span className="normal-case tracking-normal">division5</span>
+                  </h4>
+                  <dl className="mt-5 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+                    {[
+                      { n: String(yearsInBusiness()), t: 'Vjet në treg' },
+                      { n: PROOF.employedAlongTheWay, t: 'Njerëz të punësuar që nga themelimi' },
+                      { n: PROOF.networkSq, t: 'Profesionistë në rrjetin tonë në Ballkan' },
+                      { n: PROOF.clients, t: 'Klientë që nga themelimi' },
+                      { n: PROOF.peopleToday, t: 'Njerëz në division5 sot' },
+                      { n: String(PROOF.profitableWithinYears), t: 'Vjet deri në fitimprurje' },
+                    ].map((r) => (
+                      <div key={r.t} className="flex flex-col gap-2 border-t border-stone py-4">
+                        <dt className="order-2 text-[14px] leading-[1.4] text-ink-2">{r.t}</dt>
+                        <dd className="order-1">
+                          <Num className="text-[clamp(40px,3.4vw,52px)] leading-[0.85] !text-forest">{r.n}</Num>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-3 text-[14px] leading-[1.5] text-warm-muted">
+                    Bashkëpunimi ynë më i gjatë me një klient nisi në vitin {PROOF.longestClientSince}.
+                  </p>
+                </div>
+              </div>
+              <ClientCarousel
+                className="border-t border-stone pt-6"
+                label={<>Klientë të <span className="normal-case tracking-normal">division5</span></>}
+              />
+            </article>
+          )}
+
+          {VENTURES.filter((v) => v !== d5).map((v) => (
+            <article
+              key={v.name}
+              className="co-panel sec-forest grid gap-x-6 gap-y-5 rounded-card p-[clamp(24px,3.4vw,48px)] md:ml-[clamp(0px,8vw,120px)] md:grid-cols-8"
+              aria-labelledby={`co-${v.name}`}
+            >
+              <div className="flex flex-col gap-2 md:col-span-8">
+                <p className="text-[14px] text-forest-mint">{v.since} · Themelimi · Tiranë</p>
+                <h3 id={`co-${v.name}`} className="co-name text-[clamp(48px,5vw,76px)] font-semibold leading-[0.9] tracking-[-0.045em] text-white">
+                  {v.name}
+                </h3>
+              </div>
+              <p className="text-[clamp(24px,2.2vw,32px)] font-semibold leading-[1.1] tracking-[-0.02em] text-white md:col-span-4">
+                {SQ_VENTURES[v.name]?.line ?? v.line}
+              </p>
+              <div className="flex flex-col gap-4 md:col-span-4">
+                <p className="text-body text-forest-mint">{SQ_VENTURES[v.name]?.pitch ?? v.pitch}</p>
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="link-rule self-start text-[15px] !text-paper">
+                  Vizito {v.name} ↗
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -244,6 +239,9 @@ export default async function HomeSq() {
         milestones={SQ_RING_MILESTONES}
         link={{ href: '/about', label: 'Lexo historinë e plotë (në anglisht) →' }}
         pickLabel="Zgjidh një vit"
+        prevLabel="Momenti i mëparshëm"
+        nextLabel="Momenti tjetër"
+        legend={`${PROOF.founded}, viti kur u themelua division5`}
         ringsLabel={`Unaza rritjeje, një për çdo vit që nga ${SQ_RING_MILESTONES[0].year}. Unaza e vitit ${PROOF.founded}, kur u themelua division5, është me portokalli.`}
       />
 
@@ -264,12 +262,12 @@ export default async function HomeSq() {
             </div>
             <figcaption className="text-right text-[13px] text-warm-muted">Albanian Developers Conference, Prishtinë, 2023.</figcaption>
           </figure>
-          <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(220px,24vw,360px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
+          <div className="relative z-10 flex min-w-0 flex-col gap-6 bg-paper lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:mt-[clamp(150px,16vw,250px)] lg:self-start lg:rounded-tr-card lg:pr-[clamp(32px,4vw,64px)] lg:pt-[clamp(32px,3.6vw,56px)]">
             <div>
               <Rule />
               <p className="eyebrow">Pse ndërtoj</p>
             </div>
-            <h2 id="pse-title" data-m="lines" className="text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
+            <h2 id="pse-title" data-m="lines" className="text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
               Karriera nuk duhet të nënkuptojë largimin nga vendi.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
@@ -281,16 +279,16 @@ export default async function HomeSq() {
         </div>
       </section>
 
-      {/* Principles: the 2x2 editorial grid from Story. */}
+      {/* Principles: four short columns (the Albanian home ran much longer than the English one; design audit, 17 Dec 2026). */}
       <section id="parimet" className="sec-paper scroll-mt-20" aria-labelledby="parimet-title">
-        <div className="wrap flex flex-col gap-12 py-major">
+        <div className="wrap flex flex-col gap-10 py-std">
           <Head id="parimet" label="Çfarë besoj" title="Parimet që më udhëheqin." rule />
-          <ol className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+          <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {SQ_VALUES.map((v, i) => (
-              <li key={v.name} className="flex flex-col gap-4 border-t border-ink pb-6 pt-6 md:pr-10">
-                <Num className="text-[clamp(64px,6vw,96px)] leading-[0.8] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
-                <h3 className="text-[clamp(28px,2.8vw,40px)] font-semibold leading-[1.05] tracking-[-0.025em]">{v.name}</h3>
-                <p className="max-w-[36em] text-body text-ink-2">{v.description}</p>
+              <li key={v.name} className="flex flex-col gap-3 border-t border-ink pt-5">
+                <Num className="text-[40px] leading-[0.8] !text-forest">{String(i + 1).padStart(2, '0')}</Num>
+                <h3 className="text-[clamp(22px,1.8vw,26px)] font-semibold leading-[1.1] tracking-[-0.02em]">{v.name}</h3>
+                <p className="text-[16px] leading-[1.5] text-ink-2">{v.description}</p>
               </li>
             ))}
           </ol>
@@ -304,7 +302,7 @@ export default async function HomeSq() {
             <div>
               <Rule />
               <p className="eyebrow">Shkrime</p>
-              <h2 id="shkrime-title" data-m="lines" className="mt-5 text-[clamp(44px,5.4vw,84px)] font-semibold leading-[0.98] tracking-[-0.035em] text-ink">
+              <h2 id="shkrime-title" data-m="lines" className="mt-5 text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
                 Në shqip.
               </h2>
             </div>
@@ -343,7 +341,7 @@ export default async function HomeSq() {
             <div className="flex min-w-0 flex-col lg:col-span-6">
               <Rule />
               <p className="eyebrow">Për themeluesit</p>
-              <h2 id="burime-title" data-m="lines" className="mt-5 text-[clamp(36px,4vw,60px)] font-semibold leading-[1] tracking-[-0.03em] text-ink">
+              <h2 id="burime-title" data-m="lines" className="mt-5 text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink">
                 Ndihmë praktike për të ndërtuar një biznes.
               </h2>
             </div>
@@ -359,28 +357,43 @@ export default async function HomeSq() {
         </div>
       </section>
 
-      {/* For Albanian media and podcasts, the same bios as the press kit. */}
-      <Section id="biografi" label="Për mediat dhe podcastet" title="Biografi për përdorim në media." afterBand>
-        <div className="grid gap-5 lg:grid-cols-2">
-          {(
-            [
-              ['Biografi e shkurtër', SQ_BIOS.short],
-              ['Biografi e mesme', SQ_BIOS.medium],
-            ] as const
-          ).map(([label, text]) => (
-            <article key={label} className="flex flex-col gap-4 rounded-card border border-stone bg-card p-[clamp(22px,2.6vw,30px)]">
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="flex items-baseline gap-3 text-[19px] font-semibold tracking-[-0.01em]">
-                  {label}
-                  <span className="text-[14px] font-normal text-warm-muted">{wordCount(text)} fjalë</span>
-                </h3>
-                <CopyButton text={text} label="Kopjo" />
-              </div>
-              <p className="text-body text-ink-2">{text}</p>
-            </article>
-          ))}
+      {/* For Albanian media and podcasts, the same bios as the press kit, folded away until asked for. */}
+      <section id="biografi" className="sec-paper scroll-mt-20" aria-label="Biografi për media">
+        <div className="wrap pb-major">
+          <details className="group rounded-card border border-stone bg-card">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 p-[clamp(20px,2.4vw,28px)] [&::-webkit-details-marker]:hidden">
+              <span className="flex flex-col gap-1">
+                <span className="eyebrow eyebrow-muted">Për mediat dhe podcastet</span>
+                <span className="text-[clamp(22px,1.9vw,28px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+                  Biografi për përdorim në media
+                </span>
+              </span>
+              <span aria-hidden="true" className="text-[26px] text-forest transition-transform group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <div className="grid gap-5 border-t border-stone p-[clamp(20px,2.4vw,28px)] lg:grid-cols-2">
+              {(
+                [
+                  ['Biografi e shkurtër', SQ_BIOS.short],
+                  ['Biografi e mesme', SQ_BIOS.medium],
+                ] as const
+              ).map(([label, text]) => (
+                <article key={label} className="flex flex-col gap-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="flex items-baseline gap-3 text-[19px] font-semibold tracking-[-0.01em]">
+                      {label}
+                      <span className="text-[14px] font-normal text-warm-muted">{wordCount(text)} fjalë</span>
+                    </h3>
+                    <CopyButton text={text} label="Kopjo" />
+                  </div>
+                  <p className="text-body text-ink-2">{text}</p>
+                </article>
+              ))}
+            </div>
+          </details>
         </div>
-      </Section>
+      </section>
 
       {/* Work with me: the heading and the email (5) beside four big lines (7), as on the English home. */}
       <section id="puno" className="sec-paper scroll-mt-20" aria-labelledby="puno-title">
@@ -389,7 +402,7 @@ export default async function HomeSq() {
             <div>
               <Rule />
               <p className="eyebrow">Puno me mua</p>
-              <h2 id="puno-title" data-m="lines" className="mt-5 text-[clamp(48px,5.6vw,92px)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink">
+              <h2 id="puno-title" data-m="lines" className="mt-5 text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
                 Katër mënyra për të punuar bashkë.
               </h2>
             </div>

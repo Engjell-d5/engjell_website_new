@@ -38,7 +38,7 @@
 .co-company { padding: 54px 0 83px; scroll-margin-top: 80px; }
 .co-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--co-gap); align-items: end; border-top: 1px solid var(--co-line); padding-top: 33px; margin-bottom: 37px; }
 .co-identity { grid-column: 1 / 6; }
-.co-identity h2 { font-size: clamp(49px, 6.1vw, 88px); letter-spacing: -0.057em; margin: 14px 0 12px; }
+.co-identity h2 { font-size: clamp(44px, 5.2vw, 72px); letter-spacing: -0.057em; margin: 14px 0 12px; }
 .co-domain { color: var(--forest); font-weight: 500; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding-block: 5px; }
 .co-tagline { grid-column: 7 / 13; align-self: end; padding-bottom: 2px; }
 .co-tagline h3 { font-size: clamp(37px, 4.5vw, 65px); max-width: 10.8ch; }

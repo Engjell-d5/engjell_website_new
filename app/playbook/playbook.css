@@ -19,7 +19,7 @@
 .pb-hero-copy { grid-column: 1 / 7; padding: 18px 20px 0 0; }
 .pb-hero-copy .trail { margin-bottom: 26px; }
 .pb-hero-copy .eyebrow { margin-bottom: 14px; }
-.pb-hero h1 { font-size: clamp(50px, 6vw, 92px); max-width: 9ch; margin: 0 0 26px; line-height: 0.95; }
+.pb-hero h1 { font-size: clamp(44px, 5.4vw, 76px); max-width: 9ch; margin: 0 0 26px; line-height: 0.95; }
 .pb-hero-lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.48; max-width: 42ch; color: var(--ink-2); }
 .pb-form { max-width: 540px; margin-top: 30px; }
 .pb-cover { grid-column: 8 / 13; background: var(--sand); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: clamp(36px, 5vw, 72px) clamp(24px, 3vw, 48px); }

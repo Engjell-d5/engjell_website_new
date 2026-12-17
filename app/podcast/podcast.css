@@ -42,7 +42,7 @@
 .pc-feature { padding: 60px 0 73px; }
 .pc-feature .pc-grid { align-items: center; }
 .pc-media { grid-column: 1 / 8; min-width: 0; }
-.pc-video { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--sand); border-radius: 4px; overflow: hidden; }
+.pc-video { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--forest); border-radius: 4px; overflow: hidden; }
 .pc-video img { object-fit: cover; }
 .pc-video .pc-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--muted); font-size: 14px; }
 .pc-video .pc-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; }
@@ -52,7 +52,7 @@
 .pc-media figcaption a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
 .pc-feature-copy { grid-column: 8 / 13; }
 .pc-feature-copy .eyebrow { margin-bottom: 13px; }
-.pc .pc-feature-copy h2 { font-size: clamp(35px, 4vw, 57px); max-width: 14ch; margin-bottom: 17px; }
+.pc .pc-feature-copy h2 { font-size: clamp(35px, 4vw, 56px); max-width: 14ch; margin-bottom: 17px; }
 .pc-guest { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 13px; color: var(--ink); }
 .pc-feature-copy .pc-meta { font-size: 14px; color: var(--muted); margin-bottom: 19px; }
 .pc-feature-copy .pc-note { font-size: 17px; line-height: 1.45; max-width: 38ch; color: var(--ink-2); }
@@ -62,7 +62,7 @@
 .pc-archive { background: var(--sand); padding: 57px 0 73px; }
 .pc-archive-head { grid-column: 1 / 8; }
 .pc-archive-head .eyebrow { margin-bottom: 13px; }
-.pc .pc-archive-head h2 { font-size: clamp(39px, 4.25vw, 61px); max-width: 15ch; }
+.pc .pc-archive-head h2 { font-size: clamp(36px, 4.1vw, 56px); max-width: 15ch; }
 .pc-archive-intro { grid-column: 9 / 13; align-self: end; font-size: 18px; line-height: 1.44; max-width: 38ch; color: var(--ink-2); }
 .pc-controls { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
 .pc-filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -76,9 +76,10 @@
 .pc-episode[hidden] { display: none; }
 .pc-episode a { display: grid; grid-template-columns: minmax(110px, 174px) minmax(0, 1fr) 20px; gap: 15px; align-items: center; padding: 19px 0; min-height: 135px; }
 .pc-episode a:hover .pc-ep-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.pc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--paper); }
+.pc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--forest); }
 .pc-thumb img { object-fit: cover; }
-.pc-thumb-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--forest); font-size: 12px; }
+.pc-thumb-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pc-thumb-fallback span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--pc-soft, #D5E9E2); color: var(--paper); font-size: 11px; padding-left: 2px; }
 .pc-small-play { position: absolute; right: 6px; bottom: 6px; z-index: 2; background: var(--paper); color: var(--forest); font-size: 12px; font-weight: 600; border-radius: 3px; padding: 3px 6px; }
 .pc-ep-meta { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); margin-bottom: 7px; }
 .pc-ep-title { display: block; font-size: clamp(17px, 1.59vw, 22px); font-weight: 600; line-height: 1.2; letter-spacing: -0.021em; color: var(--ink); overflow-wrap: anywhere; }
@@ -92,7 +93,7 @@
 .pc-season .pc-grid:first-child { align-items: end; }
 .pc-season-head { grid-column: 1 / 8; }
 .pc-season-head .eyebrow { margin-bottom: 15px; }
-.pc .pc-season-head h2 { font-size: clamp(41px, 4.5vw, 64px); line-height: 1.02; max-width: 14ch; }
+.pc .pc-season-head h2 { font-size: clamp(36px, 4.1vw, 56px); line-height: 1.02; max-width: 14ch; }
 .pc-season-card { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 4px; padding: 25px 27px; }
 .pc-season-card .eyebrow { color: var(--pc-soft); }
 .pc-season-date { font-weight: 400; font-size: clamp(62px, 7.5vw, 110px); line-height: 0.92; letter-spacing: -0.025em; margin: 12px 0; }
@@ -109,25 +110,26 @@
 .pc-audience li:first-child { border-top: 0; padding-top: 3px; }
 .pc-audience strong { display: block; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
 
-/* ── What you take away ──────────────────────────────────────────────── */
+/* ── What you take away: five short columns, not five tall rows (design audit, 17 Dec 2026) ── */
 .pc-takeaways { padding: 14px 0 70px; }
 .pc-takeaways .pc-grid { align-items: start; border-top: 1px solid var(--pc-line); padding-top: 30px; }
-.pc-take-head { grid-column: 1 / 5; position: sticky; top: 116px; }
+.pc-take-head { grid-column: 1 / 13; }
 .pc-take-head .eyebrow { margin-bottom: 13px; }
-.pc .pc-take-head h2 { font-size: clamp(34px, 4vw, 54px); max-width: 11ch; }
-.pc-take-list { grid-column: 6 / 13; list-style: none; padding: 0; margin: 0; }
-.pc-take { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 22px; align-items: start; padding: 21px 0; border-bottom: 1px solid var(--pc-line); }
-.pc-take:first-child { padding-top: 0; }
-.pc-take .num { font-size: 58px; line-height: 1; color: var(--forest); }
-.pc .pc-take h3 { font-size: clamp(25px, 2.6vw, 36px); line-height: 1.13; margin-bottom: 10px; }
-.pc-take p { font-size: 17px; line-height: 1.45; max-width: 47ch; color: var(--ink-2); }
+.pc .pc-take-head h2 { font-size: clamp(32px, 3.4vw, 48px); max-width: 24ch; }
+.pc-take-list { grid-column: 1 / 13; list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(18px, 2vw, 28px); }
+.pc-take { display: flex; flex-direction: column; gap: 12px; padding: 18px 0 0; border-top: 1px solid var(--pc-line); }
+.pc-take .num { font-size: 34px; line-height: 1; color: var(--forest); }
+.pc .pc-take h3 { font-size: clamp(19px, 1.5vw, 22px); line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 8px; }
+.pc-take p { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+@media (max-width: 1100px) { .pc-take-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; } }
+@media (max-width: 680px) { .pc-take-list { grid-template-columns: minmax(0, 1fr); row-gap: 18px; } }
 
 /* ── Be a guest ──────────────────────────────────────────────────────── */
 .pc-guest-sec { background: var(--sand); padding: 64px 0 72px; }
 .pc-guest-sec .pc-grid { align-items: start; }
 .pc-guest-head { grid-column: 1 / 7; }
 .pc-guest-head .eyebrow { margin-bottom: 14px; }
-.pc .pc-guest-head h2 { font-size: clamp(39px, 4.45vw, 62px); max-width: 13ch; margin-bottom: 24px; }
+.pc .pc-guest-head h2 { font-size: clamp(36px, 4.1vw, 56px); max-width: 13ch; margin-bottom: 24px; }
 .pc-guest-head p:not(.eyebrow) { font-size: 19px; line-height: 1.5; max-width: 42ch; margin-bottom: 17px; color: var(--ink-2); }
 .pc-guest-head .btn { margin-top: 9px; }
 .pc-formats { grid-column: 8 / 13; }
@@ -188,8 +190,7 @@
   .pc-take-head, .pc-take-list { grid-column: 1 / 13; }
   .pc-take-head { position: static; }
   .pc .pc-take-head h2 { max-width: 19ch; }
-  .pc-take-list { margin-top: 8px; }
-  .pc-take { grid-template-columns: 62px minmax(0, 1fr); gap: 18px; }
+  .pc-take-list { margin-top: 18px; }
   .pc-guest-sec { padding: 43px 0 53px; }
   .pc-guest-head, .pc-formats { grid-column: 1 / 13; }
   .pc .pc-guest-head h2 { max-width: 17ch; }
@@ -227,10 +228,9 @@
   .pc-season-card { grid-column: 2 / 13; padding: 23px; }
   .pc-season-date { font-size: 73px; }
   .pc-about-copy p { font-size: 17px; }
-  .pc .pc-take-head h2 { font-size: 39px; }
-  .pc-take { grid-template-columns: 43px 1fr; gap: 14px; }
-  .pc-take .num { font-size: 48px; }
-  .pc .pc-take h3 { font-size: 27px; }
+  .pc .pc-take-head h2 { font-size: 34px; }
+  .pc-take .num { font-size: 30px; }
+  .pc .pc-take h3 { font-size: 21px; }
   .pc-take p { font-size: 16px; }
   .pc .pc-guest-head h2 { font-size: 44px; }
   .pc-guest-head p:not(.eyebrow) { font-size: 17px; }

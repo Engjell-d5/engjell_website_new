@@ -225,13 +225,22 @@ export default async function Podcast() {
                 automate, how their teams evolve and what it actually costs to make the change. In English. New season planned for
                 January 2027.
               </p>
+              {/* Watching comes first, subscribing next; guest applications stay at the end of the page (design audit, 17 Dec 2026). */}
               <div className="pc-actions">
-                <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  Subscribe on YouTube <span aria-hidden="true">↗</span>
-                </a>
-                <a href="#guest" className="pc-arrow">
-                  Apply as a guest <span aria-hidden="true">↓</span>
-                </a>
+                {episodes.length > 0 ? (
+                  <>
+                    <a href="#episodes" className="btn btn-primary">
+                      Browse the episodes <span aria-hidden="true">↓</span>
+                    </a>
+                    <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="pc-arrow">
+                      Subscribe on YouTube <span aria-hidden="true">↗</span>
+                    </a>
+                  </>
+                ) : (
+                  <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    Subscribe on YouTube <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
             <figure className="pc-studio">
@@ -264,16 +273,14 @@ export default async function Podcast() {
           <div className="wrap pc-grid">
             <figure className="pc-media">
               <div className="pc-video">
-                <span className="pc-fallback">Featured video{featured.series ? ` · ${featured.series}` : ''}</span>
-                {featuredVideo.thumbnailUrl && (
-                  <Image
-                    src={featuredVideo.thumbnailUrl}
-                    alt={`Episode thumbnail: ${featured.title}`}
-                    fill
-                    quality={85}
-                    sizes="(max-width: 780px) 92vw, 56vw"
-                  />
-                )}
+                <span className="pc-fallback" aria-hidden="true" />
+                <Image
+                  src={featuredVideo.thumbnailUrl || `https://i.ytimg.com/vi/${featuredVideo.videoId}/maxresdefault.jpg`}
+                  alt={`Episode thumbnail: ${featured.title}`}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 780px) 92vw, 56vw"
+                />
                 <a
                   className="pc-play"
                   href={`https://www.youtube.com/watch?v=${featuredVideo.videoId}`}
@@ -304,6 +311,43 @@ export default async function Podcast() {
           </div>
         </section>
       )}
+
+      {/* Every episode */}
+      <section id="episodes" className="pc-archive" aria-labelledby="archive-title">
+        <div className="wrap">
+          <div className="pc-grid">
+            <div className="pc-archive-head">
+              <p className="eyebrow pc-muted">Episode archive</p>
+              <h2 id="archive-title" data-m="lines">
+                Every conversation so far.
+              </h2>
+            </div>
+            <p className="pc-archive-intro">
+              The earlier conversations explored the human side of building companies. In the new season, we go deeper into the mechanics
+              of building businesses that can grow without depending on the founder.
+            </p>
+          </div>
+          {episodes.length === 0 ? (
+            <p className="pc-archive-empty">
+              Episodes couldn’t load.{' '}
+              <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="pc-arrow">
+                Watch on YouTube <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          ) : (
+            <PodcastArchive episodes={episodes} />
+          )}
+          <div className="pc-grid pc-archive-season">
+            <aside className="pc-season-card">
+              <h2 className="pc-season-line">A new season is planned for January 2027.</h2>
+              <p>Subscribe on YouTube for the next conversation.</p>
+              <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Subscribe on YouTube
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
 
       {/* About the show, and who it's for */}
       <section id="about" className="pc-season" aria-labelledby="season-title">
@@ -370,43 +414,6 @@ export default async function Podcast() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Every episode */}
-      <section id="episodes" className="pc-archive" aria-labelledby="archive-title">
-        <div className="wrap">
-          <div className="pc-grid">
-            <div className="pc-archive-head">
-              <p className="eyebrow pc-muted">Episode archive</p>
-              <h2 id="archive-title" data-m="lines">
-                Every conversation so far.
-              </h2>
-            </div>
-            <p className="pc-archive-intro">
-              The earlier conversations explored the human side of building companies. In the new season, we go deeper into the mechanics
-              of building businesses that can grow without depending on the founder.
-            </p>
-          </div>
-          {episodes.length === 0 ? (
-            <p className="pc-archive-empty">
-              Episodes couldn’t load.{' '}
-              <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="pc-arrow">
-                Watch on YouTube <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          ) : (
-            <PodcastArchive episodes={episodes} />
-          )}
-          <div className="pc-grid pc-archive-season">
-            <aside className="pc-season-card">
-              <h2 className="pc-season-line">A new season is planned for January 2027.</h2>
-              <p>Subscribe on YouTube for the next conversation.</p>
-              <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Subscribe on YouTube
-              </a>
-            </aside>
-          </div>
         </div>
       </section>
 
