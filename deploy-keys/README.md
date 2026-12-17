@@ -6,6 +6,14 @@ deploy workflow uses to log into the production server.
 The private key was set as the `SSH_KEY` repository secret and wiped from
 disk — there is no copy outside GitHub.
 
+On the server it is the `restrict` line in root's `~/.ssh/authorized_keys`
+(commands only: no forwarding, no terminal).
+
+Rotated 17 Dec 2026: a cleanup of root's authorized_keys on 14 Oct 2026 had
+removed the previous key, so every deploy after 13 Oct failed at the SSH step.
+If deploys fail with "ssh: unable to authenticate", check that this key is
+still in that file first.
+
 If the key is ever leaked, rotate it:
 
 ```bash
