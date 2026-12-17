@@ -153,9 +153,13 @@ export default function BrandReveal() {
       const parts = Array.from(build.current.querySelectorAll<SVGElement>('[data-part]'));
       Object.assign(rule.current.style, { left: `${(vw - 48) / 2}px`, top: `${textTop + lineH + gapB}px` });
 
+      // Where the second line steps down to before the lines travel: its
+      // top just under the first line's bottom in the opening composition.
+      const clearY = lineFrom[1].y + lineH + Math.round(lineH * 0.12);
+
       // Everything after the build moves later by this much.
       const d = 0.4;
-      const end = 3.6 + d;
+      const end = 3.7 + d;
       const tl = gsap.timeline({ paused: true, onComplete: finish });
       gsap.set(mark, { ...markFrom, y: markSoloY, transformOrigin: '0 0', opacity: 0 });
       gsap.set(parts, { opacity: 0 });
@@ -196,12 +200,17 @@ export default function BrandReveal() {
         .to(mark, { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
         // Back to full strength on the way to the header.
         .to(mark, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, 2 + d)
-        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
-        // The second line drops first and slides after, so it passes under
-        // the first instead of through it.
-        .to(lines[1], { scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2 + d)
-        .to(lines[1], { y: 0, duration: 0.85, ease: 'power3.inOut' }, 2 + d)
-        .to(lines[1], { x: 0, duration: 0.85, ease: 'power3.inOut' }, 2.15 + d)
+        // The second line first steps down until it sits just under the
+        // first, still on the right: a line break forming. Then both lines
+        // travel to their places on the same ease and timing. The first
+        // line's bottom and the second line's top both move in step from
+        // there to where the page puts them (where they meet, as in the
+        // headline itself), so the lines never cross on any screen. The old
+        // drop-then-slide crossed on phones, where the first line grows the
+        // most (Engjell, 17 Dec 2026).
+        .to(lines[1], { y: clearY, duration: 0.35, ease: 'power2.inOut' }, 2 + d)
+        .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.3 + d)
+        .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, 2.3 + d)
         .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
         // Both turn pine quickly as the ground passes the middle, so the two
         // colours never meet at the same tone for long.
