@@ -1,4 +1,12 @@
-# Engjell Rraklli brand masters (16 Dec 2026)
+# Engjell Rraklli brand masters
+
+## Swiss Modernist (17 Dec 2026, current)
+- make-lockup-swiss.cjs writes the site's logo files to public/brand: er-monogram-{red,white,ink}.svg, er-lockup-horizontal-{red,white,ink}.svg, er-lockup-stacked-{red,white,ink}.svg and avatar-{red,light,ink}.svg. Red means the ER in #D12C20 with the name in ink #111111; white is all #FFFFFF (on black, red or dark photos); ink is all #111111 (single-colour print).
+- Construction: the ER 01 path (cap 100); the name in Inter Bold capitals, outlined, tracking 0.01em, cap height 45 (45% of the mark), gap 50, capitals centred on the mark, as in the site header. Stacked: ENGJELL / RRAKLLI, cap 38, first cap top on the mark top, last baseline on the mark bottom.
+- rings-signal-on-ink.svg: the signature rings for ink #111111 fields (the playbook cover). Hairlines #52525B, outer ring #A1A1AA, 2015 ring and pith in red #D12C20. Same geometry as rings-signature-on-pine.svg.
+- Regenerate: node make-lockup-swiss.cjs Inter-Bold.ttf (static Inter Bold from Google Fonts), then npx tsx scripts/build-press-kit.ts.
+
+## Pine (16 Dec 2026, superseded)
 
 Closes two Edition 03 handoff gates: the outlined title-case name lockup and the master ring artwork.
 

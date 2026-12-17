@@ -129,7 +129,7 @@ export default function RingStory({
                   d={rg.d}
                   pathLength={1}
                   fill="none"
-                  stroke={founded ? '#FF924F' : outer ? '#CBD9D5' : '#8EAFA7'}
+                  stroke={founded ? '#D12C20' : outer ? '#D4D4D8' : '#52525B'}
                   strokeWidth={founded ? 6 : outer ? 3.4 : 2}
                   strokeLinejoin="round"
                   strokeLinecap="round"

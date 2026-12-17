@@ -52,6 +52,17 @@ const nextConfig = {
   // permanent redirect so existing links and search results don't 404.
   async redirects() {
     return [
+      // The 16 Dec pine logo files, redrawn for the Swiss look on 17 Dec 2026:
+      // old links get the new file in the matching role.
+      ...[
+        ['/brand/er-monogram-forest.svg', '/brand/er-monogram-red.svg'],
+        ['/brand/er-monogram-paper.svg', '/brand/er-monogram-white.svg'],
+        ['/brand/er-monogram-black.svg', '/brand/er-monogram-ink.svg'],
+        ['/brand/er-monogram-small-black.svg', '/brand/er-monogram-ink.svg'],
+        ['/brand/er-lockup-horizontal-pine.svg', '/brand/er-lockup-horizontal-red.svg'],
+        ['/brand/er-lockup-stacked-pine.svg', '/brand/er-lockup-stacked-red.svg'],
+        ['/brand/avatar-forest.svg', '/brand/avatar-red.svg'],
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
       {
         source: '/media',
         destination: '/podcast',
@@ -125,15 +136,21 @@ const nextConfig = {
           },
         ],
       },
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
+      // Production only: in development the chunk names carry no hash, so a
+      // year-long cache kept browsers on old code after edits (17 Dec 2026).
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            {
+              source: '/_next/static/:path*',
+              headers: [
+                {
+                  key: 'Cache-Control',
+                  value: 'public, max-age=31536000, immutable',
+                },
+              ],
+            },
+          ]
+        : []),
     ];
   },
 }

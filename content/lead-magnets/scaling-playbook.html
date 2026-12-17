@@ -8,20 +8,22 @@
   images on /playbook. Build both with: npx tsx scripts/build-playbook.ts
   The script inlines the fonts and the images below, so the PDF needs nothing at runtime.
   Step titles must match CONTENTS in app/playbook/page.tsx word for word.
-  Brand: warm white and pine, Schibsted Grotesk, Bebas Neue for figures only.
-  Tangerine only on pine, never as text.
+  Look: Swiss Modernist (17 Dec 2026), as the site. White pages, ink #111111 type and rules,
+  one red #D12C20 for the ER, labels and figures; dark pages (class "pine", name kept) are ink black.
+  Inter for text, JetBrains Mono for labels and page furniture. Square corners.
 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Schibsted+Grotesk:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=block">
 <style>
 :root{
-  --paper:#FCFBF9; --sand:#EFEDE9; --stone:#DEDAD3; --write:#CDC8BF;
-  --ink:#242424; --ink-2:#484646; --muted:#5E5B59;
-  --pine:#075143; --pine-deep:#05443A; --mint:#D5E9E2; --mint-2:#9DC5B9; --tangerine:#FF924F;
+  --paper:#FFFFFF; --sand:#F4F4F5; --stone:#D4D4D8; --write:#D4D4D8;
+  --ink:#111111; --ink-2:#3F3F46; --muted:#52525B;
+  --signal:#D12C20; --signal-dark:#FF6B5E; --on-dark:#D4D4D8; --on-dark-2:#A1A1AA;
+  --mono:'JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 @page{size:A4 portrait;margin:0}
 html,body{background:var(--paper)}
-body{font-family:'Schibsted Grotesk',sans-serif;color:var(--ink-2);font-weight:400;
+body{font-family:'Inter',sans-serif;color:var(--ink-2);font-weight:400;
      -webkit-print-color-adjust:exact;print-color-adjust:exact;font-kerning:normal}
 
 /* Screen only: show one page per URL hash (#p3) so the build script can take previews. */
@@ -30,100 +32,100 @@ body{font-family:'Schibsted Grotesk',sans-serif;color:var(--ink-2);font-weight:4
 .page{width:210mm;height:297mm;padding:18mm 20mm 14mm;position:relative;display:flex;flex-direction:column;
       overflow:hidden;break-after:page;background:var(--paper)}
 .page:last-child{break-after:auto}
-.page.pine{background:var(--pine);color:var(--mint)}
+.page.pine{background:var(--ink);color:var(--on-dark)}
 
 .top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3.5mm;
-     border-bottom:0.3mm solid var(--stone);margin-bottom:11mm}
-.eyebrow{font-size:7.5pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pine)}
-.idx{font-size:7.5pt;font-weight:500;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
-.pine .top{border-color:rgba(252,251,249,.22)}
-.pine .eyebrow{color:#fff}
-.pine .idx{color:var(--mint-2)}
+     border-bottom:0.3mm solid var(--ink);margin-bottom:11mm}
+.eyebrow{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
+.idx{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.pine .top{border-color:rgba(255,255,255,.35)}
+.pine .eyebrow{color:var(--signal-dark)}
+.pine .idx{color:var(--on-dark-2)}
 
 .body{flex:1;display:flex;flex-direction:column;min-height:0}
-.num{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:58pt;line-height:.8;color:var(--pine);
-     letter-spacing:.01em;margin-bottom:5mm}
-h1{font-weight:600;font-size:50pt;line-height:1;letter-spacing:-.035em;color:#fff}
-h2{font-weight:600;font-size:27pt;line-height:1.06;letter-spacing:-.03em;color:var(--pine);margin-bottom:7mm;text-wrap:balance}
+.num{font-weight:800;font-size:58pt;line-height:.8;color:var(--signal);letter-spacing:-.05em;
+     font-variant-numeric:tabular-nums;margin-bottom:5mm}
+h1{font-weight:800;font-size:54pt;line-height:.9;letter-spacing:-.05em;color:#fff;text-transform:uppercase}
+h2{font-weight:700;font-size:27pt;line-height:1.04;letter-spacing:-.035em;color:var(--ink);margin-bottom:7mm;text-wrap:balance}
 .pine h2{color:#fff}
-h3{font-weight:600;font-size:11pt;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.8mm}
+h3{font-weight:700;font-size:11pt;line-height:1.3;letter-spacing:-.015em;color:var(--ink);margin-bottom:1.8mm}
 p{font-size:10.5pt;line-height:1.62;margin-bottom:3.6mm;max-width:64ch}
 p.lead{font-size:12.5pt;line-height:1.5;color:var(--ink)}
-strong{font-weight:600;color:var(--ink)}
+strong{font-weight:700;color:var(--ink)}
 .pine strong{color:#fff}
-.test{border-left:0.8mm solid var(--pine);padding-left:5mm;margin:2mm 0 1mm}
+.test{border-left:0.8mm solid var(--signal);padding-left:5mm;margin:2mm 0 1mm}
 .test p{color:var(--ink);font-weight:500;margin-bottom:0}
 
 /* Worksheet: the reason this is a document and not a blog post. */
-.work{background:var(--sand);border-radius:1.2mm;padding:6.5mm 7mm 5mm;margin-top:7mm;flex:1;display:flex;flex-direction:column;min-height:0}
+.work{background:var(--sand);border-top:0.6mm solid var(--ink);padding:6.5mm 7mm 5mm;margin-top:7mm;flex:1;display:flex;flex-direction:column;min-height:0}
 .work.note{flex:none;margin-top:auto}
-.work .label{font-size:7.5pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);margin-bottom:3mm}
+.work .label{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin-bottom:3mm}
 .work p{font-size:10pt;line-height:1.55;color:var(--ink);margin-bottom:2.6mm}
 .legend{display:flex;gap:5mm;flex-wrap:wrap;margin:1mm 0 1mm}
 .legend span{font-size:9pt;color:var(--ink-2);display:inline-flex;align-items:center;gap:2mm}
-.legend b{display:inline-flex;align-items:center;justify-content:center;width:5mm;height:5mm;border-radius:.8mm;
-          background:var(--pine);color:#fff;font-size:8pt;font-weight:600}
+.legend b{display:inline-flex;align-items:center;justify-content:center;width:5mm;height:5mm;
+          background:var(--ink);color:#fff;font-family:var(--mono);font-size:7.5pt;font-weight:500}
 /* As many writing lines as the page has room for; a cut-off line is hidden. */
 .lines{margin-top:2mm;flex:1;min-height:17mm;overflow:hidden}
 .lines div{border-bottom:0.3mm solid var(--write);height:8.5mm}
 
 .toc{margin:3mm 0 0}
-.toc .label{font-size:7.5pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);margin-bottom:2.5mm}
+.toc .label{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin-bottom:2.5mm}
 .toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
 .toc li{display:flex;gap:3mm;align-items:baseline;padding:1.6mm 0;border-top:0.3mm solid var(--stone);font-size:9.5pt;color:var(--ink)}
-.toc li b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:12pt;color:var(--pine);min-width:6mm}
-.toc li span{margin-left:auto;font-size:8pt;color:var(--muted);font-variant-numeric:tabular-nums}
+.toc li b{font-family:var(--mono);font-weight:500;font-size:8pt;letter-spacing:.04em;color:var(--signal);min-width:6mm}
+.toc li span{margin-left:auto;font-family:var(--mono);font-size:7.5pt;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* One figure, used where it carries the argument. */
-.stat{display:flex;gap:6mm;align-items:center;margin:4mm 0 7mm;padding:5mm 0;border-top:0.3mm solid var(--stone);border-bottom:0.3mm solid var(--stone)}
-.stat .big{font-family:'Bebas Neue',sans-serif;font-size:52pt;line-height:.8;color:var(--pine);letter-spacing:.01em}
+.stat{display:flex;gap:6mm;align-items:center;margin:4mm 0 7mm;padding:5mm 0;border-top:0.3mm solid var(--ink);border-bottom:0.3mm solid var(--ink)}
+.stat .big{font-weight:800;font-size:52pt;line-height:.8;color:var(--signal);letter-spacing:-.05em}
 .stat p{font-size:10pt;line-height:1.5;margin:0;color:var(--ink)}
 
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:1mm 0 6mm}
-.card{border-top:0.6mm solid var(--pine);padding-top:3.5mm}
-.card .k{font-size:7.5pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5mm}
+.card{border-top:0.6mm solid var(--ink);padding-top:3.5mm}
+.card .k{font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);margin-bottom:1.5mm}
 .card p{font-size:10pt;line-height:1.55;margin-bottom:0}
 
-.rulebox{background:var(--pine);border-radius:1.2mm;padding:6mm 7mm;margin:1mm 0 6mm;color:var(--mint)}
-.rulebox .tang{width:12.7mm;height:.8mm;background:var(--tangerine);margin-bottom:4mm}
-.rulebox p{color:var(--mint);font-size:10pt;margin:0}
-.rulebox .say{font-size:17pt;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:#fff;margin-bottom:2mm}
+.rulebox{background:var(--ink);padding:6mm 7mm;margin:1mm 0 6mm;color:var(--on-dark)}
+.rulebox .tang{width:12.7mm;height:.8mm;background:var(--signal);margin-bottom:4mm}
+.rulebox p{color:var(--on-dark);font-size:10pt;margin:0}
+.rulebox .say{font-size:17pt;line-height:1.15;font-weight:700;letter-spacing:-.03em;color:#fff;margin-bottom:2mm}
 
-.bot{display:flex;justify-content:space-between;align-items:center;border-top:0.3mm solid var(--stone);
-     padding-top:3.5mm;margin-top:8mm;font-size:7.5pt;font-weight:500;letter-spacing:.04em;color:var(--muted)}
-.bot .me{display:inline-flex;align-items:center;gap:2.4mm;color:var(--ink)}
+.bot{display:flex;justify-content:space-between;align-items:center;border-top:0.3mm solid var(--ink);
+     padding-top:3.5mm;margin-top:8mm;font-family:var(--mono);font-size:7pt;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bot .me{display:inline-flex;align-items:center;gap:2.4mm;color:var(--ink);font-family:'Inter',sans-serif;font-weight:700;font-size:7.5pt;letter-spacing:.01em}
 .bot .me img{height:3.4mm;width:auto}
-.pine .bot{border-color:rgba(252,251,249,.22);color:var(--mint-2)}
+.pine .bot{border-color:rgba(255,255,255,.35);color:var(--on-dark-2)}
 .pine .bot .me{color:#fff}
 
 /* Cover */
 .cover{padding:18mm 20mm 16mm}
 .cover .mark{height:15mm;width:auto;align-self:flex-start;position:relative;z-index:2}
-.cover .rings{position:absolute;width:150mm;right:-40mm;bottom:-50mm;z-index:1;opacity:.95}
+.cover .rings{position:absolute;width:150mm;right:-40mm;bottom:-50mm;z-index:1}
 .cover .title{margin-top:44mm;position:relative;z-index:2}
-.cover .tang{width:12.7mm;height:.8mm;background:var(--tangerine);margin:9mm 0 7mm}
-.cover .lead{color:var(--mint);font-size:13pt;line-height:1.5;max-width:40ch}
+.cover .tang{width:12.7mm;height:1mm;background:var(--signal);margin:9mm 0 7mm}
+.cover .lead{color:var(--on-dark);font-size:13pt;line-height:1.5;max-width:40ch}
 .cover .who{margin-top:auto;position:relative;z-index:2}
-.cover .who b{display:block;font-weight:600;font-size:12pt;color:#fff;letter-spacing:-.01em}
-.cover .who span{font-size:8.5pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-2)}
+.cover .who b{display:block;font-weight:700;font-size:12pt;color:#fff;letter-spacing:.01em;text-transform:uppercase}
+.cover .who span{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-2)}
 
 /* Last page */
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:9mm 9mm;margin-top:4mm}
-.way{border-top:0.3mm solid rgba(252,251,249,.3);padding-top:4mm}
-.way .n{font-family:'Bebas Neue',sans-serif;font-size:26pt;line-height:.85;color:#fff;margin-bottom:3mm}
+.way{border-top:0.3mm solid rgba(255,255,255,.35);padding-top:4mm}
+.way .n{font-weight:800;font-size:26pt;line-height:.85;letter-spacing:-.05em;color:var(--signal-dark);margin-bottom:3mm}
 .way h3{color:#fff;font-size:12.5pt;margin-bottom:.8mm}
-.way .tag{font-size:8.5pt;font-weight:500;color:var(--mint-2);margin-bottom:2.6mm}
-.way p{font-size:9.6pt;line-height:1.55;color:var(--mint);margin-bottom:2.4mm}
-.way .go{font-size:9pt;font-weight:600;color:#fff;margin:0}
-.pine p{color:var(--mint)}
+.way .tag{font-family:var(--mono);font-size:7.5pt;font-weight:500;letter-spacing:.02em;color:var(--on-dark-2);margin-bottom:2.6mm}
+.way p{font-size:9.6pt;line-height:1.55;color:var(--on-dark);margin-bottom:2.4mm}
+.way .go{font-size:9pt;font-weight:700;color:#fff;margin:0}
+.pine p{color:var(--on-dark)}
 .pine .lead{color:#fff}
 </style>
 </head>
 <body>
 
 <section class="page pine cover" id="p1">
-  <img class="mark" src="../../public/brand/er-monogram-paper.svg" alt="ER">
-  <img class="rings" src="../../docs/redesign-2026-12/brand-book/masters/rings-signature-on-pine.svg" alt="">
+  <img class="mark" src="../../public/brand/er-monogram-red.svg" alt="ER">
+  <img class="rings" src="../../docs/redesign-2026-12/brand-book/masters/rings-signal-on-ink.svg" alt="">
   <div class="title">
     <h1>Productize<br>and Scale</h1>
     <div class="tang"></div>
@@ -161,7 +163,7 @@ strong{font-weight:600;color:var(--ink)}
       <p>Eight steps. Each one ends with something to write down. If you only answer in your head, it is easy to go easy on yourself, so give it an afternoon and something to write on. The finished document is the point.</p>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p3">
@@ -179,7 +181,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p4">
@@ -197,7 +199,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p5">
@@ -215,7 +217,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p6">
@@ -233,7 +235,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p7">
@@ -252,7 +254,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p8">
@@ -270,7 +272,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p9">
@@ -291,7 +293,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page" id="p10">
@@ -309,7 +311,7 @@ strong{font-weight:600;color:var(--ink)}
       <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     </div>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-forest.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com/playbook</span></div>
 </section>
 
 <section class="page pine" id="p11">
@@ -325,7 +327,7 @@ strong{font-weight:600;color:var(--ink)}
     </div>
     <p style="margin-top:auto;margin-bottom:0">Or tell me what you are working on: <strong>engjellrraklli.com/work</strong></p>
   </div>
-  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-paper.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com</span></div>
+  <div class="bot"><span class="me"><img src="../../public/brand/er-monogram-red.svg" alt="">Engjell Rraklli</span><span>engjellrraklli.com</span></div>
 </section>
 
 </body>

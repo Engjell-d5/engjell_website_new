@@ -7,7 +7,7 @@
  * It is for any business, unlike the Productize and Scale playbook, which is
  * for service founders only. The content is his five steps from the BNA 2026
  * deck; the PDFs are rendered from content/lead-magnets/will-ai-10x-your-
- * business{,-sq}.html (Chrome --headless --print-to-pdf).
+ * business{,-sq}.html with `npx tsx scripts/build-ai-guide.ts`.
  *
  * The title stays a question on purpose: no 10x figure is confirmed, so it must
  * never become a "we 10x'd" claim. The one number, 85%+ automated, is his.

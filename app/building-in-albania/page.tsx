@@ -132,7 +132,7 @@ export default function BuildingInAlbania() {
                   Engjell Rraklli
                   <small>Six chapters · Being written</small>
                 </span>
-                <Monogram height={30} tone="paper" />
+                <Monogram height={30} tone="white" />
               </div>
             </div>
           </figure>

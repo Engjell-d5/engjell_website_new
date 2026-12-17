@@ -17,7 +17,7 @@ export default function CopyButton({ text, label = 'Copy' }: { text: string; lab
           /* Clipboard blocked: the text is on the page to select by hand. */
         }
       }}
-      className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-ink px-3.5 text-[14px] text-ink transition-colors hover:bg-ink hover:text-paper"
+      className="inline-flex min-h-[36px] shrink-0 items-center border border-ink px-3.5 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink hover:text-paper"
       aria-live="polite"
     >
       {copied ? 'Copied' : label}

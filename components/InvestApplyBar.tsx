@@ -53,7 +53,7 @@ export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocal
     >
       <a
         href="#apply"
-        className="flex items-center gap-3 rounded-full bg-forest py-2.5 pl-5 pr-2.5 text-[14px] text-white shadow-[0_6px_18px_rgba(7,81,67,0.18)] transition-colors hover:bg-forest-hover md:text-[15px]"
+        className="flex items-center gap-3 bg-ink py-2.5 pl-5 pr-2.5 font-mono text-[12px] uppercase tracking-[0.06em] text-white shadow-[0_6px_18px_rgba(17,17,17,0.2)] transition-colors hover:bg-[#27272A] md:text-[13px]"
         tabIndex={visible ? 0 : -1}
         aria-label={`${t.lead}${t.close}${deadlineFor(locale)}. ${t.apply}`}
       >
@@ -61,7 +61,7 @@ export default function InvestApplyBar({ locale = 'en' }: { locale?: InvestLocal
           {t.close}
           <strong className="font-semibold">{deadlineFor(locale)}</strong>
         </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-tangerine px-3.5 py-1.5 font-semibold text-ink">
+        <span className="flex items-center gap-1.5 bg-signal px-3.5 py-1.5 font-semibold text-white">
           {t.apply}
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </span>

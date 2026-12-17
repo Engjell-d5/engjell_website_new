@@ -252,7 +252,7 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
                       type="button"
                       tabIndex={-1}
                       onClick={() => go(i)}
-                      className={`block h-[5px] w-full rounded-full transition-colors ${i <= step ? 'bg-[var(--forest)]' : 'bg-[var(--line)]'}`}
+                      className={`block h-[5px] w-full transition-colors ${i <= step ? 'bg-[var(--forest)]' : 'bg-[var(--line)]'}`}
                     />
                   </li>
                 ))}

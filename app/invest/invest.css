@@ -6,14 +6,14 @@
  * Layout in components/InvestPage.tsx. Every class starts with iv-.
  */
 
-.iv { --iv-gap: clamp(18px, 1.7vw, 26px); --iv-line: #D4D5CE; --iv-rule: #C4C8C0; --iv-soft: #C6DAD2; }
+.iv { --iv-gap: clamp(18px, 1.7vw, 26px); --iv-line: #D4D4D8; --iv-rule: #D4D4D8; --iv-soft: #F4F4F5; }
 .iv .iv-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--iv-gap); }
 .iv h1, .iv h2, .iv h3 { font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--ink); overflow-wrap: normal; }
 .iv .iv-arrow { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .iv .iv-arrow:hover { text-decoration-thickness: 2px; }
 .iv .eyebrow.iv-muted { color: var(--muted); }
 .iv .iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 22px; margin-top: 28px; }
-.iv .iv-photo { position: relative; overflow: hidden; border-radius: 4px; background: var(--sand); }
+.iv .iv-photo { position: relative; overflow: hidden; border-radius: 0; background: var(--sand); }
 .iv .iv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .iv .iv-caption { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 11px; }
 .iv section[id], .iv [id='look-for'], .iv [id='not-for'] { scroll-margin-top: 80px; }
@@ -31,7 +31,7 @@
 .iv-lead { font-size: clamp(21px, 2vw, 29px); line-height: 1.3; font-weight: 500; letter-spacing: -0.024em; max-width: 32ch; color: var(--ink); }
 .iv-lead strong { font-weight: 600; }
 .iv-body { font-size: 18px; line-height: 1.52; max-width: 46ch; margin-top: 16px; color: var(--ink-2); }
-.iv-plan { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(25px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
+.iv-plan { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 0; padding: clamp(25px, 3vw, 40px); display: flex; flex-direction: column; gap: 12px; }
 .iv-plan .eyebrow { color: var(--iv-soft); }
 .iv-plan .iv-year { font-size: clamp(88px, 10vw, 150px); line-height: 0.86; color: var(--paper); letter-spacing: -0.01em; margin: 6px 0 8px; }
 .iv-plan p:not(.eyebrow):not(.iv-year) { font-size: 17px; line-height: 1.45; max-width: 36ch; }
@@ -43,7 +43,7 @@
 .iv-why { background: var(--sand); padding: 56px 0 60px; }
 .iv-why .iv-head { margin-bottom: 26px; }
 .iv-why-grid { align-items: start; }
-.iv-statement { grid-column: 1 / 6; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; margin: 0; }
+.iv-statement { grid-column: 1 / 6; background: var(--warm-black); color: var(--paper); border-radius: 0; padding: clamp(22px, 2.6vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; margin: 0; }
 .iv-statement blockquote { margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; max-width: 18ch; color: var(--paper); }
 .iv-statement figcaption { font-size: 14px; color: var(--iv-soft); }
 .iv-jury { grid-column: 6 / 9; margin: 0; min-width: 0; }
@@ -94,7 +94,7 @@
 .iv-look li .num { font-size: 36px; line-height: 0.95; color: var(--forest); }
 .iv-look li p { font-size: 18px; line-height: 1.5; color: var(--ink); max-width: 56ch; }
 .iv-note { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 14px; max-width: 52ch; }
-.iv-notfor { grid-column: 9 / 13; background: var(--sand); border-radius: 4px; padding: 28px 28px 30px; margin-top: 30px; }
+.iv-notfor { grid-column: 9 / 13; background: var(--sand); border-radius: 0; padding: 28px 28px 30px; margin-top: 30px; }
 .iv-notfor .eyebrow { margin-bottom: 12px; }
 .iv .iv-notfor h2 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -0.035em; max-width: 16ch; margin-bottom: 14px; }
 .iv-notfor-intro { font-size: 16px; line-height: 1.5; color: var(--ink-2); margin-bottom: 14px; }

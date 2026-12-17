@@ -6,7 +6,7 @@
  * Every class starts with pc-.
  */
 
-.pc { --pc-gap: clamp(18px, 1.7vw, 26px); --pc-line: #D4D5CE; --pc-rule: #C3C8C0; --pc-soft: #C6DAD2; }
+.pc { --pc-gap: clamp(18px, 1.7vw, 26px); --pc-line: #D4D4D8; --pc-rule: #D4D4D8; --pc-soft: #F4F4F5; }
 .pc .pc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pc-gap); }
 .pc h1, .pc h2, .pc h3 { font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--ink); overflow-wrap: normal; }
 .pc .pc-arrow { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -15,7 +15,7 @@
 .pc section[id] { scroll-margin-top: 80px; }
 
 /* ── The show on pine ────────────────────────────────────────────────── */
-.pc-hero { background: var(--forest); color: var(--paper); padding: 30px 0 clamp(42px, 5.6vw, 79px); }
+.pc-hero { background: var(--warm-black); color: var(--paper); padding: 30px 0 clamp(42px, 5.6vw, 79px); }
 .pc-hero a:focus-visible, .pc-hero button:focus-visible, .pc-video a:focus-visible, .pc-season-card a:focus-visible { outline-color: var(--tangerine); }
 .pc-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--pc-soft); margin-bottom: 34px; }
 .pc-crumbs a { min-height: 32px; display: inline-flex; align-items: center; }
@@ -27,14 +27,14 @@
 .pc .pc-show h1 { color: var(--paper); font-size: clamp(44px, 5.2vw, 72px); line-height: 0.99; max-width: 12ch; margin: 18px 0 19px; letter-spacing: -0.052em; }
 .pc-byline { font-size: 17px; font-weight: 500; color: var(--pc-soft); margin-bottom: 29px; }
 .pc-thesis { font-size: clamp(24px, 2.25vw, 33px); font-weight: 600; line-height: 1.24; letter-spacing: -0.03em; max-width: 25ch; margin-bottom: 17px; }
-.pc-intro { font-size: 19px; line-height: 1.49; max-width: 45ch; color: #F1F3EF; }
+.pc-intro { font-size: 19px; line-height: 1.49; max-width: 45ch; color: #F4F4F5; }
 .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 23px; margin-top: 27px; }
 .pc .pc-hero .pc-arrow { color: var(--paper); }
 .pc-studio { grid-column: 8 / 13; align-self: stretch; }
-.pc-studio .pc-photo { aspect-ratio: 0.87; max-height: 530px; width: 100%; overflow: hidden; border-radius: 4px; background: #0E5E4F; }
+.pc-studio .pc-photo { aspect-ratio: 0.87; max-height: 530px; width: 100%; overflow: hidden; border-radius: 0; background: #27272A; }
 .pc-studio img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .pc-studio figcaption { font-size: 13px; color: var(--pc-soft); text-align: right; margin-top: 10px; }
-.pc-studio-meta { grid-column: 1 / 8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; color: var(--pc-soft); border-top: 1px solid #427D6D; padding-top: 15px; margin-top: 9px; font-size: 14px; }
+.pc-studio-meta { grid-column: 1 / 8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; color: var(--pc-soft); border-top: 1px solid #52525B; padding-top: 15px; margin-top: 9px; font-size: 14px; }
 .pc-studio-meta a { color: var(--paper); min-height: 34px; display: inline-flex; align-items: center; font-weight: 500; }
 .pc-studio-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -42,7 +42,7 @@
 .pc-feature { padding: 60px 0 73px; }
 .pc-feature .pc-grid { align-items: center; }
 .pc-media { grid-column: 1 / 8; min-width: 0; }
-.pc-video { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--forest); border-radius: 4px; overflow: hidden; }
+.pc-video { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--warm-black); border-radius: 0; overflow: hidden; }
 .pc-video img { object-fit: cover; }
 /* Artwork fallback (Edition 08 podcast kit): pine, a tangerine rule, the title in white; images cover it once they load. */
 .pc-video .pc-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: clamp(18px, 3vw, 40px); text-align: left; color: var(--paper); }
@@ -50,10 +50,10 @@
 .pc-art-rule { display: block; width: 32px; height: 3px; background: var(--tangerine); margin: clamp(14px, 2.4vw, 32px) 0 clamp(10px, 1.4vw, 18px); }
 .pc-art-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.12; }
 .pc-art-title-lg { font-size: clamp(24px, 3vw, 44px); }
-.pc-art-guest { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(252, 251, 249, 0.3); align-self: stretch; font-size: 15px; color: var(--pc-soft, #D5E9E2); }
+.pc-art-guest { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.3); align-self: stretch; font-size: 15px; color: var(--pc-soft, #F4F4F5); }
 .pc-video .pc-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; }
 .pc-play-disc { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; background: var(--tangerine); color: var(--ink); font-size: 29px; padding-left: 4px; box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.2); transition: background 0.15s; }
-.pc-play:hover .pc-play-disc { background: #F57F36; }
+.pc-play:hover .pc-play-disc { background: #B0241A; }
 .pc-media figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 11px; font-size: 13px; color: var(--muted); }
 .pc-media figcaption a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
 .pc-feature-copy { grid-column: 8 / 13; }
@@ -73,7 +73,7 @@
 .pc-controls { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
 .pc-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .pc-filters[hidden] { display: none; }
-.pc-filter { font: 500 14px/1.2 var(--font-sans), 'Schibsted Grotesk', sans-serif; min-height: 44px; padding: 11px 17px; border: 1px solid #A5ADA3; border-radius: 100px; background: transparent; color: var(--ink); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.pc-filter { font: 500 12px/1.2 var(--font-mono), 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; min-height: 44px; padding: 11px 17px; border: 1px solid #A1A1AA; border-radius: 0; background: transparent; color: var(--ink); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
 .pc-filter:hover { border-color: var(--forest); color: var(--forest); }
 .pc-filter[aria-pressed='true'] { background: var(--forest); color: var(--paper); border-color: var(--forest); }
 .pc-count { font-size: 14px; color: var(--muted); }
@@ -82,13 +82,13 @@
 .pc-episode[hidden] { display: none; }
 .pc-episode a { display: grid; grid-template-columns: minmax(110px, 174px) minmax(0, 1fr) 20px; gap: 15px; align-items: center; padding: 19px 0; min-height: 135px; }
 .pc-episode a:hover .pc-ep-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.pc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--forest); }
+.pc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 0; overflow: hidden; background: var(--warm-black); }
 .pc-thumb img { object-fit: cover; }
 .pc-thumb-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .pc-thumb-fallback { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 10px 11px; }
 .pc-thumb-fallback .pc-art-rule { width: 16px; height: 2px; margin: 0 0 6px; }
 .pc-thumb-fallback .pc-art-title { font-size: 11px; line-height: 1.18; letter-spacing: -0.01em; }
-.pc-small-play { position: absolute; right: 6px; bottom: 6px; z-index: 2; background: var(--paper); color: var(--forest); font-size: 12px; font-weight: 600; border-radius: 3px; padding: 3px 6px; }
+.pc-small-play { position: absolute; right: 6px; bottom: 6px; z-index: 2; background: var(--paper); color: var(--forest); font-size: 12px; font-weight: 600; border-radius: 0; padding: 3px 6px; }
 .pc-ep-meta { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); margin-bottom: 7px; }
 .pc-ep-title { display: block; font-size: clamp(17px, 1.59vw, 22px); font-weight: 600; line-height: 1.2; letter-spacing: -0.021em; color: var(--ink); overflow-wrap: anywhere; }
 .pc-ep-length { display: block; font-size: 13px; color: var(--muted); margin-top: 5px; }
@@ -102,7 +102,7 @@
 .pc-season-head { grid-column: 1 / 8; }
 .pc-season-head .eyebrow { margin-bottom: 15px; }
 .pc .pc-season-head h2 { font-size: clamp(36px, 4.1vw, 56px); line-height: 1.02; max-width: 14ch; }
-.pc-season-card { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 4px; padding: 25px 27px; }
+.pc-season-card { grid-column: 9 / 13; background: var(--forest); color: var(--paper); border-radius: 0; padding: 25px 27px; }
 .pc-season-card .eyebrow { color: var(--pc-soft); }
 .pc-season-date { font-weight: 400; font-size: clamp(62px, 7.5vw, 110px); line-height: 0.92; letter-spacing: -0.025em; margin: 12px 0; }
 .pc-season-card p:not(.eyebrow):not(.pc-season-date) { font-size: 16px; line-height: 1.4; max-width: 28ch; }

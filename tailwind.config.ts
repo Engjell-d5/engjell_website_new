@@ -8,26 +8,27 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // Forest & Paper (docs/redesign-2026-12/brand/tokens.css). Prefer the
-      // semantic var(--ink) / var(--text) / var(--muted) inside sections that
-      // can sit on forest; these fixed names are for paper-only places.
+      // Swiss Modernist (17 Dec 2026): white, panel grey, ink and one signal
+      // red. The old names stay so every page follows without a rewrite:
+      // "forest" and "tangerine" are now the signal red, "sand" the panel.
       colors: {
-        paper: '#FCFBF9',
-        sand: '#EFEDE9',
-        stone: '#DEDAD3',
-        card: '#F7F6F3',
-        ink: '#242424',
-        'ink-2': '#484646',
-        'warm-muted': '#5E5B59',
-        forest: { DEFAULT: '#075143', hover: '#05443A', mint: '#D5E9E2' },
-        tangerine: { DEFAULT: '#FF924F', hover: '#F57F36' },
+        paper: '#FFFFFF',
+        sand: '#F4F4F5',
+        stone: '#D4D4D8',
+        card: '#F4F4F5',
+        ink: '#111111',
+        'ink-2': '#3F3F46',
+        'warm-muted': '#52525B',
+        signal: { DEFAULT: '#D12C20', hover: '#B0241A' },
+        forest: { DEFAULT: '#D12C20', hover: '#B0241A', mint: '#D4D4D8' },
+        tangerine: { DEFAULT: '#D12C20', hover: '#B0241A' },
       },
       borderRadius: {
-        card: '4px',
+        card: '0px',
       },
       fontFamily: {
-        'bebas': ['var(--font-bebas)', 'Bebas Neue', 'sans-serif'],
-        'sans': ['var(--font-sans)', 'Schibsted Grotesk', 'system-ui', 'sans-serif'],
+        'bebas': ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        'sans': ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
         'mono': ['var(--font-mono)', 'JetBrains Mono', 'Courier New', 'monospace'],
       },
     },

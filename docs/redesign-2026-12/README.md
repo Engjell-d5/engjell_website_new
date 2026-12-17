@@ -24,11 +24,19 @@ Retire with 301 redirects (check backlinks first): `/ai-guide` → `/journal`, `
 
 ## Look
 
-- Colours: see `brand/tokens.css`. Pine #075143 and tangerine #FF924F, with graphite #242424 type on warm white #FCFBF9 and stone #EFEDE9 panels, chosen by Engjell on 16 Dec 2026. Pine is the signature and the text accent (ER mark, Home headline, quote band, rings); the footer in pine #075143 too (lifted from deep pine #03261F, which read as black). Tangerine only fills buttons (graphite text), never text or thin lines. Variable names kept from the forest palette: --forest is pine, --paper warm white, --ink graphite, --sand stone.
-- Type (locked by Engjell on 16 Dec 2026): Schibsted Grotesk in sentence case. Headlines 600, name beside the ER 600, navigation and buttons 500, small labels 500, body 400. Large statistics in Bebas Neue 400. No ALL CAPS headlines (small uppercase labels are fine). Dropped: Montserrat (15 Dec), Switzer.
-- Corners: 4px for cards, photos and panels; 0 for full-bleed bands; 999px only for pill buttons and avatars.
-- Logo: the ER monogram. Colour versions: pine on warm white (default, header), graphite on warm white, warm white on pine. The header shows the ER alone (pine, 32px tall), linking home; his name stays in page titles and metadata (16 Dec 2026). Where a wordmark is needed it is "Engjell Rraklli" in graphite, Schibsted Grotesk 600. Favicon uses brand/favicon.svg (same mark; there is no separate small-size cut). The mark is ER 01, chosen by Engjell on 16 Dec 2026 from his logo kit: the E and R side by side with one straight gap, the R with no stem of its own and its bowl opening into the gap, the E's bottom arm running under the R. It replaced the bold joined ER (15 Dec).
+Swiss Modernist, chosen by Engjell on 17 Dec 2026 from the concepts canvas (board O, "Your page in Swiss Modernist": his live copy in the third reference he sent). It replaces the pine and tangerine look of 15 to 17 Dec; the copy and the ER mark stay.
+
+- Colours: see `brand/tokens.css`. White #FFFFFF ground, panel grey #F4F4F5, ink #111111 for type, rules, black bands and the footer, one signal red #D12C20. Red is the signal, never decoration: the ER, small labels, the active state, a red rule under links, and at most one red band a page (Home: the 2027 call). Filled blocks that were pine are ink black now.
+- Type: Inter for everything you read. Headlines bold (700, the Home line 800) with tight tracking; the Home line and the big band lines in capitals. JetBrains Mono 500 for labels, navigation, buttons, table heads and small print, in spaced capitals. Big numbers in Inter Bold (Bebas Neue retired). Company names stay lower case inside mono capitals ("division5", never "DIVISION5", which reads as DIVISIONS).
+- Grid: content in ruled boxes and cells with 1px ink lines; sections close on an ink rule. Home sections are numbered in the labels ("01 / My companies").
+- Corners: square everywhere (0), buttons included.
+- Buttons: square, ink fill, white mono capitals; hover turns red. On black bands the fill is white; on the red band it stays ink.
+- Logo: the ER monogram (ER 01, 16 Dec 2026) in signal red, with "ENGJELL RRAKLLI" in Inter Bold capitals beside it in the header. Favicon and app icons: the white ER on a red square. Logo files in `public/brand` (press kit): the monogram and the full lockup (ER with ENGJELL RRAKLLI in Inter Bold capitals, outlined) in red (name in ink), white and ink, plus avatars; made with `brand-book/masters/make-lockup-swiss.cjs`, zipped with `scripts/build-press-kit.ts`. The old pine file addresses redirect to the new files (next.config.js).
+- Playbook (`content/lead-magnets/scaling-playbook.html`, built with `scripts/build-playbook.ts`): same system, black cover with the red ER and `brand-book/masters/rings-signal-on-ink.svg`. The AI guide (`content/lead-magnets/will-ai-10x-your-business{,-sq}.html`, built with `scripts/build-ai-guide.ts`) has the same look; both PDF builds share `scripts/print-html.ts`.
+- Home headline: "Build what lasts." in ink capitals, large but not poster size, no red word (his call, 17 Dec 2026).
 - Motion: slow and minimal; sections fade in once; nothing bounces or loops.
+
+Superseded on 17 Dec 2026: pine #075143, tangerine #FF924F, warm white #FCFBF9, graphite #242424, Schibsted Grotesk, Bebas Neue, 4px corners and pill buttons (Brand Book Editions 02 to 04 in `brand-book/` describe that look).
 
 ## Copy rules
 

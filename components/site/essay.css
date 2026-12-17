@@ -4,7 +4,7 @@
  * the text, then the next read on stone. Every class starts with es-.
  */
 
-.es { --es-gap: clamp(18px, 1.7vw, 26px); --es-line: #D4D5CE; --es-soft: #C6DAD2; }
+.es { --es-gap: clamp(18px, 1.7vw, 26px); --es-line: #D4D4D8; --es-soft: #F4F4F5; }
 .es .es-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--es-gap); }
 .es h1, .es h2 { font-weight: 600; letter-spacing: -0.045em; color: var(--ink); }
 
@@ -22,15 +22,15 @@
 
 /* ── Picture ─────────────────────────────────────────────────────────── */
 .es-figure { margin-top: 0; margin-bottom: clamp(36px, 4vw, 60px); }
-.es-photo { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 4px; background: var(--sand); }
+.es-photo { position: relative; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 0; background: var(--sand); }
 
 /* The ring cover (EssayCover): year in Bebas on the left, rings cropped at
    the right edge. The text keeps the left half, the rings the right. */
-.es-cover { position: relative; overflow: hidden; border-radius: 4px; background: var(--forest); color: var(--paper); aspect-ratio: 3 / 1; min-height: 220px; }
+.es-cover { position: relative; overflow: hidden; border-radius: 0; background: var(--warm-black); color: var(--paper); aspect-ratio: 3 / 1; min-height: 220px; }
 .es-cover-text { position: absolute; left: clamp(24px, 4vw, 56px); bottom: clamp(22px, 3.4vw, 48px); max-width: 46%; display: flex; flex-direction: column; gap: 6px; }
-.es-cover-theme { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #9DC5B9; margin: 0; }
+.es-cover-theme { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #F4F4F5; margin: 0; }
 .es-cover-year { font-size: clamp(72px, 10vw, 150px); line-height: 0.86; letter-spacing: 0.01em; color: var(--paper); margin: 4px 0 0; }
-.es-cover-caption { font-size: 15px; line-height: 1.4; color: rgba(252, 251, 249, 0.78); margin: 6px 0 0; }
+.es-cover-caption { font-size: 15px; line-height: 1.4; color: rgba(255, 255, 255, 0.78); margin: 6px 0 0; }
 .es-cover-rings { position: absolute; top: 50%; right: -6%; width: 46%; transform: translateY(-50%); }
 
 /* ── Reading ─────────────────────────────────────────────────────────── */
@@ -54,7 +54,7 @@
 /* ── Next ────────────────────────────────────────────────────────────── */
 .es-next { background: var(--sand); padding: clamp(52px, 5.4vw, 76px) 0 clamp(56px, 5.8vw, 82px); }
 .es-next .es-grid { align-items: stretch; }
-.es-cta { grid-column: 1 / 7; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 3.6vw, 50px); display: flex; flex-direction: column; gap: 14px; }
+.es-cta { grid-column: 1 / 7; background: var(--forest); color: var(--paper); border-radius: 0; padding: clamp(26px, 3.6vw, 50px); display: flex; flex-direction: column; gap: 14px; }
 .es-cta .eyebrow { color: var(--es-soft); }
 .es .es-cta h2 { color: var(--paper); font-size: clamp(36px, 4.1vw, 56px); line-height: 0.99; letter-spacing: -0.055em; max-width: 11ch; margin: 6px 0 4px; }
 .es-cta-text { font-size: 18px; line-height: 1.48; max-width: 44ch; color: var(--paper); }
@@ -63,8 +63,8 @@
 .es-related { grid-column: 8 / 13; display: flex; flex-direction: column; }
 .es-related-wide { grid-column: 1 / 13; }
 .es-related > .eyebrow { color: var(--muted); margin-bottom: 14px; font-weight: 500; }
-.es-related ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #C1C8BF; }
-.es-related li { border-bottom: 1px solid #C1C8BF; }
+.es-related ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #D4D4D8; }
+.es-related li { border-bottom: 1px solid #D4D4D8; }
 .es-related li a { display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: 6px 14px; padding: 17px 0; min-height: 76px; }
 .es-rel-meta { grid-column: 1; font-size: 13px; color: var(--forest); font-weight: 500; }
 .es-rel-title { grid-column: 1; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
@@ -116,7 +116,7 @@
 @media (max-width: 1050px) {
   .es-rail { max-height: none; overflow: visible; }
   .es-toc-rail { display: none; }
-  .es-toc-inline { display: block; border: 1px solid var(--es-line); border-radius: 4px; margin-bottom: 28px; background: var(--paper); }
+  .es-toc-inline { display: block; border: 1px solid var(--es-line); border-radius: 0; margin-bottom: 28px; background: var(--paper); }
   .es-toc-inline summary { cursor: pointer; list-style: none; padding: 14px 18px; min-height: 48px; font-size: 15px; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: space-between; }
   .es-toc-inline summary::-webkit-details-marker { display: none; }
   .es-toc-inline summary span { font-weight: 400; color: var(--muted); margin-right: auto; margin-left: 6px; }

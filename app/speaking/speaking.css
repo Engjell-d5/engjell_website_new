@@ -13,7 +13,7 @@
 .sp .sp-caption { font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 11px; }
 .sp .sp-arrow { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .sp .sp-arrow:hover { text-decoration-thickness: 2px; }
-.sp .sp-photo { position: relative; overflow: hidden; border-radius: 4px; background: var(--sand); }
+.sp .sp-photo { position: relative; overflow: hidden; border-radius: 0; background: var(--sand); }
 .sp .sp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sp .eyebrow.sp-muted { color: var(--muted); }
 .sp section[id] { scroll-margin-top: 80px; }
@@ -29,8 +29,8 @@
 .sp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 30px; }
 .sp-hero-photo { grid-area: 1 / 8 / 3 / 13; margin: 0; min-width: 0; }
 .sp-hero-photo .sp-photo { aspect-ratio: 0.95; max-height: 660px; }
-.sp-hero-note { grid-area: 2 / 2 / 3 / 9; align-self: end; background: var(--forest); color: var(--paper); border-radius: 4px; position: relative; z-index: 2; margin: 32px 4px 26px 0; box-shadow: 0 0 0 8px var(--paper); padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
-.sp-hero-note .eyebrow { color: #C6DAD2; margin-bottom: 6px; }
+.sp-hero-note { grid-area: 2 / 2 / 3 / 9; align-self: end; background: var(--warm-black); color: var(--paper); border-radius: 0; position: relative; z-index: 2; margin: 32px 4px 26px 0; box-shadow: 0 0 0 8px var(--paper); padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.sp-hero-note .eyebrow { color: #F4F4F5; margin-bottom: 6px; }
 .sp-hero-note p:not(.eyebrow) { font-size: 19px; font-weight: 500; line-height: 1.28; max-width: 28ch; color: var(--paper); }
 .sp-hero-note a { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 15px; font-weight: 500; color: var(--paper); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
 .sp-hero-note a:focus-visible { outline-color: var(--tangerine); }
@@ -51,10 +51,10 @@
 .sp-talk-copy h3 { font-size: clamp(28px, 3vw, 44px); line-height: 1.06; max-width: 18ch; margin-bottom: 16px; }
 .sp-talk-copy p { font-size: 18px; line-height: 1.52; max-width: 46ch; color: var(--ink-2); }
 .sp-talk-copy p.sp-audience { font-size: 14px; color: var(--muted); margin-top: 12px; }
-.sp-takeaways { grid-column: 9 / 13; background: var(--sand); border-radius: 4px; padding: 22px 26px 12px; }
+.sp-takeaways { grid-column: 9 / 13; background: var(--sand); border-radius: 0; padding: 22px 26px 12px; }
 .sp-takeaways .eyebrow { color: var(--muted); margin-bottom: 8px; }
 .sp-takeaways ul { list-style: none; margin: 0; padding: 0; }
-.sp-takeaways li { border-top: 1px solid #DAD6CF; padding: 12px 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.sp-takeaways li { border-top: 1px solid #D4D4D8; padding: 12px 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .sp-takeaways li:first-child { border-top: 0; }
 
 /* ── Formats beside the record ───────────────────────────────────────── */
@@ -67,10 +67,10 @@
 .sp-format { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 8px 24px; border-top: 1px solid var(--sp-line); padding: 18px 0; }
 .sp-format dt { font-size: 21px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
 .sp-format dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
-.sp-record { grid-column: 8 / 13; align-self: start; position: sticky; top: 96px; background: var(--sand); border-radius: 4px; padding: clamp(22px, 2.6vw, 36px); }
+.sp-record { grid-column: 8 / 13; align-self: start; position: sticky; top: 96px; background: var(--sand); border-radius: 0; padding: clamp(22px, 2.6vw, 36px); }
 .sp-record .eyebrow { color: var(--muted); margin-bottom: 12px; }
 .sp-record ol { list-style: none; margin: 0; padding: 0; }
-.sp-stage { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: baseline; border-top: 1px solid #DAD6CF; padding: 14px 0; }
+.sp-stage { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: baseline; border-top: 1px solid #D4D4D8; padding: 14px 0; }
 .sp-stage .num { font-size: 28px; color: var(--forest); line-height: 1; }
 .sp-stage-name { display: block; font-size: 17px; font-weight: 500; color: var(--ink); }
 .sp-stage-name:is(a) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -101,19 +101,19 @@
 
 /* ── Where a talk fits (pine) ────────────────────────────────────────── */
 .sp-fit { background: var(--forest); color: var(--paper); padding: 70px 0 76px; }
-.sp-fit .eyebrow { color: #C6DAD2; margin-bottom: 13px; }
+.sp-fit .eyebrow { color: #F4F4F5; margin-bottom: 13px; }
 .sp-fit h2 { color: var(--paper); max-width: 14ch; }
 .sp-fit-head { grid-column: 1 / 6; }
 .sp-fit-list { grid-column: 7 / 13; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-gap); }
-.sp-fit-list li { border-top: 1px solid rgba(252, 251, 249, 0.24); padding: 18px 0 22px; }
-.sp-fit-list .num { display: block; font-size: 34px; line-height: 1; color: #8FB8AC; margin-bottom: 10px; }
+.sp-fit-list li { border-top: 1px solid rgba(255, 255, 255, 0.24); padding: 18px 0 22px; }
+.sp-fit-list .num { display: block; font-size: 34px; line-height: 1; color: #F4F4F5; margin-bottom: 10px; }
 .sp-fit-list p { font-size: 17px; line-height: 1.48; color: var(--paper); }
 
 /* ── Bios ────────────────────────────────────────────────────────────── */
 .sp-bios { background: var(--sand); padding: 68px 0 76px; }
 .sp-bios .sp-head { border-top: 0; padding-top: 0; }
 .sp-bio-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-gap); }
-.sp-bio { background: var(--paper); border-radius: 4px; padding: clamp(22px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 16px; }
+.sp-bio { background: var(--paper); border-radius: 0; padding: clamp(22px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 16px; }
 .sp-bio-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sp-bio h3 { font-size: 21px; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 10px; }
 .sp-bio h3 span { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }

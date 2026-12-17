@@ -273,7 +273,7 @@ export default async function Podcast() {
                 {/* Artwork fallback (Edition 08 kit): pine, the series, a tangerine rule, the title and the guest. */}
                 <span className="pc-fallback" aria-hidden="true">
                   <span className="pc-art-series">
-                    <Monogram height={18} tone="paper" />
+                    <Monogram height={18} tone="white" />
                     {featured.series || 'Scaling the Unscalable'}
                   </span>
                   <span className="pc-art-rule" />

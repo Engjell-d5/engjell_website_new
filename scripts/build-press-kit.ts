@@ -25,13 +25,13 @@ const PHOTOS: [string, string][] = [
 
 // [file in public/brand, name in the kit, PNG height in px]
 const LOGOS: [string, string, number][] = [
-  ['er-monogram-forest', 'er-monogram-pine', 1000],
-  ['er-monogram-paper', 'er-monogram-white', 1000],
-  ['er-monogram-black', 'er-monogram-ink', 1000],
-  ['er-lockup-horizontal-pine', 'er-lockup-horizontal-pine', 400],
+  ['er-monogram-red', 'er-monogram-red', 1000],
+  ['er-monogram-white', 'er-monogram-white', 1000],
+  ['er-monogram-ink', 'er-monogram-ink', 1000],
+  ['er-lockup-horizontal-red', 'er-lockup-horizontal-red', 400],
   ['er-lockup-horizontal-white', 'er-lockup-horizontal-white', 400],
   ['er-lockup-horizontal-ink', 'er-lockup-horizontal-ink', 400],
-  ['er-lockup-stacked-pine', 'er-lockup-stacked-pine', 800],
+  ['er-lockup-stacked-red', 'er-lockup-stacked-red', 800],
   ['er-lockup-stacked-white', 'er-lockup-stacked-white', 800],
   ['er-lockup-stacked-ink', 'er-lockup-stacked-ink', 800],
 ];
@@ -41,7 +41,8 @@ https://engjellrraklli.com/press
 
 photos/  Press photos, JPG.
 logo/    The ER monogram and the full lockup (ER with the name), as SVG and transparent PNG:
-         pine #075143 on light backgrounds, white on pine or dark photos, ink #111110 for single-colour print only.
+         red #D12C20 (the name in ink #111111) on light backgrounds, white on black, red or dark photos,
+         ink #111111 for single-colour print only.
          Keep the proportions. Don't stretch, outline, recolour or add effects.
 bios.txt Short, medium and long bios, ready to paste.
 

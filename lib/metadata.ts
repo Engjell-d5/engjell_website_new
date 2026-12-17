@@ -132,7 +132,7 @@ export function createMetadata({
         },
     icons: {
       icon: [
-        // The ER monogram on forest (docs/redesign-2026-12/brand/favicon.svg).
+        // The white ER on the signal red square (Swiss Modernist, 17 Dec 2026).
         { url: '/brand/favicon.svg', type: 'image/svg+xml' },
         { url: '/favicon.ico', sizes: 'any' },
         { url: '/icon.png', type: 'image/png', sizes: '32x32' },

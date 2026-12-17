@@ -4,9 +4,9 @@
  * joined ER of 15 Dec. Every place on the site that shows the mark renders
  * this component, so a redrawn monogram is swapped here, once.
  *
- * Pine + tangerine palette (16 Dec 2026): the `forest` tone is pine #075143,
- * `ink` graphite #242424, `paper` warm white #FCFBF9. In the lockup the mark
- * is pine and the name graphite. The mark takes `currentColor`, so set the colour
+ * Swiss Modernist (17 Dec 2026): on the site the mark is `signal` red #D12C20
+ * and the name ink #111111; the press kit files in public/brand match
+ * (docs/redesign-2026-12/brand-book/masters/make-lockup-swiss.cjs). The mark takes `currentColor`, so set the colour
  * with `tone` (or a text colour on a parent when tone="current").
  */
 
@@ -23,11 +23,10 @@ export const MONOGRAM_PATH = `${MONOGRAM_E} ${MONOGRAM_R}`;
 export const MONOGRAM_RATIO = 113 / 100;
 
 const TONES = {
-  ink: '#242424',
-  /** Brand book Ink, for single-colour print and stamps only (press kit download). */
-  printInk: '#111110',
-  forest: '#075143',
-  paper: '#FCFBF9',
+  ink: '#111111',
+  /** The site's mark since 17 Dec 2026 (Swiss Modernist). */
+  signal: '#D12C20',
+  white: '#FFFFFF',
   current: 'currentColor',
 } as const;
 
@@ -75,10 +74,10 @@ export default function Logo({
 }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`} style={{ color: TONES[tone] }}>
-      {/* The mark is pine on paper; the name stays graphite. */}
-      <Monogram height={height} tone={tone === 'ink' ? 'forest' : tone} />
-      {/* Schibsted Grotesk SemiBold, tracking tightened by 1% (brand platform). */}
-      <span className="whitespace-nowrap text-[18px] font-semibold leading-none tracking-[-0.01em]">Engjell Rraklli</span>
+      {/* The mark is signal red on white; the name stays ink. */}
+      <Monogram height={height} tone={tone === 'ink' ? 'signal' : tone} />
+      {/* Inter Bold in capitals (Swiss Modernist, 17 Dec 2026). */}
+      <span className="whitespace-nowrap text-[15px] font-bold uppercase leading-none tracking-[-0.01em]">Engjell Rraklli</span>
     </span>
   );
 }

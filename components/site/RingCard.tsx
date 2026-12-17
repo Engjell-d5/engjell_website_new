@@ -78,7 +78,7 @@ export default function RingCard({ milestones, keyLabel }: { milestones: CardMil
                 d={rg.d}
                 pathLength={1}
                 fill="none"
-                stroke={founded ? '#FF924F' : current ? '#FFFFFF' : outer ? '#CBD9D5' : '#8EAFA7'}
+                stroke={founded ? '#D12C20' : current ? '#FFFFFF' : outer ? '#D4D4D8' : '#52525B'}
                 strokeWidth={founded ? 6 : current ? 4 : outer ? 3.4 : 2}
                 strokeLinejoin="round"
                 strokeLinecap="round"

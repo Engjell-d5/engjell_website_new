@@ -12,12 +12,14 @@ export const runtime = 'edge';
 
 // Pine + tangerine palette (16 Dec 2026): warm white card, graphite type,
 // pine accents, tangerine base bar.
-const PINE = '#075143';
-const PAPER = '#FCFBF9';
-const GRAPHITE = '#242424';
-const MUTED = '#5E5B59';
-const TANGERINE = '#FF924F';
-const BORDER = '#DEDAD3';
+// Swiss Modernist (17 Dec 2026): the old names, the new colours. "PINE" fields
+// are ink black now, "TANGERINE" is the signal red.
+const PINE = '#111111';
+const PAPER = '#FFFFFF';
+const GRAPHITE = '#111111';
+const MUTED = '#52525B';
+const TANGERINE = '#D12C20';
+const BORDER = '#D4D4D8';
 
 const bebasPromise = fetch(
   new URL('../../../fonts/BebasNeue-Bold.ttf', import.meta.url)

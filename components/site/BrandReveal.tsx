@@ -27,8 +27,11 @@ import { useEffect, useRef } from 'react';
  * `er-reveal-seen` is stored, so internal navigation never replays it.
  */
 
-const PINE = '#075143';
-const PAPER = '#FCFBF9';
+// Swiss Modernist (17 Dec 2026): the reveal opens on ink black with a white ER;
+// as the ground turns white the ER turns signal red and the statement ink.
+const SIGNAL = '#D12C20';
+const INK = '#111111';
+const PAPER = '#FFFFFF';
 const SEEN = 'er-reveal-seen';
 
 // The ER 01 geometry (components/brand/Logo.tsx), with the E cut into the four
@@ -248,11 +251,11 @@ export default function BrandReveal() {
         .to(lines[0], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(lines[1], { x: 0, y: 0, scale: 1, duration: 1.0, ease: 'power3.inOut' }, tLines + d)
         .to(overlay.current, { backgroundColor: PAPER, duration: 0.8, ease: 'power1.inOut' }, 2.1 + d)
-        // Both turn pine quickly as the ground passes the middle, so the two
+        // Both turn to their colours quickly as the ground passes the middle, so the two
         // colours never meet at the same tone for long.
-        .to(paths, { fill: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
-        .to(h1, { color: PINE, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
-        // The ground is warm white now: lift it so the page shows through.
+        .to(paths, { fill: SIGNAL, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
+        .to(h1, { color: INK, duration: 0.25, ease: 'power1.inOut' }, 2.4 + d)
+        // The ground is white now: lift it so the page shows through.
         .set(overlay.current, { visibility: 'hidden' }, 2.9 + d)
         .to(skipBtn, { opacity: 0, duration: 0.4, ease: 'power1.in' }, 2.1 + d)
         .to(nav, { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.7 + d)

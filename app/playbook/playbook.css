@@ -22,7 +22,7 @@
 .pb-hero h1 { font-size: clamp(44px, 5.4vw, 76px); max-width: 9ch; margin: 0 0 26px; line-height: 0.95; }
 .pb-hero-lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.48; max-width: 42ch; color: var(--ink-2); }
 .pb-form { max-width: 540px; margin-top: 30px; }
-.pb-cover { grid-column: 8 / 13; background: var(--sand); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: clamp(36px, 5vw, 72px) clamp(24px, 3vw, 48px); }
+.pb-cover { grid-column: 8 / 13; background: var(--sand); border-radius: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: clamp(36px, 5vw, 72px) clamp(24px, 3vw, 48px); }
 .pb-cover-meta { font-size: 14px; color: var(--muted); }
 
 /* ── Eight steps ─────────────────────────────────────────────────────── */
@@ -40,9 +40,9 @@
 .pb-step p { font-size: 17px; line-height: 1.52; max-width: 52ch; color: var(--ink-2); }
 
 /* ── One line from step seven (pine) ─────────────────────────────────── */
-.pb-line { background: var(--forest); color: var(--paper); padding: 72px 0 78px; }
+.pb-line { background: var(--warm-black); color: var(--paper); padding: 72px 0 78px; }
 .pb-line figure { grid-column: 1 / 11; margin: 0; }
-.pb-line .eyebrow { color: #C6DAD2; margin-bottom: 18px; }
+.pb-line .eyebrow { color: #F4F4F5; margin-bottom: 18px; }
 .pb-line blockquote { margin: 0; font-size: clamp(36px, 4.8vw, 70px); font-weight: 600; line-height: 1.02; letter-spacing: -0.048em; max-width: 18ch; color: var(--paper); }
 
 /* ── Where it came from ──────────────────────────────────────────────── */
@@ -74,14 +74,14 @@
 
 /* The download again, before "Where it came from". */
 .pb-again { padding: 0 0 clamp(48px, 5vw, 72px); }
-.pb-again-panel { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pb-gap, 24px); align-items: center; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 3.6vw, 56px); }
+.pb-again-panel { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--pb-gap, 24px); align-items: center; background: var(--forest); color: var(--paper); border-radius: 0; padding: clamp(26px, 3.6vw, 56px); }
 .pb-again-copy { grid-column: 1 / 6; }
-.pb-again-copy .eyebrow { color: #C6DAD2; margin-bottom: 12px; }
+.pb-again-copy .eyebrow { color: #F4F4F5; margin-bottom: 12px; }
 .pb .pb-again-copy h2 { color: var(--paper); font-size: clamp(36px, 4.1vw, 56px); margin-bottom: 14px; }
 .pb-again-copy p:not(.eyebrow) { font-size: 18px; line-height: 1.5; max-width: 36ch; }
 .pb-again-form { grid-column: 7 / 13; min-width: 0; }
 .pb-again-form .form-label, .pb-again-form p, .pb-again-form a { color: var(--paper); }
-.pb-again-form p.text-\[13px\] { color: #C6DAD2; }
+.pb-again-form p.text-\[13px\] { color: #F4F4F5; }
 @media (max-width: 900px) { .pb-again-copy, .pb-again-form { grid-column: 1 / 13; } }
 
 /* A look inside: three real pages of the PDF (design audit, 17 Dec 2026). */
@@ -93,7 +93,7 @@
 .pb-peek-note { grid-column: 8 / 13; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 40ch; }
 .pb-peek-pages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pb-gap); }
 .pb-peek-pages figure { margin: 0; }
-.pb-peek-pages img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--stone); box-shadow: 0 18px 40px -24px rgba(36, 36, 36, 0.35); }
+.pb-peek-pages img { display: block; width: 100%; height: auto; border-radius: 0; border: 1px solid var(--stone); box-shadow: 0 18px 40px -24px rgba(17, 17, 17, 0.35); }
 .pb-peek-pages figcaption { margin-top: 14px; font-size: 15px; line-height: 1.4; color: var(--muted); }
 @media (max-width: 780px) {
   .pb-peek-title, .pb-peek-note { grid-column: 1 / 13; }

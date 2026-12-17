@@ -6,7 +6,7 @@
  * Every class starts with nt-.
  */
 
-.nt { --nt-gap: clamp(18px, 1.7vw, 26px); --nt-line: #D4D5CE; --nt-rule: #BCC5BD; --nt-soft: #C6DAD2; }
+.nt { --nt-gap: clamp(18px, 1.7vw, 26px); --nt-line: #D4D4D8; --nt-rule: #D4D4D8; --nt-soft: #F4F4F5; }
 .nt .nt-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--nt-gap); }
 .nt h1, .nt h2, .nt h3 { font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--ink); overflow-wrap: normal; }
 .nt .nt-arrow { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--forest); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -25,7 +25,7 @@
 /* ── Start here + further reading ────────────────────────────────────── */
 .nt-feature { padding-bottom: 61px; }
 .nt-feature .nt-grid { align-items: stretch; row-gap: var(--nt-gap); }
-.nt-primary { grid-column: 1 / 9; background: var(--forest); color: var(--paper); border-radius: 4px; padding: clamp(26px, 4vw, 58px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 360px; }
+.nt-primary { grid-column: 1 / 9; background: var(--warm-black); color: var(--paper); border-radius: 0; padding: clamp(26px, 4vw, 58px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 360px; }
 .nt-primary .eyebrow { color: var(--nt-soft); }
 .nt .nt-primary h2 { color: var(--paper); font-size: clamp(44px, 5.2vw, 72px); letter-spacing: -0.055em; line-height: 0.99; margin: 20px 0 23px; max-width: 10.5ch; }
 .nt-primary h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
@@ -51,14 +51,14 @@
 .nt-theme-grid { margin-top: 31px; align-items: start; row-gap: 39px; }
 .nt-theme { min-width: 0; border-top: 1px solid var(--nt-line); padding-top: 23px; }
 .nt-t-services { grid-column: 1 / 7; padding-right: 30px; }
-.nt-t-ai { grid-column: 8 / 13; background: var(--sand); border: 0; border-radius: 4px; padding: 28px 30px; margin-top: 20px; }
+.nt-t-ai { grid-column: 8 / 13; background: var(--sand); border: 0; border-radius: 0; padding: 28px 30px; margin-top: 20px; }
 .nt-t-people { grid-column: 1 / 6; padding-right: 12px; }
 .nt-t-albania { grid-column: 7 / 13; margin-top: 25px; }
 .nt .nt-theme h3 { font-size: clamp(30px, 3.1vw, 44px); max-width: 16ch; margin-bottom: 12px; }
 .nt-theme-line { font-size: 17px; line-height: 1.4; max-width: 42ch; margin-bottom: 20px; color: var(--ink-2); }
 .nt-theme-list { list-style: none; padding: 0; margin: 0; }
 .nt-theme-list li { border-top: 1px solid var(--nt-line); }
-.nt-t-ai .nt-theme-list li { border-color: #C7CBC3; }
+.nt-t-ai .nt-theme-list li { border-color: #D4D4D8; }
 .nt-theme-list a { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 12px; padding: 17px 0; min-height: 62px; }
 .nt-theme-list a:hover .nt-a-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .nt-a-title { display: block; font-weight: 600; letter-spacing: -0.022em; font-size: clamp(18px, 1.65vw, 24px); line-height: 1.2; color: var(--ink); }
@@ -73,12 +73,12 @@
 .nt-tools { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 18px; justify-content: space-between; align-items: flex-start; }
 .nt-tools[hidden] { display: none; }
 .nt-filters { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-.nt-filter { font: 500 14px/1.2 var(--font-sans), 'Schibsted Grotesk', sans-serif; color: var(--ink); background: transparent; border: 1px solid #A4ACA2; border-radius: 100px; min-height: 44px; padding: 10px 15px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.nt-filter { font: 500 12px/1.2 var(--font-mono), 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid #A1A1AA; border-radius: 0; min-height: 44px; padding: 10px 15px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
 .nt-filter:hover { border-color: var(--forest); color: var(--forest); }
 .nt-filter[aria-pressed='true'] { background: var(--forest); color: var(--paper); border-color: var(--forest); }
 .nt-search { min-width: 216px; max-width: 320px; flex: 1; }
 .nt-search label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
-.nt-search input { width: 100%; min-height: 46px; border: 1px solid #A4ACA2; background: var(--paper); border-radius: 4px; color: var(--ink); padding: 11px 13px; font: 400 16px/1.4 var(--font-sans), 'Schibsted Grotesk', sans-serif; }
+.nt-search input { width: 100%; min-height: 46px; border: 1px solid #A1A1AA; background: var(--paper); border-radius: 0; color: var(--ink); padding: 11px 13px; font: 400 16px/1.4 var(--font-sans), 'Inter', sans-serif; }
 .nt-search input:focus { outline: 2px solid var(--forest); outline-offset: 2px; }
 .nt-count { font-size: 14px; color: var(--muted); margin: 22px 0 13px; }
 .nt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--nt-rule); }
@@ -97,9 +97,9 @@
 /* ── Playbook + the guide in progress ────────────────────────────────── */
 .nt-res { padding: 72px 0 76px; }
 .nt-res .nt-grid { align-items: start; }
-.nt-guide-visual { grid-column: 1 / 6; background: var(--sand); border-radius: 4px; padding: clamp(25px, 3.25vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 340px; }
+.nt-guide-visual { grid-column: 1 / 6; background: var(--sand); border-radius: 0; padding: clamp(25px, 3.25vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 340px; }
 .nt-guide-title { font-weight: 600; letter-spacing: -0.057em; font-size: clamp(39px, 4.8vw, 69px); line-height: 0.98; max-width: 10ch; color: var(--ink); }
-.nt-guide-data { border-top: 1px solid #C1C8BF; padding-top: 17px; font-weight: 500; font-size: 16px; display: flex; justify-content: space-between; gap: 12px; color: var(--ink); }
+.nt-guide-data { border-top: 1px solid #D4D4D8; padding-top: 17px; font-weight: 500; font-size: 16px; display: flex; justify-content: space-between; gap: 12px; color: var(--ink); }
 .nt-guide-copy { grid-column: 7 / 13; padding-top: 22px; align-self: center; }
 .nt .nt-guide-copy h2 { font-size: clamp(35px, 3.8vw, 54px); max-width: 17ch; margin: 12px 0 20px; }
 .nt-guide-copy p:not(.eyebrow) { font-size: 19px; line-height: 1.47; max-width: 46ch; margin-bottom: 15px; color: var(--ink-2); }
@@ -129,10 +129,10 @@
 .nt-news-action { grid-column: 8 / 13; min-width: 0; }
 
 /* ── Podcast on pine ─────────────────────────────────────────────────── */
-.nt-pod { background: var(--forest); color: var(--paper); padding: 54px 0 60px; }
+.nt-pod { background: var(--warm-black); color: var(--paper); padding: 54px 0 60px; }
 .nt-pod .nt-grid { align-items: center; }
 .nt-pod-visual { grid-column: 1 / 7; }
-.nt-pod-visual .nt-photo { aspect-ratio: 1.48; overflow: hidden; border-radius: 4px; background: #0E5E4F; }
+.nt-pod-visual .nt-photo { aspect-ratio: 1.48; overflow: hidden; border-radius: 0; background: #27272A; }
 .nt-pod-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .nt-pod-visual figcaption { font-size: 13px; line-height: 1.45; color: var(--nt-soft); margin-top: 11px; }
 .nt-pod-copy { grid-column: 8 / 13; }
@@ -285,11 +285,11 @@
 .nt-mast-search { margin-top: 22px; }
 .nt-mast-search label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
 .nt-mast-search-row { display: flex; gap: 8px; }
-.nt-mast-search input { flex: 1; min-width: 0; min-height: 48px; border: 1px solid #A4ACA2; background: var(--paper); border-radius: 4px; color: var(--ink); padding: 11px 13px; font: 400 16px/1.4 var(--font-sans), 'Schibsted Grotesk', sans-serif; }
+.nt-mast-search input { flex: 1; min-width: 0; min-height: 48px; border: 1px solid #A1A1AA; background: var(--paper); border-radius: 0; color: var(--ink); padding: 11px 13px; font: 400 16px/1.4 var(--font-sans), 'Inter', sans-serif; }
 .nt-mast-search input:focus { outline: 2px solid var(--forest); outline-offset: 2px; }
 .nt-mast-search .btn { min-height: 48px; flex: none; }
 .nt-secondary .nt-latest-label { color: var(--forest); margin-bottom: -4px; }
 .nt-news { padding: 0 0 72px; }
-.nt .nt-news .nt-grid { background: var(--sand); border-top: 0; border-radius: 4px; padding: clamp(26px, 3.4vw, 52px); align-items: center; }
+.nt .nt-news .nt-grid { background: var(--sand); border-top: 0; border-radius: 0; padding: clamp(26px, 3.4vw, 52px); align-items: center; }
 .nt-news-copy p:not(.eyebrow) { color: var(--ink-2); }
 @media (max-width: 780px) { .nt-mast-search { margin-top: 18px; } }

@@ -81,15 +81,15 @@ const SHOT_CLASS = ['pr-shot-lead', 'pr-shot-wide', 'pr-shot-a', 'pr-shot-b'];
 
 // The full lockup, ER with the name (docs/redesign-2026-12/brand-book/masters).
 const LOCKUPS = [
-  { file: '/brand/er-lockup-horizontal-pine.svg', tile: 'is-light', caption: 'Full lockup · Pine on warm white', w: 547, h: 100 },
-  { file: '/brand/er-lockup-horizontal-white.svg', tile: 'is-pine', caption: 'Full lockup · Warm white on pine', w: 547, h: 100 },
+  { file: '/brand/er-lockup-horizontal-red.svg', tile: 'is-light', caption: 'Full lockup · Red and ink on white', w: 716, h: 100 },
+  { file: '/brand/er-lockup-horizontal-white.svg', tile: 'is-ink', caption: 'Full lockup · White on black', w: 716, h: 100 },
 ];
 
 const MARKS: { tone: LogoTone; caption: string; file: string }[] = [
-  // Captions use the locked colour names (pine, warm white, graphite), brand book Edition 04.
-  { tone: 'forest', caption: 'Pine #075143 on warm white #FCFBF9 · Default', file: '/brand/er-monogram-forest.svg' },
-  { tone: 'paper', caption: 'Warm white on pine · Reversed', file: '/brand/er-monogram-paper.svg' },
-  { tone: 'printInk', caption: 'Ink #111110 · Single-colour print and stamps only', file: '/brand/er-monogram-black.svg' },
+  // Swiss Modernist colours (17 Dec 2026, docs/redesign-2026-12/README.md).
+  { tone: 'signal', caption: 'Red #D12C20 on white · Default', file: '/brand/er-monogram-red.svg' },
+  { tone: 'white', caption: 'White on black or red · Reversed', file: '/brand/er-monogram-white.svg' },
+  { tone: 'ink', caption: 'Ink #111111 · Single-colour print and stamps only', file: '/brand/er-monogram-ink.svg' },
 ];
 
 export default function PressPage() {
@@ -98,7 +98,7 @@ export default function PressPage() {
     <main id="main-content" className="pr sec-paper">
       <Breadcrumbs items={[{ name: 'Home', url: '/' }, { name: 'Press kit', url: '/press' }]} />
 
-      {/* Opening beside the portrait, with the one-line introduction on a pine card. */}
+      {/* Opening beside the portrait, with the one-line introduction on a black card. */}
       <section className="pr-hero" aria-labelledby="press-title">
         <div className="wrap pr-grid">
           <div className="pr-hero-copy">
@@ -260,7 +260,7 @@ export default function PressPage() {
           <div className="pr-marks">
             {MARKS.map((m) => (
               <figure key={m.caption} className="pr-mark">
-                <div className={`pr-mark-tile ${m.tone === 'paper' ? 'is-pine' : 'is-light'}`}>
+                <div className={`pr-mark-tile ${m.tone === 'white' ? 'is-ink' : 'is-light'}`}>
                   <Monogram height={64} tone={m.tone} title={`ER monogram, ${m.caption.split(' · ')[0].toLowerCase()}`} />
                 </div>
                 <figcaption>

@@ -70,14 +70,14 @@ export function ringPaths(years: number[]): { year: number; d: string }[] {
 }
 
 const VARIANTS = {
-  /** For pine fields: hairlines, a lighter outer ring and 2015 in tangerine. */
-  signature: { stroke: '#8EAFA7', outer: '#CBD9D5', highlight: '#FF924F', pith: '#CBD9D5' },
-  /** Signature on warm white: pine hairlines, 2015 in pine (tangerine stays on pine fields). */
-  signatureLight: { stroke: '#AFC6C0', outer: '#7FA39A', highlight: '#075143', pith: '#AFC6C0' },
-  /** For warm white. */
-  understatedLight: { stroke: '#D5E0DC', outer: null, highlight: null, pith: '#D5E0DC' },
-  /** For pine fields, quieter than the signature. */
-  understatedPine: { stroke: '#0E5E4F', outer: null, highlight: null, pith: '#0E5E4F' },
+  /** For the black bands: grey hairlines, a light outer ring and 2015 in signal red (Swiss Modernist, 17 Dec 2026). */
+  signature: { stroke: '#52525B', outer: '#D4D4D8', highlight: '#D12C20', pith: '#D12C20' },
+  /** Signature on white: grey hairlines, an ink outer ring, 2015 in signal red. */
+  signatureLight: { stroke: '#A1A1AA', outer: '#111111', highlight: '#D12C20', pith: '#D12C20' },
+  /** For white. */
+  understatedLight: { stroke: '#E4E4E7', outer: null, highlight: null, pith: '#E4E4E7' },
+  /** For the black bands, quieter than the signature. */
+  understatedPine: { stroke: '#27272A', outer: null, highlight: null, pith: '#27272A' },
 } as const;
 
 export type RingsVariant = keyof typeof VARIANTS;

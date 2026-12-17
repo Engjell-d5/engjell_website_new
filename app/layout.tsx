@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { headers } from "next/headers";
 import "./globals.css";
@@ -12,9 +11,10 @@ import { TAGLINE } from "@/lib/bio";
 import StructuredData from "@/components/StructuredData";
 import Reveal from "@/components/site/Reveal";
 
-// Schibsted Grotesk (chosen 16 Dec 2026), variable 400 to 900. Weights in use:
-// 400 text, 500 menu, buttons and small labels, 600 headlines and the name.
-const sans = Schibsted_Grotesk({
+// Swiss Modernist (his choice, 17 Dec 2026): Inter for everything you read,
+// headlines included (600 to 800), JetBrains Mono for labels, navigation,
+// buttons and numbers in small type. Bebas Neue is retired.
+const sans = Inter({
   subsets: ["latin", "latin-ext"],
   display: "swap",
   variable: "--font-sans",
@@ -22,16 +22,12 @@ const sans = Schibsted_Grotesk({
   adjustFontFallback: true,
 });
 
-// Font file is in app/fonts directory
-const bebasNeue = localFont({
-  src: "./fonts/BebasNeue-Bold.ttf",
-  weight: "700",
-  style: "normal",
+const mono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
   display: "swap",
-  variable: "--font-bebas",
+  variable: "--font-mono",
   preload: true,
-  fallback: ['sans-serif', 'Arial', 'Helvetica'],
-  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = createMetadata({});
@@ -40,7 +36,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#FCFBF9',
+  themeColor: '#FFFFFF',
 };
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -67,7 +63,7 @@ export default function RootLayout({
   const lang = headers().get('x-site-lang') === 'sq' ? 'sq' : 'en';
 
   return (
-    <html lang={lang} className={`${sans.variable} ${bebasNeue.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Brand Reveal: first visit to Home in a session only, with motion
             allowed. Shows the opening until components/site/BrandReveal.tsx

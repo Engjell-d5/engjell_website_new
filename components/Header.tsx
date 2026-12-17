@@ -26,13 +26,13 @@ function LanguageSwitch({ pathname, className = '' }: { pathname: string; classN
         hrefLang={code.toLowerCase()}
         lang={code.toLowerCase()}
         aria-label={name}
-        className="text-warm-muted transition-colors hover:text-forest"
+        className="text-warm-muted transition-colors hover:text-signal"
       >
         {code}
       </Link>
     );
   return (
-    <span className={`flex items-center gap-1.5 text-[13px] ${className}`}>
+    <span className={`flex items-center gap-1.5 font-mono text-[12px] tracking-[0.08em] ${className}`}>
       {item('EN', !sq, 'English')}
       <span aria-hidden="true" className="text-warm-muted">
         ·
@@ -70,7 +70,6 @@ export default function Header() {
   const pathname = usePathname() || '/';
   const sq = isAlbanianPath(pathname);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   // Close the menu on navigation, and stop the page scrolling under it.
   useEffect(() => setOpen(false), [pathname]);
@@ -80,33 +79,30 @@ export default function Header() {
       document.body.style.overflow = '';
     };
   }, [open]);
-  // A hairline under the bar only once the page has scrolled under it.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const isActive = (match: string[]) =>
     match.some((m) => (m === '/sq' ? pathname === '/sq' : pathname === m || pathname.startsWith(m + '/')));
 
   return (
     <>
-      <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
-        <div className="wrap flex min-h-[72px] items-center justify-between gap-6 md:min-h-[88px]">
+      <header className="site-header">
+        <div className="wrap flex min-h-[64px] items-center justify-between gap-6 lg:min-h-[72px]">
+          {/* Swiss Modernist (17 Dec 2026): the red ER with the name in capitals beside it. The name fades in
+              last during the Brand Reveal (data-er-rest), so the ER still opens alone. */}
           <Link
             href={sq ? '/sq' : '/'}
-            className="flex min-h-[48px] items-center text-ink"
+            className="flex min-h-[48px] items-center gap-3 text-ink"
             aria-label={sq ? 'Engjëll Rraklli, kreu' : 'Engjell Rraklli — Home'}
             data-er-mark
           >
-            {/* The ER alone; the name lives in the page titles and footer copy. */}
-            <Monogram height={32} tone="forest" />
+            <Monogram height={24} tone="signal" />
+            <span data-er-rest className="whitespace-nowrap text-[14px] font-bold uppercase leading-none tracking-[0.01em] sm:text-[15px]">
+              {sq ? 'Engjëll Rraklli' : 'Engjell Rraklli'}
+            </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-            {NAV.map((item) => (
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+            {NAV.map((item, i) => (
               <Link
                 key={item.href}
                 href={(sq && 'sqHref' in item && item.sqHref) || item.href}
@@ -114,6 +110,9 @@ export default function Header() {
                 aria-current={isActive(item.match) ? 'page' : undefined}
                 hrefLang={sq && !item.sqHref ? 'en' : undefined}
               >
+                <span className="nav-n" aria-hidden="true">
+                  0{i + 1}
+                </span>
                 {sq ? item.sq : item.label}
                 <InEnglish show={sq && !item.sqHref} />
               </Link>
@@ -121,8 +120,8 @@ export default function Header() {
             <Link
               href={WORK.href}
               aria-current={isActive(WORK.match) ? 'page' : undefined}
-              className={`inline-flex min-h-[44px] items-center rounded-full border border-ink px-5 text-[15px] transition-colors ${
-                isActive(WORK.match) ? 'bg-ink text-paper' : 'text-ink hover:bg-ink hover:text-paper'
+              className={`inline-flex min-h-[40px] items-center px-4 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-white transition-colors ${
+                isActive(WORK.match) ? 'bg-signal' : 'bg-ink hover:bg-signal'
               }`}
             >
               {sq ? WORK.sq : WORK.label}
@@ -133,7 +132,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center text-ink transition-colors hover:text-forest lg:hidden"
+            className="-mr-2 flex h-12 w-12 shrink-0 items-center justify-center text-ink transition-colors hover:text-signal lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={sq ? (open ? 'Mbyll menunë' : 'Hap menunë') : open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -144,12 +143,11 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Rendered outside <header>: its backdrop-filter makes it the containing
-          block for fixed descendants, which collapsed this panel to 1px tall. */}
+      {/* Rendered outside <header>, so it is never boxed in by the sticky bar. */}
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] z-[110] overflow-y-auto bg-paper lg:hidden">
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[65px] z-[110] overflow-y-auto bg-paper lg:hidden">
           <nav aria-label="Main" className="wrap flex flex-col py-6">
-            {[{ href: '/', label: 'Home', sq: 'Kreu', sqHref: '/sq', match: ['/'] }, ...NAV, WORK].map((item) => {
+            {[{ href: '/', label: 'Home', sq: 'Kreu', sqHref: '/sq', match: ['/'] }, ...NAV, WORK].map((item, i) => {
               const active = item.href === '/' ? pathname === (sq ? '/sq' : '/') : isActive(item.match);
               const english = sq && !('sqHref' in item && item.sqHref);
               return (
@@ -158,10 +156,13 @@ export default function Header() {
                   href={(sq && 'sqHref' in item && item.sqHref) || item.href}
                   hrefLang={english ? 'en' : undefined}
                   aria-current={active ? 'page' : undefined}
-                  className={`border-b border-stone py-4 text-[30px] font-medium leading-tight tracking-[-0.02em] ${
-                    active ? 'text-forest' : 'text-ink'
+                  className={`flex items-baseline gap-4 border-b border-ink py-4 text-[32px] font-bold leading-tight tracking-[-0.04em] ${
+                    active ? 'text-signal' : 'text-ink'
                   }`}
                 >
+                  <span aria-hidden="true" className="font-mono text-[12px] font-medium tracking-[0.1em] text-signal">
+                    0{i}
+                  </span>
                   {sq ? item.sq : item.label}
                   <InEnglish show={english} />
                 </Link>

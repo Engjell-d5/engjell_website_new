@@ -21,7 +21,7 @@ export function ClientCarousel({ label, className = '' }: { label: ReactNode; cl
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="carousel-toggle shrink-0 text-[13px] font-medium text-warm-muted underline-offset-4 transition-colors hover:text-forest hover:underline"
+          className="carousel-toggle shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-warm-muted underline-offset-4 transition-colors hover:text-signal hover:underline"
         >
           {paused ? 'Play' : 'Pause'}
           <span className="sr-only"> the client logos</span>
@@ -42,7 +42,7 @@ export function ClientCarousel({ label, className = '' }: { label: ReactNode; cl
                   src={l.src}
                   alt={copy ? '' : l.alt}
                   loading="lazy"
-                  className="block h-auto w-auto opacity-[0.82]"
+                  className="block h-auto w-auto opacity-[0.85] grayscale"
                   style={{ maxHeight: l.h }}
                 />
               </li>

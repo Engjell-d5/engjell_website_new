@@ -5,12 +5,11 @@ import { usePathname } from 'next/navigation';
 import { Monogram } from '@/components/brand/Logo';
 import { isAlbanianPath } from '@/lib/translations';
 
-// The pine base every page closes on (docs/redesign-2026-12), compact since
-// Edition 08 (17 Dec 2026): the small ER and "Build what lasts." on the left,
-// three groups of links on the right (Explore, Work together, For founders),
-// then a bottom bar with the copyright, the social links, email and language.
-// The ER sits in soft mint so it doesn't compete with the line (his call,
-// 17 Dec). On the Albanian pages (/sq/...) the labels are Albanian, and links
+// The ink-black base every page closes on (Swiss Modernist, 17 Dec 2026),
+// compact since Edition 08: the red ER and "Build what lasts." on the left,
+// three groups of links on the right (Explore, Work together, For founders)
+// under mono labels, then a bottom bar with the copyright, the social links,
+// email and language. On the Albanian pages (/sq/...) the labels are Albanian, and links
 // to pages that only exist in English carry a small "EN" (read out as "në
 // anglisht"). "Build what lasts." stays in English in both languages.
 type FooterLink = {
@@ -97,7 +96,7 @@ const COLUMNS_SQ: Column[] = [
   },
 ];
 
-const linkClass = 'text-[15px] text-[#BCD6CC] transition-colors hover:text-white';
+const linkClass = 'text-[15px] text-[#D4D4D8] transition-colors hover:text-white';
 
 function EnTag() {
   return (
@@ -116,15 +115,13 @@ export default function Footer() {
       <div className="wrap flex flex-col gap-12 pb-10 pt-[clamp(56px,6vw,80px)] md:gap-14">
         <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <span className="text-[#9DC5B9]">
-              <Monogram height={32} tone="current" />
-            </span>
-            <p className="text-[clamp(36px,4.4vw,64px)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">Build what lasts.</p>
+            <Monogram height={28} tone="signal" />
+            <p className="text-[clamp(34px,3.8vw,54px)] font-extrabold uppercase leading-[0.9] tracking-[-0.05em] text-white">Build what lasts.</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-9 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
             {columns.map((col) => (
               <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2.5">
-                <p className="mb-1 text-[13px] font-medium text-white">{col.title}</p>
+                <p className="mb-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">{col.title}</p>
                 {col.links.map((l) => (
                   <Link key={l.href + l.label} href={l.href} className={linkClass} hrefLang={l.en ? 'en' : undefined}>
                     {l.label}
@@ -135,7 +132,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-4 border-t border-[rgba(252,251,249,0.18)] pt-6 text-[13px] text-[#9DC5B9] md:flex-row md:flex-wrap md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-[rgba(255,255,255,0.18)] pt-6 font-mono text-[12px] tracking-[0.04em] text-[#A1A1AA] md:flex-row md:flex-wrap md:items-center md:justify-between">
           <span>
             &copy; {new Date().getFullYear()} {sq ? 'Engjëll' : 'Engjell'} Rraklli · {sq ? 'Tiranë' : 'Tirana'}
           </span>

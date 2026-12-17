@@ -1,18 +1,18 @@
 :root {
-  /* Pine + tangerine (chosen 16 Dec 2026). Mostly warm white and graphite; pine is the signature; tangerine only for buttons and small accents. */
-  --paper: #FCFBF9;      /* page background */
-  --sand: #EFEDE9;       /* second backgrounds, bands */
-  --stone: #DEDAD3;      /* borders, dividers */
-  --card: #F7F6F3;       /* cards on paper */
-  --ink: #242424;        /* warm black: type and logo */
-  --ink-2: #484646;      /* body text */
-  --muted: #5E5B59;      /* captions, meta */
-  --forest: #075143;     /* signature: buttons, quote band, links on hover */
-  /* The footer uses --forest (#075143), the brand pine. */
-  --mint-on-forest: #D5E9E2; /* secondary text on pine */
-  --tangerine: #FF924F;  /* buttons, with graphite text */
-  /* Variable names kept from forest: --forest is pine, --paper warm white, --ink graphite, --sand stone. */
-  --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;   /* 600 headlines and name, 500 nav, buttons, labels; 400 text */
-  --font-numbers: 'Bebas Neue', sans-serif;           /* large statistics only, 400 */
-  --radius-card: 4px;    /* cards, photos, panels; full-bleed 0; pills 999px; nothing else above 8px */
+  /* Swiss Modernist (chosen by Engjell on 17 Dec 2026, board O on the concepts canvas).
+     White ground, black hairlines, one signal red. Replaces pine + tangerine (16 Dec). */
+  --paper: #FFFFFF;      /* page background */
+  --sand: #F4F4F5;       /* panel: second backgrounds, bands */
+  --stone: #D4D4D8;      /* hairlines inside a block */
+  --card: #F4F4F5;       /* cards on white */
+  --ink: #111111;        /* type, rules, the ER name, black bands and the footer */
+  --ink-2: #3F3F46;      /* body text */
+  --muted: #52525B;      /* captions, meta */
+  --signal: #D12C20;     /* the one red: the ER, labels, active states, one band a page at most */
+  --signal-on-dark: #FF6B5E; /* red as small text on black */
+  /* Variable names kept in the site's CSS: --forest is now the signal red as an accent,
+     .sec-forest bands are ink black, --tangerine is the signal red. */
+  --font-sans: 'Inter', system-ui, sans-serif;               /* headlines 700 to 800, tight; body 400 */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;    /* labels, navigation, buttons, small print, 500 */
+  --radius-card: 0;      /* square everywhere */
 }
