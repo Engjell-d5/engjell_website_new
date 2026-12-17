@@ -2,15 +2,26 @@
 
 import { useEffect, useState } from 'react';
 
-// The reasons people write (copy master Edition 06).
-const TOPICS = [
-  'Finding talent (division5)',
-  'AI-powered business systems (divisionAI)',
-  'Speaking',
-  'Investing',
-  'Something else',
-] as const;
-export type Topic = (typeof TOPICS)[number];
+// The reasons people write (copy master Edition 08): stable keys for links
+// (/work?topic=talent#contact) and the labels the visitor sees.
+export const TOPIC_LABELS = {
+  talent: 'Finding talent (division5)',
+  ai: 'AI-powered business systems (divisionAI)',
+  speaking: 'Speaking',
+  investing: 'Investing',
+  other: 'Something else',
+} as const;
+export type TopicKey = keyof typeof TOPIC_LABELS;
+export type Topic = (typeof TOPIC_LABELS)[TopicKey];
+const TOPICS = Object.values(TOPIC_LABELS) as Topic[];
+
+/** The topic named in the address (?topic=talent), if it is one we know; anything else is ignored. */
+export function topicFromSearch(search: string): Topic | null {
+  const key = new URLSearchParams(search).get('topic');
+  const alias: Record<string, TopicKey> = { team: 'talent' };
+  const k = key && (alias[key] ?? key);
+  return k && k in TOPIC_LABELS ? TOPIC_LABELS[k as TopicKey] : null;
+}
 
 /** Fired by components/site/TopicLink so a link to #contact can pick the topic. */
 export const CONTACT_TOPIC_EVENT = 'contact-topic';
@@ -38,23 +49,27 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
   const [error, setError] = useState('');
   const [formStartTime] = useState(Date.now());
 
-  // /work?topic=speaking#contact (from other pages) picks the topic too.
+  // /work?topic=speaking#contact picks the topic, on arrival and when the
+  // address changes on the page (back/forward). Unknown values are ignored,
+  // and nothing the visitor typed is cleared.
   useEffect(() => {
-    const fromUrl: Record<string, Topic> = {
-      team: 'Finding talent (division5)',
-      ai: 'AI-powered business systems (divisionAI)',
-      speaking: 'Speaking',
-      investing: 'Investing',
-      other: 'Something else',
+    const fromUrl = () => {
+      const t = topicFromSearch(window.location.search);
+      if (t) setTopic(t);
     };
-    const t = new URLSearchParams(window.location.search).get('topic');
-    if (t && fromUrl[t]) setTopic(fromUrl[t]);
+    fromUrl();
+    window.addEventListener('popstate', fromUrl);
+    window.addEventListener('hashchange', fromUrl);
+    return () => {
+      window.removeEventListener('popstate', fromUrl);
+      window.removeEventListener('hashchange', fromUrl);
+    };
   }, []);
 
   useEffect(() => {
     const onTopic = (e: Event) => {
       const t = (e as CustomEvent<string>).detail;
-      if ((TOPICS as readonly string[]).includes(t)) setTopic(t as Topic);
+      if ((TOPICS as string[]).includes(t)) setTopic(t as Topic);
     };
     window.addEventListener(CONTACT_TOPIC_EVENT, onTopic);
     return () => window.removeEventListener(CONTACT_TOPIC_EVENT, onTopic);
@@ -136,7 +151,7 @@ export default function ContactForm({ defaultTopic }: { defaultTopic?: Topic } =
     <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
       <fieldset className="flex flex-col gap-2.5">
         <legend className="form-label">What is it about? (optional)</legend>
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-2.5" role="group">
           {TOPICS.map((t) => (
             <button key={t} type="button" className="pill" aria-pressed={topic === t} onClick={() => setTopic(t)} disabled={loading}>
               {t}

@@ -7,9 +7,9 @@ import { Linkedin, Link2, Check } from 'lucide-react';
 // outlined like every other secondary action, and it reads its colours from
 // the surface it sits on.
 const LABELS = {
-  en: { li: 'Share on LinkedIn', x: 'Share on X', copy: 'Copy link', copied: 'Copied', prompt: 'Copy this link:' },
+  en: { li: 'Share on LinkedIn', x: 'Share on X', copy: 'Copy link', copied: 'Link copied.', prompt: 'Copy this link:' },
   // Albanian essays (live-site review, 17 Dec 2026).
-  sq: { li: 'Shpërndaje në LinkedIn', x: 'Shpërndaje në X', copy: 'Kopjo lidhjen', copied: 'U kopjua', prompt: 'Kopjo këtë lidhje:' },
+  sq: { li: 'Shpërndaje në LinkedIn', x: 'Shpërndaje në X', copy: 'Kopjo lidhjen', copied: 'Lidhja u kopjua.', prompt: 'Kopjo këtë lidhje:' },
 } as const;
 
 export default function ShareRow({ url, title, lang = 'en' }: { url: string; title: string; lang?: 'en' | 'sq' }) {
@@ -42,10 +42,13 @@ export default function ShareRow({ url, title, lang = 'en' }: { url: string; tit
       <a href={xHref} target="_blank" rel="noopener noreferrer" className={btn} aria-label={t.x}>
         <span aria-hidden="true" className="text-[13px] font-semibold leading-none">X</span>
       </a>
-      <button type="button" onClick={copy} className={btn} aria-label={t.copy}>
+      <button type="button" onClick={copy} className={btn}>
         {copied ? <Check className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
         {copied ? t.copied : t.copy}
       </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? t.copied : ''}
+      </span>
     </div>
   );
 }

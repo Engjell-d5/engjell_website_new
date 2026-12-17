@@ -59,6 +59,8 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
   const [formStartTime] = useState(() => Date.now());
   const [mode, setMode] = useState<'steps' | 'all'>('steps');
   const [step, setStep] = useState(0);
+  // "Clear answers" asks once, inline, when there is something to lose (Edition 08).
+  const [confirmClear, setConfirmClear] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
   // Numbering runs across the groups, 1 to 23.
@@ -256,7 +258,50 @@ export default function FounderQuestionsForm({ locale }: { locale: FqLocale }) {
                 ))}
               </ol>
             )}
-            <p className="text-[14px] leading-relaxed text-[var(--text)]">{c.saved}</p>
+            <p className="text-[14px] leading-relaxed text-[var(--text)]">
+              {c.saved}{' '}
+              {!confirmClear && (
+                <button
+                  type="button"
+                  className="font-medium text-[var(--forest)] underline underline-offset-4 hover:no-underline"
+                  onClick={() => {
+                    const hasSomething = answeredCount > 0 || Object.values(contact).some((v) => String(v).trim());
+                    if (hasSomething) setConfirmClear(true);
+                  }}
+                >
+                  {c.clear}
+                </button>
+              )}
+            </p>
+            {confirmClear && (
+              <div role="group" aria-label={c.clear} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+                <span className="text-[var(--ink)]">{c.clearConfirm}</span>
+                <button
+                  type="button"
+                  className="font-medium text-[var(--forest)] underline underline-offset-4 hover:no-underline"
+                  onClick={() => {
+                    setAnswers({});
+                    setContact(EMPTY_CONTACT);
+                    setStep(0);
+                    setConfirmClear(false);
+                    try {
+                      window.localStorage.removeItem(storageKey);
+                    } catch {
+                      // Nothing stored.
+                    }
+                  }}
+                >
+                  {c.clearYes}
+                </button>
+                <button
+                  type="button"
+                  className="font-medium text-[var(--ink-2)] underline underline-offset-4 hover:no-underline"
+                  onClick={() => setConfirmClear(false)}
+                >
+                  {c.clearNo}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

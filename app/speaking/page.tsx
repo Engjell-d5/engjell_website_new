@@ -139,6 +139,8 @@ export default function Speaking() {
                 style={{ objectPosition: '36% 50%' }}
               />
             </div>
+            {/* An earlier talk, captioned as such so it can't be read as the latest stage (Edition 08). */}
+            <figcaption className="sp-caption">An earlier talk, with a slide about my background in game development.</figcaption>
           </figure>
           {stages && (
             <div className="sp-hero-note">
@@ -163,11 +165,6 @@ export default function Speaking() {
             <p className="eyebrow">Formats</p>
             <h2 id="formats-title">Stage, panel, room or microphone.</h2>
             <p>In English or Albanian.</p>
-            <p className="sp-formats-record">
-              The background: division5 became profitable within two years, has employed more than 500 people and has worked
-              with more than 100 clients. We’ve also been automating our operations, while keeping people responsible for
-              decisions. Ask me about the parts that went badly too.
-            </p>
             <dl>
               {FORMATS.map((f) => (
                 <div key={f.name} className="sp-format">
@@ -264,6 +261,10 @@ export default function Speaking() {
               <p>
                 I host <Link href="/podcast">Scaling the Unscalable</Link>. If you want to see how I do with an hour and no
                 script before you book me, watch an episode or two.
+              </p>
+              <p className="sp-proof-record">
+                division5 became profitable within two years, has employed more than 500 people and served more than 100 clients.
+                We’ve also been automating operations while keeping people responsible for decisions.
               </p>
             </div>
           </div>

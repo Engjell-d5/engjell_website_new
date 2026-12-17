@@ -76,6 +76,11 @@ export interface FounderQuestionsCopy {
   showAll: string;
   showSteps: string;
   saved: string;
+  /** Clear the saved answers, with one inline confirmation (Edition 08). */
+  clear: string;
+  clearConfirm: string;
+  clearYes: string;
+  clearNo: string;
   sendStep: string;
   sentTitle: string;
   sentBody: string;
@@ -202,8 +207,12 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     back: 'Back',
     next: 'Continue',
     showAll: 'Show all questions',
-    showSteps: 'One section at a time',
+    showSteps: 'Show one section at a time',
     saved: 'All questions are optional. Your answers are saved on this device.',
+    clear: 'Clear answers',
+    clearConfirm: 'Clear all your answers on this device?',
+    clearYes: 'Yes, clear them',
+    clearNo: 'Keep them',
     sendStep: 'Keep or send your answers',
     // Shown only after /api/contact answers ok.
     sentTitle: 'Thank you.',
@@ -325,11 +334,15 @@ export const FOUNDER_QUESTIONS_COPY: Record<FqLocale, FounderQuestionsCopy> = {
     download: 'Shkarko përgjigjet',
     answered: (n, total) => `${n} nga ${total} të përgjigjura`,
     sectionOf: (n, total) => `Pjesa ${n} nga ${total}`,
-    back: 'Mbrapa',
+    back: 'Kthehu',
     next: 'Vazhdo',
     showAll: 'Shfaq të gjitha pyetjet',
-    showSteps: 'Një pjesë në një kohë',
+    showSteps: 'Shfaq një pjesë në herë',
     saved: 'Të gjitha pyetjet janë opsionale. Përgjigjet ruhen në këtë pajisje.',
+    clear: 'Fshi përgjigjet',
+    clearConfirm: 'Të fshihen të gjitha përgjigjet në këtë pajisje?',
+    clearYes: 'Po, fshiji',
+    clearNo: 'Mbaji',
     sendStep: 'Ruajini ose dërgojini përgjigjet',
     sentTitle: 'Faleminderit.',
     sentBody: 'Përgjigjet tuaja janë marrë.',

@@ -86,14 +86,14 @@ export default function WorkPage() {
               </div>
               <div>
                 <p className="eyebrow wk-muted">Something else?</p>
-                <a className="wk-arrow" href="#contact">
+                <TopicLink topic="Something else" className="wk-arrow">
                   Write to me. <span aria-hidden="true">↓</span>
-                </a>
+                </TopicLink>
               </div>
             </div>
-            <a href="#contact" className="wk-arrow wk-direct-mobile">
+            <TopicLink topic="Something else" className="wk-arrow wk-direct-mobile">
               Something else? Write to me. <span aria-hidden="true">↓</span>
-            </a>
+            </TopicLink>
           </div>
           <nav className="wk-paths" aria-label="Ways to work together">
             {PATHS.map((p) => (

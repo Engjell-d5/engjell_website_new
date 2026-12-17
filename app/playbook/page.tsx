@@ -191,7 +191,7 @@ export default function PlaybookPage() {
             <p className="eyebrow">Rather not do it alone?</p>
             <p>
               For plenty of people the playbook is enough. If you want to talk it through,{' '}
-              <Link href="/work#contact" className="pb-link">
+              <Link href="/work?topic=other#contact" className="pb-link">
                 write to me
               </Link>
               .

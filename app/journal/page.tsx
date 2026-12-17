@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import StructuredData, { Breadcrumbs } from '@/components/StructuredData';
 import SubscribeForm from '@/components/SubscribeForm';
-import NotesArchive, { NotesSearchJump, ThemeJump, type ArchiveItem } from '@/components/site/NotesArchive';
+import NotesArchive, { NotesSearchJump, type ArchiveItem } from '@/components/site/NotesArchive';
 import { Rule } from '@/components/site/Frame';
 import Motion from '@/components/site/Motion';
 import { createMetadata } from '@/lib/metadata';
@@ -188,33 +188,24 @@ export default async function Journal() {
               </h2>
             </div>
           </div>
+          {/* Theme cards with a count (Edition 08): each theme's essays live on its own page, so they aren't listed twice here. */}
           <div className="nt-grid nt-theme-grid">
             {NOTE_THEMES.map((t) => {
-              const inTheme = items.filter((it) => it.theme === t.key).length;
+              const inTheme = items.length > 0 ? items.filter((it) => it.theme === t.key).length : t.essays.length;
               return (
                 <article key={t.key} className={`nt-theme nt-t-${t.key}`}>
-                  <h3>{t.title}</h3>
+                  <h3>
+                    <Link href={`/journal/category/${t.slug}`}>{t.title}</Link>
+                  </h3>
                   <p className="nt-theme-line">{t.line}</p>
-                  <ul className="nt-theme-list">
-                    {t.essays.map((e) => (
-                      <li key={e.slug}>
-                        <Link href={`/journal/${e.slug}`}>
-                          <span>
-                            <span className="nt-a-title">{e.title}</span>
-                            <span className="nt-a-line">{e.line}</span>
-                          </span>
-                          <span className="nt-a-arrow" aria-hidden="true">
-                            →
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  {inTheme > t.essays.length && (
-                    <ThemeJump theme={t.key} className="nt-arrow nt-theme-jump">
-                      All {inTheme} {t.label.toLowerCase()} essays <span aria-hidden="true">↓</span>
-                    </ThemeJump>
-                  )}
+                  <p className="nt-theme-foot">
+                    <span className="nt-theme-count">
+                      {inTheme} {inTheme === 1 ? 'essay' : 'essays'}
+                    </span>
+                    <Link href={`/journal/category/${t.slug}`} className="nt-arrow" aria-label={`Explore the theme: ${t.title}`}>
+                      Explore the theme <span aria-hidden="true">→</span>
+                    </Link>
+                  </p>
                 </article>
               );
             })}
@@ -279,12 +270,24 @@ export default async function Journal() {
             </p>
             <div className="nt-guide-actions">
               <Link href="/building-in-albania" className="btn btn-primary">
-                See the outline <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/founder-questions" className="link-rule">
-                Or start with the 23 questions for founders →
+                Explore the guide <span aria-hidden="true">→</span>
               </Link>
             </div>
+            {/* The other two founder resources (Edition 08). */}
+            <ul className="nt-guide-more">
+              <li>
+                <span>Productize and Scale</span>
+                <Link href="/playbook" className="link-rule">
+                  Get the free playbook →
+                </Link>
+              </li>
+              <li>
+                <span>23 questions for founders</span>
+                <Link href="/founder-questions" className="link-rule">
+                  Answer the questions →
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

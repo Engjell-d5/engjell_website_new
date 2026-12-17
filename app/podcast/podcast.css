@@ -44,7 +44,13 @@
 .pc-media { grid-column: 1 / 8; min-width: 0; }
 .pc-video { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--forest); border-radius: 4px; overflow: hidden; }
 .pc-video img { object-fit: cover; }
-.pc-video .pc-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; color: var(--muted); font-size: 14px; }
+/* Artwork fallback (Edition 08 podcast kit): pine, a tangerine rule, the title in white; images cover it once they load. */
+.pc-video .pc-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: clamp(18px, 3vw, 40px); text-align: left; color: var(--paper); }
+.pc-art-series { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--paper); }
+.pc-art-rule { display: block; width: 32px; height: 3px; background: var(--tangerine); margin: clamp(14px, 2.4vw, 32px) 0 clamp(10px, 1.4vw, 18px); }
+.pc-art-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.12; }
+.pc-art-title-lg { font-size: clamp(24px, 3vw, 44px); }
+.pc-art-guest { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(252, 251, 249, 0.3); align-self: stretch; font-size: 15px; color: var(--pc-soft, #D5E9E2); }
 .pc-video .pc-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; }
 .pc-play-disc { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; background: var(--tangerine); color: var(--ink); font-size: 29px; padding-left: 4px; box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.2); transition: background 0.15s; }
 .pc-play:hover .pc-play-disc { background: #F57F36; }
@@ -79,7 +85,9 @@
 .pc-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--forest); }
 .pc-thumb img { object-fit: cover; }
 .pc-thumb-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.pc-thumb-fallback span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--pc-soft, #D5E9E2); color: var(--paper); font-size: 11px; padding-left: 2px; }
+.pc-thumb-fallback { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 10px 11px; }
+.pc-thumb-fallback .pc-art-rule { width: 16px; height: 2px; margin: 0 0 6px; }
+.pc-thumb-fallback .pc-art-title { font-size: 11px; line-height: 1.18; letter-spacing: -0.01em; }
 .pc-small-play { position: absolute; right: 6px; bottom: 6px; z-index: 2; background: var(--paper); color: var(--forest); font-size: 12px; font-weight: 600; border-radius: 3px; padding: 3px 6px; }
 .pc-ep-meta { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); margin-bottom: 7px; }
 .pc-ep-title { display: block; font-size: clamp(17px, 1.59vw, 22px); font-weight: 600; line-height: 1.2; letter-spacing: -0.021em; color: var(--ink); overflow-wrap: anywhere; }

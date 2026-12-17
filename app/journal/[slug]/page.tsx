@@ -118,7 +118,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     ...(themeName ? [{ label: 'Theme', value: themeHref ? <Link href={themeHref}>{themeName}</Link> : themeName }] : []),
     ...(dateText && dateIso ? [{ label: 'Published', value: <time dateTime={dateIso}>{dateText}</time> }] : []),
     { label: 'Reading time', value: `${readingTime} min` },
-    ...(sq ? [{ label: 'Also in', value: <Link href={`/sq/shkrime/${sq.slug}`} hrefLang="sq">Shqip</Link> }] : []),
+    ...(sq ? [{ label: 'Shqip', value: <Link href={`/sq/shkrime/${sq.slug}`} hrefLang="sq">Read in Albanian</Link> }] : []),
   ];
 
   // At the end is where a reader who finished the piece is ready for it.
@@ -177,7 +177,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         shareLabel="Share this essay"
         hook={blog.hook}
         cta={cta}
-        nextLabel="Keep reading"
+        nextLabel="Related reading"
         next={next}
         allHref="/journal"
         allText="All notes"

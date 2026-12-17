@@ -102,7 +102,7 @@ export default function NotesArchive({ items, themes }: { items: ArchiveItem[]; 
       </ul>
       {count === 0 && (
         <div className="nt-empty">
-          <p>No essays match that search.</p>
+          <p>No essays match your search.</p>
           <button
             type="button"
             className="nt-filter"

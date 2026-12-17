@@ -106,7 +106,14 @@
 .nt-guide-copy .btn { margin-top: 9px; }
 .nt-guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 9px; }
 .nt-guide-actions .btn { margin-top: 0; }
-.nt-guide-actions .link-rule { font-size: 15px; }
+.nt-guide-more { list-style: none; padding: 0; margin: 26px 0 0; border-top: 1px solid var(--nt-line); max-width: 46ch; }
+.nt-guide-more li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid var(--nt-line); font-size: 16px; }
+.nt-guide-more li > span { font-weight: 500; color: var(--ink); }
+.nt-guide-more .link-rule { font-size: 15px; }
+.nt .nt-theme h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nt-theme-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; border-top: 1px solid var(--nt-line); padding-top: 14px; margin-top: 4px; }
+.nt-theme-count { font-size: 14px; color: var(--muted); }
+.nt .nt-theme-foot .nt-arrow { font-size: 15px; }
 .nt-guide-next { grid-column: 7 / 13; padding-top: 20px; border-top: 1px solid var(--nt-line); margin-top: 5px; }
 .nt .nt-guide-next h3 { font-size: 23px; line-height: 1.18; letter-spacing: -0.03em; margin: 8px 0; }
 .nt-guide-next p:not(.eyebrow) { font-size: 16px; line-height: 1.43; max-width: 49ch; color: var(--ink-2); }

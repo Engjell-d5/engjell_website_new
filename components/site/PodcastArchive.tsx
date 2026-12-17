@@ -60,9 +60,11 @@ export default function PodcastArchive({ episodes }: { episodes: ArchiveEpisode[
           <li key={e.id} className="pc-episode" hidden={!visible[i]}>
             <a href={`https://www.youtube.com/watch?v=${e.videoId}`} target="_blank" rel="noopener noreferrer">
               <span className="pc-thumb">
-                {/* Pine with a play mark while the YouTube frame loads, or if it never does. */}
+                {/* The typographic fallback from the Edition 08 artwork kit: pine, one tangerine rule and the
+                    episode title, shown while the YouTube frame loads or if it never does. One play mark only. */}
                 <span className="pc-thumb-fallback" aria-hidden="true">
-                  <span>▶</span>
+                  <span className="pc-art-rule" />
+                  <span className="pc-art-title">{e.title}</span>
                 </span>
                 <Image
                   src={e.thumbnailUrl || `https://i.ytimg.com/vi/${e.videoId}/hqdefault.jpg`}

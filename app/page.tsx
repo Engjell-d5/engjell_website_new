@@ -94,7 +94,7 @@ export default async function Home() {
         <div className="wrap relative flex min-h-[calc(100svh-73px)] flex-col justify-center pb-[clamp(116px,10vw,140px)] pt-[clamp(28px,3vw,40px)] md:min-h-[calc(100svh-89px)]">
           <h1
             id="hero-title"
-            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] md:text-[clamp(60px,14.5vw,220px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
+            className="max-w-none animate-slide-up text-[clamp(48px,17vw,110px)] leading-[0.98] tracking-[-0.04em] md:text-[clamp(60px,14.5vw,220px)] md:leading-[0.92] md:tracking-[-0.045em] font-semibold text-forest"
           >
             <span data-er-line className="inline-block">
               Build what
@@ -104,26 +104,27 @@ export default async function Home() {
               lasts.
             </span>
           </h1>
-          <p
+          {/* Quiet identification by the story cue (Edition 08): small, never competing with the line. */}
+          <div
             data-er-rest
-            className="absolute bottom-[clamp(28px,3vw,40px)] left-[var(--margin)] flex min-h-[47px] max-w-[46%] flex-col justify-center gap-[2px] text-[15px] leading-[1.3] md:max-w-none md:text-[16px]"
+            className="absolute bottom-[clamp(24px,3vw,40px)] left-[var(--margin)] right-[var(--margin)] flex flex-col items-start gap-2 md:left-auto md:items-end md:gap-1"
           >
-            <span className="font-semibold text-ink">Engjell Rraklli</span>
-            <span className="hidden text-ink-2 sm:block">Founder of division5 and divisionAI · Tirana</span>
-          </p>
-          <a
-            data-er-rest
-            href="#story"
-            className="group absolute bottom-[clamp(28px,3vw,40px)] right-[var(--margin)] flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
-          >
-            <span className="underline underline-offset-[5px] group-hover:no-underline">The story behind it</span>
-            <span
-              aria-hidden="true"
-              className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+            <p className="text-[15px] font-medium leading-[22px] text-ink-2">
+              Engjell Rraklli · Entrepreneur &amp; investor
+            </p>
+            <a
+              href="#story"
+              className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
             >
-              ↓
-            </span>
-          </a>
+              <span className="underline underline-offset-[5px] group-hover:no-underline">The story behind it</span>
+              <span
+                aria-hidden="true"
+                className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+              >
+                ↓
+              </span>
+            </a>
+          </div>
         </div>
 
         <div id="story" className="wrap grid scroll-mt-20 gap-x-6 gap-y-[clamp(40px,5vw,72px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
@@ -150,9 +151,8 @@ export default async function Home() {
           <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-7 lg:row-start-2 lg:self-center">
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
               At {PROOF.startedAt}, I began exploring business ideas. At {PROOF.foundedAt}, I founded{' '}
-              <span className="whitespace-nowrap">division5</span> in Tirana. {yearsInBusinessWord()} years later, that ambition is
-              no longer just about me. I want to build companies that can stand on their own, help other businesses grow stronger
-              and give more people the opportunity to build their future here.
+              <span className="whitespace-nowrap">division5</span> in Tirana. {yearsInBusinessWord()} years later, my ambition extends
+              beyond my own company: businesses that can stand on their own and more opportunities for people here.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-1">
               <Link href="/about" className="btn btn-primary">
@@ -296,9 +296,8 @@ export default async function Home() {
               A career shouldn’t mean leaving home.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              I wanted the freedom to shape my own future. Today, I want the next generation in Albania to have that
-              same freedom: to build world-class careers without having to leave. Building companies and backing founders is my
-              way of making that possible.
+              I want the next generation in Albania to have the choice to pursue world-class careers here. Building companies
+              and backing founders is my way of making that possible.
             </p>
             <div>
               <Arrow href="/building-in-albania">Explore Building in Albania →</Arrow>
@@ -307,37 +306,29 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Investing, while the first round is open (live-site review, 17 Dec 2026): one pine band with the
-          figure, the deadline and the way to apply. Tangerine only for the rule and the button, on pine. */}
-      <section id="investing" className="sec-forest scroll-mt-20" aria-labelledby="investing-title">
-        <div className="wrap grid gap-x-6 gap-y-10 py-[clamp(64px,8vw,120px)] lg:grid-cols-12 lg:items-end">
-          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
-            <div>
-              <Rule />
-              <p className="eyebrow">Investing · Applications open</p>
+      {/* The 2027 call for founders (Edition 08, 05A): a compact pine panel, shown while the first round is
+          open. After 31 January 2027 swap it for the confirmed next-round status and a neutral "Explore investing". */}
+      <section id="investing" className="sec-paper scroll-mt-20" aria-labelledby="investing-title">
+        <div className="wrap pb-std">
+          <div className="sec-forest grid gap-x-6 gap-y-8 rounded-card p-[clamp(28px,4vw,64px)] lg:grid-cols-12 lg:items-end">
+            <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
+              <div>
+                <Rule />
+                <p className="eyebrow">2027 call · For founders</p>
+              </div>
+              <h2 id="investing-title" data-m="lines" className="text-[clamp(32px,3.4vw,48px)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
+                Build here. Sell abroad.
+              </h2>
+              <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
+                In 2027, division5 plans to back three B2B companies building from Albania and Kosovo for international markets.
+                The first application round closes on <span className="whitespace-nowrap">{deadlineFor('en')}.</span>
+              </p>
             </div>
-            <h2 id="investing-title" data-m="lines" className="text-[clamp(36px,4.4vw,64px)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
-              I want more companies to be built here.
-            </h2>
-            <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
-              In 2027, division5 plans to back three B2B companies building from Albania and Kosovo for international markets.
-              Alongside capital, I bring experience, infrastructure and introductions.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-              <Link href="/invest#apply" className="btn btn-forest">
-                Apply for the first round →
-              </Link>
-              <Link href="/invest" className="link-rule text-[15px] !text-paper">
-                What I invest in →
+            <div className="flex min-w-0 lg:col-span-4 lg:col-start-9 lg:justify-end">
+              <Link href="/invest" className="btn btn-forest">
+                Explore the investment call →
               </Link>
             </div>
-          </div>
-          <div className="flex min-w-0 items-end gap-5 border-t border-[var(--line)] pt-6 lg:col-span-4 lg:col-start-9 lg:flex-col lg:items-start lg:gap-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <Num className="text-[clamp(112px,12vw,200px)] !text-white">3</Num>
-            <p className="max-w-[300px] text-[16px] leading-[1.5] text-forest-mint">
-              companies in the first round. Applications close on{' '}
-              <span className="whitespace-nowrap">{deadlineFor('en')}.</span>
-            </p>
           </div>
         </div>
       </section>
@@ -446,13 +437,13 @@ export default async function Home() {
             </div>
             <div className="flex min-w-0 flex-col gap-6 lg:col-span-5 lg:col-start-8 lg:self-end">
               <p className="text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
-                Twenty-three questions to work through before you build, a guide I’m writing on building a profitable company in
-                Albania, and a free playbook for founders who want to make their services easier to scale.
+                A guide to building from Albania, a playbook for scaling a service business, and the questions I ask every
+                founder.
               </p>
               <div className="flex flex-wrap gap-x-8 gap-y-3">
-                <Arrow href="/founder-questions">Answer the 23 questions →</Arrow>
                 <Arrow href="/building-in-albania">Read the guide →</Arrow>
                 <Arrow href="/playbook">Get the playbook →</Arrow>
+                <Arrow href="/founder-questions">Answer 23 questions for founders →</Arrow>
               </div>
             </div>
           </div>
@@ -472,7 +463,7 @@ export default async function Home() {
             </div>
             <p className="max-w-[420px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2">
               Something else?{' '}
-              <Link href="/work#contact" className="underline underline-offset-4 hover:text-forest">
+              <Link href="/work?topic=other#contact" className="underline underline-offset-4 hover:text-forest">
                 Tell me what you’re working on.
               </Link>
             </p>

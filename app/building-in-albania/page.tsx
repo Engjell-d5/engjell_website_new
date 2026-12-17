@@ -116,6 +116,10 @@ export default function BuildingInAlbania() {
               the diaspora who want to build companies with lasting value.
             </p>
             <p className="ba-byline">By Engjell Rraklli · Being written, one chapter at a time</p>
+            {/* "Start reading" replaces this once the first original chapter is published (Edition 08). */}
+            <a href="#chapters" className="btn btn-primary ba-hero-cta">
+              Explore the chapters <span aria-hidden="true">↓</span>
+            </a>
           </div>
           {/* The guide's cover (design audit, 17 Dec 2026): its own artwork instead of a stage photo. */}
           <figure className="ba-hero-photo ba-cover-wrap">
@@ -149,7 +153,9 @@ export default function BuildingInAlbania() {
             <div className="ba-side">
               <p className="eyebrow">Six chapters</p>
               <h2 id="chapters-title">In the order I had to learn them.</h2>
-              <p className="ba-side-note">Each chapter grows out of an essay I’ve already written. Until the chapter is out, the essay is the place to start.</p>
+              <p className="ba-side-note">
+                Each chapter shows “Chapter coming” until it’s published. Until then, the essays and questions are available now.
+              </p>
             </div>
             <div className="ba-list">
               <p className="ba-status">
@@ -214,6 +220,9 @@ export default function BuildingInAlbania() {
               optional. If you want my honest opinion, send me your answers. Sending them doesn’t commit either of us to
               anything.
             </p>
+            <Link href="/founder-questions" className="ba-arrow">
+              Answer the questions <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <ul className="ba-groups">
             {GROUPS.map((g) => (
@@ -247,7 +256,7 @@ export default function BuildingInAlbania() {
             <p className="eyebrow">Something else</p>
             <h3>Tell me what you’re working on.</h3>
             <p>I read the messages myself.</p>
-            <Link href="/work#contact" className="ba-arrow">
+            <Link href="/work?topic=other#contact" className="ba-arrow">
               Write to me <span aria-hidden="true">→</span>
             </Link>
           </div>

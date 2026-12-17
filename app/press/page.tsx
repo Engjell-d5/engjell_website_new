@@ -196,7 +196,7 @@ export default function PressPage() {
           <div className="pr-grid pr-photos-head">
             <div>
               <p className="eyebrow">Photos</p>
-              <h2 id="photos-title">High resolution, ready to use.</h2>
+              <h2 id="photos-title">Photos, ready to use.</h2>
             </div>
           </div>
           <div className="pr-photo-grid">

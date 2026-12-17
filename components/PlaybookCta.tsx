@@ -85,7 +85,7 @@ function PlaybookForm({ dark = false }: { dark?: boolean }) {
             rather than instead of it. */}
         <p className="mt-6 max-w-[52ch] border-t border-[var(--line)] pt-4 text-sm leading-relaxed text-[var(--muted)]">
           Questions while you work through it?{' '}
-          <a href="/work#contact" className="text-link">
+          <a href="/work?topic=other#contact" className="text-link">
             Write to me
           </a>
           .

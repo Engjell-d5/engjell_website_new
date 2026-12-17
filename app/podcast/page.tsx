@@ -10,6 +10,7 @@ import { createMetadata } from '@/lib/metadata';
 import { getVideos } from '@/lib/data';
 import { PERSON } from '@/lib/person';
 import Motion from '@/components/site/Motion';
+import { Monogram } from '@/components/brand/Logo';
 import './podcast.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://engjellrraklli.com';
@@ -259,13 +260,6 @@ export default async function Podcast() {
                 />
               </div>
             </figure>
-            <div className="pc-studio-meta">
-              {episodes.length > 0 && (
-                <a href="#episodes">
-                  Browse all {episodes.length} episodes <span aria-hidden="true">&nbsp;↓</span>
-                </a>
-              )}
-            </div>
           </div>
         </div>
       </section>
@@ -276,7 +270,16 @@ export default async function Podcast() {
           <div className="wrap pc-grid">
             <figure className="pc-media">
               <div className="pc-video">
-                <span className="pc-fallback" aria-hidden="true" />
+                {/* Artwork fallback (Edition 08 kit): pine, the series, a tangerine rule, the title and the guest. */}
+                <span className="pc-fallback" aria-hidden="true">
+                  <span className="pc-art-series">
+                    <Monogram height={18} tone="paper" />
+                    {featured.series || 'Scaling the Unscalable'}
+                  </span>
+                  <span className="pc-art-rule" />
+                  <span className="pc-art-title pc-art-title-lg">{featured.title}</span>
+                  {guest && <span className="pc-art-guest">with {guest}</span>}
+                </span>
                 <Image
                   src={featuredVideo.thumbnailUrl || `https://i.ytimg.com/vi/${featuredVideo.videoId}/maxresdefault.jpg`}
                   alt={`Episode thumbnail: ${featured.title}`}

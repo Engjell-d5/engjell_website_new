@@ -15,6 +15,7 @@ import { PROOF } from '@/lib/proof';
 import { yearsInBusiness, yearsInBusinessWordSq } from '@/lib/site';
 
 import { VENTURES } from '@/lib/ventures';
+import { deadlineFor } from '@/lib/invest';
 import { SQ_BIOS, SQ_ESSAYS, SQ_RING_MILESTONES, SQ_VALUES, SQ_VENTURES } from '@/lib/sq';
 
 /*
@@ -79,27 +80,27 @@ export default async function HomeSq() {
           <h1
             id="hero-title"
             lang="en"
-            className="max-w-none animate-slide-up text-[clamp(60px,17.5vw,260px)] md:text-[clamp(60px,14.5vw,220px)] font-semibold leading-[0.86] tracking-[-0.045em] text-forest"
+            className="max-w-none animate-slide-up text-[clamp(48px,17vw,110px)] leading-[0.98] tracking-[-0.04em] md:text-[clamp(60px,14.5vw,220px)] md:leading-[0.92] md:tracking-[-0.045em] font-semibold text-forest"
           >
             Build what
             <br /> lasts.
           </h1>
-          <p className="absolute bottom-[clamp(28px,3vw,40px)] left-[var(--margin)] flex min-h-[47px] max-w-[46%] flex-col justify-center gap-[2px] text-[15px] leading-[1.3] md:max-w-none md:text-[16px]">
-            <span className="font-semibold text-ink">Engjëll Rraklli</span>
-            <span className="hidden text-ink-2 sm:block">Themelues i division5 dhe divisionAI · Tiranë</span>
-          </p>
-          <a
-            href="#hyrje"
-            className="group absolute bottom-[clamp(28px,3vw,40px)] right-[var(--margin)] flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
-          >
-            <span className="underline underline-offset-[5px] group-hover:no-underline">Si nisi e gjitha</span>
-            <span
-              aria-hidden="true"
-              className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+          {/* Quiet identification by the story cue (Edition 08). */}
+          <div className="absolute bottom-[clamp(24px,3vw,40px)] left-[var(--margin)] right-[var(--margin)] flex flex-col items-start gap-2 md:left-auto md:items-end md:gap-1">
+            <p className="text-[15px] font-medium leading-[22px] text-ink-2">Engjëll Rraklli · Sipërmarrës dhe investitor</p>
+            <a
+              href="#hyrje"
+              className="group flex min-h-[47px] items-center gap-3 text-[15px] font-medium text-forest md:gap-4 md:text-[16px]"
             >
-              ↓
-            </span>
-          </a>
+              <span className="underline underline-offset-[5px] group-hover:no-underline">Si nisi e gjitha</span>
+              <span
+                aria-hidden="true"
+                className="grid h-[42px] w-[42px] place-items-center rounded-full border border-[#A9BAAF] text-[21px] transition-[transform,color,border-color] duration-[250ms] group-hover:translate-y-1 group-hover:border-forest group-hover:text-ink motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 md:h-[44px] md:w-[44px] md:text-[23px]"
+              >
+                ↓
+              </span>
+            </a>
+          </div>
         </div>
 
         <div id="hyrje" className="wrap grid scroll-mt-20 gap-x-6 gap-y-[clamp(40px,5vw,72px)] pb-[clamp(72px,8vw,120px)] pt-[clamp(24px,3vw,40px)] lg:grid-cols-12">
@@ -126,8 +127,8 @@ export default async function HomeSq() {
             <p className="text-[clamp(19px,1.5vw,22px)] leading-[1.55] text-ink-2">
               Në moshën {PROOF.startedAt}-vjeçare nisa të provoja ide biznesi. Në moshën {PROOF.foundedAt}-vjeçare themelova{' '}
               <span className="whitespace-nowrap">division5</span> në Tiranë. {yearsInBusinessWordSq()} vjet më
-              vonë, kjo ambicie nuk lidhet më vetëm me mua. Dua të ndërtoj kompani që qëndrojnë më vete, të ndihmoj biznese të tjera të
-              rriten dhe t’u jap më shumë njerëzve mundësinë të ndërtojnë të ardhmen e tyre këtu.
+              vonë, kjo ambicie nuk lidhet më vetëm me mua. Dua të ndërtoj kompani që qëndrojnë më vete dhe të krijoj më shumë
+              mundësi për njerëzit këtu.
             </p>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-1">
               <Link href="/about" hrefLang="en" className="btn btn-primary">
@@ -149,7 +150,7 @@ export default async function HomeSq() {
             <Rule />
             <p className="eyebrow">Kompanitë e mia</p>
             <h2 id="kompanite-title" data-m="lines" className="mt-5 max-w-[19ch] text-[clamp(36px,4vw,56px)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              Ndërtoj kompani që i bëjnë bizneset e tjera më të forta.
+              Kompanitë që ndërtoj i ndihmojnë bizneset të bëhen më të forta.
             </h2>
           </div>
           <p className="max-w-[520px] text-[clamp(18px,1.5vw,21px)] leading-[1.5] text-ink-2 lg:col-span-4 lg:col-start-9 lg:self-end">
@@ -275,9 +276,8 @@ export default async function HomeSq() {
               Karriera nuk duhet të nënkuptojë largimin nga vendi.
             </h2>
             <p className="max-w-[560px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-ink-2">
-              Doja të kisha lirinë të formësoja vetë të ardhmen time. Sot dua që brezi i ri në Shqipëri të ketë të njëjtën liri: të
-              ndërtojë një karrierë të nivelit ndërkombëtar pa qenë i detyruar të largohet. Ndërtimi i kompanive dhe mbështetja e
-              themeluesve të tjerë janë mënyra ime për ta bërë këtë të mundur.
+              Dua që brezi i ri në Shqipëri të ketë mundësinë të ndërtojë një karrierë të nivelit ndërkombëtar këtu. Ndërtimi i
+              kompanive dhe mbështetja e themeluesve të tjerë janë mënyra ime për ta bërë këtë të mundur.
             </p>
           </div>
         </div>
@@ -353,9 +353,34 @@ export default async function HomeSq() {
               <Arrow href="/building-in-albania" en>
                 Lexo udhëzuesin për të ndërtuar një kompani fitimprurëse në Shqipëri (në anglisht) →
               </Arrow>
+              <Arrow href="/playbook" en>
+                Merr playbook-un falas (në anglisht) →
+              </Arrow>
               <div>
                 <Arrow href="/sq/pyetje-per-themeluesit">Përgjigju 23 pyetjeve për themeluesit →</Arrow>
               </div>
+            </div>
+          </div>
+          {/* Thirrja 2027 (Edition 08): only while the first round is open; after it closes, show the confirmed next step. */}
+          <div className="sec-forest mt-6 grid gap-x-6 gap-y-6 rounded-card p-[clamp(28px,4vw,64px)] lg:grid-cols-12 lg:items-end">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
+              <div>
+                <Rule />
+                <p className="eyebrow">Thirrja 2027 · Për themeluesit</p>
+              </div>
+              <h3 className="text-[clamp(28px,2.8vw,40px)] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+                Ndërto këtu. Shit jashtë.
+              </h3>
+              <p className="max-w-[600px] text-[clamp(18px,1.5vw,21px)] leading-[1.55] text-paper">
+                Në vitin 2027, <span className="whitespace-nowrap">division5</span> synon të mbështesë tri kompani B2B në Shqipëri
+                dhe Kosovë që synojnë tregjet ndërkombëtare. Raundi i parë i aplikimeve mbyllet më{' '}
+                <span className="whitespace-nowrap">{deadlineFor('sq')}.</span>
+              </p>
+            </div>
+            <div className="flex min-w-0 lg:col-span-4 lg:col-start-9 lg:justify-end">
+              <Link href="/sq/investim" className="btn btn-forest">
+                Mëso më shumë për investimin →
+              </Link>
             </div>
           </div>
         </div>
